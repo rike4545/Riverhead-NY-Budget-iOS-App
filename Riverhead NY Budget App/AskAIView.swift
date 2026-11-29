@@ -13,7 +13,10 @@ struct AskAIView: View {
     @Environment(\.colorScheme) private var scheme
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-    @State private var draft = ""
+    // No inline default: init sets it from initialPrompt, and with Xcode 27 an
+    // inline @State default wins over init (TN3211), so the prompt passed in
+    // from Budget Signals and Civic Improvements was dropped.
+    @State private var draft: String
     @State private var apiKeyDraft = ""
     @State private var storedAPIKey: String?
     @State private var isSending = false

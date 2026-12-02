@@ -62,8 +62,12 @@ there: push to a draft PR and read the checks. `make drift` and
   Google's test banner unit. App ID and unit IDs are pinned by
   `AdsConfigurationTests`.
 - UI tests launch with `-DisableAds` so no consent form covers the tabs.
-- Settings' Data & Privacy copy and `PrivacyInfo.xcprivacy` describe the ads.
-  Keep them true when the ad setup changes.
+- Firebase Analytics starts at launch through `FirebaseBootstrap`, and only
+  when `GoogleService-Info.plist` is in the bundle. That file is gitignored
+  because this repo is public: never commit it. CI builds without it, so
+  Firebase is off there.
+- Settings' Data & Privacy copy, `PrivacyInfo.xcprivacy` and the README describe
+  the ads and analytics. Keep them true when either changes.
 
 ## Accuracy
 

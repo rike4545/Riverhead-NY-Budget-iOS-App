@@ -2,21 +2,21 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- The app's own code does not track. The one third-party SDK is Google
-	     Mobile Ads (banner ads), which ships its own privacy manifest declaring
-	     its tracking domains and collected data; Xcode merges it into the app's
-	     privacy report. The SDK starts only after Google's UMP consent flow, and
-	     uses the IDFA only if the user allows tracking in the ATT prompt.
-	     Firebase was removed deliberately and is not used. -->
+	<!-- The app's own code does not track. The third-party SDKs are Google
+	     Mobile Ads (banner ads) and Firebase Analytics. Each ships its own
+	     privacy manifest declaring its tracking domains and collected data;
+	     Xcode merges them into the app's privacy report. The ads SDK starts
+	     only after Google's UMP consent flow, and both use the IDFA only if
+	     the user allows tracking in the ATT prompt. -->
 	<key>NSPrivacyTracking</key>
 	<false/>
 	<key>NSPrivacyTrackingDomains</key>
 	<array/>
 
-	<!-- The app's own code collects nothing: no accounts, no sign-in, no
-	     analytics and no first-party telemetry. Data collected by Google Mobile
-	     Ads for advertising is declared in that SDK's own privacy manifest, and
-	     the App Store privacy label must list it. Network requests made by the
+	<!-- The app's own code collects nothing: no accounts, no sign-in and no
+	     first-party telemetry. Data collected by Google Mobile Ads (advertising)
+	     and Firebase Analytics (app usage) is declared in those SDKs' own
+	     privacy manifests, and the App Store privacy label must list it. Network requests made by the
 	     app itself fetch published Town and web-app data with no user
 	     identifier. -->
 	<key>NSPrivacyCollectedDataTypes</key>

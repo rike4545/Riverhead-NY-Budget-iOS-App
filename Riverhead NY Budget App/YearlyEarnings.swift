@@ -697,7 +697,7 @@ private struct EmployeeRowView: View {
         ZStack {
             Circle().fill(employee.avatarGradient)
             Text(employee.initials)
-                .font(.system(size: 13, weight: .bold))
+                .font(.system(.footnote, weight: .bold))
                 .foregroundStyle(.white)
         }
         .frame(width: 40, height: 40)
@@ -751,7 +751,7 @@ struct EmployeeQuickLookView: View {
                     .fill(employee.avatarGradient)
                     .frame(width: 72, height: 72)
                 Text(employee.initials)
-                    .font(.system(size: 26, weight: .black))
+                    .font(.system(.title, weight: .black))
                     .foregroundStyle(.white)
             }
 
@@ -853,7 +853,7 @@ struct EmployeeQuickLookView: View {
                     AxisValueLabel {
                         if let v = val.as(Double.self) {
                             Text(v, format: .currency(code: "USD").precision(.fractionLength(0)))
-                                .font(.system(size: 9))
+                                .font(.system(.caption2))
                                 .foregroundStyle(RiverheadTheme.textSecondary)
                         }
                     }
@@ -996,13 +996,13 @@ struct EmployeeQuickLookView: View {
                 .font(.system(size: 18))
                 .foregroundStyle(color)
             Text(value)
-                .font(.system(size: 13, weight: .black, design: .rounded))
+                .font(.system(.footnote, design: .rounded, weight: .black))
                 .foregroundStyle(RiverheadTheme.textPrimary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
                 .fontDesign(.monospaced)
             Text(label)
-                .font(.system(size: 9))
+                .font(.system(.caption2))
                 .foregroundStyle(RiverheadTheme.textSecondary)
                 .multilineTextAlignment(.center)
                 .lineLimit(2)
@@ -1101,7 +1101,7 @@ struct EmployeeDetailView: View {
                         .fill(employee.avatarGradient)
                         .frame(width: 80, height: 80)
                     Text(employee.initials)
-                        .font(.system(size: 28, weight: .black))
+                        .font(.system(.title, weight: .black))
                         .foregroundStyle(.white)
                 }
                 .offset(y: 36)
@@ -1273,7 +1273,7 @@ struct EmployeeDetailView: View {
                     AxisValueLabel {
                         if let dbl = value.as(Double.self) {
                             Text(dbl, format: .currency(code: "USD").precision(.fractionLength(0)))
-                                .font(.system(size: 9))
+                                .font(.system(.caption2))
                                 .foregroundStyle(RiverheadTheme.textSecondary)
                         }
                     }
@@ -1284,7 +1284,7 @@ struct EmployeeDetailView: View {
                     AxisValueLabel {
                         if let str = value.as(String.self) {
                             Text(str)
-                                .font(.system(size: 9))
+                                .font(.system(.caption2))
                                 .foregroundStyle(RiverheadTheme.textSecondary)
                         }
                     }
@@ -1718,7 +1718,7 @@ struct WorkforceDashboardView: View {
                     .cornerRadius(4)
                     .annotation(position: .top) {
                         Text("\(snap.headcount)")
-                            .font(.system(size: 9, weight: .semibold))
+                            .font(.system(.caption2, weight: .semibold))
                             .foregroundStyle(RiverheadTheme.textSecondary)
                     }
                 }
@@ -1731,7 +1731,7 @@ struct WorkforceDashboardView: View {
                     AxisValueLabel {
                         if let v = val.as(Int.self) {
                             Text("\(v)")
-                                .font(.system(size: 9))
+                                .font(.system(.caption2))
                                 .foregroundStyle(RiverheadTheme.textSecondary)
                         }
                     }
@@ -1802,7 +1802,7 @@ struct WorkforceDashboardView: View {
                     AxisValueLabel {
                         if let v = val.as(Double.self) {
                             Text(v, format: .currency(code: "USD").precision(.fractionLength(0)))
-                                .font(.system(size: 9))
+                                .font(.system(.caption2))
                                 .foregroundStyle(RiverheadTheme.textSecondary)
                         }
                     }
@@ -2033,7 +2033,7 @@ struct WorkforceDashboardView: View {
                     AxisValueLabel {
                         if let v = val.as(Int.self) {
                             Text(abs(v) == 0 ? "0" : (v > 0 ? "+\(v)" : "\(v)"))
-                                .font(.system(size: 9))
+                                .font(.system(.caption2))
                                 .foregroundStyle(RiverheadTheme.textSecondary)
                         }
                     }
@@ -2106,7 +2106,7 @@ struct WorkforceDashboardView: View {
                     .cornerRadius(4)
                     .annotation(position: .top) {
                         Text(snap.avgGross, format: .currency(code: "USD").precision(.fractionLength(0)))
-                            .font(.system(size: 8))
+                            .font(.system(.caption2))
                             .foregroundStyle(RiverheadTheme.textSecondary)
                     }
 
@@ -2126,7 +2126,7 @@ struct WorkforceDashboardView: View {
                     AxisValueLabel {
                         if let v = val.as(Double.self) {
                             Text(v, format: .currency(code: "USD").precision(.fractionLength(0)))
-                                .font(.system(size: 9))
+                                .font(.system(.caption2))
                                 .foregroundStyle(RiverheadTheme.textSecondary)
                         }
                     }
@@ -2286,7 +2286,7 @@ struct WorkforceDashboardView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
             Text(label)
-                .font(.system(size: 9).weight(.medium))
+                .font(.system(.caption2).weight(.medium))
                 .foregroundStyle(RiverheadTheme.textSecondary)
                 .multilineTextAlignment(.center)
                 .lineLimit(2)
@@ -2372,10 +2372,10 @@ private struct AnalyticsStripView: View {
                 .foregroundStyle(RiverheadTheme.accent)
             VStack(alignment: .leading, spacing: 1) {
                 Text(value)
-                    .font(.system(size: 12, weight: .bold, design: .rounded))
+                    .font(.system(.caption, design: .rounded, weight: .bold))
                     .foregroundStyle(RiverheadTheme.textPrimary)
                 Text(label)
-                    .font(.system(size: 9))
+                    .font(.system(.caption2))
                     .foregroundStyle(RiverheadTheme.textSecondary)
             }
         }

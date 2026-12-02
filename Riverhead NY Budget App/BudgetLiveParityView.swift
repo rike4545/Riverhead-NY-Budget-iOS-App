@@ -289,7 +289,7 @@ private struct BudgetLiveParityRouteRow: View {
 
                     if BudgetLiveParityCatalog.isNative(route) {
                         Text("NATIVE")
-                            .font(.system(size: 9, weight: .bold, design: .rounded))
+                            .font(.system(.caption2, design: .rounded, weight: .bold))
                             .foregroundStyle(RiverheadTheme.brandTeal)
                             .padding(.horizontal, 6)
                             .padding(.vertical, 2)

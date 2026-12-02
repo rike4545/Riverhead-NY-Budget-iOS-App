@@ -14,6 +14,7 @@ final class Riverhead_NY_Budget_AppUITests: XCTestCase {
     @MainActor
     func testPrimaryTabsAndCommandCenterLaunch() throws {
         let app = XCUIApplication()
+        app.launchArguments.append("-DisableAds")
         app.launch()
 
         for title in ["Home", "Budget", "Civic", "Tools", "More"] {
@@ -31,6 +32,7 @@ final class Riverhead_NY_Budget_AppUITests: XCTestCase {
     @MainActor
     func testSearchAndScorecardAreReachable() throws {
         let app = XCUIApplication()
+        app.launchArguments.append("-DisableAds")
         app.launch()
 
         tapTab("Civic", in: app)
@@ -45,6 +47,7 @@ final class Riverhead_NY_Budget_AppUITests: XCTestCase {
     @MainActor
     func testTrustAndPdfSearchAreReachable() throws {
         let app = XCUIApplication()
+        app.launchArguments.append("-DisableAds")
         app.launch()
 
         tapTab("Civic", in: app)
@@ -59,7 +62,9 @@ final class Riverhead_NY_Budget_AppUITests: XCTestCase {
     @MainActor
     func testLaunchPerformance() throws {
         measure(metrics: [XCTApplicationLaunchMetric()]) {
-            XCUIApplication().launch()
+            let app = XCUIApplication()
+            app.launchArguments.append("-DisableAds")
+            app.launch()
         }
     }
 

@@ -757,6 +757,16 @@ struct MoreView: View {
                 Label("About This App", systemImage: "info.circle")
             }
 
+            // Google's consent rules (EEA, UK) require a way to change the ad
+            // consent choice. UMP says when; the row shows only then.
+            if AdsManager.shared.privacyOptionsRequired {
+                Button {
+                    Task { await AdsManager.shared.presentPrivacyOptions() }
+                } label: {
+                    Label("Ad Privacy Choices", systemImage: "hand.raised")
+                }
+            }
+
             HStack(alignment: .top, spacing: 10) {
                 Image(systemName: "hand.raised.fill")
                     .font(.subheadline)

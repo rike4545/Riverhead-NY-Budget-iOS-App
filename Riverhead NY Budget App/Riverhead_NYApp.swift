@@ -17,10 +17,10 @@
 
 import SwiftUI
 
-// This app collects no analytics and contains no third-party SDKs. Firebase /
-// Google Analytics was removed deliberately: it never logged a single event, so
-// it produced no usable insight while adding an SDK, a network dependency, and
-// App Privacy disclosures to a civic-transparency app.
+// The only third-party SDK is Google Mobile Ads, for one pinned banner per tab
+// (see Ads/). It collects nothing until Google's consent flow allows it. The
+// app has no analytics: Firebase / Google Analytics was removed deliberately,
+// because it never logged a single event.
 @MainActor
 private final class RiverheadAppDelegate: NSObject, UIApplicationDelegate {
     func application(
@@ -51,7 +51,11 @@ struct Riverhead_NYApp: App {
                 .environmentObject(civicStore)
                 .environmentObject(sixSigmaStore)
                 .environment(budgetStore)
-                .task { DataWarmup.start() }
+                .task {
+                    DataWarmup.start()
+                    // Consent form, then the tracking prompt, then the ads SDK.
+                    AdsManager.shared.configureIfNeeded()
+                }
         }
     }
 }

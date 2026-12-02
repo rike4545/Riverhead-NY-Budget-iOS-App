@@ -197,8 +197,10 @@ Built using:
 - SwiftUI, targeting iOS 26.0 (the project currently builds in Swift 5 language
   mode; most source files are written to Swift 6 conventions)
 - `@Observable` / `ObservableObject` state stores injected via environment
-- **No third-party SDKs and no analytics.** Nothing is linked into the app but
-  Apple's own frameworks, and nothing about how you use it leaves your device.
+- Two Google SDKs: Google Mobile Ads, for one banner pinned to the bottom of
+  each tab after Google's consent form, and Google Analytics for Firebase, which
+  counts which screens are used. Neither uses the advertising identifier unless
+  you allow tracking.
 - Local CSV/PDF/JSON assets bundled for offline-first budget and payroll data
 - Canonical datasets (budget supplement, payroll, program budget, Town Board
   meetings) are generated once by the web app's ETL and mirrored into this

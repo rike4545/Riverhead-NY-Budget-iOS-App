@@ -17,17 +17,18 @@
 
 import SwiftUI
 
-// The only third-party SDK is Google Mobile Ads, for one pinned banner per tab
-// (see Ads/). It collects nothing until Google's consent flow allows it. The
-// app has no analytics: Firebase / Google Analytics was removed deliberately,
-// because it never logged a single event.
+// Third-party SDKs: Google Mobile Ads, for one pinned banner per tab (see
+// Ads/), and Firebase Analytics (see FirebaseBootstrap). Firebase starts at
+// launch when GoogleService-Info.plist is in the bundle; the ads SDK starts
+// only after Google's consent flow allows it.
 @MainActor
 private final class RiverheadAppDelegate: NSObject, UIApplicationDelegate {
     func application(
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil
     ) -> Bool {
-        true
+        FirebaseBootstrap.configureIfAvailable()
+        return true
     }
 }
 

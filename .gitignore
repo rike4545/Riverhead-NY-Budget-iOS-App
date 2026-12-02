@@ -27,3 +27,7 @@ build-logs/
 *.pem
 .env.*
 !.env.example
+
+# Firebase config for this app. The repo is public, so it stays local; see
+# FirebaseBootstrap.swift. Download it from the Firebase console.
+GoogleService-Info.plist

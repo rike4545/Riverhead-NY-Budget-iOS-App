@@ -80,12 +80,14 @@ struct MainTabView: View {
             Tab(AppTab.home.title, systemImage: AppTab.home.systemImage, value: AppTab.home) {
                 NavigationStack {
                     HomeView()
+                        .pinnedBanner(screen: "Home")
                 }
             }
 
             Tab(AppTab.budget.title, systemImage: AppTab.budget.systemImage, value: AppTab.budget) {
                 NavigationStack {
                     RiverheadBudgetHubView()
+                        .pinnedBanner(screen: "Budget")
                         .toolbar {
                             ToolbarItem(placement: .topBarTrailing) {
                                 Menu {
@@ -121,18 +123,21 @@ struct MainTabView: View {
             Tab(AppTab.discover.title, systemImage: AppTab.discover.systemImage, value: AppTab.discover) {
                 NavigationStack {
                     CivicImprovementsHubView()
+                        .pinnedBanner(screen: "Civic")
                 }
             }
 
             Tab(AppTab.toolkits.title, systemImage: AppTab.toolkits.systemImage, value: AppTab.toolkits) {
                 NavigationStack {
                     CivicToolkitsHubView()
+                        .pinnedBanner(screen: "Tools")
                 }
             }
 
             Tab(AppTab.more.title, systemImage: AppTab.more.systemImage, value: AppTab.more) {
                 NavigationStack {
                     MoreView()
+                        .pinnedBanner(screen: "More")
                 }
             }
         }

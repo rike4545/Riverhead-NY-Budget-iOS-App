@@ -51,6 +51,20 @@ there: push to a draft PR and read the checks. `make drift` and
   lists them.
 - Commit messages and pull requests say what changed and why, in prose.
 
+## Ads
+
+- Banners only: one anchored adaptive banner pinned to the bottom of each
+  tab's root screen with `.pinnedBanner(screen:)` (`Ads/AdBannerView.swift`).
+  Never on the TabView, so pushed detail screens and web pages carry no ad.
+  No native, interstitial, rewarded or app-open ads.
+- `AdsManager` runs Google's UMP consent flow, then the ATT prompt, then
+  starts the SDK; no ad is requested before UMP allows it. Debug builds use
+  Google's test banner unit. App ID and unit IDs are pinned by
+  `AdsConfigurationTests`.
+- UI tests launch with `-DisableAds` so no consent form covers the tabs.
+- Settings' Data & Privacy copy and `PrivacyInfo.xcprivacy` describe the ads.
+  Keep them true when the ad setup changes.
+
 ## Accuracy
 
 - Quote a figure from its record and cite it in the copy. Leave it blank rather

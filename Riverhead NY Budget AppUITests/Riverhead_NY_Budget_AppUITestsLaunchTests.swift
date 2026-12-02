@@ -20,6 +20,7 @@ final class Riverhead_NY_Budget_AppUITestsLaunchTests: XCTestCase {
     @MainActor
     func testLaunch() throws {
         let app = XCUIApplication()
+        app.launchArguments.append("-DisableAds")
         app.launch()
 
         // Insert steps here to perform after app launch but before taking a screenshot,

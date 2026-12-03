@@ -19,7 +19,7 @@
    ],
    "moved": 0,
    "seconded": 0,
-   "meetingsVoted": 22,
+   "meetingsVoted": 23,
    "dissents": [
     {
      "slug": "2026-04-07",
@@ -110,17 +110,17 @@
    ],
    "byYear": {
     "2026": {
-     "aye": 1013,
+     "aye": 1053,
      "abstain": 7,
      "nay": 5
     }
    },
    "career": {
-    "aye": 1013,
+    "aye": 1053,
     "abstain": 7,
     "nay": 5
    },
-   "ayePct": 98.8
+   "ayePct": 98.9
   },
   {
    "key": "Merrifield",
@@ -134,9 +134,9 @@
     "2025",
     "2026"
    ],
-   "moved": 526,
-   "seconded": 536,
-   "meetingsVoted": 49,
+   "moved": 535,
+   "seconded": 546,
+   "meetingsVoted": 50,
    "dissents": [
     {
      "slug": "2024-01-03",
@@ -230,6 +230,13 @@
      "number": "2026-25",
      "title": "Authorizes the Attendance at the 2026 Annual Meeting & Training School Held by the Association of Towns (February 15 - 18, 2026)",
      "result": "ADOPTED [4 - 0]"
+    },
+    {
+     "slug": "2026-12-01",
+     "date": "December 1, 2026",
+     "number": "2026-1062",
+     "title": "Amends Terms and Conditions of Employment for Department Heads and Other Management or Non-Union Personnel (Health Insurance Buybacks)",
+     "result": "ADOPTED [4 - 0]"
     }
    ],
    "byYear": {
@@ -243,14 +250,14 @@
      "abstain": 2
     },
     "2026": {
-     "aye": 1024,
-     "abstain": 1
+     "aye": 1063,
+     "abstain": 2
     }
    },
    "career": {
-    "aye": 2121,
+    "aye": 2160,
     "nay": 10,
-    "abstain": 3
+    "abstain": 4
    },
    "ayePct": 99.4
   },
@@ -266,9 +273,9 @@
     "2025",
     "2026"
    ],
-   "moved": 514,
-   "seconded": 530,
-   "meetingsVoted": 49,
+   "moved": 525,
+   "seconded": 539,
+   "meetingsVoted": 50,
    "dissents": [
     {
      "slug": "2025-01-07",
@@ -304,11 +311,11 @@
      "nay": 2
     },
     "2026": {
-     "aye": 1025
+     "aye": 1065
     }
    },
    "career": {
-    "aye": 2131,
+    "aye": 2171,
     "abstain": 1,
     "nay": 2
    },
@@ -328,9 +335,9 @@
     "2025",
     "2026"
    ],
-   "moved": 579,
-   "seconded": 533,
-   "meetingsVoted": 49,
+   "moved": 589,
+   "seconded": 544,
+   "meetingsVoted": 50,
    "dissents": [
     {
      "slug": "2023-01-04",
@@ -416,14 +423,14 @@
      "absent": 1
     },
     "2026": {
-     "aye": 1020,
+     "aye": 1060,
      "abstain": 3,
      "nay": 1,
      "absent": 1
     }
    },
    "career": {
-    "aye": 2186,
+    "aye": 2226,
     "nay": 5,
     "abstain": 4,
     "absent": 2
@@ -444,9 +451,9 @@
     "2025",
     "2026"
    ],
-   "moved": 549,
-   "seconded": 574,
-   "meetingsVoted": 49,
+   "moved": 559,
+   "seconded": 584,
+   "meetingsVoted": 50,
    "dissents": [
     {
      "slug": "2023-01-04",
@@ -554,6 +561,13 @@
      "number": "2026-553",
      "title": "Resolution Adopting Findings and Determination Pursuant to Article 2 of the Eminent Domain Procedure Law Regarding Acquisition of Fee Title to111 East Main Street, Riverhead, New York, reputed owner - a place for learning, inc. SUFFOLK COUNTY TAX MAP #600-129-1-11",
      "result": "[3 - 1]"
+    },
+    {
+     "slug": "2026-12-01",
+     "date": "December 1, 2026",
+     "number": "2026-1047",
+     "title": "Ratifies the Resignation of a Deputy Town Attorney",
+     "result": "ADOPTED [4 - 1]"
     }
    ],
    "byYear": {
@@ -573,17 +587,17 @@
      "nay": 7
     },
     "2026": {
-     "aye": 1018,
+     "aye": 1057,
      "nay": 5,
      "absent": 1,
-     "abstain": 1
+     "abstain": 2
     }
    },
    "career": {
-    "aye": 2188,
+    "aye": 2227,
     "nay": 14,
     "absent": 1,
-    "abstain": 1
+    "abstain": 2
    },
    "ayePct": 99.3
   },

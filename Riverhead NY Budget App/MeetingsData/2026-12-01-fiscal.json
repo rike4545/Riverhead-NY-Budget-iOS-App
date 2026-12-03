@@ -236,7 +236,12 @@
     "preparerDated": true,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1028",
@@ -317,7 +322,12 @@
     "preparerDated": true,
     "accountingDated": false
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1029",
@@ -360,7 +370,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1030",
@@ -410,7 +425,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1031",
@@ -453,7 +473,12 @@
     "preparerDated": true,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1032",
@@ -496,7 +521,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1033",
@@ -552,7 +582,12 @@
     "preparerDated": true,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1034",
@@ -611,7 +646,12 @@
     "preparerDated": true,
     "accountingDated": false
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1035",
@@ -675,7 +715,12 @@
     "preparerDated": true,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1036",
@@ -741,7 +786,12 @@
     "preparerDated": true,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1037",
@@ -805,7 +855,12 @@
     "preparerDated": true,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1038",
@@ -848,7 +903,12 @@
     "preparerDated": true,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1039",
@@ -891,7 +951,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1040",
@@ -934,7 +999,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1041",
@@ -977,7 +1047,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1042",
@@ -1020,7 +1095,12 @@
     "preparerDated": false,
     "accountingDated": false
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1043",
@@ -1063,7 +1143,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1044",
@@ -1127,7 +1212,12 @@
     "preparerDated": true,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1045",
@@ -1170,7 +1260,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1046",
@@ -1213,7 +1308,12 @@
     "preparerDated": true,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1047",
@@ -1256,13 +1356,18 @@
     "preparerDated": true,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "split",
+    "ayes": 4,
+    "nays": 1
+   }
   },
   {
    "number": "2026-1048",
    "numberSource": "printed",
    "seq": 22,
-   "title": "Ratifies the Resignation of a Town Budget Officer",
+   "title": "Accepts the Resignation of a Town Budget Officer",
    "category": "personnel-out",
    "townFiscalImpact": "No",
    "townTreatment": "described",
@@ -1299,7 +1404,12 @@
     "preparerDated": true,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1049",
@@ -1342,7 +1452,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1050",
@@ -1385,7 +1500,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1051",
@@ -1435,7 +1555,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1052",
@@ -1478,7 +1603,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1053",
@@ -1557,7 +1687,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1054",
@@ -1600,7 +1735,12 @@
     "preparerDated": true,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1055",
@@ -1656,7 +1796,12 @@
     "preparerDated": true,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1056",
@@ -1714,7 +1859,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1057",
@@ -1757,7 +1907,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1058",
@@ -1800,7 +1955,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1059",
@@ -1843,7 +2003,12 @@
     "preparerDated": true,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1060",
@@ -1900,7 +2065,12 @@
     "preparerDated": true,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1061",
@@ -1943,7 +2113,12 @@
     "preparerDated": false,
     "accountingDated": true
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1062",
@@ -2005,7 +2180,12 @@
     "preparerDated": true,
     "accountingDated": false
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "split",
+    "ayes": 4,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1063",
@@ -2048,7 +2228,12 @@
     "preparerDated": false,
     "accountingDated": false
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1064",
@@ -2091,7 +2276,12 @@
     "preparerDated": false,
     "accountingDated": false
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1065",
@@ -2153,7 +2343,12 @@
     "preparerDated": false,
     "accountingDated": false
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   },
   {
    "number": "2026-1066",
@@ -2196,7 +2391,12 @@
     "preparerDated": true,
     "accountingDated": false
    },
-   "vote": null
+   "vote": {
+    "adopted": true,
+    "tag": "unanimous",
+    "ayes": null,
+    "nays": 0
+   }
   }
  ]
 }

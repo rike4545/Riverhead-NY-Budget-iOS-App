@@ -147,7 +147,7 @@ struct FundBalanceTrendView: View {
                             .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
                             .foregroundStyle(Color.green.opacity(0.7))
                             .annotation(position: .topLeading) {
-                                Text("GFOA 16.7%").font(.system(size: 9)).foregroundStyle(.green)
+                                Text("GFOA 16.7%").font(.system(.caption2)).foregroundStyle(.green)
                             }
 
                         // Policy min line
@@ -155,7 +155,7 @@ struct FundBalanceTrendView: View {
                             .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
                             .foregroundStyle(Color.orange.opacity(0.7))
                             .annotation(position: .topLeading) {
-                                Text("15% min").font(.system(size: 9)).foregroundStyle(.orange)
+                                Text("15% min").font(.system(.caption2)).foregroundStyle(.orange)
                             }
                     }
 
@@ -269,7 +269,7 @@ struct FundBalanceTrendView: View {
             VStack(alignment: .leading, spacing: 10) {
                 HStack(alignment: .firstTextBaseline) {
                     Text(pt.percent, format: .percent.precision(.fractionLength(1)))
-                        .font(.system(size: 36, weight: .bold, design: .rounded))
+                        .font(.system(.largeTitle, design: .rounded, weight: .bold))
                         .foregroundStyle(colorForPercent(pt.percent))
                     Spacer()
                     VStack(alignment: .trailing, spacing: 2) {

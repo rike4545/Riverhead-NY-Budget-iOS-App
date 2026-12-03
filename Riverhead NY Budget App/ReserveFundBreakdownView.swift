@@ -185,7 +185,7 @@ struct ReserveFundBreakdownView: View {
             VStack(alignment: .leading, spacing: 12) {
                 HStack(alignment: .firstTextBaseline) {
                     Text(unassigned, format: .currency(code: "USD").precision(.fractionLength(0)))
-                        .font(.system(size: 36, weight: .bold, design: .rounded))
+                        .font(.system(.largeTitle, design: .rounded, weight: .bold))
                         .foregroundStyle(RiverheadTheme.accent)
                     Spacer()
                     Text(currentPercent, format: .percent.precision(.fractionLength(1)))

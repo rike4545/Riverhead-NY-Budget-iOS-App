@@ -870,7 +870,7 @@ private struct NativeSalaryRaisesView: View {
                                 Text(row.name).font(.subheadline.weight(.semibold))
                                 if row.promoted == true {
                                     Text("PROMOTION")
-                                        .font(.system(size: 9, weight: .bold))
+                                        .font(.system(.caption2, weight: .bold))
                                         .foregroundStyle(RiverheadTheme.brandGold)
                                 }
                             }

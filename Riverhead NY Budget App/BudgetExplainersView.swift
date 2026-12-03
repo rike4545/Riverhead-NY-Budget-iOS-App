@@ -158,7 +158,7 @@ struct BudgetExplainersView: View {
                 title: "One-Time Money vs. Recurring Costs",
                 plainEnglish: "Reserve draws, asset sales, settlements, or grants can help once. Payroll, benefits, and routine services come back every year.",
                 visualSteps: [
-                    .init(label: "One-time help", systemImage: "sparkles", tint: RiverheadTheme.gold),
+                    .init(label: "One-time help", systemImage: "calendar.badge.exclamationmark", tint: RiverheadTheme.gold),
                     .init(label: "Annual costs", systemImage: "calendar", tint: .red),
                     .init(label: "Next year gap", systemImage: "exclamationmark.triangle.fill", tint: .orange)
                 ],

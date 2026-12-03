@@ -3019,7 +3019,7 @@ struct CouncilScorecardView: View {
                             Image(systemName: score.category.icon)
                                 .font(.system(size: 9))
                             Text("\(Int(score.value.rounded()))")
-                                .font(.system(size: 9, weight: .bold))
+                                .font(.system(.caption2, weight: .bold))
                                 .monospacedDigit()
                         }
                         .foregroundStyle(GradeStyle.color(for: grade(for: score.value)))

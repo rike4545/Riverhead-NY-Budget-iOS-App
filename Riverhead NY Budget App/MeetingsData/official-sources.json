@@ -1,6 +1,6 @@
 {
  "version": 2,
- "sourceVersionAt": "2026-12-03T15:17:28Z",
+ "sourceVersionAt": "2026-12-04T11:41:41Z",
  "source": "Town of Riverhead CivicClerk published files",
  "meetings": {
   "2025-01-07": {
@@ -2320,18 +2320,18 @@
    "eventId": 6445,
    "eventName": "Town Board Meeting",
    "startDateTime": "2026-12-01T14:00:00Z",
-   "sourceVersionAt": "2026-12-03T15:17:28Z",
+   "sourceVersionAt": "2026-12-04T11:41:41Z",
    "officialRecordStatus": "vote-record-parsed",
    "minutes": {
-    "fileId": 12653,
+    "fileId": 12657,
     "type": "Minutes",
     "name": "Minutes",
-    "sha256": "842a85b492ff306e00c73fa2e42517a048a1f13fac7ead7a86b154e164ff62da",
+    "sha256": "e20c849df82f58e1de6cfe324f142af8237e80206c166b498c641380db7bdb9d",
     "bytes": 316915,
     "pages": 10,
-    "changedAt": "2026-12-03T15:17:28Z",
-    "revisionCount": 0,
-    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12653,plainText=false)",
+    "changedAt": "2026-12-04T11:41:41Z",
+    "revisionCount": 1,
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12657,plainText=false)",
     "hasVoteSummary": true
    },
    "votePacket": {
@@ -2404,15 +2404,15 @@
    },
    "voteSourceKind": "minutes",
    "voteSource": {
-    "fileId": 12653,
+    "fileId": 12657,
     "type": "Minutes",
     "name": "Minutes",
-    "sha256": "842a85b492ff306e00c73fa2e42517a048a1f13fac7ead7a86b154e164ff62da",
+    "sha256": "e20c849df82f58e1de6cfe324f142af8237e80206c166b498c641380db7bdb9d",
     "bytes": 316915,
     "pages": 10,
-    "changedAt": "2026-12-03T15:17:28Z",
-    "revisionCount": 0,
-    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12653,plainText=false)",
+    "changedAt": "2026-12-04T11:41:41Z",
+    "revisionCount": 1,
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12657,plainText=false)",
     "hasVoteSummary": true
    },
    "resolutionSources": [],

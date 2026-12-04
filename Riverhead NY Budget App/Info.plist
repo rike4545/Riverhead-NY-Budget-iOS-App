@@ -25,7 +25,7 @@
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.utilities</string>
 	<key>NSUserTrackingUsageDescription</key>
-	<string>Riverhead Budget is free and supported by ads. Allowing tracking lets Google show ads that are more relevant to you; the app works the same either way.</string>
+	<string>Riverhead Budget is supported by ads. Allowing tracking lets Google show ads that are more relevant to you; the app works the same either way.</string>
 	<key>SKAdNetworkItems</key>
 	<array>
 		<dict>

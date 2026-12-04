@@ -244,7 +244,7 @@ struct MoreView: View {
             // ── Support the App ─────────────────────────────────────────
             DiscountOfferSection(
                 title: "Support the App",
-                subtitle: "Help keep this free civic tool running.",
+                subtitle: "Help keep this civic tool running.",
                 systemImage: "heart.fill",
                 tint: RiverheadTheme.brandCoral,
                 offers: [

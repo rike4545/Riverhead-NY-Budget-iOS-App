@@ -53,7 +53,7 @@ there: push to a draft PR and read the checks. `make drift` and
 
 ## Ads
 
-- Banners only: one anchored adaptive banner pinned to the bottom of each
+- Banners only: one standard fixed 320x50 banner pinned to the bottom of each
   tab's root screen with `.pinnedBanner(screen:)` (`Ads/AdBannerView.swift`).
   Never on the TabView, so pushed detail screens and web pages carry no ad.
   No native, interstitial, rewarded or app-open ads.
@@ -83,3 +83,21 @@ there: push to a draft PR and read the checks. `make drift` and
 - Frame findings as likely concerns for residents, not legal or audit
   determinations. Keep machine transcripts and unofficial results labelled.
 - Never put personal email addresses, keys or tokens in code or data.
+
+## Working state and handoff
+
+Read `CONTEXT.md` before starting: current focus, locked decisions, verify commands, open questions.
+
+Standing rules:
+- Ads: one fixed 320x50 banner only. Do not add native, interstitial, app-open, rewarded or adaptive/large banner ads.
+- Never describe the app as free (app copy, README, store text, PR descriptions, code comments).
+- Do not request or trigger Codex reviews (e.g. "@codex review") on pull requests.
+- Prefer complete, compiling file replacements over fragments; no placeholder or "coming soon" screens.
+- Nothing is done until the checks in `CONTEXT.md` pass. Report plainly when UI tests, device-only or network-dependent checks could not run.
+
+## Session handoff
+When asked to "wrap up" / "session handoff", or before clearing a long session:
+- Update `CONTEXT.md` (focus, decisions, open questions, "Pick up here", date). Keep it short — this repo is public.
+- Then reply in chat with a handoff summary: where it started; what shipped (PRs/commits); key files;
+  running state (simulators, servers) with how to stop them; verification commands and results;
+  deferred items; one-line "pick up here".

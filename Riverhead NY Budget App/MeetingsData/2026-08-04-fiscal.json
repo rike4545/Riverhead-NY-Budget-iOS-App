@@ -633,6 +633,15 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "amendment",
+    "amends": "2026-483",
+    "effective": "2026-08-01",
+    "through": "2026-08-28",
+    "pay": null,
+    "position": null,
+    "quote": "RESOLVED, that the Town Board hereby ratifies the amendment of Resolution #2026-483 adopted on Mary 5, 2026, and extends the appointment of Jacqueline DuBon as a Temporary Part-Time Account Clerk to the Water District for the period of August 1, 2026 through August 28, 2026 and, be it further, RESOLVED, that a copy of this resolution shall be forwarded to the Personnel Office, Payroll Department, Water District and t"
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
@@ -697,6 +706,19 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "promotion",
+    "position": "Detective Grade II",
+    "effective": "2026-08-14",
+    "through": null,
+    "pay": {
+     "basis": "contract",
+     "amount": null
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby authorizes the promotion of Michael Carrieri to the position of Detective Grade II, effective August 14, 2026, at an annual salary set forth in the current labor contract that exists between the Riverhead Police Benevolent Association and the Town of Riverhead; and BE IT FURTHER RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -793,6 +815,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "termination",
+    "effective": "2026-07-17",
+    "position": "Senior Accountant",
+    "partTime": false,
+    "people": 1,
+    "quote": null
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
@@ -841,6 +871,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "resignation",
+    "effective": null,
+    "position": "Maintenance Mechanic II",
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby accepts the verbal resignation of employee Michael Burger from his position. "
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
@@ -889,6 +927,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "resignation",
+    "effective": null,
+    "position": "Court Officer",
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby ratifies and accepts the letter of resignation submitted by Ryan Seebeck; and BE IT FURTHER, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
@@ -937,6 +983,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "resignation",
+    "effective": null,
+    "position": "Court Officer",
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby ratifies and accepts the letter of resignation submitted by Brittany McGown; and BE IT FURTHER, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
@@ -985,6 +1039,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "termination",
+    "effective": null,
+    "position": "Water Treatment Plant Operator Trainee",
+    "partTime": false,
+    "people": 1,
+    "quote": null
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
@@ -1033,6 +1095,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "retirement",
+    "effective": null,
+    "position": "Police Detective",
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby accepts the retirement of Detective Michael Henry from his position; and be it further, "
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
@@ -2868,6 +2938,22 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "promotion",
+    "position": "Accountant",
+    "effective": "2026-08-09",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 79949.66,
+     "group": "7",
+     "step": "3A",
+     "schedule": "CSEA Administrative Salary Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby approves the promotion of Brittany Miller to Accountant effective August 9, 2026, placing her salary at Group 7 Step 3A of the CSEA Administrative Salary Schedule which is $79,949.66 per annum with no other changes to her terms and conditions of employment; and be it further, "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",

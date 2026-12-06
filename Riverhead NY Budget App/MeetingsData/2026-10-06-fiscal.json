@@ -911,6 +911,20 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "promotion",
+    "position": "Detective Grade III",
+    "fromPosition": "Police Officer",
+    "effective": "2026-10-07",
+    "through": null,
+    "pay": {
+     "basis": "contract",
+     "amount": null
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby authorizes the promotion of Raymond LaPorte to the position of Detective Grade III, effective October 7, 2026, at an annual salary as is provided in the current labor contract that exists between the Riverhead Police Benevolent Association and the Town of Riverhead; and BE IT FURTHER RESOLVED, the "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -975,6 +989,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "promotion",
+    "position": "Sergeant",
+    "fromPosition": "Police Officer",
+    "effective": "2026-10-07",
+    "through": null,
+    "pay": null,
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that Timothy Murphy is hereby promoted to the rank of Police Sergeant in the Riverhead Police Department effective October 7, 2026. BE IT FURTHER RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -1044,6 +1069,22 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Accountant",
+    "effective": "2026-10-13",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 78734.86,
+     "group": "7",
+     "step": "P",
+     "schedule": "CSEA Administrative Salary Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that pending the results of a successfully completed background investigation, this Town Board hereby appoints Isabel Barkley to the position of Accountant effective October 13, 2026 and sets her salary at a rate of pay as found on Group 7, Step P of the CSEA Administrative Salary Schedule which is $78,734.86 per annum. RESOLVED, a copy of this resolution be forwarded to payroll, and "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Accounting - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -1113,6 +1154,22 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Automotive Equipment Operator",
+    "effective": "2026-10-19",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 57912.7,
+     "group": "6",
+     "step": "4A",
+     "schedule": "CSEA Operational and Technical Salary Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board accepts the Highway Superintendent\u2019s Personnel Report and Request Town Board Resolution to Effectuate Personnel Request, to wit: the appointment of Anthony Zarcone, effective October 19, 2026 to the position of Automotive Equipment Operator and sets his salary at Group 6, Step 4A of the CSEA Operational and Technical Salary Schedule which is $57,912.70 per annum; and be it further, RESOL"
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Highway - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -1182,6 +1239,22 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Fire Marshal I",
+    "effective": "2026-10-20",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 73432.62,
+     "group": "6",
+     "step": "P",
+     "schedule": "CSEA Administrative Salary Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED that this Town Board hereby appoints William Burns to the position of Fire Marshal I, effective October 20, 2026, and sets his salary at a rate of pay as found on Group 6, Step P of the CSEA Administrative Salary Schedule, which is $73,432.62 per annum prorated in the 2026 year; and be it further, RESOLVED, a copy of this resolution be forwarded to payroll, and "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Fire Protection - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -1253,6 +1326,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Detention Attendant",
+    "effective": null,
+    "through": null,
+    "pay": {
+     "basis": "hourly",
+     "amount": 28.0
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that effective 10/7/2026, and pursuant to a successfully completed background investigation administered by the Suffolk County Applicant Investigation Unit and drug and alcohol testing administered by the Town, this Town Board hereby appoints Deontae Sykes to the position of Detention Attendant at an hourly rate of $28.00; and BE IT FURTHER RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -1322,6 +1408,22 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Maintenance Mechanic II",
+    "effective": "2026-09-28",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 56748.57,
+     "group": "7",
+     "step": "P",
+     "schedule": "CSEA Operational and Technical Salary Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED that pending the results of a successfully completed background investigation, this Town Board hereby appoints Christopher Ramos to the position of Maintenance Mechanic II effective September 28, 2026 and sets each salary at a rate of pay as found on Group 7, Step P of the CSEA Operational and Technical Salary Schedule which is $56,748.57 per annum. "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Building & Grounds - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -1377,6 +1479,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Recreation Aide",
+    "effective": "2026-10-06",
+    "through": null,
+    "pay": {
+     "basis": "hourly",
+     "amount": 17.0
+    },
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that effective October 6, 2026, this Town Board hereby appoints Angel Martinez to the position of Recreation Aide, Level 1, to be paid the rate of $17.00 per hour; and RESOLVED, a copy of this resolution be sent to the payroll and personnel offices, and "
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
@@ -1446,6 +1561,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Park Attendant II",
+    "effective": "2026-10-06",
+    "through": null,
+    "pay": {
+     "basis": "hourly",
+     "amount": 17.5
+    },
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that effective October 6, 2026, this Town Board hereby appoints Kevin Johnson to the position of Park Attendant II, Level 1, to be paid the rate of $17.50 per hour; and RESOLVED, a copy of this resolution be sent to the payroll and personnel offices, and "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -1515,6 +1643,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Part-time Code Enforcement Officer",
+    "effective": "2026-10-14",
+    "through": null,
+    "pay": {
+     "basis": "hourly",
+     "amount": 26.16
+    },
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that effective October 14, 2026 this Town Board hereby appoints Scott Borrero to the position of part-time Code Enforcement Officer, to be paid the rate of $26.16 per hour. "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Code - Personal Services PT) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -1584,6 +1725,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": null,
+    "effective": "2026-09-21",
+    "through": null,
+    "pay": {
+     "basis": "hourly",
+     "amount": 17.25
+    },
+    "partTime": true,
+    "people": 3,
+    "quote": "RESOLVED, that effective September 21, 2026 this Town Board hereby extends the temporary appointment of Bailey Miller for part-time use of the Building Division of the Department of Economic Development and Planning through tax time in December 2026 at an hourly rate of $17.25 per hour; and be it further, "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Building Safety Inspection - P/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -1723,6 +1877,19 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Part-time Police Officer",
+    "effective": "2026-09-19",
+    "through": null,
+    "pay": {
+     "basis": "unpaid",
+     "amount": 0
+    },
+    "partTime": true,
+    "people": 2,
+    "quote": "RESOLVED, effective September 19, 2026, the Town Board hereby ratifies the appointment of James Ricketts and Cullen Santa Maria to the position of Part-time Police Officer; and BE IT FURTHER, RESOLVED, that this appointment is contingent upon the candidates successfully passing the required pre-employment drug and alcohol testing administered by the Town of Riverhead; and BE IT FURTHER, RESOLVED, that the above-named"
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -1771,6 +1938,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "resignation",
+    "effective": null,
+    "position": "Automotive Equipment Operator",
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Jose Bonilla from his position; and be it further, "
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",

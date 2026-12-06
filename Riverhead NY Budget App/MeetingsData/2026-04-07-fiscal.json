@@ -1616,6 +1616,22 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "salary-adjustment",
+    "position": null,
+    "effective": "2026-04-05",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 62967.96,
+     "group": "9",
+     "step": "11",
+     "schedule": "CSEA Clerical and Supervisory salary schedule"
+    },
+    "partTime": false,
+    "people": null,
+    "quote": "RESOLVED, this Town Board hereby approves a salary adjustment for Senior Assessment Clerk Rebecca Hazzard effective April 5, 2026, and sets her salary from a Group 9 step 9 which is $60,300.28 to a Group 9 step 11 of the CSEA Clerical and Supervisory salary schedule which is $62,967.96 per annum; and be it further, "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Assessor - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -1685,6 +1701,23 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "reclassification",
+    "position": "Heavy Equipment Operator",
+    "fromPosition": "Automotive Equipment Operator",
+    "effective": "2026-03-08",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 63999.46,
+     "group": "7",
+     "step": "8",
+     "schedule": "CSEA Operational and Technical Salary Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby approves the reclassification of Louis Kaiser\u2019s position and appoints him to the title of Heavy Equipment Operator effective March 8, 2026, placing his salary at Group 7 Step 8 of the CSEA Operational and Technical Salary Schedule which is $63,999.46 per annum; and be it further, "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1754,6 +1787,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Park Attendant II",
+    "effective": "2026-04-07",
+    "through": null,
+    "pay": {
+     "basis": "hourly",
+     "amount": 17.5
+    },
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that effective April 7, 2026 this Town Board hereby appoints Dylan Colon to the position of Park Attendant II, Level 1, to be paid the rate of $17.50 per hour; and be it further, "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -1823,6 +1869,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Park Attendant I",
+    "effective": "2026-04-07",
+    "through": null,
+    "pay": {
+     "basis": "hourly",
+     "amount": 17.0
+    },
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that effective April 7, 2026 this Town Board hereby appoints Je'vuan White to the position of Park Attendant I, Level 1, to be paid the rate of $17.00 per hour; and be it further, "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -1892,6 +1951,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Assistant Recreation Leader",
+    "effective": "2026-04-07",
+    "through": null,
+    "pay": {
+     "basis": "hourly",
+     "amount": 19.2
+    },
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that effective April 7, 2026 this Town Board hereby appoints Christopher Harris to the position of Assistant Recreation Leader, Level 4, to be paid the rate of $19.20 per hour; and be it further, "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -1961,6 +2033,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Recreation Leader",
+    "effective": "2026-04-07",
+    "through": null,
+    "pay": {
+     "basis": "hourly",
+     "amount": 20.55
+    },
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that effective April 7, 2026 this Town Board hereby appoints Joshua Carey to the position of Recreation Leader, Level 3, to be paid the rate of $20.55 per hour; and be it further, "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -2009,6 +2094,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-appointment",
+    "board": "Suffolk County Working Waterfront Committee",
+    "chair": false,
+    "termYears": null,
+    "termStart": null,
+    "termEnd": null,
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby appoints Charles Thomas to the Suffolk County Working Waterfront Committee as the Town of Riverhead appointee; and be it further; RESOLVED, that the Town Clerk be and is hereby authorized to forward a copy of this resolution to Charles Thomas at cdthomas63@aol.com, and the Office of the Town Supervisor; and be it further; "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -2057,6 +2153,20 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Anti-bias Task Force",
+    "chair": false,
+    "termYears": 1,
+    "termStart": "2026-04-01",
+    "termEnd": "2027-04-01",
+    "pay": {
+     "basis": "unpaid",
+     "amount": 0
+    },
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Marjorie Acevedo to the Town of Riverhead Anti-Bias Task Force to a one (1) year term, without compensation, to commence on April 1, 2026, and expires on April 1, 2027, and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -2105,6 +2215,20 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Anti-bias Task Force",
+    "chair": false,
+    "termYears": 1,
+    "termStart": "2026-04-01",
+    "termEnd": "2027-04-01",
+    "pay": {
+     "basis": "unpaid",
+     "amount": 0
+    },
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Roberto Ramos to the Town of Riverhead Anti-Bias Task Force to a one (1) year term, without compensation, to commence on April 1, 2026, and expires on April 1, 2027, and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -2153,6 +2277,20 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Anti-bias Task Force",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-04-01",
+    "termEnd": "2028-04-01",
+    "pay": {
+     "basis": "unpaid",
+     "amount": 0
+    },
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Patrice Stokely to the Town of Riverhead Anti-Bias Task Force to a two (2) year term, without compensation, to commence on April 1, 2026, and expires on April 1, 2028, and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -2201,6 +2339,20 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Anti-bias Task Force",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-04-01",
+    "termEnd": "2028-04-01",
+    "pay": {
+     "basis": "unpaid",
+     "amount": 0
+    },
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Harley Abrams to the Town of Riverhead Anti-Bias Task Force to a two (2) year term, without compensation, to commence on April 1, 2026, and expires on April 1, 2028, and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -2249,6 +2401,20 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Anti-bias Task Force",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-04-01",
+    "termEnd": "2028-04-01",
+    "pay": {
+     "basis": "unpaid",
+     "amount": 0
+    },
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Salim Massoud to the Town of Riverhead Anti-Bias Task Force to a two (2) year term, without compensation, to commence on April 1, 2026, and expires on April 1, 2028, and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -2297,6 +2463,20 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Anti-bias Task Force",
+    "chair": false,
+    "termYears": 1,
+    "termStart": "2026-04-01",
+    "termEnd": "2027-04-01",
+    "pay": {
+     "basis": "unpaid",
+     "amount": 0
+    },
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Tom Najdzion to the Town of Riverhead Anti-Bias Task Force to a one (1) year term, without compensation, to commence on April 1, 2026, and expires on April 1, 2027, and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -2345,6 +2525,20 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Anti-bias Task Force",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-04-01",
+    "termEnd": "2028-04-01",
+    "pay": {
+     "basis": "unpaid",
+     "amount": 0
+    },
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Connie Lassandro to the Town of Riverhead Anti-Bias Task Force to a two (2) year term, without compensation, to commence on April 1, 2026, and expires on April 1, 2028, and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -2393,6 +2587,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-appointment",
+    "board": "Business Advisory Committee",
+    "chair": false,
+    "termYears": 1,
+    "termStart": "2026-04-01",
+    "termEnd": "2027-03-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED that the Town Board hereby appoints William Zalakar as a member of the Town of Riverhead Small Business Advisory Committee, for a one (1) year term, effective as of April 1, 2026, and expires on March 31, 2027; and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -2441,6 +2646,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Parking District Advisory Committee",
+    "chair": false,
+    "termYears": 1,
+    "termStart": "2026-04-01",
+    "termEnd": "2027-03-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Martin Sendlewski to the Parking District Advisory Committee for a one (1) year term commencing April 1, 2026, and expires on March 31, 2027; and be it further RESOLVED that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -2537,6 +2753,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Parking District Advisory Committee",
+    "chair": false,
+    "termYears": 1,
+    "termStart": "2026-04-01",
+    "termEnd": "2027-03-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Georgia Malone to the Parking District Advisory Committee for a one (1) year term, commencing April 1, 2026, and expires on March 31, 2027; and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -2585,6 +2812,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Parking District Advisory Committee",
+    "chair": false,
+    "termYears": 1,
+    "termStart": "2026-04-01",
+    "termEnd": "2027-03-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Ike Israel to the Parking District Advisory Committee for a one (1) year term commencing April 1, 2026, and expires on March 31, 2027; and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -2633,6 +2871,18 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Parking District Advisory Committee",
+    "chair": false,
+    "termYears": 1,
+    "termStart": "2026-04-01",
+    "termEnd": null,
+    "termEndAsPrinted": "March 31, 20127",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Georgia Malone to the Parking District Advisory Committee for a one (1) year term, commencing April 1, 2026, and expires on March 31, 20127; and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -2681,6 +2931,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-appointment",
+    "board": "Parking District Advisory Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-04-01",
+    "termEnd": "2028-03-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby appoints Peggy Kneski to the Parking District Advisory Committee for a two (2) year term, commencing April 1, 2026, and expires on March 31, 2028; and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -2729,6 +2990,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Parking District Advisory Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-04-01",
+    "termEnd": "2028-03-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Steve Armaral to the Parking District Advisory Committee for a two (2) year term, commencing April 1, 2026, and expires on March 31, 2028; and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -2777,6 +3049,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-appointment",
+    "board": "Parking District Advisory Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-04-01",
+    "termEnd": "2028-03-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby appoints Sean Kenna to the Parking District Advisory Committee for a two (2) year term, commencing April 1, 2026, and expires on March 31, 2028; and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -2825,6 +3108,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-appointment",
+    "board": "Parking District Advisory Committee",
+    "chair": false,
+    "termYears": 1,
+    "termStart": "2026-04-01",
+    "termEnd": "2027-03-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby appoints Connie Lassandro to the Parking District Advisory Committee for a one (1) year term, commencing April 1, 2026, and expires on March 31, 2027; and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -2873,6 +3167,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-appointment",
+    "board": "Parking District Advisory Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-04-01",
+    "termEnd": "2028-03-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby appoints Steve Siliato to the Parking District Advisory Committee for a two (2) year term, commencing April 1, 2026, and expires on March 31, 2028; and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -2921,6 +3226,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "resignation",
+    "effective": null,
+    "position": "Automotive Equipment Operator",
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Frank Urbinati from his position; and be it further, "
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
@@ -2969,6 +3282,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "resignation",
+    "effective": null,
+    "position": "Bilingual Office Assistant",
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Karina Rios from her position; and be it further, "
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
@@ -3017,6 +3338,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "resignation",
+    "effective": null,
+    "position": "Water District Maintenance Crew Leader",
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Benjamin Godzieba from his position; and be it further, "
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
@@ -3065,6 +3394,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "termination",
+    "effective": "2026-03-10",
+    "position": null,
+    "partTime": false,
+    "people": 1,
+    "quote": null
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
@@ -3184,6 +3521,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "reappointment",
+    "position": null,
+    "effective": "2026-04-03",
+    "through": null,
+    "pay": {
+     "basis": "unpaid",
+     "amount": 0
+    },
+    "partTime": true,
+    "people": 3,
+    "quote": "RESOLVED, that this unpaid leave of absence is terminated and the Town Board hereby ratifies the reappointment of Tyler Criscuolo, Gavin McIntyre and Ryan Ott effective April 3, 2026, and places them on Part-time active duty status at an hourly rate of pay of $27.00; and BE IT FURTHER RESOLVED, the "
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
@@ -5554,6 +5904,12 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "salary-schedule",
+    "effective": "2026-03-17",
+    "partTime": true,
+    "quote": "RESOLVED, that this Town Board rehires and sets salaries for various Call-In Recreation employees for the year 2026, effective as of March 17, 2026; and be it further, RESOLVED, that the salaries of the following list of Recreation employees of the Town of Riverhead for the year 2026 are hereby set as reflected in the "
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",

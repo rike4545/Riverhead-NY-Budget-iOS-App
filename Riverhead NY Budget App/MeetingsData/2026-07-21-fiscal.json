@@ -483,6 +483,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Seasonal Pump-out Boat Operator",
+    "effective": "2026-07-22",
+    "through": null,
+    "pay": {
+     "basis": "hourly",
+     "amount": 25.0
+    },
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that effective July 22, 2026, and pursuant to a successfully completed background investigation, and drug and alcohol testing administered by the Town, this Town Board hereby appoints Jennifer Gould to the position of Seasonal Pump- out Boat Operator at an hourly rate of $25.00; and BE IT FURTHER, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -552,6 +565,22 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Maintenance Mechanic III",
+    "effective": "2026-08-17",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 57748.71,
+     "group": "8",
+     "step": "P",
+     "schedule": "CSEA Operational and Technical Salary Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED that pending the results of a successfully completed background investigation, this Town Board hereby appoints Dylan Mullen to the position of Maintenance Mechanic III effective August 17, 2026 and sets his salary at a rate of pay as found on Group 8, Step P of the CSEA Operational and Technical Salary Schedule which is $57,748.71 per annum; and "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Building & Grounds - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -621,6 +650,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Water Treatment Plant Operator Trainee",
+    "effective": "2026-07-27",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 67552.03
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that pursuant to a successfully completed background investigation, and drug and alcohol testing administered by the Town, this Town Board hereby appoints Philip Guglielmo to the title of Water Treatment Plant Operator Trainee effective July 27, 2026 at a rate as found at Group 13 step 6 on the CSEA Operational & Technical salary schedule at $67,552.03 per annum; and "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Water - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -669,6 +711,16 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Riverhead Parks and Recreation Superintendent",
+    "effective": "2026-07-14",
+    "through": null,
+    "pay": null,
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that the Town of Riverhead hereby ratifies the appointment of Ashley Schandel to the position of Riverhead Parks and Recreation Superintendent effective July 14, 2026 and authorizes the Town Supervisor to enter into an agreement setting forth terms and conditions of employment with Schandel in a form substantially similar to the agreement attached hereto; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -820,6 +872,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "resignation",
+    "effective": null,
+    "position": "Code Enforcement Officer",
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Michael Elco from his position. "
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
@@ -868,6 +928,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "retirement",
+    "effective": null,
+    "position": "Police Officer",
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby accepts the retirement of Police Officer Michael Mowdy from his position; and "
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",

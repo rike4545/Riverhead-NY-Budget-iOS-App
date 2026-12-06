@@ -572,6 +572,20 @@
    ],
    "statedCost": 7560.0,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Student Interns",
+    "effective": "2026-12-21",
+    "through": "2027-01-29",
+    "pay": {
+     "basis": "hourly",
+     "amount": 18.0,
+     "maxHoursPerWeek": 35
+    },
+    "partTime": true,
+    "people": 2,
+    "quote": "RESOLVED, effective for the period of December 21, 2026 through January 29, 2027, the Town Board hereby appoints Ava Occhiogrosso and Nicholas Deieso as Student Intern II in the Engineering Department at the hourly rate of $18.00 and no more than 35 hours per week individually; and be it further, RESOLVED, that the Town Board finds that compensation for services in connection with an internship further the educationa"
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
@@ -636,6 +650,19 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Probationary Police Officer",
+    "effective": "2026-12-02",
+    "through": null,
+    "pay": {
+     "basis": "unpaid",
+     "amount": 0
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, effective December 2, 2026 Tyler Widercrantz is hereby appointed to the position of Probationary Police Officer for the Town of Riverhead Police Department; and BE IT FURTHER RESOLVED, Justine Kuhnle is currently employed by another agency and is enrolled in the Suffolk County Police Academy. Justine Kuhnle has expressed her desire to accept the position of Probationary Police Officer with the Town of River"
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -705,6 +732,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "reappointment",
+    "position": "Temporary office assistant",
+    "effective": "2026-12-14",
+    "through": "2027-01-22",
+    "pay": {
+     "basis": "hourly",
+     "amount": 17.25
+    },
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, this Town Board hereby reappoints Bailey Miller to the position of temporary office assistant at an hourly rate of pay of $17.25 effective December 14, 2026 through January 22, 2027. "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Tax Receiver - P/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -776,6 +816,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Part-time Harbormaster",
+    "effective": "2026-12-02",
+    "through": null,
+    "pay": {
+     "basis": "hourly",
+     "amount": 28.0
+    },
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby appoints Derek Paulsen to the position of Part- time Harbormaster at an hourly rate of $28.00, effective December 2, 2026; and BE IT FURTHER RESOLVED, That this appointment is contingent upon the candidate successfully passing a drug and alcohol test administered by the Town of Riverhead; and BE IT FURTHER RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Bay Con-Pers Svcs - PT Grant or other Revenue Source: Appropriation Transfer (li) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -845,6 +898,22 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Mini-Bus Driver",
+    "effective": "2026-12-07",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 47104.1,
+     "group": "4",
+     "step": "5",
+     "schedule": "CSEA Clerical & Supervisory Salary Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED that pending the results of a successfully completed background investigation, this Town Board hereby appoints Stephanie Buckman to the position of Mini-Bus effective December 7, 2026 and sets each salary at a rate of pay as found on Group 4, Step 5 of the CSEA Clerical & Supervisory Salary Schedule which is $47,104.10 per annum; and be it further, "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Prog For The Aging - Nutrition F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -893,6 +962,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Planning Board",
+    "chair": false,
+    "termYears": 5,
+    "termStart": "2027-01-01",
+    "termEnd": "2031-12-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that John Hogan is hereby reappointed to serve as a member of the Town of Riverhead Planning Board for a five (5) year term commencing January 1, 2027 and expiring on December 31, 2031; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -941,6 +1021,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Board of Ethics",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-01-01",
+    "termEnd": "2027-12-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Audrey Zaweski to the Town of Riverhead Board of Ethics for a two (2) year term which will be deemed to have commenced on January 1, 2026 and said term will expire on December 31, 2027, and be it further, RESOLVED, that the Town Clerk shall forward a Certified copy of this resolution to the Office of the Town Attorney; and be it further, "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -989,6 +1080,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Board of Ethics",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-01-01",
+    "termEnd": "2027-12-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Jeanmarie Costello to the Town of Riverhead Board of Ethics for a two (2) year term which will be deemed to have commenced on January 1, 2026 and said term will expire on December 31, 2027, and be it further, RESOLVED, that the Town Clerk shall forward a Certified copy of this resolution to the Office of the Town Attorney; and be it further, "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1037,6 +1139,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Board of Ethics",
+    "chair": false,
+    "termYears": 1,
+    "termStart": "2026-01-01",
+    "termEnd": "2026-12-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints John Lombardi to the Town of Riverhead Board of Ethics for a one (1) year term which will be deemed to have commenced on January 1, 2026 and said term will expire on December 31, 2026, and be it further, RESOLVED, that the Town Clerk shall forward a Certified copy of this resolution to the Office of the Town Attorney; and be it further, "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1085,6 +1198,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Board of Ethics",
+    "chair": false,
+    "termYears": 1,
+    "termStart": "2026-01-01",
+    "termEnd": "2026-12-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Donna Barnard to the Town of Riverhead Board of Ethics for a one (1) year term which will commence on January 1, 2026 and said term will expire on December 31, 2026, and be it further, RESOLVED, that the Town Clerk shall forward a Certified copy of this resolution to the Office of the Town Attorney; and be it further, "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1133,6 +1257,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Board of Ethics",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-01-01",
+    "termEnd": "2027-12-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints David McKillop to the Town of Riverhead Board of Ethics for a two (2) year term which will be deemed to have commenced on January 1, 2026 and said term will expire on December 31, 2027, and be it further, RESOLVED, that the Town Clerk shall forward a Certified copy of this resolution to the Office of the Town Attorney; and be it further, "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1250,6 +1385,16 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "promotion",
+    "position": "Assistant Recreation Superintendent I",
+    "effective": "2026-11-01",
+    "through": null,
+    "pay": null,
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that the Town of Riverhead hereby ratifies the appointment of Colleen Eastwood to the position of Assistant Recreation Superintendent I effective November 1, 2026 and sets the terms and conditions for employment and authorizes the Town Supervisor to enter into an agreement setting forth terms and conditions of employment with Eastwood in a form substantially similar to the agreement attached hereto; and be "
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
@@ -1346,6 +1491,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "resignation",
+    "effective": null,
+    "position": "Deputy Town Attorney",
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Danielle Hurley from her position; and be it further, "
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
@@ -1394,6 +1547,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "resignation",
+    "effective": null,
+    "position": "Town Budget Officer",
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Debi Burkowsky from her position; and be it further, "
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",

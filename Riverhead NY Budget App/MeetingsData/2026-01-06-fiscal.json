@@ -62,6 +62,12 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "salary-schedule",
+    "effective": null,
+    "partTime": false,
+    "quote": "RESOLVED, that the salaries of the following Elected Officials of the Town of Riverhead for the year 2026 be and are hereby set as follows on the attached:"
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -110,6 +116,12 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "salary-schedule",
+    "effective": null,
+    "partTime": false,
+    "quote": "RESOLVED, that the salaries of the following employees of the Town of Riverhead for the year 2026 be and are hereby set as follows on the attached:"
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
@@ -172,6 +184,12 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "salary-schedule",
+    "effective": null,
+    "partTime": false,
+    "quote": "RESOLVED, that the salaries of the following employees of the Town of Riverhead Highway Department for the year 2026 be and are hereby set as follows on the attached:"
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Highway - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -234,6 +252,12 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "salary-schedule",
+    "effective": null,
+    "partTime": false,
+    "quote": "RESOLVED, that the salaries of the following employees of the Town of Riverhead for the year 2026 be and are hereby set as follows on the attached:"
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Police Dept - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -282,6 +306,12 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "salary-schedule",
+    "effective": null,
+    "partTime": false,
+    "quote": "RESOLVED, that the salaries of the following employees of the Town of Riverhead Sewer/Scavenger Waste District for the year 2026 be and are hereby set as follows on the attached:"
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
@@ -330,6 +360,12 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "salary-schedule",
+    "effective": null,
+    "partTime": false,
+    "quote": "RESOLVED, that the salaries of the following employees of the Town of Riverhead Street Lighting District for the year 2026 be and are hereby set as follows on the attached:"
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
@@ -378,6 +414,12 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "salary-schedule",
+    "effective": null,
+    "partTime": false,
+    "quote": "RESOLVED, that the salaries of the following employees of the Town of Riverhead Water District for the year 2026 be and are hereby set as follows on the attached:"
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
@@ -426,6 +468,12 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "salary-schedule",
+    "effective": null,
+    "partTime": false,
+    "quote": "RESOLVED, that the salaries of the following board members of the various board of the Town of Riverhead for the year 2026 be and are hereby set as follows on the attached:"
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
@@ -474,6 +522,12 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "salary-schedule",
+    "effective": "2026-01-06",
+    "partTime": true,
+    "quote": "RESOLVED, this Town Board sets salaries for the 2026 Call- In and Seasonal Personnel for the Recreation Department effective as of January 6, 2026 RESOLVED, that all Town Departments may review and obtain a copy of this resolution from the electronic storage device if needed, a certified copy of same may be obtained fr"
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
@@ -522,6 +576,12 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "salary-schedule",
+    "effective": "2026-01-06",
+    "partTime": true,
+    "quote": "RESOLVED, that this Town Board rehires and sets salaries for various Call-In Recreation employees for the year 2026, effective as of January 6, 2026 RESOLVED, that the salaries of the following list of Recreation employees of the Town of Riverhead for the year 2026 are hereby set as follows:"
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
@@ -639,6 +699,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Water Treatment Plant Operator Trainee",
+    "effective": "2026-01-20",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 58734.15
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that pursuant to a successfully completed background investigation, and drug and alcohol testing administered by the Town, this Town Board hereby appoints Omar Zaheer to the title of Water Treatment Plant Operator Trainee effective January 20, 2026 at a rate as found at Group 9 step P on the CSEA Operational & Technical salary schedule at $58,734.15 per annum. "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Water - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -687,6 +760,19 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Wastewater Treatment Plant Operator 4A",
+    "effective": "2026-01-06",
+    "through": null,
+    "pay": {
+     "basis": "no-change",
+     "amount": null
+    },
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that pursuant to Civil Service regulations, this Town Board hereby removes the provisional status of Brian Cybulski, and appoints him to the permanent title of Wastewater Treatment Plant Operator 4A, internally designated as the Deputy Sewer Superintendent effective today, January 6, 2026 at no change to his current salaries or other level of benefits. "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -756,6 +842,22 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Wastewater Treatment Plant Operator 2A",
+    "effective": "2026-01-01",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 67792.71,
+     "group": "14",
+     "step": "5A",
+     "schedule": "Operational & Technical salary schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that effective on January 1, 2026 this Town Board hereby ratifies the appointment of Mark Hodun to the position of Wastewater Treatment Plant Operator 2A and changes his salary to Group 14, Step 5A of the Operational & Technical salary schedule which is $67,792.71 per annum. "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Sewer - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -811,6 +913,18 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "amendment",
+    "amends": "2025-981",
+    "effective": "2025-12-27",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 92147.0
+    },
+    "position": "Deputy Highway Superintendent",
+    "quote": "RESOLVED, that this Town Board hereby appoints Andrew Dick to the position of Deputy Highway Superintendent effective December 27, 2025 at an annual salary of $92,147.00 prorated for the calendar year 2025 and sets Andrew Dick\u2019s 2026 salary as $92,147.00; and be it further, RESOLVED, that Andrew Dick is hereby placed on a leave of absence as per Civil Service rules and regulations from his position as Construction Eq"
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -891,6 +1005,23 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "reclassification",
+    "position": "Maintenance Mechanic IV",
+    "fromPosition": "Maintenance Mechanic III",
+    "effective": "2026-01-01",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 69663.78,
+     "group": "12",
+     "step": "8",
+     "schedule": "CSEA Operational and Technical Salary Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby approves the reclassification of Justin Berry\u2019s position and appoints him to the title of Maintenance Mechanic IV effective January 1, 2026, placing his salary at Group 12 Step 8 of the CSEA Operational and Technical Salary Schedule which is $69,663.78 per annum; and "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Sewer - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -1695,6 +1826,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Zoning Board of Appeals",
+    "chair": false,
+    "termYears": null,
+    "termStart": null,
+    "termEnd": "2030-12-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that John M. Porchia is hereby re-appointed as a member of the Zoning Board of Appeals; and be it further, RESOLVED, that this appointment term shall be effective from January 1, 2026 and will expire on December 31, 2030 at an annual salary set by the Town Board; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
@@ -1743,6 +1885,20 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Zoning Board of Appeals",
+    "chair": true,
+    "termYears": null,
+    "termStart": "2026-01-01",
+    "termEnd": null,
+    "pay": {
+     "basis": "set-elsewhere",
+     "amount": null
+    },
+    "people": 1,
+    "quote": "RESOLVED, that as of January 1, 2026, Ralph Gazzillo is hereby reappointed Vice-Chairman of the Zoning Board of Appeals of the Town of Riverhead for the calendar year 2026, at an annual salary as determined by the Town Board; and it is further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
@@ -1791,6 +1947,20 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Zoning Board of Appeals",
+    "chair": true,
+    "termYears": null,
+    "termStart": "2026-01-01",
+    "termEnd": null,
+    "pay": {
+     "basis": "set-elsewhere",
+     "amount": null
+    },
+    "people": 1,
+    "quote": "RESOLVED, that as of January 1, 2026, Otto Wittmeier is hereby reappointed Chairman of the Zoning Board of Appeals of the Town of Riverhead for the calendar year 2026, at an annual salary as determined by the Town Board; and it is further RESOLVED, that the Town Clerk be and is hereby directed to forward a copy of this resolution to the Town Board Coordinator who shall distribute this Resolution to the the Zoning Boa"
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
@@ -1839,6 +2009,20 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Planning Board",
+    "chair": true,
+    "termYears": null,
+    "termStart": "2026-01-01",
+    "termEnd": null,
+    "pay": {
+     "basis": "set-elsewhere",
+     "amount": null
+    },
+    "people": 1,
+    "quote": "RESOLVED, that as of January 1, 2026, Edward Densieski is hereby reappointed Chairman of the Zoning Board of Appeals of the Town of Riverhead for the calendar year 2026, at an annual salary as determined by the Town Board; and it is further, RESOLVED, that the Town Clerk be and is hereby directed to forward a copy of this resolution to the Town Board Coordinator who shall distribute this Resolution to the Planning Bo"
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
@@ -1887,6 +2071,20 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Planning Board",
+    "chair": true,
+    "termYears": null,
+    "termStart": "2026-01-01",
+    "termEnd": null,
+    "pay": {
+     "basis": "set-elsewhere",
+     "amount": null
+    },
+    "people": 1,
+    "quote": "RESOLVED, that as of January 1, 2026, John Hogan is hereby reappointed Vice-Chairman of the Planning Board of the Town of Riverhead for the calendar year 2026, at an annual salary as determined by the Town Board; and it is further RESOLVED, that the Town Clerk be and is hereby directed to forward a copy of this resolution to John Hogan, the Planning Board, the Planning Department, the Office of the Town Attorney and "
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
@@ -1935,6 +2133,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Zoning Board of Appeals",
+    "chair": false,
+    "termYears": null,
+    "termStart": null,
+    "termEnd": "2029-12-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that Daniel Zaweski is hereby re-appointed as a member of the Zoning Board of Appeals at an annual salary to be set by the Town Board; and be it further, RESOLVED, that this appointment term shall commence nunc pro tunc from January 1, 2025 and will expire on December 31, 2029; and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
@@ -1983,6 +2192,20 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Planning Board",
+    "chair": false,
+    "termYears": 5,
+    "termStart": null,
+    "termEnd": "2030-12-31",
+    "pay": {
+     "basis": "set-elsewhere",
+     "amount": null
+    },
+    "people": 1,
+    "quote": "RESOLVED, that Joseph Baier is hereby reappointed as a member of the Town of Riverhead Planning Board for a five (5) year term set to expire on December 31, 2030; at an annual salary as determined by the Town Board; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
@@ -2148,6 +2371,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "retirement",
+    "effective": null,
+    "position": "Heavy Equipment Operator",
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby accepts the retirement of employee James Pipczynski from his position; and be it further, "
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
@@ -2196,6 +2427,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "retirement",
+    "effective": null,
+    "position": "Police Sergeant",
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby accepts the retirement of John Vail. BE IT FURTHER RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
@@ -2244,6 +2483,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "retirement",
+    "effective": null,
+    "position": "Public Safety Dispatcher",
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby accepts the retirement of Deborah Buyukdeniz. BE IT FURTHER RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
@@ -2292,6 +2539,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "resignation",
+    "effective": null,
+    "position": "Maintenance Mechanic III",
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Jesse Balzarano from his position. "
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
@@ -2340,6 +2595,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "resignation",
+    "effective": null,
+    "position": "Automotive Equipment Operator",
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Charles Liles from his position. "
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
@@ -3077,6 +3340,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Part-time Code Enforcement Officer",
+    "effective": "2026-01-05",
+    "through": null,
+    "pay": {
+     "basis": "hourly",
+     "amount": 26.16
+    },
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that effective January 5, 2026 this Town Board hereby appoints Chloe Ferguson to the position of part-time Code Enforcement Officer, to be paid the rate of $26.16 per hour. "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Code Enforcement - P/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -3125,6 +3401,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "termination",
+    "effective": "2025-12-31",
+    "position": null,
+    "partTime": false,
+    "people": 1,
+    "quote": null
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
@@ -3187,6 +3471,16 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": null,
+    "effective": "2026-01-01",
+    "through": null,
+    "pay": null,
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby acknowledges the appointment and designation of David Cote, as Legislative Aide to the Town Supervisor for a term commencing January 1, 2026 to serve in a full-time capacity as Legislative Aide, an exempt position, to serve at the pleasure of the Town Supervisor under terms and conditions outlined in the annexed agreement; and be it further "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Supervisors - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -3249,6 +3543,16 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": null,
+    "effective": "2026-01-01",
+    "through": null,
+    "pay": null,
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby acknowledges the appointment and designation of Debi Burkowsky, as Chief of Staff to the Town Supervisor for a term commencing January 1, 2026 to serve in a full-time capacity as Chief of Staff, an exempt position, to serve at the pleasure of the Town Supervisor under all terms and conditions previously adopted; and be it further, "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Supervisors - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -3311,6 +3615,16 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": null,
+    "effective": "2026-01-01",
+    "through": null,
+    "pay": null,
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby acknowledges the appointment and designation of Devon Higgins, as Deputy Supervisor for a term commencing January 1, 2026 to serve in a full-time capacity as Deputy Supervisor, an exempt position, to serve at the pleasure of the Town Supervisor under all terms and conditions previously adopted; and be it further "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Supervisors - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",

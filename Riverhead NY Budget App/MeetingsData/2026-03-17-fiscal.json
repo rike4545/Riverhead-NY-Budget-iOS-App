@@ -462,6 +462,12 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "salary-schedule",
+    "effective": "2026-03-17",
+    "partTime": true,
+    "quote": "RESOLVED, this Town Board sets salaries for the 2026 Call- In and Seasonal Personnel for the Recreation Department effective as of March 17, 2026 as set forth in the attached Schedule; and be it further, RESOLVED, a copy of this resolution be sent to the payroll office and recreation department, and "
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
@@ -531,6 +537,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Park Attendant I",
+    "effective": "2026-03-17",
+    "through": null,
+    "pay": {
+     "basis": "hourly",
+     "amount": 17.0
+    },
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that effective March 17, 2026 this Town Board hereby appoints Daylen Martin to the position of Park Attendant I, Level 1, to be paid the rate of $17.00 per hour; and RESOLVED, a copy of this resolution be sent to the payroll office and personnel office, and "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -600,6 +619,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Park Attendant I",
+    "effective": "2026-03-17",
+    "through": null,
+    "pay": {
+     "basis": "hourly",
+     "amount": 17.0
+    },
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that effective March 17, 2026 this Town Board hereby appoints James DiStefano to the position of Park Attendant I, Level 1, to be paid the rate of $17.00 per hour; and RESOLVED, a copy of this resolution be sent to the payroll and personnel offices, and "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -669,6 +701,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Assistant Recreation Leader",
+    "effective": "2026-03-17",
+    "through": null,
+    "pay": {
+     "basis": "hourly",
+     "amount": 18.1
+    },
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that effective March 17, 2026, this Town Board hereby appoints Ava Zilnicki to the position of Assistant Recreation Leader, Level 1, to be paid the rate of $18.10 per hour; and RESOLVED, a copy of this resolution be sent to the payroll and personnel offices, and "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -717,6 +762,16 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Account Clerk",
+    "effective": "2026-03-03",
+    "through": null,
+    "pay": null,
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, this Town Board hereby removes the provisional status of Ashley Narvaez in the position of Account Clerk effective March 3, 2026 with no other changes to her compensation or benefits. BE IT FURTHER, RESOLVED, a copy of this resolution be sent to payroll, and "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -786,6 +841,22 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Ordinance Inspector",
+    "effective": "2026-03-16",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 68161.2,
+     "group": "5",
+     "step": "P",
+     "schedule": "CSEA Administrative salary schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED that pending the results of a successfully completed background investigation, this Town Board hereby provisionally appoints John Reatz to the position of Ordinance Inspector effective March 16, 2026, and sets his salary at a rate of pay as found on Group 5, Step P of the CSEA Administrative salary schedule which is $68,161.20 per annum; and, be it further, "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Code Enforcement - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -834,6 +905,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-appointment",
+    "board": "Emerging Technology Committee",
+    "chair": false,
+    "termYears": 3,
+    "termStart": "2026-03-01",
+    "termEnd": "2029-02-28",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby appoints Douglas Borge to the Town of Riverhead Emerging Technology Committee for a three (3) year term commencing March 1, 2026 and expires on February 28, 2029; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -882,6 +964,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Landmarks Preservation Commission",
+    "chair": true,
+    "termYears": 3,
+    "termStart": "2026-03-01",
+    "termEnd": "2029-02-28",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Richard Wines to the Landmarks Preservation Commission, where he will also serve as Chairman, for a three (3) year term commencing March 1, 2026, and will expire February 28, 2029; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -930,6 +1023,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Landmarks Preservation Commission",
+    "chair": true,
+    "termYears": 3,
+    "termStart": "2026-03-01",
+    "termEnd": "2029-02-28",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Kelly Shauger to the Landmarks Preservation Commission, where she will also serve as Vice-Chair, for a three (3) year term commencing March 1, 2026, and will expire February 28, 2029; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -978,6 +1082,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Landmarks Preservation Commission",
+    "chair": false,
+    "termYears": 1,
+    "termStart": "2026-03-01",
+    "termEnd": "2027-02-28",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints James McManmon to the Landmarks Preservation Commission, for a one (1) year term commencing March 1, 2026, and will expire on February 28, 2027; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1026,6 +1141,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Landmarks Preservation Commission",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-03-01",
+    "termEnd": "2028-02-28",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Stephanie Bail to the Landmarks Preservation Commission, for a two (2) year term commencing March 1, 2026, and will expire February 28, 2028; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1074,6 +1200,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Landmarks Preservation Commission",
+    "chair": false,
+    "termYears": 3,
+    "termStart": "2026-03-01",
+    "termEnd": "2029-02-28",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Joe Petrocelli to the Landmarks Preservation Commission, for a three (3) year term commencing March 1, 2026, and will expire February 28, 2029; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1122,6 +1259,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Landmarks Preservation Commission",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-03-01",
+    "termEnd": "2028-02-28",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Peter Lucas to the Landmarks Preservation Commission, for a two (2) year term commencing March 1, 2026, and will expire February 28, 2028; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1170,6 +1318,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Landmarks Preservation Commission",
+    "chair": false,
+    "termYears": 1,
+    "termStart": "2026-03-01",
+    "termEnd": "2027-02-28",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Alta Indelman to the Landmarks Preservation Commission, for a one (1) year term commencing March 1, 2026, and will expire February 28, 2027; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",

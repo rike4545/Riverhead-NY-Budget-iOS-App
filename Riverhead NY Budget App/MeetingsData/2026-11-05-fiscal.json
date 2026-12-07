@@ -248,6 +248,16 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "salary-adjustment",
+    "position": null,
+    "effective": "2026-11-01",
+    "through": null,
+    "pay": null,
+    "partTime": true,
+    "people": null,
+    "quote": "RESOLVED, effective November 1, 2026 this Town Board hereby adjusts the hourly rate for all current and future Part-Time Police Officers to $28.00; and be it further, "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Police Dept - Part Time rant or other Revenue Source) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -310,6 +320,16 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "reclassification",
+    "position": "Part-Time Basis",
+    "effective": null,
+    "through": null,
+    "pay": null,
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby reclassifies Rodney Rollins as a Part-time Mini-bus driver with no other changes to his terms and conditions of employment; and be it further, "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Prog For The Aging P/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -379,6 +399,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Part-time Office Assistant",
+    "effective": "2026-10-19",
+    "through": "2026-12-31",
+    "pay": {
+     "basis": "hourly",
+     "amount": 20.0
+    },
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that effective October 19, 2026, this Town Board hereby appoints Laura Marino to the position of part-time Office Assistant, to be paid the rate of $20.00 per hour through December 31, 2026; and be it further, "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Central Purchasing - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -448,6 +481,22 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Custodial Worker I",
+    "effective": "2026-11-16",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 50798.19,
+     "group": "1",
+     "step": "P",
+     "schedule": "CSEA Operational and Technical Salary Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED that pending the results of a successfully completed background investigation, this Town Board hereby appoints Tyler Allen to the position of Custodial Worker I, effective November 16, 2026, and sets his salary at a rate of pay as found on Group 1, Step P of the CSEA Operational and Technical Salary Schedule which is $50,798.19 per annum. "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -517,6 +566,22 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Automotive Equipment Operator",
+    "effective": "2026-11-16",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 57912.7,
+     "group": "6",
+     "step": "4A",
+     "schedule": "CSEA Operational and Technical Salary Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board accepts the Highway Superintendent\u2019s Personnel Report and Request Town Board Resolution to Effectuate Personnel Request, to wit: the appointment of Peter Riboni effective November 16, 2026 to the position of Automotive Equipment Operator and sets his salary at Group 6, Step 4A of the CSEA Operational and Technical Salary Schedule which is $57,912.70 per annum; and be it further, RESOLVED"
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Highway - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -565,6 +630,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "resignation",
+    "effective": null,
+    "position": "Assistant Chief Fire Marshal",
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Liam Keating from his position and expresses its gratitude for Keating's professionalism and years of dedicated service to the Town; and be it further, "
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",

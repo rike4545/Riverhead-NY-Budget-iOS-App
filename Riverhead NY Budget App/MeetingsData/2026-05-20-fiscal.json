@@ -965,6 +965,16 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Seasonal Personnel",
+    "effective": "2026-05-20",
+    "through": null,
+    "pay": null,
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that effective May 20, 2026 through and including September 15, 2026, this Town Board hereby appoints the attached list of Seasonal Personnel; and be it further, "
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
@@ -1034,6 +1044,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "reappointment",
+    "position": "Seasonal Pump Out Boat Operator",
+    "effective": "2026-05-08",
+    "through": "2026-10-15",
+    "pay": {
+     "basis": "hourly",
+     "amount": 25.0
+    },
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that effective for the period of May 8, 2026 through October 15, 2026 this Town Board hereby appoints Richard Quick at a rate of $25.00 per hour to the position of Seasonal Pump Out Boat Operator. "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Pump Boat Operator) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -1089,6 +1112,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Call In Bus Driver",
+    "effective": "2026-05-17",
+    "through": null,
+    "pay": {
+     "basis": "hourly",
+     "amount": 24.1
+    },
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that effective May 17, 2026, this Town Board hereby appoints Keith Davis to the position of Call In Bus Driver, level 8, to be paid the rate of $24.10 per hour; and be it further, "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1227,6 +1263,22 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Public Safety Dispatchers",
+    "effective": "2026-05-21",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 59654.31,
+     "group": "1",
+     "step": "5",
+     "schedule": "CSEA Public Safety Dispatcher Schedule"
+    },
+    "partTime": false,
+    "people": 3,
+    "quote": "RESOLVED, that pending the results of a successfully completed drug and alcohol test administered by the Town, this Town Board hereby appoints: Courtney Hulse effective May 21, 2026 Bryce Reid effective May 21, 2026 Christopher Fleming effective May 22, 2026 and sets their salaries at a rate of pay as found on Group 1, Step 5 of the CSEA Public Safety Dispatcher Schedule which is $59,654.31 per annum; and be it furth"
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Police Dept - Non Union) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -1296,6 +1348,22 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Maintenance Mechanic II",
+    "effective": "2026-05-26",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 65449.64,
+     "group": "7",
+     "step": "9",
+     "schedule": "CSEA Operational and Technical salary schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that pending the results of a successfully completed background investigation, this Town Board hereby appoints Kevin Shine to the position of Maintenance Mechanic II, effective May 26, 2026 and sets his salary at a rate of pay as found on Group 7, Step 9 of the CSEA Operational and Technical salary schedule which is $65,449.64 per annum; and be it further, "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Water - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -1369,6 +1437,19 @@
    ],
    "statedCost": 3100.0,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Student Intern II",
+    "effective": "2026-06-02",
+    "through": "2026-07-31",
+    "pay": {
+     "basis": "hourly",
+     "amount": 18.0
+    },
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, effective for the period of June 2, 2026 through July 31, 2026, the Town Board hereby appoints Edward Belanger to the position of Student Intern II at the hourly rate of $18.00 and Belanger\u2019s hours shall be no more than 17.5 hours per week; and be it further, RESOLVED, that the Town Board finds that compensation for services in connection with an internship further the educational goals and objectives refer"
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
@@ -1486,6 +1567,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "termination",
+    "effective": "2026-04-17",
+    "position": null,
+    "partTime": false,
+    "people": 1,
+    "quote": null
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
@@ -1534,6 +1623,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "resignation",
+    "effective": null,
+    "position": "Maintenance Mechanic II",
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Javier Falci from his position; and be it further, "
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
@@ -1582,6 +1679,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "retirement",
+    "effective": null,
+    "position": "Youth Counselor",
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby ratifies and accepts the retirement of Beth Maccagli; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
@@ -1630,6 +1735,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Recreation Advisory Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2025-09-01",
+    "termEnd": "2027-09-01",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Frank Petrignani to the Recreation Advisory Committee to serve a two (2) year term that commenced September 1, 2025, and expires on September 1, 2027; and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1678,6 +1794,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Recreation Advisory Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2025-09-01",
+    "termEnd": "2027-09-01",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints George Gabrielsen to the Recreation Advisory Committee to serve a two (2) year term that commenced September 1, 2025, and expires on September 1, 2027; and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1726,6 +1853,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Recreation Advisory Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2025-03-05",
+    "termEnd": "2027-03-05",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Rose Sanders to the Recreation Advisory Committee to serve a two (2) year term that commenced March 5, 2025, and expires on March 5, 2027; and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1774,6 +1912,18 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Recreation Advisory Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2025-09-01",
+    "termEnd": null,
+    "termEndAsPrinted": "September 1, 2007",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Monique Parsons to the Recreation Advisory Committee to serve a two (2) year term that commenced September 1, 2025, and expires on September 1, 2007; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1822,6 +1972,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Recreation Advisory Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2025-09-01",
+    "termEnd": "2027-09-01",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Shannon Reitz to the Recreation Advisory Committee to serve a two (2) year term that commenced September 1, 2025, and expires on September 1, 2027; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1870,6 +2031,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Recreation Advisory Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2025-09-01",
+    "termEnd": "2027-09-01",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Marjorie Acevedo to the Recreation Advisory Committee to serve a two (2) year term that commenced September 1, 2025, and expires on September 1, 2027; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1918,6 +2090,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Recreation Advisory Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2025-03-05",
+    "termEnd": "2027-03-05",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Dwayne Eleazer to the Recreation Advisory Committee to serve a two (2) year term that commenced March 5, 2025, and expires on March 5, 2027; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1966,6 +2149,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-appointment",
+    "board": "Parking District Advisory Committee",
+    "chair": false,
+    "termYears": 1,
+    "termStart": "2026-04-01",
+    "termEnd": "2027-03-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby Amends Resolution #2026-305 adopted on April 7, 2026, and appoints Joe Oliver to the Parking District Advisory Committee for a one (1) year term, commencing April 1, 2026, and expires on March 31, 2027; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -3524,6 +3718,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Part-time Code Enforcement Officer",
+    "effective": "2026-06-08",
+    "through": null,
+    "pay": {
+     "basis": "hourly",
+     "amount": 26.16
+    },
+    "partTime": true,
+    "people": 2,
+    "quote": "RESOLVED, that effective June 8, 2026 this Town Board hereby appoints Justin Winter Sr. and Michael Elco to the positions of part-time Code Enforcement Officer, to be paid the rate of $26.16 per hour; and be it further. "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Code Enforcement - P/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",

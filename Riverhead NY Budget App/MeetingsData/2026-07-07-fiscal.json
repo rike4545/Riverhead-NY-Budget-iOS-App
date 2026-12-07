@@ -1509,6 +1509,19 @@
    "signoff": {
     "preparerDated": false,
     "accountingDated": false
+   },
+   "personnel": {
+    "kind": "appointment",
+    "position": "Student Intern II",
+    "effective": "2026-07-08",
+    "through": "2026-08-19",
+    "pay": {
+     "basis": "hourly",
+     "amount": 17.0
+    },
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, effective for the period of July 8, 2026 through August 19, 2026, the Town Board hereby appoints Nicholas Deieso as a Student Intern II in the Engineering Department at the hourly rate of $17.00 and no more than 30.0 hours per week; and be it further, RESOLVED, that the Town Board finds that compensation for services in connection with an internship further the educational goals and objectives referenced in"
    }
   },
   {
@@ -1570,6 +1583,19 @@
    "signoff": {
     "preparerDated": false,
     "accountingDated": false
+   },
+   "personnel": {
+    "kind": "appointment",
+    "position": "Student Intern II",
+    "effective": "2026-07-08",
+    "through": "2026-08-21",
+    "pay": {
+     "basis": "hourly",
+     "amount": 17.0
+    },
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, effective for the period of July 8, 2026 through August 21, 2026, the Town Board hereby appoints Ava Occhiogrosso as a Student Intern II in the Engineering Department at the hourly rate of $17.00 and no more than 30.0 hours per week; and be it further, RESOLVED, that the Town Board finds that compensation for services in connection with an internship further the educational goals and objectives referenced i"
    }
   },
   {
@@ -1618,6 +1644,16 @@
    "signoff": {
     "preparerDated": true,
     "accountingDated": true
+   },
+   "personnel": {
+    "kind": "appointment",
+    "position": "Seasonal Personnel",
+    "effective": "2026-07-07",
+    "through": null,
+    "pay": null,
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that effective July 7, 2026 through and including September 15, 2026, this Town Board hereby appoints the attached list of Seasonal Personnel; and be it further, "
    }
   },
   {
@@ -1682,6 +1718,16 @@
    "signoff": {
     "preparerDated": true,
     "accountingDated": true
+   },
+   "personnel": {
+    "kind": "appointment",
+    "position": "Part-time Court Officers",
+    "effective": "2026-07-08",
+    "through": null,
+    "pay": null,
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, effective July 8, 2026, Christopher Berardino, Brittany McGown and Ryan Seebeck are hereby appointed to the position of Part-time Court Officer; and BE IT FURTHER, RESOLVED, that this appointment is contingent upon successfully passing drug and alcohol testing administered by the Town of Riverhead; and BE IT FURTHER, RESOLVED, that the "
    }
   },
   {
@@ -1751,6 +1797,19 @@
    "signoff": {
     "preparerDated": true,
     "accountingDated": true
+   },
+   "personnel": {
+    "kind": "appointment",
+    "position": "Part-time Office Assistant",
+    "effective": "2026-07-06",
+    "through": null,
+    "pay": {
+     "basis": "hourly",
+     "amount": 20.0
+    },
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that effective July 6, 2026 this Town Board hereby appoints Chloe Williams to the position of part-time Office Assistant, to be paid the rate of $20.00 per hour; and be it further, "
    }
   },
   {
@@ -1820,6 +1879,19 @@
    "signoff": {
     "preparerDated": true,
     "accountingDated": true
+   },
+   "personnel": {
+    "kind": "appointment",
+    "position": null,
+    "effective": "2026-06-22",
+    "through": "2026-08-28",
+    "pay": {
+     "basis": "hourly",
+     "amount": 17.25
+    },
+    "partTime": true,
+    "people": 2,
+    "quote": "RESOLVED, that effective June 22, 2026 this Town Board hereby extends the temporary appointment of Bailey Miller for placement within the building division of the Department of Economic Development and Planning through August 28, 2026 at no change to her current hourly rate of $17.25 per hour; and be it further, "
    }
   },
   {
@@ -1868,6 +1940,19 @@
    "signoff": {
     "preparerDated": true,
     "accountingDated": true
+   },
+   "personnel": {
+    "kind": "appointment",
+    "position": "Senior Justice Court Clerk",
+    "effective": "2026-07-07",
+    "through": null,
+    "pay": {
+     "basis": "no-change",
+     "amount": null
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, this Town Board hereby appoints Lauren Waskowiak to the position of Senior Justice Court Clerk and removes the provisional status effective today July 7, 2026, with no change to her current salary or other terms and conditions of employment; and BE IT FURTHER, RESOLVED, that a copy of this resolution be sent to payroll, and "
    }
   },
   {
@@ -1937,6 +2022,22 @@
    "signoff": {
     "preparerDated": true,
     "accountingDated": true
+   },
+   "personnel": {
+    "kind": "appointment",
+    "position": "Maintenance Mechanic II's",
+    "effective": "2026-07-13",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 56748.57,
+     "group": "7",
+     "step": "P",
+     "schedule": "CSEA Operational and Technical Salary Schedule"
+    },
+    "partTime": false,
+    "people": 2,
+    "quote": "RESOLVED, that pending the results of a successfully completed background investigation, this Town Board hereby appoints Matthew Aparico and Michael Burger to the positions of Maintenance Mechanic II, respectively, effective July 13, 2026 and sets each salary at a rate of pay as found on Group 7, Step P of the CSEA Operational and Technical Salary Schedule which is $56,748.57 per annum; and be it further, "
    }
   },
   {
@@ -1985,6 +2086,15 @@
    "signoff": {
     "preparerDated": true,
     "accountingDated": true
+   },
+   "personnel": {
+    "kind": "amendment",
+    "amends": "2026-605",
+    "effective": "2026-08-01",
+    "through": null,
+    "pay": null,
+    "position": null,
+    "quote": "RESOLVED, resolution 2026-605 be amended to reflect an effective date of August 1, 2026; and be it further, "
    }
   },
   {
@@ -2033,6 +2143,17 @@
    "signoff": {
     "preparerDated": true,
     "accountingDated": true
+   },
+   "personnel": {
+    "kind": "board-appointment",
+    "board": "Emerging Technology Committee",
+    "chair": false,
+    "termYears": 3,
+    "termStart": "2026-07-01",
+    "termEnd": "2029-07-01",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby appoints Amy Eliss to the Town of Riverhead Emerging Technology Committee to serve a three (3) year term commencing July 1, 2026, and expires on July 1, 2029; and be it further, RESOLVED that the "
    }
   },
   {
@@ -2081,6 +2202,17 @@
    "signoff": {
     "preparerDated": true,
     "accountingDated": true
+   },
+   "personnel": {
+    "kind": "board-appointment",
+    "board": "Anti-bias Task Force",
+    "chair": true,
+    "termYears": null,
+    "termStart": null,
+    "termEnd": null,
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that Salim Massoud is hereby appointed as the Chairperson of the Anti-Bias Task Force; and be it further, RESOLVED, that the "
    }
   },
   {
@@ -2129,6 +2261,17 @@
    "signoff": {
     "preparerDated": true,
     "accountingDated": true
+   },
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Veterans Advisory Committee",
+    "chair": false,
+    "termYears": 3,
+    "termStart": "2026-07-01",
+    "termEnd": "2029-07-01",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Thomas Najdzion to the Veterans Advisory Committee, to serve a three (3) year term commencing July 1, 2026, and expires on July 1, 2029; and be it further, RESOLVED, that the "
    }
   },
   {
@@ -2177,6 +2320,17 @@
    "signoff": {
     "preparerDated": true,
     "accountingDated": true
+   },
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Veterans Advisory Committee",
+    "chair": false,
+    "termYears": 3,
+    "termStart": "2026-07-01",
+    "termEnd": "2029-07-01",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Kimberly Judd to the Veterans Advisory Committee, to serve a three (3) year term commencing July 1, 2026, and expires on July 1, 2029; and be it further, RESOLVED, that the "
    }
   },
   {
@@ -2239,6 +2393,14 @@
    "signoff": {
     "preparerDated": true,
     "accountingDated": true
+   },
+   "personnel": {
+    "kind": "resignation",
+    "effective": null,
+    "position": "Minibus Driver",
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Rosemary Dodge from her position; and be it further, "
    }
   },
   {
@@ -2287,6 +2449,14 @@
    "signoff": {
     "preparerDated": true,
     "accountingDated": true
+   },
+   "personnel": {
+    "kind": "resignation",
+    "effective": null,
+    "position": "Automotive Equipment Operator",
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Michael Muir from his position; and be it further, "
    }
   },
   {

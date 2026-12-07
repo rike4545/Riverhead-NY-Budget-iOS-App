@@ -1044,6 +1044,12 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "salary-schedule",
+    "effective": "2026-05-05",
+    "partTime": false,
+    "quote": "RESOLVED, this Town Board sets salaries for the 2026 Summer Camp Coordinators for the Recreation Department as set forth in the attached, effective as of May 5, 2026; and be it further, RESOLVED, that all Town Departments may review and obtain a copy of this resolution from the electronic storage device if needed, a ce"
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
@@ -1092,6 +1098,12 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "salary-schedule",
+    "effective": "2026-05-15",
+    "partTime": true,
+    "quote": "RESOLVED, that effective May 15, 2026 through and including September 15, 2026, this Town Board hereby rehires and sets salaries, pursuant to the attached schedule, for Seasonal Personnel, and changes the status of current Call-In Personnel to Seasonal Personnel in the Recreation Department; and be it further, "
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
@@ -1140,6 +1152,16 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Seasonal Personnel",
+    "effective": "2026-05-15",
+    "through": null,
+    "pay": null,
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that effective May 15, 2026 through and including September 15, 2026, this Town Board hereby appoints the attached list of Seasonal Personnel; and be it further, "
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
@@ -1204,6 +1226,16 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Probationary Police Officer",
+    "effective": "2026-05-06",
+    "through": null,
+    "pay": null,
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, effective May 6, 2026, Daniel Concannon is hereby appointed to the position of Probationary Police Officer for the Town of Riverhead Police Department; and BE IT FURTHER RESOLVED, that this appointment is contingent upon the candidate successfully passing drug and alcohol testing administered by the Town of Riverhead; and BE IT FURTHER RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -1273,6 +1305,22 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Fire Marshal I",
+    "effective": "2026-05-04",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 73432.62,
+     "group": "6",
+     "step": "P",
+     "schedule": "CSEA Administrative Salary Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED that this Town Board hereby appoints Kieren Mccabe to the position of Fire Marshal I, effective May 4, 2026 and sets his salary at a rate of pay as found on Group 6, Step P of the CSEA Administrative Salary Schedule which is $73,432.62 per annum, prorated in the 2026 year; and be it further, RESOLVED, a copy of this resolution be forwarded to payroll, and "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Fire Protection - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -1342,6 +1390,23 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "reclassification",
+    "position": "Maintenance Mechanic III",
+    "fromPosition": "Maintenance Mechanic II",
+    "effective": "2026-04-19",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 74705.78,
+     "group": "8",
+     "step": "14A",
+     "schedule": "CSEA Operational and Technical Salary Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby approves the reclassification of Jonathan Visek\u2019s position and appoints him to the title of Maintenance Mechanic III effective April 19, 2026, placing his salary at Group 8 Step 14A of the CSEA Operational and Technical Salary Schedule which is $74,705.78 per annum; and be it further, "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Water - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -1390,6 +1455,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "resignation",
+    "effective": null,
+    "position": "Maintenance Mechanic II",
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Dennis Horl from his position; and be it further, "
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
@@ -1438,6 +1511,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "resignation",
+    "effective": null,
+    "position": "Traffic Control Specialist",
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby ratifies and accepts the letter of resignation submitted by Ryan Ott; and BE IT FURTHER, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
@@ -1486,6 +1567,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-appointment",
+    "board": "Farmland Preservation Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-05-10",
+    "termEnd": "2028-05-10",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby appoints Johnathan Sujecki to the Farmland Preservation Committee for a two (2) year term such that the term will be deemed to have commenced May 10, 2026 and will expire May 10, 2028; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1534,6 +1626,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-appointment",
+    "board": "Senior Citizen Advisory Council",
+    "chair": false,
+    "termYears": 4,
+    "termStart": "2026-05-01",
+    "termEnd": "2030-04-30",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby appoints Megan Stettinger to the Town of Riverhead Senior Citizen Advisory Council to serve a four (4) year term that commences on May 1, 2026, and expires on April 30, 2030; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1582,6 +1685,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-appointment",
+    "board": "East Creek Advisory Committee",
+    "chair": false,
+    "termYears": 4,
+    "termStart": "2026-04-01",
+    "termEnd": "2030-03-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby appoints Sean Egan to the Town of Riverhead East Creek Advisory Committee to serve a four (4) year term commencing April 1, 2026, and expires on March 31, 2030; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1630,6 +1744,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-appointment",
+    "board": "East Creek Advisory Committee",
+    "chair": false,
+    "termYears": 4,
+    "termStart": "2026-04-01",
+    "termEnd": "2030-03-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby appoints Kyle Conklin to the Town of Riverhead East Creek Advisory Committee to serve a four (4) year term commencing April 1, 2026, and expires on March 31, 2030; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1678,6 +1803,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-appointment",
+    "board": "East Creek Advisory Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-04-01",
+    "termEnd": "2028-03-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby appoints Charles Thomas to the Town of Riverhead East Creek Advisory Committee to serve a two (2) year term commencing April 1, 2026, and expires on March 31, 2028; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1726,6 +1862,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-appointment",
+    "board": "East Creek Advisory Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-04-01",
+    "termEnd": "2028-03-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby appoints Thomas Pipczynski to the Town of Riverhead East Creek Advisory Committee to serve a two (2) year term commencing April 1, 2026, and expires on March 31, 2028; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1774,6 +1921,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Hispanic Development, Empowerment and Education Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-01-01",
+    "termEnd": "2027-12-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Gary Vogel to the Hispanic Development, Empowerment, and Education Committee to serve a two (2) year term commencing January 1, 2026, and expires on December 31, 2027; and BE IT FURTHER, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1822,6 +1980,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Hispanic Development, Empowerment and Education Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-01-01",
+    "termEnd": "2027-12-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Daniel Sullivan to the Hispanic Development, Empowerment, and Education Committee to serve a two (2) year term commencing January 1, 2026, and expires on December 31, 2027; and BE IT FURTHER, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1870,6 +2039,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Hispanic Development, Empowerment and Education Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-01-01",
+    "termEnd": "2027-12-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Steven Ouzounian to the Hispanic Development, Empowerment, and Education Committee to serve a two (2) year term commenced January 1, 2026, and expires on December 31, 2027; and BE IT FURTHER, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1918,6 +2098,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Senior Citizen Advisory Council",
+    "chair": false,
+    "termYears": 4,
+    "termStart": "2026-05-01",
+    "termEnd": "2030-04-30",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Grace Swift to the Town of Riverhead Senior Citizen Advisory Council to serve a four (4) year term, that commences on May 1, 2026, and expires on April 30, 2030; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1966,6 +2157,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Senior Citizen Advisory Council",
+    "chair": false,
+    "termYears": 4,
+    "termStart": "2026-05-01",
+    "termEnd": "2030-05-01",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Sarah Mayo to the Senior Citizen Advisory Council, to serve a four (4) year term that commences on May 1, 2026, and expires on May 1, 2030; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",

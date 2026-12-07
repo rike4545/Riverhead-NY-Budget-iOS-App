@@ -727,6 +727,22 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Automotive Equipment Operator",
+    "effective": "2026-12-07",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 57912.7,
+     "group": "6",
+     "step": "4A",
+     "schedule": "CSEA Operational and Technical Salary Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board accepts the Highway Superintendent\u2019s Personnel Report and Request Town Board Resolution to Effectuate Personnel Request, to wit: the appointment of Elliot Ward effective December 7, 2026 to the position of Automotive Equipment Operator and sets his salary at Group 6, Step 4A of the CSEA Operational and Technical Salary Schedule which is $57,912.70 per annum; and be it further, RESOLVED, "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Highway - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -796,6 +812,22 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Automotive Equipment Operator",
+    "effective": "2026-11-23",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 57912.7,
+     "group": "6",
+     "step": "4A",
+     "schedule": "CSEA Operational and Technical Salary Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board accepts the Highway Superintendent\u2019s Personnel Report and Request Town Board Resolution to Effectuate Personnel Request, to wit: the appointment of Darian Trent effective November 23, 2026 to the position of Automotive Equipment Operator and sets his salary at Group 6, Step 4A of the CSEA Operational and Technical Salary Schedule which is $57,912.70 per annum; and be it further, RESOLVED"
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Highway - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -865,6 +897,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Call-In Mini Bus Driver",
+    "effective": "2026-11-18",
+    "through": null,
+    "pay": {
+     "basis": "hourly",
+     "amount": 19.25
+    },
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that effective November 18, 2026 this Town Board hereby appoints Michael Mowdy to the position of Call-In Mini Bus Driver, to be paid the rate of $19.25 per hour to the Seniors Department. "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Aging - Pers Svc Call-In) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -940,6 +985,22 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Water Treatment Plant Operator IIB",
+    "effective": "2026-10-14",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 67552.03,
+     "group": "13",
+     "step": "6",
+     "schedule": "Operational and Technical Salary Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that effective on October 14, 2026 this Town Board hereby ratifies the appointment of Paul LaRocco to the position of Water Treatment Plant Operator IIB and changes his salary from Group 13, Step 6 of the Operational and Technical Salary Schedule which is $67,552.03 per annum to Group 16, Step 6A of the same schedule which is $71,575.69 per annum. RESOLVED, that a copy of this resolution be forwarded to pay"
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Water - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",

@@ -659,6 +659,22 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Administrative Assistant",
+    "effective": "2026-04-27",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 52283.79,
+     "group": "2",
+     "step": "P",
+     "schedule": "CSEA Administrative Salary Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby appoints Nicole Waithiani to the position of Administrative Assistant effective April 27, 2026 and sets her salary at a rate of pay as found on Group 2, Step P of the CSEA Administrative Salary Schedule which is $52,283.79 per annum prorated in the 2026 year; and be it further, RESOLVED, a copy of this resolution be forwarded to payroll, and "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Highway Administration - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -714,6 +730,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Part-time Traffic Control Specialist",
+    "effective": "2026-04-22",
+    "through": null,
+    "pay": {
+     "basis": "hourly",
+     "amount": 21.0
+    },
+    "partTime": true,
+    "people": 2,
+    "quote": "RESOLVED, that effective April 22, 2026, and pursuant to successfully completed background investigations, and drug and alcohol testing administered by the Town, the Town Board hereby appoints Landon Davis and Cullen Santa Maria to the position of Part-time Traffic Control Specialist at an hourly rate of $21.00; and be it further, BE IT FURTHER RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
@@ -789,6 +818,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "salary-adjustment",
+    "position": "Detention Attendant",
+    "effective": "2026-05-03",
+    "through": null,
+    "pay": {
+     "basis": "hourly",
+     "amount": 28.0
+    },
+    "partTime": false,
+    "people": null,
+    "quote": "RESOLVED, this Town Board hereby approves a salary adjustment for the title of Detention Attendant from $20.00 per hour to $28.00 per hour effective May 3, 2026 and this rate shall apply to Patricia Dorfer and anyone subsequently hired into the Detention Attendant position; and be it further, "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Police Dept - Holding Cell Attndt) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -858,6 +900,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Detention Attendants",
+    "effective": "2026-04-22",
+    "through": null,
+    "pay": {
+     "basis": "hourly",
+     "amount": 28.0
+    },
+    "partTime": false,
+    "people": 2,
+    "quote": "RESOLVED, that effective April 22, 2026, and pursuant to successfully completed background investigations administered by Suffolk County Applicant Investigations Unit and drug and alcohol testing administered by the Town, this Town Board hereby appoints Danny Herrera and Yasmin Diego Merida to the position of Detention Attendant at an hourly rate of $28.00; and BE IT FURTHER, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -988,6 +1043,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "reappointment",
+    "position": "Temporary office assistant",
+    "effective": "2026-05-18",
+    "through": "2026-06-26",
+    "pay": {
+     "basis": "hourly",
+     "amount": 17.25
+    },
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, this Town Board hereby reappoints Bailey Miller to the position of temporary office assistant at an hourly rate of pay of $17.25 effective May 18, 2026 through June 26, 2026; and be it further, "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1050,6 +1118,16 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "status-change",
+    "position": null,
+    "effective": "2026-05-15",
+    "through": "2026-09-15",
+    "pay": null,
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that effective for the period of May 15, 2026 through September 15, 2026 this Town Board hereby approves the change of status for the following Part-time Traffic Control Specialists and/or part-time Traffic Control Officers to Seasonal Traffic Control Specialists and/or Seasonal Traffic Control Officers at no change to their hourly rate of pay; Baycan Fideli, Cameron Rothwell, Christian Ortiz Vargas, Justin"
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -1114,6 +1192,16 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "status-change",
+    "position": null,
+    "effective": null,
+    "through": "2026-09-15",
+    "pay": null,
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that effective for the period of May 15, 2026, through September 15, 2026, this Town Board hereby changes the status of the following part- time Police Officers to Seasonal Police Officers at no change to their hourly rate of pay; Daniel Concannon, Tyler Widercrantz, Lorecy Franco, Tyler Criscuolo, Gavin McIntyre and Ryan Ott; and BE IT FURTHER, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -1162,6 +1250,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-appointment",
+    "board": "Agricultural Advisory Committee",
+    "chair": false,
+    "termYears": 4,
+    "termStart": "2026-03-01",
+    "termEnd": "2030-02-28",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby appoints Myles Caracciolo to the Agricultural Advisory Committee for a four (4) year term that commenced on March 1, 2026, and will expire on February 28, 2030; and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1210,6 +1309,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Conservation Advisory Council",
+    "chair": false,
+    "termYears": 3,
+    "termStart": "2026-04-16",
+    "termEnd": "2029-04-16",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Michael Reichel to the Town of Riverhead Conservation Advisory Council for a three (3) year term commencing April 16, 2026, and will expire April 16, 2029, at an annual salary set by the Town Board; and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1258,6 +1368,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-appointment",
+    "board": "Veterans Advisory Committee",
+    "chair": false,
+    "termYears": 3,
+    "termStart": "2024-05-22",
+    "termEnd": "2027-10-01",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED that the Town Board hereby appoints Marjorie Acevedo to the Veterans Advisory Committee for a three (3) year term that commenced on May 22, 2024, and expires on October 1, 2027; and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1306,6 +1427,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Disability Advisory Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-04-01",
+    "termEnd": "2028-03-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Lisa Meyer Fertal to the Town of Riverhead Disability Advisory Committee, to a two (2) year term commencing April 1, 2026, and expires on March 31, 2028; and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1354,6 +1486,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Disability Advisory Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-04-01",
+    "termEnd": "2028-03-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Tom Livoti to the Town of Riverhead Disability Advisory Committee, for a two (2) year term commencing April 1, 2026, and expires on March 31, 2028; and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1402,6 +1545,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Disability Advisory Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-04-01",
+    "termEnd": "2028-03-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Joy O\u2019Shaughnessy to the Town of Riverhead Disability Advisory Committee, to a two (2) year term commencing April 1, 2026, and expires on March 31, 2028; and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1450,6 +1604,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Disability Advisory Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-04-01",
+    "termEnd": "2028-03-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Meagan Bamberger to the Town of Riverhead Disability Advisory Committee, for a two (2) year term commencing April 1, 2026, and expires on March 31, 2028; and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1498,6 +1663,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Disability Advisory Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-04-01",
+    "termEnd": "2028-03-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Sue Gannon to the Town of Riverhead Disability Advisory Committee, for a two (2) year term commencing April 1, 2026, and expires on March 31, 2028; and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1546,6 +1722,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-appointment",
+    "board": "Disability Advisory Committee",
+    "chair": false,
+    "termYears": 1,
+    "termStart": "2026-04-01",
+    "termEnd": "2027-03-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby appoints Julie Barnett to the Town of Riverhead Disability Advisory Committee, for a one (1) year term commencing April 1, 2026, and expires on March 31, 2027; and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1594,6 +1781,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-appointment",
+    "board": "Disability Advisory Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-04-01",
+    "termEnd": "2028-03-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby appoints Liz O\u2019Shaughnessy to the Town of Riverhead Disability Advisory Committee, for a two (2) year term commencing April 1, 2026, and expires on March 31, 2028; and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1642,6 +1840,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-appointment",
+    "board": "Disability Advisory Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-04-01",
+    "termEnd": "2028-03-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby appoints Matthew Kuriloff to the Town of Riverhead Disability Advisory Committee, for a two (2) year term commencing April 1, 2026, and expires on March 31, 2028; and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1690,6 +1899,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-appointment",
+    "board": "Disability Advisory Committee",
+    "chair": false,
+    "termYears": 1,
+    "termStart": "2026-04-01",
+    "termEnd": "2027-03-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby appoints Michelle Cuomo to the Town of Riverhead Disability Advisory Committee, for a one (1) year term commencing April 1, 2026, and expires on March 31, 2027; and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",

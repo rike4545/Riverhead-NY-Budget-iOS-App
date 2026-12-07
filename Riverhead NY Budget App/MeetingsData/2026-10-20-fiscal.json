@@ -1623,6 +1623,22 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Public Safety Dispatcher",
+    "effective": "2026-11-02",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 59654.31,
+     "group": "1",
+     "step": "5",
+     "schedule": "CSEA Public Safety Dispatcher Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that pending the results of a successfully completed drug and alcohol test administered by the Town, this Town Board hereby appoints Paul Caliguri III effective November 2, 2026 and sets his salary at a rate of pay as found on Group 1, Step 5 of the CSEA Public Safety Dispatcher Schedule which is $59,654.31 per annum; and be it further, RESOLVED, a copy of this resolution be forwarded to payroll, and "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Police Dept - Non Union) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -1671,6 +1687,20 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-appointment",
+    "board": "Helicopter Noise Task Force",
+    "chair": false,
+    "termYears": 1,
+    "termStart": "2026-10-01",
+    "termEnd": "2027-10-01",
+    "pay": {
+     "basis": "unpaid",
+     "amount": 0
+    },
+    "people": 1,
+    "quote": "RESOLVED, the Town Board hereby appoints Kerri Figurniak to the Helicopter Noise Task Force, to serve a one (1) year term, without compensation, commencing October 1, 2026, and expiring on October 1, 2027; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1719,6 +1749,20 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-appointment",
+    "board": "Helicopter Noise Task Force",
+    "chair": false,
+    "termYears": 1,
+    "termStart": "2026-10-01",
+    "termEnd": "2027-10-01",
+    "pay": {
+     "basis": "unpaid",
+     "amount": 0
+    },
+    "people": 1,
+    "quote": "RESOLVED, the Town Board hereby appoints Patricia Barry to the Helicopter Noise Task Force, to serve a one (1) year term, without compensation, commencing October 1, 2026, and expiring on October 1, 2027; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1767,6 +1811,20 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-appointment",
+    "board": "Helicopter Noise Task Force",
+    "chair": false,
+    "termYears": 1,
+    "termStart": "2026-10-01",
+    "termEnd": "2027-10-01",
+    "pay": {
+     "basis": "unpaid",
+     "amount": 0
+    },
+    "people": 1,
+    "quote": "RESOLVED, the Town Board hereby appoints Claudette Bianco to the Helicopter Noise Task Force, to serve a one (1) year term, without compensation, commencing October 1, 2026, and expiring on October 1, 2027; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1815,6 +1873,20 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Helicopter Noise Task Force",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-10-01",
+    "termEnd": "2028-10-01",
+    "pay": {
+     "basis": "unpaid",
+     "amount": 0
+    },
+    "people": 1,
+    "quote": "RESOLVED, the Town Board hereby reappoints John Cullen to the Helicopter Noise Task Force, to serve a two (2) year term, without compensation, commencing October 1, 2026, and expiring on October 1, 2028; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1863,6 +1935,20 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Helicopter Noise Task Force",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-10-01",
+    "termEnd": "2028-10-01",
+    "pay": {
+     "basis": "unpaid",
+     "amount": 0
+    },
+    "people": 1,
+    "quote": "RESOLVED, the Town Board hereby reappoints Sid Bail to the Helicopter Noise Task Force, to serve a two (2) year term, without compensation, commencing October 1, 2026, and expiring on October 1, 2028; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1911,6 +1997,20 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Helicopter Noise Task Force",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-10-01",
+    "termEnd": "2028-10-01",
+    "pay": {
+     "basis": "unpaid",
+     "amount": 0
+    },
+    "people": 1,
+    "quote": "RESOLVED, the Town Board hereby reappoints Connie Carlin to the Helicopter Noise Task Force, to serve a two (2) year term, without compensation, commencing October 1, 2026, and expiring on October 1, 2028; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1959,6 +2059,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "resignation",
+    "effective": null,
+    "position": "Maintenance Mechanic II",
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Najee Okomba from his position; and be it further, "
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
@@ -2007,6 +2115,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "termination",
+    "effective": "2026-10-05",
+    "position": "Maintenance Mechanic III",
+    "partTime": false,
+    "people": 1,
+    "quote": null
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
@@ -2944,6 +3060,22 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Assessment Clerk",
+    "effective": "2026-11-09",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 48656.16,
+     "group": "5",
+     "step": "5",
+     "schedule": "CSEA Clerical & Supervisory Salary Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED that this Town Board hereby appoints Lisa Passafiume to the position of Assessment Clerk effective November 9, 2026 and sets her salary at a rate of pay as found on Group 5, Step 5 of the CSEA Clerical & Supervisory Salary Schedule which is $48,656.16 per annum prorated in the 2026 year. RESOLVED, a copy of this resolution be forwarded to payroll, and "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Assessor - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",

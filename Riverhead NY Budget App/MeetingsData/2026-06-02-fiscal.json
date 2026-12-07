@@ -281,6 +281,16 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Seasonal Personnel",
+    "effective": "2026-06-02",
+    "through": null,
+    "pay": null,
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that effective June 2, 2026 through and including September 15, 2026, this Town Board hereby appoints the attached list of Seasonal Personnel; and be it further, "
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
@@ -350,6 +360,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Part-time bilingual Spanish-speaking Office Assistant",
+    "effective": "2026-05-26",
+    "through": null,
+    "pay": {
+     "basis": "hourly",
+     "amount": 20.0
+    },
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that effective May 26, 2026 this Town Board hereby appoints Anneth Romero Ochoa to the position of part-time bilingual Spanish-speaking Office Assistant, to be paid the rate of $20.00 per hour. "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Town Clerk - PT) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -398,6 +421,19 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Intern",
+    "effective": "2026-06-03",
+    "through": null,
+    "pay": {
+     "basis": "unpaid",
+     "amount": 0
+    },
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, effective June 3, 2026, the Town Board hereby appoints Ansley Hanus as an unpaid intern for the Riverhead Police Department through completion of the program; and BE IT FURTHER, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -446,6 +482,16 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Network & Systems Administrator",
+    "effective": "2026-06-02",
+    "through": null,
+    "pay": null,
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, the Town Board amends the portion of the terms and conditions of Mr. West to reflect the new title of Network & Systems Administrator and to appoint him to the title of same effective June 2, 2026 with all other compensation and benefits to remain unchanged; and "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -494,6 +540,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "resignation",
+    "effective": null,
+    "position": "Traffic Control Specialist",
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby ratifies and accepts the letter of resignation submitted by Christian Ortiz. BE IT FURTHER RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
@@ -542,6 +596,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Agricultural Advisory Committee",
+    "chair": false,
+    "termYears": 4,
+    "termStart": "2026-06-01",
+    "termEnd": "2030-05-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Phil Schmitt to the Town of Riverhead Agricultural Advisory Committee, to serve a four (4) year term that commences on June 1, 2026, and expires on May 31, 2030; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -590,6 +655,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Open Space Advisory Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-01-15",
+    "termEnd": "2028-01-15",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Charles Cetas to the Open Space Advisory Committee to serve a two (2) year term that commenced January 15, 2026, and expires on January 15, 2028; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -638,6 +714,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Open Space Advisory Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-01-15",
+    "termEnd": "2028-01-15",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Janis Leonti to the Open Space Advisory Committee to serve a two (2) year term that commenced January 15, 2026, and expires on January 15, 2028; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -686,6 +773,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Open Space Advisory Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-01-15",
+    "termEnd": "2028-01-15",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Nancy Gilbert to the Open Space Advisory Committee to serve a two (2) year term that commenced January 15, 2026 and expires on January 15, 2028; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -734,6 +832,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Open Space Advisory Committee",
+    "chair": false,
+    "termYears": 1,
+    "termStart": "2026-01-15",
+    "termEnd": "2027-01-15",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Marjorie Acevedo to the Open Space Advisory Committee to serve a one (1) year term that commenced January 15, 2026, and expires on January 15, 2027; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -782,6 +891,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Open Space Advisory Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2025-11-15",
+    "termEnd": "2027-11-15",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints George Bartunek to the Open Space Advisory Committee to serve a two (2) year term that commenced November 15, 2025, and expires on November 15, 2027; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",

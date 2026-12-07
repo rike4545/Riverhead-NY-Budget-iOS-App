@@ -2287,6 +2287,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "promotion",
+    "position": "Sergeant",
+    "fromPosition": "Police Officer",
+    "effective": "2026-06-17",
+    "through": null,
+    "pay": null,
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that Cole Montefusco and Travis Wooten are hereby promoted to the rank of Police Sergeant in the Riverhead Police Department effective June 17, 2026. BE IT FURTHER RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -2335,6 +2346,16 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Seasonal Personnel",
+    "effective": "2026-06-16",
+    "through": null,
+    "pay": null,
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that effective June 16, 2026 through and including September 15, 2026, this Town Board hereby appoints the attached list of Seasonal Personnel; and be it further, "
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
@@ -2383,6 +2404,19 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": null,
+    "effective": null,
+    "through": null,
+    "pay": {
+     "basis": "unpaid",
+     "amount": 0
+    },
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, the Town Board hereby appoints Denilson David Puluc, as an unpaid intern for Riverhead Town Councilman Robert Kern, commencing on or about July 23, 2026, and ending on or about September 30, 2026, for up to six (6) hours per day, three (3) days per week; and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -2452,6 +2486,22 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Automotive Equipment Operator",
+    "effective": "2026-07-15",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 57912.7,
+     "group": "6",
+     "step": "4A",
+     "schedule": "CSEA Operational and Technical Salary Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board accepts the Highway Superintendent\u2019s Personnel Report and Request Town Board Resolution to Effectuate Personnel Request, to wit: the appointment of Kyle Capanzano effective July 15, 2026 to the position of Automotive Equipment Operator and sets his salary at Group 6, Step 4A of the CSEA Operational and Technical Salary Schedule which is $57,912.70 per annum; and be it further, RESOLVED, "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Highway - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -2521,6 +2571,22 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Maintenance Mechanic II",
+    "effective": "2026-06-17",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 65449.64,
+     "group": "7",
+     "step": "9",
+     "schedule": "CSEA Operational and Technical salary schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED that pending the results of a successfully completed background investigation, this Town Board hereby appoints Najee Okomba to the position of Maintenance Mechanic II effective June 17, 2026 and sets his salary at a rate of pay as found on Group 7, Step 9 of the CSEA Operational and Technical salary schedule which is $65,449.64 per annum. "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Water - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -2608,6 +2674,19 @@
    ],
    "statedCost": 4500.0,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "amendment",
+    "amends": "2026-486",
+    "effective": "2026-06-02",
+    "through": "2026-07-31",
+    "pay": {
+     "basis": "hourly",
+     "amount": 18.0,
+     "maxHoursPerWeek": 28
+    },
+    "position": "Student Intern II",
+    "quote": "RESOLVED, effective for the period of June 2, 2026 through July 31, 2026, the Town Board hereby ratifies the appointment of Edward Belanger to the position of Student Intern II at the hourly rate of $18.00 and Belanger\u2019s hours shall be no more than 28 hours per week; and be it further, RESOLVED, that the Town of Riverhead Financial Administrator hereby has the authority to establish the appropriate budget adjustment "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Atty-Personal Svcs - Part-Time) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -2669,6 +2748,22 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Water Treatment Plant Operator IIB",
+    "effective": "2026-05-18",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 68360.99,
+     "group": "13",
+     "step": "6A",
+     "schedule": "Operational and Technical Salary Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, the Town Board hereby ratifies the appointment of Christopher Calderon to the position of Water Treatment Plant Operator IIB, effective on May 18, 2026, and changes his salary from Group 13, Step 6A of the Operational and Technical Salary Schedule, which is $68,360.99 per annum to Group 16, Step 6A of the same schedule which is $71,575.69 per annum; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
@@ -2738,6 +2833,22 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Automotive Equipment Operator",
+    "effective": "2026-06-15",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 57912.7,
+     "group": "6",
+     "step": "4A",
+     "schedule": "CSEA Operational and Technical Salary Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board accepts the Highway Superintendent\u2019s Personnel Report and Request Town Board Resolution to Effectuate Personnel Request, to wit: the appointment of John Hallock effective June 15, 2026 to the position of Automotive Equipment Operator and sets his salary at Group 6, Step 4A of the CSEA Operational and Technical Salary Schedule which is $57,912.70 per annum; and be it further, RESOLVED, th"
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Highway - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",

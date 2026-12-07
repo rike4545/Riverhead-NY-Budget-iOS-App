@@ -484,6 +484,22 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Automotive Equipment Operators",
+    "effective": "2026-02-23",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 57912.7,
+     "group": "6",
+     "step": "4A",
+     "schedule": "CSEA Operational and Technical Salary Schedule"
+    },
+    "partTime": false,
+    "people": 2,
+    "quote": "RESOLVED, that the Town Board accepts the Highway Superintendent\u2019s Personnel Report and Request Town Board Resolution to Effectuate Personnel Request, to wit: the appointment of Nicholas Rogers and Edward Smith, effective February 23, 2026, to the positions of Automotive Equipment Operators and sets their respective salaries at Group 6, Step 4A of the CSEA Operational and Technical Salary Schedule which is $57,912.70"
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Highway - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -601,6 +617,23 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "reclassification",
+    "position": "Principal Account Clerk",
+    "fromPosition": "Senior Account Clerk",
+    "effective": "2026-01-26",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 78226.4,
+     "group": "4",
+     "step": "11",
+     "schedule": "CSEA Administrative Salary Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby approves the reclassification of Ms. Halpin\u2019s position, and appoints her to the title of Principal Account Clerk effective January 26, 2026, placing her salary at Group 4 Step 11 of the CSEA Administrative Salary Schedule which is $78,226.40 per annum; and, be it further, "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Water - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -697,6 +730,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Business Advisory Committee",
+    "chair": true,
+    "termYears": 2,
+    "termStart": "2026-01-01",
+    "termEnd": "2027-12-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED that the Town Board hereby reappoints Monique Parsons to the Town of Riverhead Business Advisory Committee, and will serve as Chairperson, for a two (2) year term, effective as of January 1, 2026, and expires on December 31, 2027; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -745,6 +789,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Business Advisory Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-01-01",
+    "termEnd": "2027-12-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED that the Town Board hereby reappoints Connie Lassandro to the Town of Riverhead Business Advisory Committee for a two (2) year term, effective as of January 1, 2026, and expires on December 31, 2027; and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -793,6 +848,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Business Advisory Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-01-01",
+    "termEnd": "2027-12-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED that the Town Board hereby reappoints Steve Shauger to the Town of Riverhead Business Advisory Committee for a two (2) year term, effective as of January 1, 2026, and expires on December 31, 2027; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -841,6 +907,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Business Advisory Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-01-01",
+    "termEnd": "2027-12-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED that the Town Board hereby reappoints Dean Del Prete to the Town of Riverhead Business Advisory Committee for a two (2) year term, effective as of January 1, 2026, and expires on December 31, 2027; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -889,6 +966,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Business Advisory Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-01-01",
+    "termEnd": "2027-12-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED that the Town Board hereby reappoints Ray Castronova to the Town of Riverhead Business Advisory Committee for a two (2) year term, effective as of January 1, 2026, and expires on December 31, 2027; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -937,6 +1025,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Business Advisory Committee",
+    "chair": false,
+    "termYears": 1,
+    "termStart": "2026-01-01",
+    "termEnd": "2026-12-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED that the Town Board hereby reappoints Ike Israel to the Town of Riverhead Business Advisory Committee for a one (1) year term, effective as of January 1, 2026, and will expire on December 31, 2026; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -985,6 +1084,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Business Advisory Committee",
+    "chair": true,
+    "termYears": 2,
+    "termStart": "2026-01-01",
+    "termEnd": "2027-12-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED that the Town Board hereby reappoints Lee Mendelsen to the Town of Riverhead Business Advisory Committee, and will serve as Vice- Chair, for a two (2) year term, effective as of January 1, 2026, and expires on December 31, 2027; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1033,6 +1143,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Business Advisory Committee",
+    "chair": false,
+    "termYears": 1,
+    "termStart": "2026-01-01",
+    "termEnd": "2026-12-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED that the Town Board hereby reappoints Scott Middleton to the Town of Riverhead Business Advisory Committee for a one (1) year term, effective as of January 1, 2026, and expires on December 31, 2026; and be it further, RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",

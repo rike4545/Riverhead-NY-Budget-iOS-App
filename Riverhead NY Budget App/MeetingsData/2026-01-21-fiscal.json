@@ -757,6 +757,19 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Electrical Inspector",
+    "effective": "2026-01-21",
+    "through": null,
+    "pay": {
+     "basis": "no-change",
+     "amount": null
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that pursuant to Civil Service regulations, this Town Board hereby removes the provisional status of Christopher Schwarz, and appoints him to the permanent title of Electrical Inspector effective today, January 21, 2026 at no change to his current salaries or other level of benefits. "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -812,6 +825,19 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Part-time Code Enforcement Officer",
+    "effective": "2026-01-20",
+    "through": null,
+    "pay": {
+     "basis": "hourly",
+     "amount": 26.16
+    },
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that effective January 20, 2026 this Town Board hereby appoints James Toolan to the position of part-time Code Enforcement Officer, to be paid the rate of $26.16 per hour. "
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
@@ -860,6 +886,17 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Farmland Preservation Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-01-15",
+    "termEnd": "2028-01-15",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Matt Schmitt to the Farmland Preservation Committee for a two (2) year term such that the term will be deemed to have commenced January 15, 2026 and will expire January 15, 2028, and be it further RESOLVED, that the "
+   },
    "realistic": {
     "verdict": "Understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
@@ -1999,6 +2036,22 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Network & Systems Specialist II",
+    "effective": "2026-02-02",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 73432.62,
+     "group": "6",
+     "step": "P",
+     "schedule": "CSEA Administrative Salary Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED that pending the results of a successfully completed background investigation, this Town Board hereby appoints Logan McNamara to the position of Network & Systems Specialist II effective February 2, 2026 and sets his salary at a rate of pay as found on Group 6, Step P of the CSEA Administrative Salary Schedule which is $73,432.62 per annum; and be it further, "
+   },
    "realistic": {
     "verdict": "Real, recurring cost \u2014 funded by the levy",
     "reason": "Section G charges this to an appropriation account (Information Technology - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
@@ -2156,6 +2209,14 @@
    "statedAmounts": [],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "retirement",
+    "effective": null,
+    "position": "Administrative Assistant",
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby accepts the retirement of employee Joan Mottern from her position. "
+   },
    "realistic": {
     "verdict": "Actually a saving",
     "reason": "A departure reduces payroll \u2014 the opposite of a cost.",

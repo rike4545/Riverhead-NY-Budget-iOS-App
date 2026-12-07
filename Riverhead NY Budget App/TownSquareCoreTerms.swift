@@ -177,6 +177,8 @@ enum TownSquareCoreTerms {
     static let downtownGrantArticleURL: URL = URL.verified("https://riverheadlocal.com/2025/12/30/riverhead-secures-more-than-4m-in-state-grants-for-downtown-projects/")
     static let latestHotelPlanReviewArticleURL: URL = URL.verified("https://riverheadlocal.com/2026/05/14/petrocelli-hotel-plan-gets-warm-reception-from-riverhead-town-board/")
     static let latestHotelHearingNoticeURL: URL = URL.verified("https://riverheadny.portal.civicclerk.com/event/6609/files/attachment/2767")
+    static let idaApplicationURL: URL = URL.verified("https://www.riverheadida.org/sitehold/PDFs/IDA/Projects/Riverhead%20Town%20Square%20LLC%20-%20Application%202.pdf")
+    static let idaResolution1826URL: URL = URL.verified("https://www.riverheadida.org/sitehold/images/fileman/Documents/IDA/Resolutions/resolution_18_26_IDA.pdf")
     static let scienceCenterPetitionURL: URL = URL.verified("https://www.change.org/p/save-the-long-island-science-center-no-eminent-domain-in-riverhead")
     static let fundBalancePetitionURL: URL = URL.verified("https://www.change.org/p/revise-riverhead-s-outdated-fund-balance-policy")
     static let scienceCenterEminentDomainArticleURL: URL = URL.verified("https://riverheadlocal.com/2026/04/22/riverhead-sets-hearing-on-condemning-science-centers-building-in-3-2-vote/")

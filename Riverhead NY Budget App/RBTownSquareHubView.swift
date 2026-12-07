@@ -67,7 +67,7 @@ struct RBTownSquareHubView: View {
 
             Section("Current Hotel Plan Review") {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("RiverheadLOCAL reported on May 14, 2026 that Petrocelli's Peconic River Hotel plan received a warm Town Board reception. It now goes to a special-meeting public hearing on the site plan and special permit on \(TownSquareCoreTerms.latestHotelProposalPublicHearingDate) at \(TownSquareCoreTerms.latestHotelProposalHearingTime). This is a site-plan and special-permit review layer, not the same thing as the executed Master Developer Agreement.")
+                    Text("The Peconic River Hotel plan had its site plan and special permit hearing on \(TownSquareCoreTerms.latestHotelProposalPublicHearingDate), and the Town Board approved it unanimously on August 4, 2026 (resolution 2026-746). This is the site-plan and special-permit layer, not the same thing as the executed Master Developer Agreement.")
                         .foregroundStyle(.secondary)
 
                     VStack(alignment: .leading, spacing: 6) {
@@ -82,6 +82,28 @@ struct RBTownSquareHubView: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                 }
+            }
+
+            Section("IDA tax-break application") {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("The developer has applied to the Riverhead Industrial Development Agency for tax breaks. The agency accepted the amended application on August 3, 2026 (resolution #18-26), held hearings on September 28 and October 5, and scheduled another for 5 p.m. on December 7, 2026. No assistance had been approved before that hearing. Figures below are the applicant's own, from the application the agency has posted.")
+                        .foregroundStyle(.secondary)
+
+                    VStack(alignment: .leading, spacing: 6) {
+                        bullet("**Property tax:** a 20-year PILOT (payment in lieu of taxes), which the application calls an enhanced abatement. The agency's standard is 10 years, starting at 50 percent of the added assessed value and falling 5 points a year.")
+                        bullet("**Sales tax exemption:** $1,361,116.47 ($1,189,343.57 for the hotel, $171,772.90 for retail tenants). **Mortgage recording tax exemption:** $147,028.00.")
+                        bullet("**Jobs:** 64 new and 9 retained, a $2,462,720 payroll at an average of $38,480, and 210 construction jobs. Fifty of the 64 new jobs are projected for retail tenants not yet identified.")
+                        bullet("**Still missing:** the year-by-year PILOT schedule (Exhibit A of the application is blank) and the economic impact analysis, which the agency lists as in process.")
+                        bullet("**Public space in the building:** none beyond the lobby. The ground floor is a restaurant and bar, a coffee shop, shops and a guest gym. Nothing in the Master Developer Agreement or the site plan approval requires indoor space open to the public; the public amenities are in the Town's square.")
+                        bullet("**Dropped since 2022:** the April 2022 plan had 3,600 square feet of museum space and a rooftop bar and pool, as RiverheadLOCAL reported it. Neither is in the approved building.")
+                    }
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+
+                    LinkRow(title: "IDA application (PDF)", url: TownSquareCoreTerms.idaApplicationURL)
+                    LinkRow(title: "IDA resolution #18-26 (PDF)", url: TownSquareCoreTerms.idaResolution1826URL)
+                }
+                .padding(.vertical, 4)
             }
 
             Section("What Residents Should Watch") {

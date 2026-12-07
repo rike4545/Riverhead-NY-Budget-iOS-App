@@ -2,8 +2,7 @@
 //  AdBannerView.swift
 //  Riverhead NY Budget App
 //
-//  Anchored adaptive banner pinned to the bottom of a screen, the same way
-//  FilterFit and Penny Impact place theirs.
+//  Fixed 320x50 banner pinned to the bottom of a screen, above the tab bar.
 //
 //  Swift 5 language mode • iOS 26+
 //
@@ -12,7 +11,7 @@ import GoogleMobileAds
 import SwiftUI
 
 extension View {
-    /// Pins one anchored adaptive banner to the bottom of this screen, above the
+    /// Pins one fixed 320x50 banner to the bottom of this screen, above the
     /// tab bar. Apply it to a tab's root screen inside its NavigationStack, never
     /// to the TabView, so pushed detail screens and web pages carry no ad.
     func pinnedBanner(screen: String) -> some View {

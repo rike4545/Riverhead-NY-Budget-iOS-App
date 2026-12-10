@@ -652,6 +652,7 @@ struct EarlyRetirementIncentiveView: View {
         HStack(alignment: .top, spacing: 8) {
             Image(systemName: "circle.fill")
                 .font(.system(size: 6))
+                .accessibilityHidden(true)
                 .padding(.top, 6)
                 .foregroundStyle(.secondary)
             Text(text)

@@ -862,7 +862,7 @@ struct EmployeeQuickLookView: View {
             .chartXAxis {
                 AxisMarks {
                     AxisValueLabel()
-                        .font(.system(size: 9))
+                        .font(.caption2)
                         .foregroundStyle(RiverheadTheme.textSecondary)
                 }
             }

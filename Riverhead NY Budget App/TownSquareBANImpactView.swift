@@ -224,14 +224,14 @@ public struct TownSquareBANImpactView: View {
 
             HStack(spacing: 10) {
                 Button("Use Purchase Price as Principal") {
-                    withAnimation(.snappy) {
+                    withMotionAnimation(.snappy) {
                         inputs.principal = mda.purchasePrice
                     }
                 }
                 .buttonStyle(.bordered)
 
                 Button("Use Net Balance as Principal") {
-                    withAnimation(.snappy) {
+                    withMotionAnimation(.snappy) {
                         inputs.principal = netBalance
                     }
                 }
@@ -374,7 +374,7 @@ public struct TownSquareBANImpactView: View {
                     .font(.headline)
                 Spacer()
                 Button("Reset to MDA Defaults") {
-                    withAnimation(.snappy) { inputs = .defaultsFromMDA }
+                    withMotionAnimation(.snappy) { inputs = .defaultsFromMDA }
                 }
                 .buttonStyle(.bordered)
             }

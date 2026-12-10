@@ -720,7 +720,7 @@ struct CivicImprovementsHubView: View {
     private var allToolsSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             Button {
-                withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
+                withMotionAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
                     showAllTools.toggle()
                 }
             } label: {

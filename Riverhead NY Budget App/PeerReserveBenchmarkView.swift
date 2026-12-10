@@ -195,7 +195,7 @@ struct PeerReserveBenchmarkView: View {
             VStack(alignment: .leading, spacing: 10) {
                 HStack(alignment: .firstTextBaseline) {
                     Text(riverheadPercent, format: .percent.precision(.fractionLength(1)))
-                        .font(.system(size: 44, weight: .bold, design: .rounded))
+                        .font(.system(.largeTitle, design: .rounded, weight: .bold))
                         .foregroundStyle(colorForPercent(riverheadPercent))
                     Spacer()
                     VStack(alignment: .trailing, spacing: 4) {

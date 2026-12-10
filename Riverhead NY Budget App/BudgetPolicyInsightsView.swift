@@ -135,12 +135,12 @@ struct BudgetPolicyInsightsView: View {
                     Button {
                         UIPasteboard.general.string = shareText
                         hideCopiedToastTask?.cancel()
-                        withAnimation(.spring(response: 0.25, dampingFraction: 0.86)) {
+                        withMotionAnimation(.spring(response: 0.25, dampingFraction: 0.86)) {
                             showCopiedToast = true
                         }
                         hideCopiedToastTask = Task {
                             try? await Task.sleep(for: .seconds(1.2))
-                            withAnimation(.spring(response: 0.25, dampingFraction: 0.9)) {
+                            withMotionAnimation(.spring(response: 0.25, dampingFraction: 0.9)) {
                                 showCopiedToast = false
                             }
                         }
@@ -606,7 +606,7 @@ private struct ActionCard: View {
             }
 
             Button {
-                withAnimation(.spring(response: 0.25, dampingFraction: 0.9)) {
+                withMotionAnimation(.spring(response: 0.25, dampingFraction: 0.9)) {
                     expanded.toggle()
                 }
             } label: {

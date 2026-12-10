@@ -640,10 +640,10 @@ struct CouncilScorecardView: View {
                 serviceStarted: makeDate(year: 2021, month: 1, day: 1),
                 termStarts: makeDate(year: 2026, month: 1, day: 1),
                 termEnds: makeDate(year: 2028, month: 12, day: 31),
-                // Rothwell is running for Supervisor in the Nov 3, 2026 election. The Nov 2026
-                // race decides only the Supervisor post; he retains his council seat through
-                // 2028 unless elected and sworn in as Supervisor (at which point he would resign).
-                nextElection: makeDate(year: 2026, month: 11, day: 3),
+                // Rothwell ran for Supervisor on Nov 3, 2026 and trailed Halpin 6,779 to 6,152 in the
+                // County's unofficial count; he conceded at the Nov 5 Town Board meeting. His council
+                // seat runs through Dec 31, 2028, so its next election is Nov 7, 2028.
+                nextElection: makeDate(year: 2028, month: 11, day: 7),
                 annualPay: 50_558,
                 committeeLiaisons: [
                     "Business Advisory Committee",

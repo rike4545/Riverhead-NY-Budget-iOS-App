@@ -55,7 +55,7 @@ struct RBCapitalProjectsMapView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
-                        withAnimation(.snappy) { focusRiverhead() }
+                        withMotionAnimation(.snappy) { focusRiverhead() }
                     } label: {
                         Image(systemName: "scope")
                     }

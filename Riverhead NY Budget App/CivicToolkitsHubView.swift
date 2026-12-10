@@ -333,11 +333,11 @@ struct CivicToolkitsHubView: View {
 
                     Button {
                         UIPasteboard.general.string = shareText
-                        withAnimation(.spring(response: 0.25, dampingFraction: 0.86)) {
+                        withMotionAnimation(.spring(response: 0.25, dampingFraction: 0.86)) {
                             showCopiedToast = true
                         }
                         DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
-                            withAnimation(.spring(response: 0.25, dampingFraction: 0.9)) {
+                            withMotionAnimation(.spring(response: 0.25, dampingFraction: 0.9)) {
                                 showCopiedToast = false
                             }
                         }

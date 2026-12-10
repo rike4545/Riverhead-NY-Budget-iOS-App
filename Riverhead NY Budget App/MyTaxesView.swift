@@ -224,7 +224,7 @@ struct MyTaxesView: View {
                     .font(.headline)
                 Spacer()
                     Button {
-                        withAnimation {
+                        withMotionAnimation {
                             assessedValue = 450_000
                             exemptions = 0
                             ratePerThousand = receiverGeneralTownRate
@@ -640,7 +640,7 @@ struct MyTaxesView: View {
 
     private func ratePresetButton(_ title: String, rate: Double) -> some View {
         Button {
-            withAnimation {
+            withMotionAnimation {
                 ratePerThousand = rate
             }
         } label: {

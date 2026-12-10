@@ -181,7 +181,7 @@ struct Budget2027SpendingReductionView: View {
                         .font(.system(.largeTitle, design: .rounded).weight(.bold))
                         .foregroundStyle(RiverheadTheme.brandMint)
                         .contentTransition(.numericText())
-                        .animation(.snappy, value: grandSelectedTotal)
+                        .motionAnimation(.snappy, value: grandSelectedTotal)
 
                     Text("Your selected package, out of \(grandFullTotal, format: .currency(code: "USD")) available.")
                         .font(.subheadline)
@@ -206,14 +206,14 @@ struct Budget2027SpendingReductionView: View {
 
                 HStack {
                     Button {
-                        withAnimation(.snappy) { deselectedItemIDs.removeAll() }
+                        withMotionAnimation(.snappy) { deselectedItemIDs.removeAll() }
                     } label: {
                         Label("Select all", systemImage: "checkmark.circle")
                     }
                     .buttonStyle(.bordered)
 
                     Button {
-                        withAnimation(.snappy) { deselectedItemIDs = Set(allItems.map(\.id)) }
+                        withMotionAnimation(.snappy) { deselectedItemIDs = Set(allItems.map(\.id)) }
                     } label: {
                         Label("Clear all", systemImage: "circle")
                     }
@@ -494,7 +494,7 @@ struct Budget2027SpendingReductionView: View {
                     Capsule()
                         .fill(RiverheadTheme.brandMint)
                         .frame(width: geo.size.width * gapCoverage)
-                        .animation(.snappy, value: gapCoverage)
+                        .motionAnimation(.snappy, value: gapCoverage)
                 }
             }
             .frame(height: 8)
@@ -533,7 +533,7 @@ struct Budget2027SpendingReductionView: View {
                 .minimumScaleFactor(0.75)
                 .lineLimit(1)
                 .contentTransition(.numericText())
-                .animation(.snappy, value: value)
+                .motionAnimation(.snappy, value: value)
         }
         .padding(10)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -543,8 +543,15 @@ struct Budget2027SpendingReductionView: View {
 
     private func itemRow(_ item: SpendingReductionItem) -> some View {
         let selected = isSelected(item)
-        return Button {
-            withAnimation(.snappy) {
+        return itemRowButton(item, selected: selected)
+            .accessibilityAddTraits(selected ? .isSelected : [])
+            .accessibilityHint(selected ? "Removes this item from your package" : "Adds this item to your package")
+            .sensoryFeedback(.selection, trigger: selected)
+    }
+
+    private func itemRowButton(_ item: SpendingReductionItem, selected: Bool) -> some View {
+        Button {
+            withMotionAnimation(.snappy) {
                 if selected {
                     deselectedItemIDs.insert(item.id)
                 } else {

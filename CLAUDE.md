@@ -45,6 +45,7 @@ there: push to a draft PR and read the checks. `make drift` and
   reason. A job that ends in seconds with no runner means the account's minutes
   or spending limit ran out, not that the code failed.
 - Swift 5 language mode, with no default actor isolation.
+- Animate with `withMotionAnimation` and `.motionAnimation(_:value:)` (`MotionAware.swift`), never bare `withAnimation` or `.animation(_:value:)`: they skip the motion when Reduce Motion is on.
 - Don't hand-edit `supplement-lines.json`, `supplement-outliers.json`,
   `reductions.json`, `payroll-records.json` or `titles-by-year.json`. The daily
   sync overwrites them from the website, whose `shared-data/manifest.json`

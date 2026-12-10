@@ -242,7 +242,7 @@ struct TaxImpactCalculatorView: View {
                         .font(.title3)
                         .foregroundStyle(RiverheadTheme.textSecondary)
                 }
-                .font(.system(size: 40, weight: .bold, design: .rounded))
+                .font(.system(.largeTitle, design: .rounded, weight: .bold))
                 .foregroundStyle(annualImpact > 0 ? .red : (annualImpact < 0 ? .green : RiverheadTheme.textSecondary))
 
                 HStack {

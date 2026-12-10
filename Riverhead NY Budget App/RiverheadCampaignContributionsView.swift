@@ -529,6 +529,7 @@ private struct BulletRow: View {
         HStack(alignment: .top, spacing: 10) {
             Image(systemName: "circle.fill")
                 .font(.system(size: 7))
+                .accessibilityHidden(true)
                 .padding(.top, 6)
             Text(text)
                 .fixedSize(horizontal: false, vertical: true)

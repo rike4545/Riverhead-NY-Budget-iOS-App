@@ -75,6 +75,7 @@ enum BudgetLiveParityCatalog {
             .init(title: "Where Your Levy Goes", path: "/taxpayer-impact/", systemImage: "dollarsign.arrow.circlepath", detail: "See how the property-tax levy is allocated."),
             .init(title: "What Changed", path: "/what-changed/", systemImage: "arrow.left.arrow.right", detail: "Review the biggest changes in the current budget."),
             .init(title: "Financial Health", path: "/analytics/", systemImage: "waveform.path.ecg", detail: "Explore financial-health indicators and trends."),
+            .init(title: "Fiscal History", path: "/fiscal-history/", systemImage: "clock.arrow.circlepath", detail: "The General Fund budget plan since 2007, recent actual revenues and spending, and the latest debt balance."),
             .init(title: "Budget Overview", path: "/funds/", systemImage: "building.columns", detail: "Drill into funds, departments, categories, and account lines."),
             .init(title: "Program Budget", path: "/programs/", systemImage: "square.grid.3x3.fill", detail: "Explore spending by program and service area."),
             .init(title: "Budget Compare", path: "/compare/", systemImage: "chart.bar.doc.horizontal", detail: "Compare adopted fund appropriations across 2020–2026."),

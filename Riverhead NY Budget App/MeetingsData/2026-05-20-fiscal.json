@@ -126,6 +126,32 @@
      "row": "SM1-9999-000-00000-0 Appropriated Fund Balance $80,000"
     }
    ],
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "SM1-4-4540-280-000-00000",
+       "label": "Amb - Vehicles",
+       "amount": 19322.0,
+       "side": "from"
+      },
+      {
+       "code": "SM1-9999-000-00000-0",
+       "label": "Appropriated Fund Balance",
+       "amount": 80000.0,
+       "side": "from"
+      },
+      {
+       "code": "SM1-4-4540-436-203-00000",
+       "label": "Amb \u2013 Prof Svcs \u2013 RVAC Inc",
+       "amount": 99322.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Draws fund balance \u2014 stated on the Town's own form",
     "reason": "Section G charges $80,000 to Appropriated Fund Balance in the Ambulance District. This is not an inference from the title: it is the account the Town wrote down, and every dollar of it is surplus that is no longer available for anything else.",
@@ -206,6 +232,26 @@
      "name": "Appropriated Fund Balance",
      "amount": 7677.64,
      "row": "A01-9999-000-00000-0 Appropriated Fund Balance $7,677.64"
+    }
+   ],
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "A01-9999-000-00000-0",
+       "label": "Appropriated Fund Balance",
+       "amount": 7677.64,
+       "side": "from"
+      },
+      {
+       "code": "A01-1001-002-00000-A",
+       "label": "Property Taxes-Chap 217/251",
+       "amount": 7677.64,
+       "side": "to"
+      }
+     ],
+     "read": true
     }
    ],
    "realistic": {
@@ -561,6 +607,104 @@
      "row": "ES7-9999-000-00000-0 Appropriated Fund Balance $800,000"
     }
    ],
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "ES2-5710-000-82210-8",
+       "label": "Bond Proceeds",
+       "amount": 1230420.0,
+       "side": "from"
+      },
+      {
+       "code": "ES2-8-8130-484-000-82210",
+       "label": "Sewer Contingencies",
+       "amount": 1230420.0,
+       "side": "to"
+      },
+      {
+       "code": "ES6-5710-000-82210-8",
+       "label": "Bond Proceeds",
+       "amount": 1230420.0,
+       "side": "from"
+      },
+      {
+       "code": "ES6-8-8130-484-000-82210",
+       "label": "Sewer Contingencies",
+       "amount": 1230420.0,
+       "side": "to"
+      },
+      {
+       "code": "ES2-5710-000-82210-8",
+       "label": "FROM TO Bond Proceeds",
+       "amount": 1000000.0,
+       "side": "from"
+      },
+      {
+       "code": "ES2-4989-000-82210-H",
+       "label": "Federal Aid - SWIFT",
+       "amount": 1000000.0,
+       "side": "to"
+      },
+      {
+       "code": "ES6-5710-000-82210-8",
+       "label": "Bond Proceeds",
+       "amount": 1000000.0,
+       "side": "from"
+      },
+      {
+       "code": "ES6-4989-000-82210-H",
+       "label": "Federal Aid - SWIFT",
+       "amount": 1000000.0,
+       "side": "to"
+      },
+      {
+       "code": "ES7-9999-000-00000-0",
+       "label": "FROM TO Appropriated Fund Balance",
+       "amount": 800000.0,
+       "side": "from"
+      },
+      {
+       "code": "ES7-9-9901-900-ES2-00000",
+       "label": "Transfer to Other Funds \u2013 ES2",
+       "amount": 400000.0,
+       "side": "to"
+      },
+      {
+       "code": "ES7-9-9901-900-ES6-00000",
+       "label": "Transfer to Other Funds \u2013 ES6",
+       "amount": 400000.0,
+       "side": "to"
+      },
+      {
+       "code": "ES2-5710-000-82210-8",
+       "label": "Bond Proceeds",
+       "amount": 400000.0,
+       "side": "from"
+      },
+      {
+       "code": "ES2-5031-ES7-82210-K",
+       "label": "Transfer from Other Funds \u2013 ES7",
+       "amount": 400000.0,
+       "side": "to"
+      },
+      {
+       "code": "ES6-5710-000-82210-8",
+       "label": "Bond Proceeds",
+       "amount": 400000.0,
+       "side": "from"
+      },
+      {
+       "code": "ES6-5031-ES7-82210-K",
+       "label": "Transfer from Other Funds \u2013 ES7",
+       "amount": 400000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Draws fund balance \u2014 stated on the Town's own form",
     "reason": "Section G charges $800,000 to Appropriated Fund Balance in the Sewer District (ES7). This is not an inference from the title: it is the account the Town wrote down, and every dollar of it is surplus that is no longer available for anything else.",
@@ -647,6 +791,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "ES2-2130-000-82611-8",
+       "label": "Developer Fees",
+       "amount": 14000.0,
+       "side": "from"
+      },
+      {
+       "code": "ES2-8-8130-435-000-82611",
+       "label": "Sewer - Prof Svcs - Engineering",
+       "amount": 14000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Capital fund \u2014 no draw on an operating balance",
     "reason": "Every account named in section G sits in the Sewer \u2014 developer fees. The money moves through a capital or developer-paid fund, so it does not reduce the General Fund surplus the Town would need for anything else.",
@@ -3599,6 +3763,74 @@
      "name": "Fund Balance",
      "amount": 72400.0,
      "row": "A01-9999-000-00000-0 Fund Balance $72,400"
+    }
+   ],
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "A01-9999-000-00000-0",
+       "label": "Fund Balance",
+       "amount": 72400.0,
+       "side": "from"
+      },
+      {
+       "code": "A01-3-3625-102-000-00000",
+       "label": "Code - Personal Services PT",
+       "amount": 39150.0,
+       "side": "to"
+      },
+      {
+       "code": "A01-1-1420-102-000-00000",
+       "label": "Atty - Pers Svcs Part Time",
+       "amount": 15250.0,
+       "side": "to"
+      },
+      {
+       "code": "A01-9-9030-805-NON-00000",
+       "label": "FICA -FICA Non-Uni Personnel",
+       "amount": 4200.0,
+       "side": "to"
+      },
+      {
+       "code": "A01-3-3625-240-000-00000",
+       "label": "Code \u2013 Equipment",
+       "amount": 1000.0,
+       "side": "to"
+      },
+      {
+       "code": "A01-3-3625-416-000-00000",
+       "label": "Code \u2013 Supplies - Office",
+       "amount": 1700.0,
+       "side": "to"
+      },
+      {
+       "code": "A01-3-3625-425-000-00000",
+       "label": "Code \u2013 Uniforms",
+       "amount": 2300.0,
+       "side": "to"
+      },
+      {
+       "code": "A01-3-3625-464-000-00000",
+       "label": "Code-Rents & Leases-Cell Phones",
+       "amount": 1800.0,
+       "side": "to"
+      },
+      {
+       "code": "A01-1-1680-240-000-00000",
+       "label": "I.T. \u2013 Equipment",
+       "amount": 6400.0,
+       "side": "to"
+      },
+      {
+       "code": "A01-1-1680-430-000-00000",
+       "label": "I.T.-License Support & Maintenance",
+       "amount": 600.0,
+       "side": "to"
+      }
+     ],
+     "read": true
     }
    ],
    "realistic": {

@@ -95,6 +95,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "EW3-2130-000-82518-8",
+       "label": "Developer Fees",
+       "amount": 21533.5,
+       "side": "from"
+      },
+      {
+       "code": "EW3-8-8320-250-000-82518",
+       "label": "Water \u2013 Infrastructure",
+       "amount": 21533.5,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Capital fund \u2014 no draw on an operating balance",
     "reason": "Every account named in section G sits in the Water District \u2014 developer fees. The money moves through a capital or developer-paid fund, so it does not reduce the General Fund surplus the Town would need for anything else.",
@@ -209,6 +229,38 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "SM1-4-4540-280-000-00000",
+       "label": "Amb - Vehicles",
+       "amount": 20000.0,
+       "side": "from"
+      },
+      {
+       "code": "SM1-4-4540-436-210-00000",
+       "label": "Amb \u2013 Prof Services Other",
+       "amount": 30000.0,
+       "side": "from"
+      },
+      {
+       "code": "SM1-4-4540-462-000-00000",
+       "label": "Amb \u2013 Rents & Leases Equip.",
+       "amount": 50000.0,
+       "side": "from"
+      },
+      {
+       "code": "SM1-4-4540-436-203-00000",
+       "label": "Amb \u2013 Prof Services \u2013 RVAC Inc",
+       "amount": 100000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Understated \u2014 'absorbed by existing budget'",
     "reason": "It commits capital or debt-service dollars, typically drawn from reserves, fund balance, or borrowing \u2014 not truly cost-free even if 'absorbed'.",

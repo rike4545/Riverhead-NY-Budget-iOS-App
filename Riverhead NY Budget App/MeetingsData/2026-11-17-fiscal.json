@@ -236,6 +236,56 @@
      "row": "A01-9999-000-00000-0 Appropriated Fund Balance $1,387,034"
     }
    ],
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "A01-9999-000-00000-0",
+       "label": "Appropriated Fund Balance",
+       "amount": 1387034.0,
+       "side": "from"
+      },
+      {
+       "code": "A01-3-3120-101-UNI-00000",
+       "label": "Police Uni Personal Services",
+       "amount": 1188322.0,
+       "side": "to"
+      },
+      {
+       "code": "A01-1-1110-101-NON-00000",
+       "label": "Justice Court Personal Services",
+       "amount": 37180.0,
+       "side": "to"
+      },
+      {
+       "code": "A01-1-1355-101-NON-00000",
+       "label": "Assessors Personal Services",
+       "amount": 48395.0,
+       "side": "to"
+      },
+      {
+       "code": "A01-1-1680-101-NON-00000",
+       "label": "IT Personal Services",
+       "amount": 14569.0,
+       "side": "to"
+      },
+      {
+       "code": "A01-9-9035-805-UNI-00000",
+       "label": "FICA Police Uni",
+       "amount": 90907.0,
+       "side": "to"
+      },
+      {
+       "code": "A01-9-9030-805-NON-00000",
+       "label": "FICA Non-Uni",
+       "amount": 7661.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Draws fund balance \u2014 stated on the Town's own form",
     "reason": "Section G charges $1,387,034 to Appropriated Fund Balance in the General Fund. This is not an inference from the title: it is the account the Town wrote down, and every dollar of it is surplus that is no longer available for anything else.",
@@ -332,6 +382,26 @@
      "name": "Appropriated Fund Balance",
      "amount": 530050.0,
      "row": "A01-9999-000-00000-0 Appropriated Fund Balance $530,050.00"
+    }
+   ],
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "A01-9999-000-00000-0",
+       "label": "Appropriated Fund Balance",
+       "amount": 530050.0,
+       "side": "from"
+      },
+      {
+       "code": "H01-1-1940-230-000-12623",
+       "label": "Improvements",
+       "amount": 530050.0,
+       "side": "to"
+      }
+     ],
+     "read": true
     }
    ],
    "realistic": {
@@ -457,6 +527,32 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "CD4-4089-725-06925-7",
+       "label": "CDBG 2025 Federal Aid",
+       "amount": 20000.0,
+       "side": "from"
+      },
+      {
+       "code": "H01-2706-000-12622-H",
+       "label": "Suffolk County DTR Round 23",
+       "amount": 19665.0,
+       "side": "from"
+      },
+      {
+       "code": "H01-1-1940-230-000-12622",
+       "label": "Improvements",
+       "amount": 39665.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Understated \u2014 'absorbed by existing budget'",
     "reason": "It commits capital or debt-service dollars, typically drawn from reserves, fund balance, or borrowing \u2014 not truly cost-free even if 'absorbed'.",

@@ -127,6 +127,38 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "ES2-8-8130-484-000-82210",
+       "label": "Sewer Treatment - Contingencies",
+       "amount": 537403.5,
+       "side": "from"
+      },
+      {
+       "code": "ES2-8-8130-230-000-82210",
+       "label": "Sewer Treatment \u2013 Improvements",
+       "amount": 537403.5,
+       "side": "to"
+      },
+      {
+       "code": "ES6-8-8130-484-000-82210",
+       "label": "Sewer Treatment - Contingencies",
+       "amount": 537403.5,
+       "side": "from"
+      },
+      {
+       "code": "ES6-8-8130-230-000-82210",
+       "label": "Sewer Treatment \u2013 Improvements",
+       "amount": 537403.5,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Understated \u2014 'absorbed by existing budget'",
     "reason": "It commits capital or debt-service dollars, typically drawn from reserves, fund balance, or borrowing \u2014 not truly cost-free even if 'absorbed'.",
@@ -207,6 +239,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "A01-9-9010-801-NON-00000",
+       "label": "Ret - NYS Retirement Non-Uni Pers",
+       "amount": 66000.0,
+       "side": "from"
+      },
+      {
+       "code": "A01-1-1420-433-000-00000",
+       "label": "Atty - Prof Svcs - Legal",
+       "amount": 66000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Understated \u2014 'absorbed by existing budget'",
     "reason": "It commits capital or debt-service dollars, typically drawn from reserves, fund balance, or borrowing \u2014 not truly cost-free even if 'absorbed'.",
@@ -297,6 +349,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "H01-2706-000-72404-8",
+       "label": "Suffolk County Aid - Jumpstart",
+       "amount": 20000.0,
+       "side": "from"
+      },
+      {
+       "code": "H01-7-7110-435-000-72404",
+       "label": "Parks - Prof Services\u2013Engineering",
+       "amount": 20000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Capital fund \u2014 no draw on an operating balance",
     "reason": "Every account named in section G sits in the Capital Projects Fund. The money moves through a capital or developer-paid fund, so it does not reduce the General Fund surplus the Town would need for anything else.",

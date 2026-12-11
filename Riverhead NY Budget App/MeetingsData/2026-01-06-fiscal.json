@@ -1108,6 +1108,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "EW3-2130-000-82520-8",
+       "label": "Developer Fees",
+       "amount": 3000.0,
+       "side": "from"
+      },
+      {
+       "code": "EW3-8-8320-435-000-82520",
+       "label": "Water \u2013 Prof Svcs \u2013 Engineering",
+       "amount": 3000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Capital fund \u2014 no draw on an operating balance",
     "reason": "Every account named in section G sits in the Water District \u2014 developer fees. The money moves through a capital or developer-paid fund, so it does not reduce the General Fund surplus the Town would need for anything else.",
@@ -1186,6 +1206,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "A01-9-9040-888-000-00000",
+       "label": "WC - Claim Payments",
+       "amount": 105000.0,
+       "side": "from"
+      },
+      {
+       "code": "A01-1-1420-433-000-00000",
+       "label": "Atty - Prof Svc - Legal",
+       "amount": 105000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Understated \u2014 'absorbed by existing budget'",
     "reason": "It commits capital or debt-service dollars, typically drawn from reserves, fund balance, or borrowing \u2014 not truly cost-free even if 'absorbed'.",
@@ -1282,6 +1322,26 @@
    ],
    "statedCost": 46488.08,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "A01-1001-002-00000-A",
+       "label": "Property Taxes-Chap 217-251",
+       "amount": 479.08,
+       "side": "from"
+      },
+      {
+       "code": "A01-8-8666-400-000-00000",
+       "label": "Rehab-Contractual",
+       "amount": 479.08,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Understated \u2014 'absorbed by existing budget'",
     "reason": "It commits capital or debt-service dollars, typically drawn from reserves, fund balance, or borrowing \u2014 not truly cost-free even if 'absorbed'.",
@@ -1493,6 +1553,26 @@
    ],
    "statedCost": 500.0,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "list",
+     "rows": [
+      {
+       "code": "A01-917-000-00000",
+       "label": "FROM Unassigned Fund Balance",
+       "amount": 500.0,
+       "side": "from"
+      },
+      {
+       "code": "A01-7-7110-415-000-00000",
+       "label": "TO Parks \u2013 Supplies",
+       "amount": 500.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "No direct cost",
     "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",

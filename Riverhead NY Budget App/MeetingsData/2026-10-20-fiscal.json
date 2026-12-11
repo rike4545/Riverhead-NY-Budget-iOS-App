@@ -114,6 +114,26 @@
      "row": "A01-9999-000-00000-0 Assigned Unappropriated FB - CBF-S Power $480.00"
     }
    ],
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "A01-9999-000-00000-0",
+       "label": "Assigned Unappropriated FB - CBF-S Power",
+       "amount": 480.0,
+       "side": "from"
+      },
+      {
+       "code": "A01-7-7110-415-000-00000",
+       "label": "Parks \u2013 Supplies",
+       "amount": 480.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Draws fund balance \u2014 stated on the Town's own form",
     "reason": "Section G charges $480 to Appropriated Fund Balance in the General Fund. This is not an inference from the title: it is the account the Town wrote down, and every dollar of it is surplus that is no longer available for anything else.",
@@ -229,6 +249,32 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "H01-2130-000-52621-5",
+       "label": "Developer Fees",
+       "amount": 329459.28,
+       "side": "from"
+      },
+      {
+       "code": "DA1-5-5110-406-000-00000",
+       "label": "R&M-Road Resurfacing & Patching",
+       "amount": 137728.74,
+       "side": "from"
+      },
+      {
+       "code": "H01-5-5110-250-000-52621",
+       "label": "General Repairs \u2013 Infrastructure",
+       "amount": 467188.02,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Understated \u2014 'absorbed by existing budget'",
     "reason": "It commits capital or debt-service dollars, typically drawn from reserves, fund balance, or borrowing \u2014 not truly cost-free even if 'absorbed'.",
@@ -382,6 +428,38 @@
      "row": "EW1-9999-000-00000-0 Appropriated Fund Balance $135,000.00"
     }
    ],
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "EW3-4889-000-82308-5",
+       "label": "Federal BIL GRANT",
+       "amount": 67800.0,
+       "side": "from"
+      },
+      {
+       "code": "EW1-9999-000-00000-0",
+       "label": "Appropriated Fund Balance",
+       "amount": 135000.0,
+       "side": "from"
+      },
+      {
+       "code": "EW3-8-8320-435-000-82308",
+       "label": "Water \u2013 Prof Svcs \u2013 Engineering",
+       "amount": 94500.0,
+       "side": "from"
+      },
+      {
+       "code": "EW3-8-8320-484-000-82308",
+       "label": "Water - Contingencies",
+       "amount": 297300.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Draws fund balance \u2014 stated on the Town's own form",
     "reason": "Section G charges $135,000 to Appropriated Fund Balance in the Water District. This is not an inference from the title: it is the account the Town wrote down, and every dollar of it is surplus that is no longer available for anything else.",
@@ -461,6 +539,38 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "EW3-8-8320-250-000-82335",
+       "label": "Water \u2013 Infrastructure",
+       "amount": 24205.0,
+       "side": "from"
+      },
+      {
+       "code": "EW3-8-8320-435-000-82335",
+       "label": "Water \u2013 Prof Svcs - Engineering",
+       "amount": 824.8,
+       "side": "from"
+      },
+      {
+       "code": "EW3-8-8320-484-000-82335",
+       "label": "Water \u2013 Contingencies",
+       "amount": 13505.0,
+       "side": "from"
+      },
+      {
+       "code": "EW3-2130-000-82335-8",
+       "label": "Developer Fees",
+       "amount": 38534.8,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "No new cost \u2014 the project is closed",
     "reason": "The Board closes a finished capital project. That commits no new money: whatever was left unspent is returned, or an earlier resolution already moved it. The Town's 'no fiscal impact' is fair.",
@@ -553,6 +663,26 @@
      "name": "Appropriated Fund Balance",
      "amount": 100000.0,
      "row": "DA1-9999-000-00000-0 Appropriated Fund Balance $100,000"
+    }
+   ],
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "DA1-9999-000-00000-0",
+       "label": "Appropriated Fund Balance",
+       "amount": 100000.0,
+       "side": "from"
+      },
+      {
+       "code": "DA1-5-5140-408-000-00000",
+       "label": "Misc \u2013R&M \u2013 Drainage",
+       "amount": 100000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
     }
    ],
    "realistic": {
@@ -669,6 +799,38 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "A01-1-1625-240-000-00000",
+       "label": "B&G Equipment",
+       "amount": 53300.0,
+       "side": "from"
+      },
+      {
+       "code": "A01-3-3410-240-000-00000",
+       "label": "Fire Marshal Equipment",
+       "amount": 50000.0,
+       "side": "from"
+      },
+      {
+       "code": "A01-8-8160-280-000-00000",
+       "label": "Refuse Vehicles",
+       "amount": 55000.0,
+       "side": "from"
+      },
+      {
+       "code": "A01-1001-001-00000-A",
+       "label": "Property Taxes",
+       "amount": 158300.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Administrative / offsetting",
     "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
@@ -785,6 +947,38 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "A01-1001-001-00000-A",
+       "label": "Property Taxes",
+       "amount": 1949.0,
+       "side": "from"
+      },
+      {
+       "code": "A01-5-5010-101-NON-00000",
+       "label": "Highway Admin Personal Services",
+       "amount": 1603.0,
+       "side": "to"
+      },
+      {
+       "code": "A01-9-9010-801-NON-00000",
+       "label": "NYS Retirement",
+       "amount": 223.0,
+       "side": "to"
+      },
+      {
+       "code": "A01-9-9030-805-NON-00000",
+       "label": "FICA",
+       "amount": 123.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Offsetting \u2014 in and straight back out",
     "reason": "Section G books $1,949 in and the same $1,949 out, both in the General Fund. The money is real but it is not the Town's, and it leaves the fund's balance where it started.",
@@ -932,6 +1126,44 @@
      "row": "A01-9999-000-00000-0 Appropriated Fund Balance $ 70,000"
     }
    ],
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "A01-1560-170-00000-3",
+       "label": "Building Inspection Fees",
+       "amount": 165941.0,
+       "side": "from"
+      },
+      {
+       "code": "A01-2401-000-00000-G",
+       "label": "Interest and Earnings",
+       "amount": 250000.0,
+       "side": "from"
+      },
+      {
+       "code": "A01-2610-000-00000-1",
+       "label": "Fines and Forfeited Bail",
+       "amount": 50000.0,
+       "side": "from"
+      },
+      {
+       "code": "A01-1001-001-00000-A",
+       "label": "Property Taxes",
+       "amount": 395941.0,
+       "side": "to"
+      },
+      {
+       "code": "A01-9999-000-00000-0",
+       "label": "Appropriated Fund Balance",
+       "amount": 70000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Draws fund balance \u2014 stated on the Town's own form",
     "reason": "Section G charges $70,000 to Appropriated Fund Balance in the General Fund. This is not an inference from the title: it is the account the Town wrote down, and every dollar of it is surplus that is no longer available for anything else.",
@@ -1063,6 +1295,44 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "DA1-5-5142-400-000-00000",
+       "label": "Snow Contractual",
+       "amount": 5392.0,
+       "side": "from"
+      },
+      {
+       "code": "DA1-5-5110-101-NON-00000",
+       "label": "Highway Personal Services",
+       "amount": 3923.0,
+       "side": "to"
+      },
+      {
+       "code": "DA1-5-5110-112-NON-00000",
+       "label": "Highway Longevity",
+       "amount": 282.0,
+       "side": "to"
+      },
+      {
+       "code": "DA1-9-9010-801-NON-00000",
+       "label": "NYS Retirement",
+       "amount": 866.0,
+       "side": "to"
+      },
+      {
+       "code": "DA1-9-9030-805-NON-00000",
+       "label": "FICA",
+       "amount": 321.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Administrative / offsetting",
     "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
@@ -1162,6 +1432,32 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "SL1-5-5182-240-000-00000",
+       "label": "Street Lighting Equipment",
+       "amount": 42937.0,
+       "side": "from"
+      },
+      {
+       "code": "SL1-2401-000-00000-G",
+       "label": "Interest and Earnings",
+       "amount": 48629.0,
+       "side": "from"
+      },
+      {
+       "code": "SL1-1001-001-00000-A",
+       "label": "Property Taxes",
+       "amount": 91566.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Administrative / offsetting",
     "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
@@ -1413,6 +1709,104 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "A01-1560-170-00000-3",
+       "label": "Building Inspection Fees",
+       "amount": 74059.0,
+       "side": "from"
+      },
+      {
+       "code": "A01-9-9060-810-NON-00000",
+       "label": "Health Insurance",
+       "amount": 62402.0,
+       "side": "to"
+      },
+      {
+       "code": "A01-9-9065-810-NON-00000",
+       "label": "Health Insurance",
+       "amount": 11657.0,
+       "side": "to"
+      },
+      {
+       "code": "DA1-5-5130-240-000-00000",
+       "label": "Highway Equipment",
+       "amount": 25371.0,
+       "side": "from"
+      },
+      {
+       "code": "DA1-9-9060-810-NON-00000",
+       "label": "Health Insurance",
+       "amount": 25371.0,
+       "side": "to"
+      },
+      {
+       "code": "ES1-2401-000-00000-G",
+       "label": "Interest and Earnings",
+       "amount": 4800.0,
+       "side": "from"
+      },
+      {
+       "code": "ES1-9-9060-810-NON-00000",
+       "label": "Health Insurance",
+       "amount": 4800.0,
+       "side": "to"
+      },
+      {
+       "code": "ES3-2401-000-00000-G",
+       "label": "Interest and Earnings",
+       "amount": 1371.0,
+       "side": "from"
+      },
+      {
+       "code": "ES3-9-9060-810-NON-00000",
+       "label": "Health Insurance",
+       "amount": 1371.0,
+       "side": "to"
+      },
+      {
+       "code": "ES5-2401-000-00000-G",
+       "label": "Interest and Earnings",
+       "amount": 2057.0,
+       "side": "from"
+      },
+      {
+       "code": "ES5-9-9060-810-NON-00000",
+       "label": "Health Insurance",
+       "amount": 2057.0,
+       "side": "to"
+      },
+      {
+       "code": "EW1-2401-000-00000-G",
+       "label": "Interest and Earnings",
+       "amount": 10971.0,
+       "side": "from"
+      },
+      {
+       "code": "EW1-9-9060-810-NON-00000",
+       "label": "Health Insurance",
+       "amount": 10971.0,
+       "side": "to"
+      },
+      {
+       "code": "SL1-2401-000-00000-G",
+       "label": "Interest and Earnings",
+       "amount": 1371.0,
+       "side": "from"
+      },
+      {
+       "code": "SL1-9-9060-810-NON-00000",
+       "label": "Health Insurance",
+       "amount": 1371.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Administrative / offsetting",
     "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
@@ -1554,6 +1948,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "A04-2705-000-00000-7",
+       "label": "\u2013 Gifts and Donations",
+       "amount": 1000.0,
+       "side": "from"
+      },
+      {
+       "code": "A04-3-3120-417-000-00000",
+       "label": "\u2013 Police - Supplies - Program",
+       "amount": 1000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Offsetting \u2014 in and straight back out",
     "reason": "Section G books $1,000 in and the same $1,000 out, both in the Police Athletic League. The money is real but it is not the Town's, and it leaves the fund's balance where it started.",

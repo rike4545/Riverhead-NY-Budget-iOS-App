@@ -114,6 +114,32 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "H01-1-1940-210-000-12101",
+       "label": "Purchase of Land \u2013 Town Square",
+       "amount": 2115.43,
+       "side": "from"
+      },
+      {
+       "code": "H01-1-1940-436-000-12101",
+       "label": "Prof Svcs \u2013 Other",
+       "amount": 29.0,
+       "side": "from"
+      },
+      {
+       "code": "H01-5031-A01-12101-K",
+       "label": "Transfers from Other Funds-A01",
+       "amount": 2144.43,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "No new cost \u2014 the project is closed",
     "reason": "The Board closes a finished capital project. That commits no new money: whatever was left unspent is returned, or an earlier resolution already moved it. The Town's 'no fiscal impact' is fair.",
@@ -260,6 +286,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "H01-7-7110-230-000-44037",
+       "label": "Parks Improvements - DTR Round 18",
+       "amount": 2250.0,
+       "side": "from"
+      },
+      {
+       "code": "H01-2705-100-44037-6",
+       "label": "BIDMA grant",
+       "amount": 2250.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "No new cost \u2014 the project is closed",
     "reason": "The Board closes a finished capital project. That commits no new money: whatever was left unspent is returned, or an earlier resolution already moved it. The Town's 'no fiscal impact' is fair.",
@@ -334,6 +380,26 @@
      "name": "Assigned Unappropriated Fund Balance \u2013 CBF - Nextera Easement Phase 1",
      "amount": 17972.55,
      "row": "A01-9999-000-00000-0 Assigned Unappropriated Fund Balance \u2013 CBF - Nextera Easement Phase 1 $17,972.55"
+    }
+   ],
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "H01-5-5110-250-CBF-52311",
+       "label": "General Repairs - Infrastructure",
+       "amount": 17972.55,
+       "side": "from"
+      },
+      {
+       "code": "A01-9999-000-00000-0",
+       "label": "Assigned Unappropriated Fund Balance \u2013 CBF - Nextera Easement Phase 1",
+       "amount": 17972.55,
+       "side": "to"
+      }
+     ],
+     "read": true
     }
    ],
    "realistic": {
@@ -875,6 +941,26 @@
      "row": "A01-9999-000-00000-0 Assigned Unappropriated Fund Balance \u2013 CBF - Nextera Phase 2 $1,500.00"
     }
    ],
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "H01-7-7110-230-CBF-72323",
+       "label": "Parks Improvements - Stotzky",
+       "amount": 1500.0,
+       "side": "from"
+      },
+      {
+       "code": "A01-9999-000-00000-0",
+       "label": "Assigned Unappropriated Fund Balance \u2013 CBF - Nextera Phase 2",
+       "amount": 1500.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "No new cost \u2014 the project is closed",
     "reason": "The Board closes a finished capital project. That commits no new money: whatever was left unspent is returned, or an earlier resolution already moved it. The Town's 'no fiscal impact' is fair.",
@@ -942,6 +1028,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "H01-7-7110-230-000-72406",
+       "label": "Parks - Improvements",
+       "amount": 182.61,
+       "side": "from"
+      },
+      {
+       "code": "H01-5031-A01-72406-K",
+       "label": "Transfers from Other Funds-A01",
+       "amount": 182.61,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "No new cost \u2014 the project is closed",
     "reason": "The Board closes a finished capital project. That commits no new money: whatever was left unspent is returned, or an earlier resolution already moved it. The Town's 'no fiscal impact' is fair.",
@@ -1015,6 +1121,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "H01-7-7110-230-000-72509",
+       "label": "Parks - Improvements",
+       "amount": 8780.0,
+       "side": "from"
+      },
+      {
+       "code": "H01-5031-A01-72509-K",
+       "label": "Transfers from Other Funds-A01",
+       "amount": 8780.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "No new cost \u2014 the project is closed",
     "reason": "The Board closes a finished capital project. That commits no new money: whatever was left unspent is returned, or an earlier resolution already moved it. The Town's 'no fiscal impact' is fair.",
@@ -1112,6 +1238,38 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "H01-7-7110-230-000-72519",
+       "label": "Parks - Improvements",
+       "amount": 38132.05,
+       "side": "from"
+      },
+      {
+       "code": "H01-7-7110-484-000-72519",
+       "label": "Parks - Contingencies",
+       "amount": 58000.0,
+       "side": "from"
+      },
+      {
+       "code": "H01-5031-A01-72519-K",
+       "label": "\u2013 Transfers from Other Funds-A01",
+       "amount": 29132.05,
+       "side": "to"
+      },
+      {
+       "code": "H01-5031-CM3-72519-K",
+       "label": "\u2013 Transfers from Other Funds-CM3",
+       "amount": 67000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "No new cost \u2014 the project is closed",
     "reason": "The Board closes a finished capital project. That commits no new money: whatever was left unspent is returned, or an earlier resolution already moved it. The Town's 'no fiscal impact' is fair.",
@@ -1173,6 +1331,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "ES2-8-8130-230-000-82227",
+       "label": "Sewer Treatment - Improvements",
+       "amount": 2470.0,
+       "side": "from"
+      },
+      {
+       "code": "ES2-5031-ES1-82227-K",
+       "label": "Transfers to Other Funds-ES1",
+       "amount": 2470.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "No new cost \u2014 the project is closed",
     "reason": "The Board closes a finished capital project. That commits no new money: whatever was left unspent is returned, or an earlier resolution already moved it. The Town's 'no fiscal impact' is fair.",
@@ -1246,6 +1424,32 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "ES6-8-8130-230-000-82231",
+       "label": "Sewer Treatment - Improvements",
+       "amount": 15000.0,
+       "side": "from"
+      },
+      {
+       "code": "ES6-8-8130-435-000-82231",
+       "label": "Sewer \u2013 Prof Svcs - Engineering",
+       "amount": 3814.69,
+       "side": "from"
+      },
+      {
+       "code": "ES6-5031-ES5-82231-K",
+       "label": "Transfers to Other Funds-ES5",
+       "amount": 18814.69,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "No new cost \u2014 the project is closed",
     "reason": "The Board closes a finished capital project. That commits no new money: whatever was left unspent is returned, or an earlier resolution already moved it. The Town's 'no fiscal impact' is fair.",
@@ -1547,6 +1751,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "EW3-8-8320-250-000-82330",
+       "label": "Water \u2013 Infrastructure",
+       "amount": 6829.6,
+       "side": "from"
+      },
+      {
+       "code": "EW3-2130-000-82330-8",
+       "label": "Developer Fees",
+       "amount": 6829.6,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "No new cost \u2014 the project is closed",
     "reason": "The Board closes a finished capital project. That commits no new money: whatever was left unspent is returned, or an earlier resolution already moved it. The Town's 'no fiscal impact' is fair.",
@@ -1608,6 +1832,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "EW3-8-8320-250-000-82332",
+       "label": "Water \u2013 Infrastructure",
+       "amount": 2979.34,
+       "side": "from"
+      },
+      {
+       "code": "EW3-2130-000-82332-8",
+       "label": "Developer Fees",
+       "amount": 2979.34,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "No new cost \u2014 the project is closed",
     "reason": "The Board closes a finished capital project. That commits no new money: whatever was left unspent is returned, or an earlier resolution already moved it. The Town's 'no fiscal impact' is fair.",
@@ -1909,6 +2153,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "EW3-8-8320-250-000-82504",
+       "label": "Water \u2013 Infrastructure",
+       "amount": 133.55,
+       "side": "from"
+      },
+      {
+       "code": "EW3-2130-000-82504-8",
+       "label": "Developer Fees",
+       "amount": 133.55,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "No new cost \u2014 the project is closed",
     "reason": "The Board closes a finished capital project. That commits no new money: whatever was left unspent is returned, or an earlier resolution already moved it. The Town's 'no fiscal impact' is fair.",
@@ -1970,6 +2234,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "EW3-8-8320-250-000-82508",
+       "label": "Water \u2013 Infrastructure",
+       "amount": 212.67,
+       "side": "from"
+      },
+      {
+       "code": "EW3-2130-000-82508-8",
+       "label": "Developer Fees",
+       "amount": 212.67,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "No new cost \u2014 the project is closed",
     "reason": "The Board closes a finished capital project. That commits no new money: whatever was left unspent is returned, or an earlier resolution already moved it. The Town's 'no fiscal impact' is fair.",
@@ -2031,6 +2315,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "EW3-8-8320-250-000-82516",
+       "label": "Water \u2013 Infrastructure",
+       "amount": 1699.74,
+       "side": "from"
+      },
+      {
+       "code": "EW3-2130-000-82516-8",
+       "label": "Developer Fees",
+       "amount": 1699.74,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "No new cost \u2014 the project is closed",
     "reason": "The Board closes a finished capital project. That commits no new money: whatever was left unspent is returned, or an earlier resolution already moved it. The Town's 'no fiscal impact' is fair.",

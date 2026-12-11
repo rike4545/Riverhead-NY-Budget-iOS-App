@@ -97,6 +97,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "CM3-2130-000-00000-8",
+       "label": "\u2013 Developer Fees",
+       "amount": 34530.0,
+       "side": "from"
+      },
+      {
+       "code": "H01-7-7110-230-000-72515",
+       "label": "Parks Improvements - Two Bears Park",
+       "amount": 34530.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Understated \u2014 'absorbed by existing budget'",
     "reason": "It commits capital or debt-service dollars, typically drawn from reserves, fund balance, or borrowing \u2014 not truly cost-free even if 'absorbed'.",
@@ -210,6 +230,32 @@
      "name": "Appropriated Fund Balance",
      "amount": 100000.0,
      "row": "DA1-9999-000-00000-0 Appropriated Fund Balance $100,000"
+    }
+   ],
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "DA1-9999-000-00000-0",
+       "label": "Appropriated Fund Balance",
+       "amount": 100000.0,
+       "side": "from"
+      },
+      {
+       "code": "DA1-5-5140-408-000-00000",
+       "label": "Misc \u2013R&M \u2013 Drainage",
+       "amount": 70000.0,
+       "side": "to"
+      },
+      {
+       "code": "DA1-5-5140-483-000-00000",
+       "label": "Misc \u2013 Wood Chipping",
+       "amount": 30000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
     }
    ],
    "realistic": {
@@ -401,6 +447,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "A04-2705-000-00000-7",
+       "label": "\u2013 Gifts and Donations",
+       "amount": 1000.0,
+       "side": "from"
+      },
+      {
+       "code": "A04-7-7314-417-000-00000",
+       "label": "\u2013 LAX - Supplies - Program",
+       "amount": 1000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Offsetting \u2014 in and straight back out",
     "reason": "Section G books $1,000 in and the same $1,000 out, both in the Police Athletic League. The money is real but it is not the Town's, and it leaves the fund's balance where it started.",
@@ -487,6 +553,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "A01-2705-000-00000-J",
+       "label": "\u2013 Gifts and Donations",
+       "amount": 1420.0,
+       "side": "from"
+      },
+      {
+       "code": "A01-7-7310-450-000-00000",
+       "label": "\u2013 Yth Prg \u2013 Special Events",
+       "amount": 1420.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Offsetting \u2014 in and straight back out",
     "reason": "Section G books $1,420 in and the same $1,420 out, both in the General Fund. The money is real but it is not the Town's, and it leaves the fund's balance where it started.",
@@ -573,6 +659,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "A01-2705-000-00000-J",
+       "label": "\u2013 Gifts and Donations",
+       "amount": 425.0,
+       "side": "from"
+      },
+      {
+       "code": "A01-7-7310-450-000-00000",
+       "label": "\u2013 Yth Prg \u2013 Special Events",
+       "amount": 425.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Offsetting \u2014 in and straight back out",
     "reason": "Section G books $425 in and the same $425 out, both in the General Fund. The money is real but it is not the Town's, and it leaves the fund's balance where it started.",

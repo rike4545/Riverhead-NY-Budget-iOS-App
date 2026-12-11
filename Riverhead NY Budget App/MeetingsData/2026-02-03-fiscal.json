@@ -223,6 +223,26 @@
      "row": "EW1-9999-000-00000-0 Fund Balance $420,310.00"
     }
    ],
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "EW1-9999-000-00000-0",
+       "label": "Fund Balance",
+       "amount": 420310.0,
+       "side": "from"
+      },
+      {
+       "code": "EW3-8-8320-250-000-81855",
+       "label": "Water \u2013 Infrastructure",
+       "amount": 420310.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Draws fund balance \u2014 stated on the Town's own form",
     "reason": "Section G charges $420,310 to Appropriated Fund Balance in the Water District. This is not an inference from the title: it is the account the Town wrote down, and every dollar of it is surplus that is no longer available for anything else.",
@@ -309,6 +329,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "EW3-2130-000-82602-8",
+       "label": "Developer Fees",
+       "amount": 51972.98,
+       "side": "from"
+      },
+      {
+       "code": "EW3-8-8320-250-000-82602",
+       "label": "Water \u2013 Infrastructure",
+       "amount": 51972.98,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Capital fund \u2014 no draw on an operating balance",
     "reason": "Every account named in section G sits in the Water District \u2014 developer fees. The money moves through a capital or developer-paid fund, so it does not reduce the General Fund surplus the Town would need for anything else.",
@@ -395,6 +435,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "ES2-2130-000-82603-8",
+       "label": "Developer Fees",
+       "amount": 9800.0,
+       "side": "from"
+      },
+      {
+       "code": "ES2-8-8130-435-000-82603",
+       "label": "Sewer - Prof Svcs - Engineering",
+       "amount": 9800.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Capital fund \u2014 no draw on an operating balance",
     "reason": "Every account named in section G sits in the Sewer \u2014 developer fees. The money moves through a capital or developer-paid fund, so it does not reduce the General Fund surplus the Town would need for anything else.",

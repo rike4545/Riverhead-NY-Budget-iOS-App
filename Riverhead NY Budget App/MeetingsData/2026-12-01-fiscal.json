@@ -226,6 +226,62 @@
    ],
    "statedCost": 14100000.0,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "H01-2705-000-12506-7",
+       "label": "Private Donations",
+       "amount": 5518376.0,
+       "side": "from"
+      },
+      {
+       "code": "H01-5710-000-12506-5",
+       "label": "Bond Proceeds",
+       "amount": 8100000.0,
+       "side": "from"
+      },
+      {
+       "code": "H01-1-1940-435-000-12506",
+       "label": "Professional Services \u2013 Engineering",
+       "amount": 1374609.0,
+       "side": "to"
+      },
+      {
+       "code": "H01-1-1940-220-000-12506",
+       "label": "Building",
+       "amount": 11297075.0,
+       "side": "to"
+      },
+      {
+       "code": "H01-1-1940-484-000-12506",
+       "label": "Contingencies",
+       "amount": 946692.0,
+       "side": "to"
+      },
+      {
+       "code": "ES2-2705-000-82624-7",
+       "label": "Private Donations",
+       "amount": 481624.0,
+       "side": "from"
+      },
+      {
+       "code": "ES2-8-8130-435-000-82624",
+       "label": "Sewer - Prof Svcs \u2013 Engineering",
+       "amount": 41624.0,
+       "side": "to"
+      },
+      {
+       "code": "ES2-8-8130-250-000-82624",
+       "label": "Sewer - Infrastructure",
+       "amount": 440000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Understated \u2014 'absorbed by existing budget'",
     "reason": "It commits capital or debt-service dollars, typically drawn from reserves, fund balance, or borrowing \u2014 not truly cost-free even if 'absorbed'.",
@@ -312,6 +368,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "EW3-2130-000-82625-8",
+       "label": "Developer Fees",
+       "amount": 74489.41,
+       "side": "from"
+      },
+      {
+       "code": "EW3-8-8320-250-000-82625",
+       "label": "Water - Infrastructure",
+       "amount": 74489.41,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Capital fund \u2014 no draw on an operating balance",
     "reason": "Every account named in section G sits in the Water District \u2014 developer fees. The money moves through a capital or developer-paid fund, so it does not reduce the General Fund surplus the Town would need for anything else.",

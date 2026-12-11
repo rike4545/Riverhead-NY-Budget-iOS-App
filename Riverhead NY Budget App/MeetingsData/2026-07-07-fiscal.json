@@ -126,7 +126,27 @@
    "signoff": {
     "preparerDated": true,
     "accountingDated": true
-   }
+   },
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "EW1-9999-000-00000-0",
+       "label": "Appropriated Fund Balance",
+       "amount": 14368.0,
+       "side": "from"
+      },
+      {
+       "code": "EW3-8-8320-435-000-82301",
+       "label": "Water - Prof Svcs - Engineering",
+       "amount": 14368.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ]
   },
   {
    "number": "2026-634",
@@ -211,7 +231,45 @@
    "signoff": {
     "preparerDated": true,
     "accountingDated": true
-   }
+   },
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "EW3-8-8320-230-000-81851",
+       "label": "Water - Improvements \u2013 Test Well Phase 1",
+       "amount": 5975.0,
+       "side": "from"
+      },
+      {
+       "code": "EW3-8-8320-230-100-81851",
+       "label": "Water - Improvements \u2013 Test Well Phase 2",
+       "amount": 163700.0,
+       "side": "from"
+      },
+      {
+       "code": "EW3-8-8320-435-000-81851",
+       "label": "Water - Prof. Svcs. \u2013 Engineering",
+       "amount": 19700.0,
+       "side": "from"
+      },
+      {
+       "code": "EW3-8-8320-484-000-81851",
+       "label": "Water - Contingencies \u2013 Test Well Ph.1",
+       "amount": 38308.0,
+       "side": "from"
+      },
+      {
+       "code": "EW3-5710-000-81851-8",
+       "label": "Bond Proceeds",
+       "amount": 227683.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ]
   },
   {
    "number": "2026-635",
@@ -295,7 +353,27 @@
    "signoff": {
     "preparerDated": true,
     "accountingDated": true
-   }
+   },
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "EW3-2130-000-82605-8",
+       "label": "Developer Fees",
+       "amount": 13990.17,
+       "side": "from"
+      },
+      {
+       "code": "EW3-8-8320-250-000-82605",
+       "label": "Water \u2013 Infrastructure",
+       "amount": 13990.17,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ]
   },
   {
    "number": "2026-636",
@@ -381,7 +459,27 @@
    "signoff": {
     "preparerDated": true,
     "accountingDated": true
-   }
+   },
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "EW3-2130-000-82612-8",
+       "label": "Developer Fees",
+       "amount": 7500.0,
+       "side": "from"
+      },
+      {
+       "code": "EW3-8-8320-435-000-82612",
+       "label": "Water - Prof Svcs - Engineering",
+       "amount": 7500.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ]
   },
   {
    "number": "2026-637",
@@ -471,7 +569,27 @@
    "signoff": {
     "preparerDated": true,
     "accountingDated": true
-   }
+   },
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "H01-5-5110-240-000-52513",
+       "label": "General Repairs Equipment",
+       "amount": 45322.29,
+       "side": "from"
+      },
+      {
+       "code": "H01-5-5110-250-000-52513",
+       "label": "General Repairs Infrastructure",
+       "amount": 45322.29,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ]
   },
   {
    "number": "2026-638",
@@ -571,7 +689,27 @@
    "signoff": {
     "preparerDated": true,
     "accountingDated": true
-   }
+   },
+   "budgetTables": [
+    {
+     "headed": "list",
+     "rows": [
+      {
+       "code": "SL1-9999-000-00000-0",
+       "label": "From To - Appropriated Fund Balance",
+       "amount": 257000.0,
+       "side": "from"
+      },
+      {
+       "code": "SL1-5-5182-240-000-00000",
+       "label": "\u2013 Street - Equipment",
+       "amount": 257000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ]
   },
   {
    "number": "2026-639",
@@ -671,7 +809,27 @@
    "signoff": {
     "preparerDated": true,
     "accountingDated": true
-   }
+   },
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "CM2-9999-000-00000-0",
+       "label": "Appropriated Fund Balance",
+       "amount": 60000.0,
+       "side": "from"
+      },
+      {
+       "code": "CM2-7-7230-230-000-00000",
+       "label": "Docs - Improvements",
+       "amount": 60000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ]
   },
   {
    "number": "2026-640",
@@ -769,7 +927,27 @@
    "signoff": {
     "preparerDated": true,
     "accountingDated": true
-   }
+   },
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "EW1-4989-000-00000-5",
+       "label": "Federal Aid",
+       "amount": 3575000.0,
+       "side": "from"
+      },
+      {
+       "code": "EW1-8-8320-490-000-00000",
+       "label": "Water \u2013 Miscellaneous",
+       "amount": 3575000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ]
   },
   {
    "number": "2026-641",
@@ -971,7 +1149,39 @@
    "signoff": {
     "preparerDated": true,
     "accountingDated": true
-   }
+   },
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "A01-2660-000-00000-1",
+       "label": "Sale of Real Property \u2013 Town Properties",
+       "amount": 92059.0,
+       "side": "from"
+      },
+      {
+       "code": "A01-9-9901-900-V01-00000",
+       "label": "Interfund Transfers \u2013V01 \u2013 Debt Service",
+       "amount": 92059.0,
+       "side": "to"
+      },
+      {
+       "code": "CM4-9999-000-00000-0",
+       "label": "Appropriated Fund Balance",
+       "amount": 7212941.0,
+       "side": "from"
+      },
+      {
+       "code": "CM4-9-9901-900-V01-00000",
+       "label": "Interfund Transfers \u2013 V01 \u2013 Debt Service",
+       "amount": 7212941.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ]
   },
   {
    "number": "2026-643",
@@ -1082,7 +1292,27 @@
    "signoff": {
     "preparerDated": true,
     "accountingDated": true
-   }
+   },
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "A06-2705-000-00000-J",
+       "label": "\u2013 Gifts and Donations",
+       "amount": 1000.0,
+       "side": "from"
+      },
+      {
+       "code": "A06-7-7310-415-000-00000",
+       "label": "\u2013 Yth Prg \u2013 Supplies",
+       "amount": 1000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ]
   },
   {
    "number": "2026-644",
@@ -1168,7 +1398,27 @@
    "signoff": {
     "preparerDated": true,
     "accountingDated": true
-   }
+   },
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "A04-2705-000-00000-7",
+       "label": "\u2013 Gifts and Donations",
+       "amount": 313.0,
+       "side": "from"
+      },
+      {
+       "code": "A04-3-3120-417-000-00000",
+       "label": "\u2013 Police - Supplies - Program",
+       "amount": 313.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ]
   },
   {
    "number": "2026-645",
@@ -1314,7 +1564,33 @@
    "signoff": {
     "preparerDated": true,
     "accountingDated": true
-   }
+   },
+   "budgetTables": [
+    {
+     "headed": "list",
+     "rows": [
+      {
+       "code": "A01-9999-000-00000-0",
+       "label": "From To \u2013 Assigned Fund Balance",
+       "amount": 48128.53,
+       "side": "from"
+      },
+      {
+       "code": "A01-9999-000-00000-0",
+       "label": "Appropriated Fund Balance",
+       "amount": 31871.47,
+       "side": "from"
+      },
+      {
+       "code": "A01-6-6772-280-000-00000",
+       "label": "\u2013 Seniors-Vehicles",
+       "amount": 80000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ]
   },
   {
    "number": "2026-646",

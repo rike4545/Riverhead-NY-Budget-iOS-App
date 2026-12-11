@@ -121,6 +121,32 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "ES2-3901-000-82619-8",
+       "label": "Sewer \u2013 NYS SECURE Grant",
+       "amount": 278285.0,
+       "side": "from"
+      },
+      {
+       "code": "ES2-8-8130-250-000-82619",
+       "label": "Sewer \u2013 Infrastructure",
+       "amount": 229775.0,
+       "side": "to"
+      },
+      {
+       "code": "ES2-8-8130-435-000-82619",
+       "label": "Sewer \u2013 Prof Svcs - Engineering",
+       "amount": 48510.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Capital fund \u2014 no draw on an operating balance",
     "reason": "Every account named in section G sits in the Sewer \u2014 developer fees. The money moves through a capital or developer-paid fund, so it does not reduce the General Fund surplus the Town would need for anything else.",
@@ -221,6 +247,26 @@
      "name": "Ambulance District Fund Balance",
      "amount": 45000.0,
      "row": "SM1-9999-000-00000-0 Ambulance District Fund Balance $45,000.00"
+    }
+   ],
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "SM1-9999-000-00000-0",
+       "label": "Ambulance District Fund Balance",
+       "amount": 45000.0,
+       "side": "from"
+      },
+      {
+       "code": "SM1-4-4540-402-000-00000",
+       "label": "Amb \u2013 R&M \u2013 Buildings",
+       "amount": 45000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
     }
    ],
    "realistic": {
@@ -327,6 +373,26 @@
      "row": "A01-9999-000-00000-0 Appropriated Fund Balance $40,000.00"
     }
    ],
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "A01-9999-000-00000-0",
+       "label": "Appropriated Fund Balance",
+       "amount": 40000.0,
+       "side": "from"
+      },
+      {
+       "code": "H01-1-1940-435-000-12620",
+       "label": "Professional Services - Engineering",
+       "amount": 40000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Draws fund balance \u2014 stated on the Town's own form",
     "reason": "Section G charges $40,000 to Appropriated Fund Balance in the General Fund. This is not an inference from the title: it is the account the Town wrote down, and every dollar of it is surplus that is no longer available for anything else.",
@@ -425,6 +491,26 @@
      "name": "Appropriated Fund Balance",
      "amount": 375000.0,
      "row": "A01-9999-000-00000-0 Appropriated Fund Balance $375,000.00"
+    }
+   ],
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "A01-9999-000-00000-0",
+       "label": "Appropriated Fund Balance",
+       "amount": 375000.0,
+       "side": "from"
+      },
+      {
+       "code": "A01-1-1620-402-000-00000",
+       "label": "Town Hall \u2013 R&M \u2013 Buildings",
+       "amount": 375000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
     }
    ],
    "realistic": {
@@ -2282,6 +2368,32 @@
      "name": "Appropriated Fund Balance",
      "amount": 300000.0,
      "row": "A01-9999-000-00000-0 Appropriated Fund Balance $300,000.00"
+    }
+   ],
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "A01-9999-000-00000-0",
+       "label": "Appropriated Fund Balance",
+       "amount": 300000.0,
+       "side": "from"
+      },
+      {
+       "code": "A01-1-1680-436-210-00000",
+       "label": "I.T. \u2013 Prof Svcs \u2013 Other",
+       "amount": 265000.0,
+       "side": "to"
+      },
+      {
+       "code": "A01-1-1680-430-000-00000",
+       "label": "I.T. \u2013 License Support & Maintenance",
+       "amount": 35000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
     }
    ],
    "realistic": {

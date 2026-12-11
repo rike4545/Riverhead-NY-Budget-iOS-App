@@ -103,6 +103,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "EW3-2130-000-82605-8",
+       "label": "Developer Fees",
+       "amount": 91476.09,
+       "side": "from"
+      },
+      {
+       "code": "EW3-8-8320-250-000-82605",
+       "label": "Water \u2013 Infrastructure",
+       "amount": 91476.09,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Capital fund \u2014 no draw on an operating balance",
     "reason": "Every account named in section G sits in the Water District \u2014 developer fees. The money moves through a capital or developer-paid fund, so it does not reduce the General Fund surplus the Town would need for anything else.",
@@ -187,6 +207,26 @@
    ],
    "statedCost": 33800.0,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "EW3-2130-000-82303-8",
+       "label": "Developer Fees",
+       "amount": 33800.0,
+       "side": "from"
+      },
+      {
+       "code": "EW3-8-8320-435-000-82303",
+       "label": "Water - Pof Svcs - Engineering",
+       "amount": 33800.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Capital fund \u2014 no draw on an operating balance",
     "reason": "Every account named in section G sits in the Water District \u2014 developer fees. The money moves through a capital or developer-paid fund, so it does not reduce the General Fund surplus the Town would need for anything else.",
@@ -265,6 +305,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "H01-6-6497-230-000-44038",
+       "label": "Community Development Street Light Install",
+       "amount": 25000.0,
+       "side": "from"
+      },
+      {
+       "code": "H01-2706-533-44038-6",
+       "label": "Suffolk County Aid",
+       "amount": 25000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Capital fund \u2014 no draw on an operating balance",
     "reason": "Every account named in section G sits in the Capital Projects Fund. The money moves through a capital or developer-paid fund, so it does not reduce the General Fund surplus the Town would need for anything else.",
@@ -345,6 +405,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "H01-6-6497-230-000-62204",
+       "label": "Comm Development Street Light Install",
+       "amount": 25000.0,
+       "side": "from"
+      },
+      {
+       "code": "H01-2706-533-62204-6",
+       "label": "Suffolk County Aid",
+       "amount": 25000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Capital fund \u2014 no draw on an operating balance",
     "reason": "Every account named in section G sits in the Capital Projects Fund. The money moves through a capital or developer-paid fund, so it does not reduce the General Fund surplus the Town would need for anything else.",
@@ -460,6 +540,32 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "H01-2705-100-72606-7",
+       "label": "BIDMA Grant",
+       "amount": 37500.0,
+       "side": "from"
+      },
+      {
+       "code": "H01-2706-000-72606-7",
+       "label": "Suffolk County Aid -DTR Round 21",
+       "amount": 37500.0,
+       "side": "from"
+      },
+      {
+       "code": "H01-7-7110-230-000-72606",
+       "label": "Parks Improvements - River & Roots Playground",
+       "amount": 75000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Grant with a local share \u2014 not cost-free",
     "reason": "The statement says this award requires a local match. The grant covers most of the cost, but the Town's share is its own money, and it comes from the levy or from fund balance like any other spending.",
@@ -552,6 +658,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "A01-3789-100-00000-8",
+       "label": "State Aid \u2013 ESD Grant -Amphitheater",
+       "amount": 639.0,
+       "side": "from"
+      },
+      {
+       "code": "A01-1-1620-402-000-00000",
+       "label": "Town Hall \u2013 R&M - Buildings",
+       "amount": 639.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Offsetting \u2014 in and straight back out",
     "reason": "Section G books $639 in and the same $639 out, both in the General Fund. The money is real but it is not the Town's, and it leaves the fund's balance where it started.",
@@ -644,6 +770,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "A01-3389-000-00000-8",
+       "label": "State Aid \u2013 Other",
+       "amount": 12843.75,
+       "side": "from"
+      },
+      {
+       "code": "A01-1-1110-436-100-00000",
+       "label": "Justice Court \u2013 Prof. Svcs \u2013 Other",
+       "amount": 12843.75,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Offsetting \u2014 in and straight back out",
     "reason": "Section G books $12,844 in and the same $12,844 out, both in the General Fund. The money is real but it is not the Town's, and it leaves the fund's balance where it started.",
@@ -738,6 +884,26 @@
      "name": "Fund Balance",
      "amount": 30000.0,
      "row": "Z14-9999-000-00000-0 \u2013 Fund Balance $30,000.00"
+    }
+   ],
+   "budgetTables": [
+    {
+     "headed": "list",
+     "rows": [
+      {
+       "code": "Z14-9999-000-00000-0",
+       "label": "FROM TO \u2013 Fund Balance",
+       "amount": 30000.0,
+       "side": "from"
+      },
+      {
+       "code": "Z14-6-6980-436-210-00000",
+       "label": "\u2013 Prof Services - Other",
+       "amount": 30000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
     }
    ],
    "realistic": {
@@ -991,6 +1157,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "list",
+     "rows": [
+      {
+       "code": "A04-2705-000-00000-7",
+       "label": "FROM TO \u2013 Gifts and Donations",
+       "amount": 200.0,
+       "side": "from"
+      },
+      {
+       "code": "A04-3-3120-417-000-00000",
+       "label": "\u2013 Police - Supplies - Program",
+       "amount": 200.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Offsetting \u2014 in and straight back out",
     "reason": "Section G books $200 in and the same $200 out, both in the Police Athletic League. The money is real but it is not the Town's, and it leaves the fund's balance where it started.",
@@ -1077,6 +1263,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "list",
+     "rows": [
+      {
+       "code": "A01-2705-000-00000-J",
+       "label": "FROM TO \u2013 Gifts and Donations",
+       "amount": 2100.0,
+       "side": "from"
+      },
+      {
+       "code": "A01-1-1989-490-000-00000",
+       "label": "\u2013 Other Gen Govt \u2013 Misc.",
+       "amount": 2100.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Offsetting \u2014 in and straight back out",
     "reason": "Section G books $2,100 in and the same $2,100 out, both in the General Fund. The money is real but it is not the Town's, and it leaves the fund's balance where it started.",
@@ -1318,6 +1524,26 @@
      "row": "DA1-9999-000-00000-0 - Appropriated Fund Balance $ 399,625.00"
     }
    ],
+   "budgetTables": [
+    {
+     "headed": "list",
+     "rows": [
+      {
+       "code": "DA1-9999-000-00000-0",
+       "label": "From - Appropriated Fund Balance",
+       "amount": 399625.0,
+       "side": "from"
+      },
+      {
+       "code": "DA1-5-5130-240-000-00000",
+       "label": "To \u2013 Machinery-Equipment",
+       "amount": 399625.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Understated \u2014 'absorbed by existing budget'",
     "reason": "It commits capital or debt-service dollars, typically drawn from reserves, fund balance, or borrowing \u2014 not truly cost-free even if 'absorbed'.",
@@ -1402,6 +1628,26 @@
      "row": "DA1-9999-000-00000-0 - Appropriated Fund Balance $ 256,395.00"
     }
    ],
+   "budgetTables": [
+    {
+     "headed": "list",
+     "rows": [
+      {
+       "code": "DA1-9999-000-00000-0",
+       "label": "From - Appropriated Fund Balance",
+       "amount": 256395.0,
+       "side": "from"
+      },
+      {
+       "code": "DA1-5-5130-240-000-00000",
+       "label": "To \u2013 Machinery-Equipment",
+       "amount": 256395.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Understated \u2014 'absorbed by existing budget'",
     "reason": "It commits capital or debt-service dollars, typically drawn from reserves, fund balance, or borrowing \u2014 not truly cost-free even if 'absorbed'.",
@@ -1484,6 +1730,26 @@
      "name": "Appropriated Fund Balance",
      "amount": 248270.0,
      "row": "DA1-9999-000-00000-0 - Appropriated Fund Balance $ 248,270.00"
+    }
+   ],
+   "budgetTables": [
+    {
+     "headed": "list",
+     "rows": [
+      {
+       "code": "DA1-9999-000-00000-0",
+       "label": "From - Appropriated Fund Balance",
+       "amount": 248270.0,
+       "side": "from"
+      },
+      {
+       "code": "DA1-5-5130-240-000-00000",
+       "label": "To \u2013 Machinery-Equipment",
+       "amount": 248270.0,
+       "side": "to"
+      }
+     ],
+     "read": true
     }
    ],
    "realistic": {

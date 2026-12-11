@@ -97,6 +97,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "H01-3789-616-52617-5",
+       "label": "State Aid \u2013 POP",
+       "amount": 85308.52,
+       "side": "from"
+      },
+      {
+       "code": "H01-5-5110-250-000-52617",
+       "label": "Gen. Repairs-Infrastructure",
+       "amount": 85308.52,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Revenue in / offsetting",
     "reason": "Money flows, but from a grant, donation, or a developer's own escrow \u2014 not the tax levy.",
@@ -183,6 +203,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "H01-3789-616-52616-5",
+       "label": "State Aid \u2013 PAVE NY",
+       "amount": 127962.78,
+       "side": "from"
+      },
+      {
+       "code": "H01-5-5110-250-000-52616",
+       "label": "Gen. Repairs-Infrastructure",
+       "amount": 127962.78,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Revenue in / offsetting",
     "reason": "Money flows, but from a grant, donation, or a developer's own escrow \u2014 not the tax levy.",
@@ -279,6 +319,26 @@
      "row": "SL1-9999-000-00000-0 Appropriated Fund Balance $98,000.00"
     }
    ],
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "SL1-9999-000-00000-0",
+       "label": "Appropriated Fund Balance",
+       "amount": 98000.0,
+       "side": "from"
+      },
+      {
+       "code": "SL1-5-5182-412-000-00000",
+       "label": "Street Lighting \u2013 R&M \u2013 Traffic Light",
+       "amount": 98000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Draws fund balance \u2014 stated on the Town's own form",
     "reason": "Section G charges $98,000 to Appropriated Fund Balance in the Street Lighting District. This is not an inference from the title: it is the account the Town wrote down, and every dollar of it is surplus that is no longer available for anything else.",
@@ -373,6 +433,26 @@
      "name": "ApproprIated Fund Balance",
      "amount": 35000.0,
      "row": "EW1-9999-000-00000-0 ApproprIated Fund Balance $35,000.00"
+    }
+   ],
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "EW1-9999-000-00000-0",
+       "label": "ApproprIated Fund Balance",
+       "amount": 35000.0,
+       "side": "from"
+      },
+      {
+       "code": "EW3-8-8320-250-000-82301",
+       "label": "Water - Infrastructure",
+       "amount": 35000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
     }
    ],
    "realistic": {
@@ -516,6 +596,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "A06-2705-000-00000-J",
+       "label": "\u2013 Gifts and Donations",
+       "amount": 1320.0,
+       "side": "from"
+      },
+      {
+       "code": "A06-7-7310-415-000-00000",
+       "label": "\u2013 Yth Prg - Supplies",
+       "amount": 1320.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Offsetting \u2014 in and straight back out",
     "reason": "Section G books $1,320 in and the same $1,320 out, both in the Recreation Program Fund. The money is real but it is not the Town's, and it leaves the fund's balance where it started.",
@@ -2881,6 +2981,32 @@
      "name": "Appropriated Fund Balance",
      "amount": 1874218.0,
      "row": "A01-9999-000-00000-0 Appropriated Fund Balance $1,874,218.00"
+    }
+   ],
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "A01-9999-000-00000-0",
+       "label": "Appropriated Fund Balance",
+       "amount": 1874218.0,
+       "side": "from"
+      },
+      {
+       "code": "A01-2410-357-00000-1",
+       "label": "Rental Income \u2013 Town Square Properties",
+       "amount": 122500.0,
+       "side": "from"
+      },
+      {
+       "code": "A01-9-9901-900-V01-00000",
+       "label": "Intrfnd Trnsfr \u2013 Gen Fnd Debt Service",
+       "amount": 1996718.0,
+       "side": "to"
+      }
+     ],
+     "read": true
     }
    ],
    "realistic": {

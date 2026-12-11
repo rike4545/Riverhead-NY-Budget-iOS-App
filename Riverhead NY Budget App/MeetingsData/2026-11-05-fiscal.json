@@ -125,6 +125,38 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "EW1-8-8320-474-000-00000",
+       "label": "Water \u2013 Utl \u2013 Water",
+       "amount": 55000.0,
+       "side": "from"
+      },
+      {
+       "code": "EW1-8-8320-240-000-00000",
+       "label": "Water \u2013 Equipment",
+       "amount": 30000.0,
+       "side": "from"
+      },
+      {
+       "code": "EW1-8-8320-230-000-00000",
+       "label": "Water \u2013 Improvements",
+       "amount": 49000.0,
+       "side": "from"
+      },
+      {
+       "code": "EW1-8-8320-472-000-00000",
+       "label": "Water \u2013 Utl \u2013 Electricity",
+       "amount": 134000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Understated \u2014 'absorbed by existing budget'",
     "reason": "It commits capital or debt-service dollars, typically drawn from reserves, fund balance, or borrowing \u2014 not truly cost-free even if 'absorbed'.",

@@ -113,6 +113,26 @@
      "row": "A01-9999-000-00000-0 Appropriated Fund Balance $280,000"
     }
    ],
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "A01-9999-000-00000-0",
+       "label": "Appropriated Fund Balance",
+       "amount": 280000.0,
+       "side": "from"
+      },
+      {
+       "code": "A01-1-1420-433-000-00000",
+       "label": "Atty-Prof Svc-Legal",
+       "amount": 280000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Draws fund balance \u2014 stated on the Town's own form",
     "reason": "The budget table the Board adopted moves $280,000 out of Appropriated Fund Balance in the General Fund; section G of the statement names $150,000. The vote is the appropriation, so the draw is $280,000. This is not an inference from the title: it is the account the Town wrote down, and every dollar of it is surplus that is no longer available for anything else.",
@@ -207,6 +227,26 @@
      "row": "DA1-9999-000-00000-0 Appropriated Fund Balance $171,284.25"
     }
    ],
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "DA1-9999-000-00000-0",
+       "label": "Appropriated Fund Balance",
+       "amount": 171284.25,
+       "side": "from"
+      },
+      {
+       "code": "DA1-5-5110-406-000-00000",
+       "label": "R&M-Road Resurfacing & Patching",
+       "amount": 171284.25,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Draws fund balance \u2014 stated on the Town's own form",
     "reason": "Section G charges $171,284 to Appropriated Fund Balance in the Highway Fund. This is not an inference from the title: it is the account the Town wrote down, and every dollar of it is surplus that is no longer available for anything else.",
@@ -287,6 +327,38 @@
      "name": "Appropriated Fund Balance",
      "amount": 650000.0,
      "row": "ES7-9999-000-00000-0 Appropriated Fund Balance $650,000.00"
+    }
+   ],
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "ES7-9999-000-00000-0",
+       "label": "Appropriated Fund Balance",
+       "amount": 650000.0,
+       "side": "from"
+      },
+      {
+       "code": "ES1-8-8130-240-000-00000",
+       "label": "Equipment",
+       "amount": 216667.0,
+       "side": "to"
+      },
+      {
+       "code": "ES3-8-8130-240-000-00000",
+       "label": "Equipment",
+       "amount": 216667.0,
+       "side": "to"
+      },
+      {
+       "code": "ES5-8-8189-240-000-00000",
+       "label": "Equipment",
+       "amount": 216666.0,
+       "side": "to"
+      }
+     ],
+     "read": true
     }
    ],
    "realistic": {
@@ -409,6 +481,32 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "H01-5710-000-12503-5",
+       "label": "Bond Proceeds",
+       "amount": 750437.57,
+       "side": "from"
+      },
+      {
+       "code": "H01-3789-616-12503-5",
+       "label": "State Aid \u2013 CHIPS",
+       "amount": 645797.71,
+       "side": "to"
+      },
+      {
+       "code": "H01-3789-617-12503-5",
+       "label": "State Aid \u2013 EWR",
+       "amount": 104639.86,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Understated \u2014 'absorbed by existing budget'",
     "reason": "It commits capital or debt-service dollars, typically drawn from reserves, fund balance, or borrowing \u2014 not truly cost-free even if 'absorbed'.",
@@ -495,6 +593,26 @@
    ],
    "statedCost": null,
    "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "EW3-2130-000-82618-8",
+       "label": "Developer Fees",
+       "amount": 3000.0,
+       "side": "from"
+      },
+      {
+       "code": "EW3-8-8320-435-000-82618",
+       "label": "Water - Prof Svcs - Engineering",
+       "amount": 3000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Capital fund \u2014 no draw on an operating balance",
     "reason": "Every account named in section G sits in the Water District \u2014 developer fees. The money moves through a capital or developer-paid fund, so it does not reduce the General Fund surplus the Town would need for anything else.",

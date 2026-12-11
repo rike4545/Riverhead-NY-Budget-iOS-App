@@ -107,6 +107,26 @@
      "row": "A01-9999-000-00000-0 Appropriated Fund Balance $60,000.00"
     }
    ],
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "A01-9999-000-00000-0",
+       "label": "Appropriated Fund Balance",
+       "amount": 60000.0,
+       "side": "from"
+      },
+      {
+       "code": "A01-1-1620-402-000-00000",
+       "label": "Town Hall \u2013 R&M \u2013 Buildings",
+       "amount": 60000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
    "realistic": {
     "verdict": "Draws fund balance \u2014 stated on the Town's own form",
     "reason": "Section G charges $60,000 to Appropriated Fund Balance in the General Fund. This is not an inference from the title: it is the account the Town wrote down, and every dollar of it is surplus that is no longer available for anything else.",

@@ -1,27 +1,16 @@
 {
-  "generatedAt": "2026-12-10T05:48:50.674Z",
+  "generatedAt": "2026-12-11T07:40:11.270Z",
   "dataRoot": "https://rike4545.github.io/Riverhead-NY-Budget-Web-App/data",
   "endpointsInContract": 15,
   "endpointsChecked": 15,
   "swiftTypesRead": 916,
   "counts": {
     "break": 0,
-    "drift": 3,
+    "drift": 2,
     "note": 1,
     "transport": 0
   },
   "findings": [
-    {
-      "kind": "nav-route-missing",
-      "severity": "drift",
-      "endpoint": "navigation",
-      "route": "/fiscal-history/",
-      "swift": "BudgetLiveParityView.swift",
-      "schemaPath": "",
-      "examplePath": "",
-      "detail": "the web app's navigation offers `/fiscal-history/` and the app's route table does not, so the page is unreachable from the app — not even as a web fallback",
-      "occurrences": 1
-    },
     {
       "kind": "unknown-key",
       "severity": "drift",

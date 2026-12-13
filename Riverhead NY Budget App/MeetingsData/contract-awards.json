@@ -10,10 +10,10 @@
   "agreement": "Agreement"
  },
  "counts": {
-  "resolutions": 90,
-  "withVendor": 81,
-  "withAmount": 16,
-  "meetings": 19
+  "resolutions": 103,
+  "withVendor": 93,
+  "withAmount": 18,
+  "meetings": 22
  },
  "awards": [
   {
@@ -2654,6 +2654,375 @@
     "Waski": "aye"
    },
    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12495,plainText=false)"
+  },
+  {
+   "date": "2026-11-05",
+   "resolution": "2026-980",
+   "title": "Authorizes the Supervisor to Execute an Agreement to Retain the Legal Services of Mary Wilson, Esq. Consistent with Town Law §64(e)14(a) and (b)",
+   "kind": "agreement",
+   "vendors": [],
+   "amount": null,
+   "basis": "none",
+   "quote": null,
+   "clause": "RESOLVED, that the Supervisor is hereby authorized to sign an Agreement in substantially the form attached, between the Town of Riverhead and Mary Wilson, Esq. for legal services as Regional Community Preservation Fund Counsel",
+   "funds": [],
+   "townFiscalImpact": "Yes",
+   "result": "TABLED [UNANIMOUS]",
+   "adopted": false,
+   "votes": {
+    "Halpin": "aye",
+    "Rothwell": "aye",
+    "Kern": "aye",
+    "Merrifield": "aye",
+    "Waski": "aye"
+   },
+   "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12558,plainText=false)"
+  },
+  {
+   "date": "2026-11-05",
+   "resolution": "2026-981",
+   "title": "Ratifies the Authorization for the Supervisor to Execute an Agreement with Casa Projects Group LLC",
+   "kind": "agreement",
+   "vendors": [
+    {
+     "name": "Casa Projects Group LLC",
+     "role": null
+    }
+   ],
+   "amount": null,
+   "basis": "none",
+   "quote": null,
+   "clause": "RESOLVED that the Town Board of the Town of Riverhead hereby ratifies the authorization for the Supervisor to execute an Agreement with Casa Projects Group LLC",
+   "funds": [],
+   "townFiscalImpact": "No",
+   "result": "ADOPTED [UNANIMOUS]",
+   "adopted": true,
+   "votes": {
+    "Halpin": "aye",
+    "Rothwell": "aye",
+    "Kern": "aye",
+    "Merrifield": "aye",
+    "Waski": "aye"
+   },
+   "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12558,plainText=false)"
+  },
+  {
+   "date": "2026-11-05",
+   "resolution": "2026-982",
+   "title": "Amends Resolution # 2026-359 Authorizing the Supervisor to Execute Professional Services Agreement with Hon. Lori M. Hulse",
+   "kind": "services",
+   "vendors": [
+    {
+     "name": "Hon. Lori M. Hulse",
+     "role": null
+    }
+   ],
+   "amount": 7500.0,
+   "basis": "stated",
+   "quote": "WHEREAS, the Town Board has determined to amend the terms of the agreement to provide total compensation in the amount of $7,500 for 2026, and thereafter, annual compensation shall be in the sum of $11,250 per year for the balance of the agreement. NOW, THEREFORE, BE IT RESOLVED, that the Town Board hereby amends Resolution 2026-359 adopted on April 7, 2026, approves the terms and conditions set forth in the attached Professional Services Agreement and authorizes the Supervisor to execute the same",
+   "clause": "RESOLVED, that the Town Board hereby amends Resolution 2026-359 adopted on April 7, 2026, approves the terms and conditions set forth in the attached Professional Services Agreement and authorizes the Supervisor to execute the same",
+   "funds": [],
+   "townFiscalImpact": "Yes",
+   "result": "ADOPTED [UNANIMOUS]",
+   "adopted": true,
+   "votes": {
+    "Halpin": "aye",
+    "Rothwell": "aye",
+    "Kern": "aye",
+    "Merrifield": "aye",
+    "Waski": "aye"
+   },
+   "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12558,plainText=false)"
+  },
+  {
+   "date": "2026-11-05",
+   "resolution": "2026-983",
+   "title": "Amends Town Board Resolution 2026-914 To Extend Agreement Nunc Pro Tunc for Youngs Avenue Landfill Maintenance and Monitoring",
+   "kind": "agreement",
+   "vendors": [
+    {
+     "name": "D&B Engineers and Architects",
+     "role": null
+    }
+   ],
+   "amount": null,
+   "basis": "none",
+   "quote": null,
+   "clause": "RESOLVED that the contract for Youngs Avenue Landfill Maintenance and Monitoring be extended nunc pro tunc until December 31, 2027 to the vendor indicated below for pricing, terms, and conditions as the original RFP: D&B Engineers and Architects 330 Crossways Park Drive Woodbury, NY  and",
+   "funds": [
+    "General Fund"
+   ],
+   "townFiscalImpact": "Yes",
+   "result": "ADOPTED [UNANIMOUS]",
+   "adopted": true,
+   "votes": {
+    "Halpin": "aye",
+    "Rothwell": "aye",
+    "Kern": "aye",
+    "Merrifield": "aye",
+    "Waski": "aye"
+   },
+   "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12558,plainText=false)"
+  },
+  {
+   "date": "2026-11-17",
+   "resolution": "2026-1011",
+   "title": "Awards Bid for Annual Maintenance Contract - Directional Drilling - Riverhead Water District",
+   "kind": "bid-award",
+   "vendors": [
+    {
+     "name": "Bancker Construction Corp.",
+     "role": null
+    }
+   ],
+   "amount": null,
+   "basis": "attached",
+   "quote": null,
+   "clause": "RESOLVED that the Town of Riverhead accepts the bid for Annual Emergency Maintenance – Directional Drilling – Riverhead Water District from the company indicated below for the pricing attached herewith: BANCKER CONSTRUCTION CORP. 171 FREEMAN AVE ISLIP, NY 11751  until November 16, 2027",
+   "funds": [
+    "Water District — developer fees"
+   ],
+   "townFiscalImpact": "Yes",
+   "result": "ADOPTED [UNANIMOUS]",
+   "adopted": true,
+   "votes": {
+    "Halpin": "aye",
+    "Rothwell": "aye",
+    "Kern": "aye",
+    "Merrifield": "aye",
+    "Waski": "aye"
+   },
+   "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12615,plainText=false)"
+  },
+  {
+   "date": "2026-11-17",
+   "resolution": "2026-1012",
+   "title": "Awards Bid For Annual Emergency Maintenance - Distribution System - Riverhead Water District",
+   "kind": "bid-award",
+   "vendors": [
+    {
+     "name": "Excav Services, Inc.",
+     "role": null
+    }
+   ],
+   "amount": null,
+   "basis": "attached",
+   "quote": null,
+   "clause": "RESOLVED that the Town of Riverhead accepts the bid for Annual Emergency Maintenance – Distribution System – Riverhead Water District from the company indicated below for the pricing attached herewith: EXCAV SERVICES, INC. PO BOX 82 MANORVILLE, NY 11949  until November 16, 2027",
+   "funds": [
+    "Water District — developer fees"
+   ],
+   "townFiscalImpact": "Yes",
+   "result": "Adopted",
+   "adopted": null,
+   "votes": {},
+   "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12615,plainText=false)"
+  },
+  {
+   "date": "2026-11-17",
+   "resolution": "2026-1013",
+   "title": "Awards Bid for Annual Maintenance Contract - Electrical - Riverhead Water District",
+   "kind": "bid-award",
+   "vendors": [
+    {
+     "name": "Hinck Electrical Contractor, Inc.",
+     "role": null
+    }
+   ],
+   "amount": null,
+   "basis": "attached",
+   "quote": null,
+   "clause": "RESOLVED that the Town of Riverhead accepts the bid for Annual Emergency Maintenance – Electrical – Riverhead Water District from the company indicated below for the pricing attached herewith: HINCK ELECTRICAL CONTRACTOR, INC. 75 ORVILLE DR, SUITE 1 BOHEMIA, NY 11716  until November 16, 2027",
+   "funds": [
+    "Water District"
+   ],
+   "townFiscalImpact": "Yes",
+   "result": "ADOPTED [UNANIMOUS]",
+   "adopted": true,
+   "votes": {
+    "Halpin": "aye",
+    "Rothwell": "aye",
+    "Kern": "aye",
+    "Merrifield": "aye",
+    "Waski": "aye"
+   },
+   "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12615,plainText=false)"
+  },
+  {
+   "date": "2026-11-17",
+   "resolution": "2026-1014",
+   "title": "Awards Bid for Annual Maintenance Contract - Process Control Systems - Riverhead Water District",
+   "kind": "bid-award",
+   "vendors": [
+    {
+     "name": "Lexington Technologies",
+     "role": null
+    }
+   ],
+   "amount": null,
+   "basis": "attached",
+   "quote": null,
+   "clause": "RESOLVED that the Town of Riverhead accepts the bid for Annual Emergency Maintenance – Process Control Systems – Riverhead Water District from the company indicated below for the pricing attached herewith: LEXINGTON TECHNOLOGIES 99 ROME ST FARMINGDALE, NY 11735  until November 16, 2027",
+   "funds": [
+    "Water District"
+   ],
+   "townFiscalImpact": "Yes",
+   "result": "ADOPTED [UNANIMOUS]",
+   "adopted": true,
+   "votes": {
+    "Halpin": "aye",
+    "Rothwell": "aye",
+    "Kern": "aye",
+    "Merrifield": "aye",
+    "Waski": "aye"
+   },
+   "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12615,plainText=false)"
+  },
+  {
+   "date": "2026-11-17",
+   "resolution": "2026-1018",
+   "title": "Authorizes Supervisor to Execute Professional Services Agreement with PKF O'Connor Davies LLP for Audit Services",
+   "kind": "services",
+   "vendors": [
+    {
+     "name": "PKF O'Connor Davies LLP",
+     "role": null
+    }
+   ],
+   "amount": null,
+   "basis": "none",
+   "quote": null,
+   "clause": "RESOLVED, that the Town Board of the Town of Riverhead finds that the services proposed are necessary and proper, that PKF possesses the knowledge, experience, skill and professional reputation needed to complete the work associated with annual audits of the Town’s financial statements and that the payment terms proposed are consistent with usual and customary compensation for the services offered",
+   "funds": [
+    "General Fund"
+   ],
+   "townFiscalImpact": "Yes",
+   "result": "ADOPTED [UNANIMOUS]",
+   "adopted": true,
+   "votes": {
+    "Halpin": "aye",
+    "Rothwell": "aye",
+    "Kern": "aye",
+    "Merrifield": "aye",
+    "Waski": "aye"
+   },
+   "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12615,plainText=false)"
+  },
+  {
+   "date": "2026-12-01",
+   "resolution": "2026-1051",
+   "title": "Authorizes The Supervisor To Execute A Municipal Cooperation Agreement Between The Town Of Riverhead And The Riverhead Fire District For Sand And Salt Services",
+   "kind": "agreement",
+   "vendors": [
+    {
+     "name": "Riverhead Fire District",
+     "role": null
+    }
+   ],
+   "amount": null,
+   "basis": "none",
+   "quote": null,
+   "clause": "RESOLVED, that the Town Board of the Town of Riverhead authorizes the Supervisor to enter into an agreement, with the Riverhead Fire District, in substantially the same form as annexed hereto, for sand and salt services",
+   "funds": [],
+   "townFiscalImpact": "No",
+   "result": "ADOPTED [UNANIMOUS]",
+   "adopted": true,
+   "votes": {
+    "Halpin": "aye",
+    "Rothwell": "aye",
+    "Kern": "aye",
+    "Merrifield": "aye",
+    "Waski": "aye"
+   },
+   "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12656,plainText=false)"
+  },
+  {
+   "date": "2026-12-01",
+   "resolution": "2026-1052",
+   "title": "Authorize Supervisor to Sign a Professional Services Agreement with Accelerated Information Systems, Inc.,",
+   "kind": "services",
+   "vendors": [
+    {
+     "name": "Accelerated Information Systems, Inc.",
+     "role": null
+    }
+   ],
+   "amount": null,
+   "basis": "none",
+   "quote": null,
+   "clause": "RESOLVED, that the Town Board hereby authorizes the Supervisor to execute a Professional Services Agreement with Accelerated Information Systems, Inc., in substantially the same form annexed hereto",
+   "funds": [],
+   "townFiscalImpact": "Yes",
+   "result": "ADOPTED [UNANIMOUS]",
+   "adopted": true,
+   "votes": {
+    "Halpin": "aye",
+    "Rothwell": "aye",
+    "Kern": "aye",
+    "Merrifield": "aye",
+    "Waski": "aye"
+   },
+   "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12656,plainText=false)"
+  },
+  {
+   "date": "2026-12-01",
+   "resolution": "2026-1053",
+   "title": "Amends Resolution #25-254 Authorizing The Supervisor To Execute Agreement With Raynor Group For Highway Building Project",
+   "kind": "agreement",
+   "vendors": [
+    {
+     "name": "Raynor Group",
+     "role": null
+    }
+   ],
+   "amount": 90000.0,
+   "basis": "cap",
+   "quote": "RESOLVED, that the Town Board hereby amends the portion of Resolution 2025-254 to reflect a fee not to exceed $90,000.00",
+   "clause": "RESOLVED, that the Town Board hereby amends the portion of Resolution 2025-254 to reflect a fee not to exceed $90,000.00",
+   "funds": [
+    "Capital Projects Fund"
+   ],
+   "townFiscalImpact": "Yes",
+   "result": "ADOPTED [UNANIMOUS]",
+   "adopted": true,
+   "votes": {
+    "Halpin": "aye",
+    "Rothwell": "aye",
+    "Kern": "aye",
+    "Merrifield": "aye",
+    "Waski": "aye"
+   },
+   "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12656,plainText=false)"
+  },
+  {
+   "date": "2026-12-01",
+   "resolution": "2026-1060",
+   "title": "Awards Bid for Used 2008 or Later Yamaha 9.9 HP Outboard Motor",
+   "kind": "bid-award",
+   "vendors": [
+    {
+     "name": "Dave Zebrowski",
+     "role": null
+    }
+   ],
+   "amount": null,
+   "basis": "attached",
+   "quote": null,
+   "clause": null,
+   "funds": [
+    "General Fund"
+   ],
+   "townFiscalImpact": "Yes",
+   "result": "ADOPTED [UNANIMOUS]",
+   "adopted": true,
+   "votes": {
+    "Halpin": "aye",
+    "Rothwell": "aye",
+    "Kern": "aye",
+    "Merrifield": "aye",
+    "Waski": "aye"
+   },
+   "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12656,plainText=false)"
   }
  ]
 }

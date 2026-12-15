@@ -1,0 +1,3237 @@
+{
+ "slug": "2026-12-15",
+ "meetingDate": "2026-12-15",
+ "source": {
+  "title": "Town of Riverhead Town Board Agenda Packet, 2026-12-15 (Fiscal Impact Statements)",
+  "url": "https://www.townofriverheadny.gov/129/Agendas-Minutes"
+ },
+ "method": "Each resolution's Town 'Fiscal Impact Statement' answer (Yes/No and absorbed vs. detailed) is transcribed as-published from the agenda packet, alongside a plain-English realistic read keyed on the resolution's category. The amount comes from section G of the statement, where the preparer wrote one. Where the budget table the Board adopted puts a different figure on a fund's Appropriated Fund Balance account, the table's figure is used, because the vote is the appropriation, and section G's is shown beside it. Separately, every dollar figure the resolution's own text states is listed and quoted, each labelled by its wording (a cost, a pay rate, a fee paid to the Town, a grant, a fund-balance transfer, a budget-adjustment line or background); insurance limits an applicant must carry are left out. The stated cost is the largest figure that reads as the Town paying out, taking what the Board resolves over the recitals. Where section G names less than the resolution's own budget table moves, both figures are shown.",
+ "summary": {
+  "total": 58,
+  "markedNo": 47,
+  "markedYes": 11,
+  "understated": 24,
+  "understatedMarkedNo": 18,
+  "identifiedDollarsAtStake": 549549.87,
+  "pricedResolutions": 4,
+  "largestUnderstatedMarkedNo": null,
+  "withAccounts": 7,
+  "accountEvidence": 6,
+  "fundBalanceDraws": 1,
+  "fundBalanceDrawTotal": 60000.0,
+  "statedCostResolutions": 1,
+  "statementBelowTable": 0,
+  "statedCostMarkedNo": 1,
+  "largestStatedCostMarkedNo": {
+   "number": "2026-1098",
+   "amount": 347000.0
+  },
+  "signoffRead": 58,
+  "preparerDated": 31,
+  "accountingDated": 42
+ },
+ "resolutions": [
+  {
+   "number": "2026-1067",
+   "numberSource": "printed",
+   "seq": 1,
+   "title": "Water District Capital Project 82517 Summerwind Farm Subdivision Budget Adjustment",
+   "category": "capital",
+   "townFiscalImpact": "Yes",
+   "townTreatment": "absorbed",
+   "amount": 401284.65,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : EW3-2130-000-82517-8 Developer Fees $401,284.65 : EW3-8-8320-250-000-82517 Water - Infrastructure $355,925.00 EW3-8-8320-435-000-82517 Water - Prof Svcs - Engineering $3,000.00 EW3-8-8320-484-000-82517 Water - Contingencies $42,359.65",
+    "fundCodes": [
+     "EW3"
+    ],
+    "funds": [
+     "Water District \u2014 developer fees"
+    ],
+    "amount": 401284.65,
+    "accounts": [
+     {
+      "code": "EW3-2130-000-82517-8",
+      "role": "revenue",
+      "kind": "revenue",
+      "fund": "EW3",
+      "name": "Developer Fees",
+      "amount": 401284.65,
+      "createdHere": false
+     },
+     {
+      "code": "EW3-8-8320-250-000-82517",
+      "role": "transfer",
+      "kind": "appropriation",
+      "fund": "EW3",
+      "name": "Water - Infrastructure",
+      "amount": 355925.0,
+      "createdHere": false
+     },
+     {
+      "code": "EW3-8-8320-435-000-82517",
+      "role": "transfer",
+      "kind": "appropriation",
+      "fund": "EW3",
+      "name": "Water - Prof Svcs - Engineering",
+      "amount": 3000.0,
+      "createdHere": false
+     },
+     {
+      "code": "EW3-8-8320-484-000-82517",
+      "role": "transfer",
+      "kind": "appropriation",
+      "fund": "EW3",
+      "name": "Water - Contingencies",
+      "amount": 42359.65,
+      "createdHere": false
+     }
+    ],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 3,
+    "createsAccounts": []
+   },
+   "statedAmounts": [
+    {
+     "amount": 430937.0,
+     "role": "revenue",
+     "clause": "whereas",
+     "quote": "\u2026Riverhead Water District has received check #1800628470 from Calvosa Custom Homes Corp. in the amount of $430,937.00 representing the remaining estimated\u2026"
+    },
+    {
+     "amount": 29652.35,
+     "role": "revenue",
+     "clause": "whereas",
+     "quote": "\u2026for water mains and appurtenances for Summerwind Farms Subdivision. Included in the amount received is $29,652.35 representing General Fund\u2026"
+    },
+    {
+     "amount": 401284.65,
+     "role": "budget-line",
+     "clause": "table",
+     "quote": "\u2026TO EW3-2130-000-82517-8 Developer Fees $401,284.65 EW3-8-8320-250-000-82517 Water -\u2026"
+    },
+    {
+     "amount": 355925.0,
+     "role": "budget-line",
+     "clause": "table",
+     "quote": "\u2026EW3-8-8320-250-000-82517 Water - Infrastructure $355,925.00 EW3-8-8320-435-000-82517 Water - Prof\u2026"
+    },
+    {
+     "amount": 3000.0,
+     "role": "budget-line",
+     "clause": "table",
+     "quote": "\u2026EW3-8-8320-435-000-82517 Water - Prof Svcs - Engineering $ 3,000.00 EW3-8-8320-484-000-82517 Water -\u2026"
+    },
+    {
+     "amount": 42359.65,
+     "role": "budget-line",
+     "clause": "table",
+     "quote": "\u20263,000.00 EW3-8-8320-484-000-82517 Water - Contingencies $ 42,359.65 And be it further\u2026"
+    }
+   ],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "EW3-2130-000-82517-8",
+       "label": "Developer Fees",
+       "amount": 401284.65,
+       "side": "from"
+      },
+      {
+       "code": "EW3-8-8320-250-000-82517",
+       "label": "Water - Infrastructure",
+       "amount": 355925.0,
+       "side": "to"
+      },
+      {
+       "code": "EW3-8-8320-435-000-82517",
+       "label": "Water - Prof Svcs - Engineering",
+       "amount": 3000.0,
+       "side": "to"
+      },
+      {
+       "code": "EW3-8-8320-484-000-82517",
+       "label": "Water - Contingencies",
+       "amount": 42359.65,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
+   "realistic": {
+    "verdict": "Capital fund \u2014 no draw on an operating balance",
+    "reason": "Every account named in section G sits in the Water District \u2014 developer fees. The money moves through a capital or developer-paid fund, so it does not reduce the General Fund surplus the Town would need for anything else.",
+    "flag": "neutral",
+    "evidence": "account-code"
+   },
+   "signoff": {
+    "preparerDated": true,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1068",
+   "numberSource": "printed",
+   "seq": 2,
+   "title": "Water District Capital Project #82626 Maple Tree BBQ 812 & 820 W Main St. Water Service Installation Budget Adoption",
+   "category": "capital",
+   "townFiscalImpact": "Yes",
+   "townTreatment": "absorbed",
+   "amount": 28265.22,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : EW3-2130-000-82626-8 Developer Fees $ 28,265.22 : EW3-8-8320-250-000-82626 Water Main/Service Installation $ 28,265.22",
+    "fundCodes": [
+     "EW3"
+    ],
+    "funds": [
+     "Water District \u2014 developer fees"
+    ],
+    "amount": 28265.22,
+    "accounts": [
+     {
+      "code": "EW3-2130-000-82626-8",
+      "role": "revenue",
+      "kind": "revenue",
+      "fund": "EW3",
+      "name": "Developer Fees",
+      "amount": 28265.22,
+      "createdHere": false
+     },
+     {
+      "code": "EW3-8-8320-250-000-82626",
+      "role": "transfer",
+      "kind": "appropriation",
+      "fund": "EW3",
+      "name": "Water Main/Service Installation",
+      "amount": 28265.22,
+      "createdHere": true
+     }
+    ],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 1,
+    "createsAccounts": [
+     "EW3-8-8320-250-000-82626"
+    ]
+   },
+   "statedAmounts": [
+    {
+     "amount": 28265.22,
+     "role": "revenue",
+     "clause": "whereas",
+     "quote": "\u2026the Riverhead Water District has received check #VV3446 from Little D LLC, in the amount of $28,265.22 representing construction fees for the\u2026"
+    },
+    {
+     "amount": 28265.22,
+     "role": "budget-line",
+     "clause": "table",
+     "quote": "\u2026TO EW3-2130-000-82626-8 Developer Fees $ 28,265.22 EW3-8-8320-250-000-82626 Water\u2026"
+    }
+   ],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "EW3-2130-000-82626-8",
+       "label": "Developer Fees",
+       "amount": 28265.22,
+       "side": "from"
+      },
+      {
+       "code": "EW3-8-8320-250-000-82626",
+       "label": "Water Main/Service Installation",
+       "amount": 28265.22,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
+   "realistic": {
+    "verdict": "Capital fund \u2014 no draw on an operating balance",
+    "reason": "Every account named in section G sits in the Water District \u2014 developer fees. The money moves through a capital or developer-paid fund, so it does not reduce the General Fund surplus the Town would need for anything else.",
+    "flag": "neutral",
+    "evidence": "account-code"
+   },
+   "signoff": {
+    "preparerDated": true,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1069",
+   "numberSource": "printed",
+   "seq": 3,
+   "title": "Accepts Donation Of Fire Extinguishers For Town of Riverhead Seniors",
+   "category": "donation",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [
+    {
+     "amount": 300.0,
+     "role": "revenue",
+     "clause": "whereas",
+     "quote": "\u2026to the Town of Riverhead, for distribution to Riverhead senior citizens, with an approximate value of $300.00 (Three Hundred) Dollars; and\u2026"
+    }
+   ],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "Revenue in / offsetting",
+    "reason": "Money flows, but from a grant, donation, or a developer's own escrow \u2014 not the tax levy.",
+    "flag": "neutral",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": true,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1070",
+   "numberSource": "printed",
+   "seq": 4,
+   "title": "Ratifies Acceptance of Donation of Daffodil Bulbs for Town Hall Campus",
+   "category": "donation",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [
+    {
+     "amount": 1710.0,
+     "role": "revenue",
+     "clause": "whereas",
+     "quote": "\u2026located at 4 West Second Street, Riverhead, NY 11901, on December 1, 2026, with an approximate value of $1,710.00 (One Thousand Seven Hundred and Ten\u2026"
+    }
+   ],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "Revenue in / offsetting",
+    "reason": "Money flows, but from a grant, donation, or a developer's own escrow \u2014 not the tax levy.",
+    "flag": "neutral",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": true,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1071",
+   "numberSource": "printed",
+   "seq": 5,
+   "title": "Ratifies Highway Department Budget Transfer for Drainage Repairs At Intersection Of North Wading River Road & North Country Road",
+   "category": "capital",
+   "townFiscalImpact": "Yes",
+   "townTreatment": "absorbed",
+   "amount": 60000.0,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : DA1-9999-000-00000-0 Appropriated Fund Balance $60,000 : DA1-5-5140-408-000-00000 Misc \u2013R&M \u2013 Drainage $60,000",
+    "fundCodes": [
+     "DA1"
+    ],
+    "funds": [
+     "Highway Fund"
+    ],
+    "amount": 60000.0,
+    "accounts": [
+     {
+      "code": "DA1-9999-000-00000-0",
+      "role": "revenue",
+      "kind": "revenue",
+      "fund": "DA1",
+      "name": "Appropriated Fund Balance",
+      "amount": 60000.0,
+      "fundBalanceClass": null,
+      "createdHere": false
+     },
+     {
+      "code": "DA1-5-5140-408-000-00000",
+      "role": "transfer",
+      "kind": "appropriation",
+      "fund": "DA1",
+      "name": "Misc \u2013R&M \u2013 Drainage",
+      "amount": 60000.0,
+      "createdHere": false
+     }
+    ],
+    "fundBalanceAccounts": [
+     "DA1-9999-000-00000-0"
+    ],
+    "fundBalanceFunds": [
+     "Highway Fund"
+    ],
+    "fundBalanceDraw": 60000.0,
+    "fundBalanceClasses": [
+     null
+    ],
+    "drawsFundBalance": true,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 1,
+    "createsAccounts": []
+   },
+   "statedAmounts": [
+    {
+     "amount": 60000.0,
+     "role": "budget-line",
+     "clause": "table",
+     "quote": "\u2026adjustments; FROM TO DA1-9999-000-00000-0 Appropriated Fund Balance $60,000 DA1-5-5140-408-000-00000 Misc \u2013R&M \u2013\u2026"
+    }
+   ],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "tableFundBalance": [
+    {
+     "code": "DA1-9999-000-00000-0",
+     "fund": "DA1",
+     "name": "Appropriated Fund Balance",
+     "amount": 60000.0,
+     "row": "DA1-9999-000-00000-0 Appropriated Fund Balance $60,000"
+    }
+   ],
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "DA1-9999-000-00000-0",
+       "label": "Appropriated Fund Balance",
+       "amount": 60000.0,
+       "side": "from"
+      },
+      {
+       "code": "DA1-5-5140-408-000-00000",
+       "label": "Misc \u2013R&M \u2013 Drainage",
+       "amount": 60000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
+   "realistic": {
+    "verdict": "Draws fund balance \u2014 stated on the Town's own form",
+    "reason": "Section G charges $60,000 to Appropriated Fund Balance in the Highway Fund. This is not an inference from the title: it is the account the Town wrote down, and every dollar of it is surplus that is no longer available for anything else.",
+    "flag": "reserve-draw",
+    "evidence": "account-code"
+   },
+   "signoff": {
+    "preparerDated": true,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1072",
+   "numberSource": "printed",
+   "seq": 6,
+   "title": "Authorizes Removal of Fixed Assets",
+   "category": "procedural",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "No direct cost",
+    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "flag": "fair",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": true,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1073",
+   "numberSource": "printed",
+   "seq": 7,
+   "title": "Ratifies Budget Transfer for 2026 Legal Fees",
+   "category": "capital",
+   "townFiscalImpact": "Yes",
+   "townTreatment": "absorbed",
+   "amount": 60000.0,
+   "funding": {
+    "source": "grant",
+    "sources": [
+     "grant"
+    ],
+    "sourceText": ": : A01-9-9010-801-NON-00000 Ret-NYS Retirement Non-Uni Pers $60,000 : : A01-1-1420-433-000-00000 Atty-Prof Svc-Legal $60,000",
+    "fundCodes": [
+     "A01"
+    ],
+    "funds": [
+     "General Fund"
+    ],
+    "amount": 60000.0,
+    "accounts": [
+     {
+      "code": "A01-9-9010-801-NON-00000",
+      "role": "charge",
+      "kind": "appropriation",
+      "fund": "A01",
+      "name": "Ret-NYS Retirement Non-Uni Pers",
+      "amount": 60000.0,
+      "createdHere": false
+     },
+     {
+      "code": "A01-1-1420-433-000-00000",
+      "role": "transfer",
+      "kind": "appropriation",
+      "fund": "A01",
+      "name": "Atty-Prof Svc-Legal",
+      "amount": 60000.0,
+      "createdHere": false
+     }
+    ],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 2,
+    "createsAccounts": []
+   },
+   "statedAmounts": [
+    {
+     "amount": 60000.0,
+     "role": "budget-line",
+     "clause": "table",
+     "quote": "\u2026TO A01-9-9010-801-NON-00000 Ret-NYS Retirement Non-Uni Pers $60,000 A01-1-1420-433-000-00000 Atty-Prof\u2026"
+    }
+   ],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "budgetTables": [
+    {
+     "headed": "FROM TO",
+     "rows": [
+      {
+       "code": "A01-9-9010-801-NON-00000",
+       "label": "Ret-NYS Retirement Non-Uni Pers",
+       "amount": 60000.0,
+       "side": "from"
+      },
+      {
+       "code": "A01-1-1420-433-000-00000",
+       "label": "Atty-Prof Svc-Legal",
+       "amount": 60000.0,
+       "side": "to"
+      }
+     ],
+     "read": true
+    }
+   ],
+   "realistic": {
+    "verdict": "Understated \u2014 'absorbed by existing budget'",
+    "reason": "It commits capital or debt-service dollars, typically drawn from reserves, fund balance, or borrowing \u2014 not truly cost-free even if 'absorbed'.",
+    "flag": "reserve-draw",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": true,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1074",
+   "numberSource": "printed",
+   "seq": 8,
+   "title": "Establishes Standard Work Day for Elected and Appointed Officials",
+   "category": "personnel",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
+    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
+    "flag": "understated",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": true,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1075",
+   "numberSource": "printed",
+   "seq": 9,
+   "title": "Appoints Official Print Newspaper for The Town of Riverhead 2027",
+   "category": "personnel",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": null,
+    "effective": "2027-01-01",
+    "through": null,
+    "pay": null,
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, pursuant to New York State Town Law \u00a764 (11), the Town Board of the Town of Riverhead hereby designates the News-Review as the Official Newspaper for the publication of a notice, local law, resolution, or other matters pertaining to the affairs of the Town of Riverhead effective January 1, 2027; and be it further, RESOLVED, pursuant to New York State Town Law \u00a764 (11), the Town Board of the Town of Riverhea"
+   },
+   "realistic": {
+    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
+    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
+    "flag": "understated",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": false,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1076",
+   "numberSource": "printed",
+   "seq": 10,
+   "title": "Ratifies the Appointment of a Justice Court Clerk",
+   "category": "personnel",
+   "townFiscalImpact": "Yes",
+   "townTreatment": "absorbed",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : A01-1-1110-101-NON-00000 - Justice Court - F/T : :",
+    "fundCodes": [
+     "A01"
+    ],
+    "funds": [
+     "General Fund"
+    ],
+    "amount": null,
+    "accounts": [
+     {
+      "code": "A01-1-1110-101-NON-00000",
+      "role": "charge",
+      "kind": "appropriation",
+      "fund": "A01",
+      "name": "Justice Court - F/T",
+      "amount": null,
+      "createdHere": false
+     }
+    ],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [
+    {
+     "amount": 55260.85,
+     "role": "rate",
+     "clause": "resolved",
+     "quote": "\u2026at a rate of pay as found on Group 11, Step P of the CSEA Clerical & Supervisory Salary Schedule which is $55,260.85 per annum prorated in the 2026\u2026"
+    }
+   ],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Justice Court Clerk",
+    "effective": "2026-12-14",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 55260.85,
+     "group": "11",
+     "step": "P",
+     "schedule": "CSEA Clerical & Supervisory Salary Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED that this Town Board hereby appoints Laine Girolamo to the position of Justice Court Clerk effective December 14, 2026 and sets her salary at a rate of pay as found on Group 11, Step P of the CSEA Clerical & Supervisory Salary Schedule which is $55,260.85 per annum prorated in the 2026 year. RESOLVED, a copy of this resolution be forwarded to payroll, and "
+   },
+   "realistic": {
+    "verdict": "Real, recurring cost \u2014 funded by the levy",
+    "reason": "Section G charges this to an appropriation account (Justice Court - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
+    "flag": "recurring",
+    "evidence": "account-code"
+   },
+   "signoff": {
+    "preparerDated": true,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1077",
+   "numberSource": "printed",
+   "seq": 11,
+   "title": "Ratifies the Reinstatement of a Police Department Employee",
+   "category": "procedural",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "No direct cost",
+    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "flag": "fair",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": true,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1078",
+   "numberSource": "printed",
+   "seq": 12,
+   "title": "Appoints an Office Assistant to the Town Clerk's Office",
+   "category": "personnel",
+   "townFiscalImpact": "Yes",
+   "townTreatment": "absorbed",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : A01-1-1410-101-NON-00000 - Town Clerk - F/T : :",
+    "fundCodes": [
+     "A01"
+    ],
+    "funds": [
+     "General Fund"
+    ],
+    "amount": null,
+    "accounts": [
+     {
+      "code": "A01-1-1410-101-NON-00000",
+      "role": "charge",
+      "kind": "appropriation",
+      "fund": "A01",
+      "name": "Town Clerk - F/T",
+      "amount": null,
+      "createdHere": false
+     }
+    ],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [
+    {
+     "amount": 46974.4,
+     "role": "rate",
+     "clause": "resolved",
+     "quote": "\u2026at a rate of pay as found on Group 4, Step P of the CSEA Clerical & Supervisory Salary Schedule which is $46,974.40 per annum prorated in the 2027\u2026"
+    }
+   ],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Office Assistant",
+    "effective": "2027-01-04",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 46974.4,
+     "group": "4",
+     "step": "P",
+     "schedule": "CSEA Clerical & Supervisory Salary Schedule"
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED that this Town Board hereby appoints Anneth Romero Ochoa to the position of Office Assistant effective January 4, 2027 and sets her salary at a rate of pay as found on Group 4, Step P of the CSEA Clerical & Supervisory Salary Schedule which is $46,974.40 per annum prorated in the 2027 year. RESOLVED, a copy of this resolution be forwarded to payroll, and "
+   },
+   "realistic": {
+    "verdict": "Real, recurring cost \u2014 funded by the levy",
+    "reason": "Section G charges this to an appropriation account (Town Clerk - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
+    "flag": "recurring",
+    "evidence": "account-code"
+   },
+   "signoff": {
+    "preparerDated": true,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1079",
+   "numberSource": "printed",
+   "seq": 13,
+   "title": "Reappoints Town Attorney",
+   "category": "personnel",
+   "townFiscalImpact": "Yes",
+   "townTreatment": "absorbed",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "personnel": {
+    "kind": "reappointment",
+    "position": null,
+    "effective": "2027-01-01",
+    "through": "2028-12-31",
+    "pay": null,
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that Erik C. Howard be and is hereby reappointed as Town Attorney for the Town of Riverhead for a two (2) year term effective January 1, 2027 through December 31, 2028 in accordance with Section 24 of Town Law; and be it further, RESOLVED, that all other terms and conditions of Erik C. Howard\u2019s employment shall continue as set forth in resolution 2022-133 and as amended from time to time thereafter; and be "
+   },
+   "realistic": {
+    "verdict": "Real, recurring cost",
+    "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
+    "flag": "reserve-draw",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": true,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1080",
+   "numberSource": "printed",
+   "seq": 14,
+   "title": "Reappoints John Hogan To Serve As Vice Chairman Of The Planning Board Of The Town Of Riverhead",
+   "category": "personnel",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Vice Chairman of the Planning Board",
+    "chair": true,
+    "termYears": null,
+    "termStart": "2027-01-01",
+    "termEnd": null,
+    "pay": {
+     "basis": "set-elsewhere",
+     "amount": null
+    },
+    "people": 1,
+    "quote": "RESOLVED, that as of January 1, 2027, John Hogan is hereby reappointed Vice Chairman of the Planning Board of the Town of Riverhead for the calendar year 2027, at an annual salary as determined by the Town Board; and be it further, RESOLVED, that the "
+   },
+   "realistic": {
+    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
+    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
+    "flag": "understated",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": false,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1081",
+   "numberSource": "printed",
+   "seq": 15,
+   "title": "Reappoints Edward Densieski To Serve As Chairman Of The Planning Board Of The Town Of Riverhead",
+   "category": "personnel",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Planning Board",
+    "chair": true,
+    "termYears": null,
+    "termStart": "2027-01-01",
+    "termEnd": null,
+    "pay": {
+     "basis": "set-elsewhere",
+     "amount": null
+    },
+    "people": 1,
+    "quote": "RESOLVED, that as of January 1, 2027, Edward Densieski is hereby reappointed Chairman of the Planning Board of the Town of Riverhead for the calendar year 2027, at an annual salary as determined by the Town Board; and be it further, RESOLVED, that the "
+   },
+   "realistic": {
+    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
+    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
+    "flag": "understated",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": false,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1082",
+   "numberSource": "printed",
+   "seq": 16,
+   "title": "Reappoints Matt Wells to the Farmland Preservation Committee",
+   "category": "personnel",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Farmland Preservation Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-12-31",
+    "termEnd": "2028-12-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Matt Wells to the Farmland Preservation Committee to serve a two (2) year term commencing December 31, 2026, and expiring on December 31, 2028; and be it further, RESOLVED, that the Town Clerk is hereby authorized to forward a Certified copy of this resolution to the Office of the Town Attorney and the Town Board Coordinator, who shall forward this resolution to the Far"
+   },
+   "realistic": {
+    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
+    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
+    "flag": "understated",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": true,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1083",
+   "numberSource": "printed",
+   "seq": 17,
+   "title": "Reappoints Eve Kaplan to the Farmland Preservation Committee",
+   "category": "personnel",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Farmland Preservation Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-12-31",
+    "termEnd": "2028-12-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Eve Kaplan to the Farmland Preservation Committee to serve a two (2) year term commencing December 31, 2026, and expires on December 31, 2028; and be it further RESOLVED, that the Town Clerk is hereby authorized to forward a Certified copy of this resolution to the Office of the Town Attorney and to the Town Board Coordinator, who shall forward this resolution to the Fa"
+   },
+   "realistic": {
+    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
+    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
+    "flag": "understated",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": true,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1084",
+   "numberSource": "printed",
+   "seq": 18,
+   "title": "Reappoints Ken Zilnicki to the Farmland Reservation Committee",
+   "category": "personnel",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Farmland Reservation Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2026-12-31",
+    "termEnd": "2028-12-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Ken Zilnicki to the Farmland Preservation Committee to serve a two (2) year term commencing December 31, 2026, and will expire on December 31, 2028; and be it further RESOLVED, that the Town Clerk is hereby authorized to forward a Certified copy of this resolution to the Office of the Town Attorney and to the Town Board Coordinator, who shall forward this resolution to "
+   },
+   "realistic": {
+    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
+    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
+    "flag": "understated",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": true,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1085",
+   "numberSource": "printed",
+   "seq": 19,
+   "title": "Reappoints Pastor Elias Salcedo to the Hispanic Development Empowerment and Education Committee",
+   "category": "personnel",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Hispanic Development Empowerment and Education Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2027-01-01",
+    "termEnd": "2028-12-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Pastor Elias Salcedo to the Hispanic Development Empowerment and Education Committee to serve a two (2) year term commencing January 1, 2027 and expiring December 31, 2028; and be it further, RESOLVED, that the "
+   },
+   "realistic": {
+    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
+    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
+    "flag": "understated",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": true,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1086",
+   "numberSource": "printed",
+   "seq": 20,
+   "title": "Reappoints Montserrat Ruiz to the Hispanic Development Empowerment and Education Committee",
+   "category": "personnel",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Hispanic Development Empowerment and Education Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2027-01-01",
+    "termEnd": "2028-12-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Montserrat Ruiz to the Hispanic Development Empowerment and Education Committee to serve a two (2) year term commencing January 1, 2027 and expiring December 31, 2028; and be it further, RESOLVED, that the "
+   },
+   "realistic": {
+    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
+    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
+    "flag": "understated",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": true,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1087",
+   "numberSource": "printed",
+   "seq": 21,
+   "title": "Reappoints Alexander Escobar to the Hispanic Development Empowerment and Education Committee",
+   "category": "personnel",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Hispanic Development Empowerment and Education Committee",
+    "chair": false,
+    "termYears": 2,
+    "termStart": "2027-01-01",
+    "termEnd": "2028-12-31",
+    "pay": null,
+    "people": 1,
+    "quote": "RESOLVED, that the Town Board hereby reappoints Alexander Escobar to the Hispanic Development Empowerment and Education Committee to serve a two (2) year term, commencing January 1, 2027 and expiring December 31, 2028; and be it further, RESOLVED, that the "
+   },
+   "realistic": {
+    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
+    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
+    "flag": "understated",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": true,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1088",
+   "numberSource": "printed",
+   "seq": 22,
+   "title": "Reappoints Otto Wittmeier To Serve As Chairman Of The Zoning Board Of Appeals Of The Town Of Riverhead",
+   "category": "personnel",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Zoning Board of Appeals",
+    "chair": true,
+    "termYears": null,
+    "termStart": "2027-01-01",
+    "termEnd": null,
+    "pay": {
+     "basis": "set-elsewhere",
+     "amount": null
+    },
+    "people": 1,
+    "quote": "RESOLVED, that as of January 1, 2027, Otto Wittmeier is hereby reappointed Chairman of the Zoning Board of Appeals of the Town of Riverhead for the calendar year 2027, at an annual salary as determined by the Town Board; and it is further, RESOLVED, that the Town Clerk be and is hereby directed to forward a Certified copy that the "
+   },
+   "realistic": {
+    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
+    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
+    "flag": "understated",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": false,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1089",
+   "numberSource": "printed",
+   "seq": 23,
+   "title": "Reappoints Ralph Gazzillo To Serve As Vice-Chairman Of The Zoning Board Of Appeals Of The Town Of Riverhead",
+   "category": "personnel",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "personnel": {
+    "kind": "board-reappointment",
+    "board": "Zoning Board of Appeals",
+    "chair": true,
+    "termYears": null,
+    "termStart": "2027-01-01",
+    "termEnd": null,
+    "pay": {
+     "basis": "set-elsewhere",
+     "amount": null
+    },
+    "people": 1,
+    "quote": "RESOLVED, that as of January 1, 2027, Ralph Gazzillo is hereby reappointed Vice-Chairman of the Zoning Board of Appeals of the Town of Riverhead for the calendar year 2027, at an annual salary as determined by the Town Board; and it is further, RESOLVED, that the "
+   },
+   "realistic": {
+    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
+    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
+    "flag": "understated",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": false,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1090",
+   "numberSource": "printed",
+   "seq": 24,
+   "title": "Accepts the Resignation of a Part-Time Code Enforcement Officer",
+   "category": "personnel-out",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "personnel": {
+    "kind": "resignation",
+    "effective": null,
+    "position": "Code Enforcement Officer",
+    "partTime": true,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Chloe Ferguson from her position. "
+   },
+   "realistic": {
+    "verdict": "Actually a saving",
+    "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
+    "flag": "saving",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": true,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1091",
+   "numberSource": "printed",
+   "seq": 25,
+   "title": "Accepts the Retirement of an Auto Mechanic IV",
+   "category": "personnel-out",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "personnel": {
+    "kind": "retirement",
+    "effective": null,
+    "position": "Auto Mechanic IV",
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby accepts the retirement of employee Michael Curtis from his position. "
+   },
+   "realistic": {
+    "verdict": "Actually a saving",
+    "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
+    "flag": "saving",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": true,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1092",
+   "numberSource": "printed",
+   "seq": 26,
+   "title": "Accepts the Retirement of an Account Clerk",
+   "category": "personnel-out",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "personnel": {
+    "kind": "retirement",
+    "effective": null,
+    "position": "Account Clerk",
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED, that this Town Board hereby accepts the retirement of Cheryl Behr; and be it further RESOLVED, that the "
+   },
+   "realistic": {
+    "verdict": "Actually a saving",
+    "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
+    "flag": "saving",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": true,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1093",
+   "numberSource": "printed",
+   "seq": 27,
+   "title": "Ratifies Amendment to Resolution 2025-979 (Planning Board Counsel)",
+   "category": "personnel",
+   "townFiscalImpact": "Yes",
+   "townTreatment": "absorbed",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [
+    {
+     "amount": 12000.0,
+     "role": "rate",
+     "clause": "resolved",
+     "quote": "\u2026Town Attorney, effective November 29, 2026 and Howard shall be compensated at an annual rate of pay of $12,000.00, to be paid on biweekly basis\u2026"
+    }
+   ],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "Real, recurring cost",
+    "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
+    "flag": "reserve-draw",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": true,
+    "accountingDated": false
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1094",
+   "numberSource": "printed",
+   "seq": 28,
+   "title": "Amends Employment Contract Between the Town of Riverhead and Kelly Tocci, Senior Citizens Program Director",
+   "category": "contract",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
+    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
+    "flag": "understated",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": false,
+    "accountingDated": false
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1095",
+   "numberSource": "printed",
+   "seq": 29,
+   "title": "Amends Employment Contract Between the Town of Riverhead and Melissa Peeker, Payroll Supervisor",
+   "category": "contract",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
+    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
+    "flag": "understated",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": false,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1096",
+   "numberSource": "printed",
+   "seq": 30,
+   "title": "Authorizes Employee Attendance At Fire Investigator Class (Burns)",
+   "category": "training",
+   "townFiscalImpact": "No",
+   "townTreatment": "absorbed",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [
+    {
+     "amount": 700.0,
+     "role": "revenue",
+     "clause": "resolved",
+     "quote": "\u2026that all related, receipted, expenses incurred by the employee is not to exceed a total cost of $700.00, and shall be reimbursed upon\u2026"
+    }
+   ],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
+    "reason": "Attending a training, seminar or conference carries a registration fee and mileage or travel reimbursement. Both are charged to a budget line. On other, near-identical attendance resolutions the Town answered \u201cYes\u201d.",
+    "flag": "understated",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": false,
+    "accountingDated": false
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1097",
+   "numberSource": "printed",
+   "seq": 31,
+   "title": "Awards Bid for Installation of Water Main & Appurtenances - Summerwind Subdivision",
+   "category": "capital",
+   "townFiscalImpact": "Yes",
+   "townTreatment": "absorbed",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : EW3-8-8320-250-000-82517, EW3-8-8320-435- 000-82517, EW3-8-8320-484-000-82517 : EW3-2130-000-82517-8 - Developer Fees :",
+    "fundCodes": [
+     "EW3"
+    ],
+    "funds": [
+     "Water District \u2014 developer fees"
+    ],
+    "amount": null,
+    "accounts": [
+     {
+      "code": "EW3-8-8320-250-000-82517",
+      "role": "charge",
+      "kind": "appropriation",
+      "fund": "EW3",
+      "name": ",",
+      "amount": null,
+      "createdHere": false
+     },
+     {
+      "code": "EW3-8-8320-435-000-82517",
+      "role": "charge",
+      "kind": "appropriation",
+      "fund": "EW3",
+      "name": ",",
+      "amount": null,
+      "createdHere": false
+     },
+     {
+      "code": "EW3-8-8320-484-000-82517",
+      "role": "charge",
+      "kind": "appropriation",
+      "fund": "EW3",
+      "name": null,
+      "amount": null,
+      "createdHere": false
+     },
+     {
+      "code": "EW3-2130-000-82517-8",
+      "role": "revenue",
+      "kind": "revenue",
+      "fund": "EW3",
+      "name": "Developer Fees",
+      "amount": null,
+      "createdHere": false
+     }
+    ],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "Capital fund \u2014 no draw on an operating balance",
+    "reason": "Every account named in section G sits in the Water District \u2014 developer fees. The money moves through a capital or developer-paid fund, so it does not reduce the General Fund surplus the Town would need for anything else.",
+    "flag": "neutral",
+    "evidence": "account-code"
+   },
+   "signoff": {
+    "preparerDated": true,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1098",
+   "numberSource": "printed",
+   "seq": 32,
+   "title": "Ratifies Order Establishing Lateral Water Main Extension For 1001 Scott Avenue, Calverton, New York",
+   "category": "contract",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [
+    {
+     "amount": 347000.0,
+     "role": "other",
+     "clause": "whereas",
+     "quote": "\u2026The estimated project cost to implement the replacement of water main to serve the Property development is $347,000.00. These costs also include\u2026"
+    },
+    {
+     "amount": 9.1,
+     "role": "rate",
+     "clause": "whereas",
+     "quote": "\u2026subject to Key Money Fees based on a projected water usage of 34,600 gallons per day. Key Money Fees are $9.10 per gallon for a total assessed key\u2026"
+    },
+    {
+     "amount": 27045.0,
+     "role": "rate",
+     "clause": "whereas",
+     "quote": "\u2026of 34,600 gallons per day. Key Money Fees are $9.10 per gallon for a total assessed key money fee of $27,045.00. In addition, the properties will be\u2026"
+    },
+    {
+     "amount": 347000.0,
+     "role": "cost",
+     "clause": "whereas",
+     "quote": "\u2026the; and 2. The petitioner will post with the Town of Riverhead Financial Administrator the amount of $347,000, which is the estimated cost of the\u2026"
+    }
+   ],
+   "statedCost": 347000.0,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
+    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
+    "flag": "understated",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": false,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1099",
+   "numberSource": "printed",
+   "seq": 33,
+   "title": "Corrects Town Board Resolution 2026-991",
+   "category": "appointment-volunteer",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "No direct cost",
+    "reason": "Appointment to an unpaid advisory board, committee, or task force \u2014 no salary attached.",
+    "flag": "fair",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": true,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1100",
+   "numberSource": "printed",
+   "seq": 34,
+   "title": "Approves United States Department Of The Interior Fish And Wildlife Service Access For Continued Use Of HYFI Water Level Logging Equipment At Wading River Boat Ramp",
+   "category": "procedural",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "No direct cost",
+    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "flag": "fair",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": false,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1101",
+   "numberSource": "printed",
+   "seq": 35,
+   "title": "Resolution Granting the State of New York Authority to Perform the Adjustment for the Owner and Agreeing to Maintain Facilities Adjusted Via State-Let Contract",
+   "category": "grant",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "Revenue in / offsetting",
+    "reason": "Money flows, but from a grant, donation, or a developer's own escrow \u2014 not the tax levy.",
+    "flag": "neutral",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": false,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1102",
+   "numberSource": "printed",
+   "seq": 36,
+   "title": "Authorize Supervisor to Execute a License Agreement with Race Track Not Street LLC to Utilize Runway at EPCAL",
+   "category": "permit",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [
+    {
+     "amount": 725.0,
+     "role": "fee",
+     "clause": "resolved",
+     "quote": "\u2026runway at EPCAL for a term effective as of December 1, 2026 to July 31, 2027, with a monthly fee of $725; and be it further RESOLVED, that\u2026"
+    }
+   ],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "No direct cost",
+    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "flag": "fair",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": false,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1103",
+   "numberSource": "printed",
+   "seq": 37,
+   "title": "Ratifies Authorization for the Supervisor To Execute An Agreement With DiLandro Andrews Engineering for 1177 Osborn Avenue Salt Barns",
+   "category": "contract",
+   "townFiscalImpact": "Yes",
+   "townTreatment": "absorbed",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "Real, recurring cost",
+    "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
+    "flag": "reserve-draw",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": false,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1104",
+   "numberSource": "printed",
+   "seq": 38,
+   "title": "Terminates Agreement Authorized by Resolution # 2026-795 and Ratifies Authorization for the Supervisor to Sign Replacement License Agreement with Suffolk County Emergency Medical Service Division for Use of the Riverhead Town Hall Basement for EMT Course Instruction",
+   "category": "personnel-out",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "personnel": {
+    "kind": "termination",
+    "effective": null,
+    "position": null,
+    "partTime": false,
+    "people": 1,
+    "quote": null
+   },
+   "realistic": {
+    "verdict": "Actually a saving",
+    "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
+    "flag": "saving",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": false,
+    "accountingDated": false
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1105",
+   "numberSource": "printed",
+   "seq": 39,
+   "title": "Resolution Calling Public Hearing Regarding a Capital Improvement for the Proposed Lateral Water Main Extension for the Town Square & Riverfront Playground in Riverhead, New York; District 0600 Section 128 Block 06 Lot 86.1",
+   "category": "capital",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": "grant",
+    "sources": [
+     "grant"
+    ],
+    "sourceText": ": : : Grant funding :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [
+    {
+     "amount": 294000.0,
+     "role": "other",
+     "clause": "whereas",
+     "quote": "\u2026connect to the proposed water main. WHEREAS, the cost to install these proposed facilities is $294,000.00. These costs also include\u2026"
+    },
+    {
+     "amount": 9.1,
+     "role": "rate",
+     "clause": "whereas",
+     "quote": "\u2026be subject to Key Money Fees based on a projected water usage of 7,926 gallons per day. Key Money Fees are $9.10 per gallon for a total assessed key\u2026"
+    },
+    {
+     "amount": 72026.6,
+     "role": "rate",
+     "clause": "whereas",
+     "quote": "\u2026usage of 7,926 gallons per day. Key Money Fees are $9.10 per gallon for a total assessed key money fee of $72,026.60 including credits due;\u2026"
+    }
+   ],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
+    "reason": "A capital or debt item marked 'no fiscal impact' still moves money the Town must fund.",
+    "flag": "understated",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": true,
+    "accountingDated": false
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1106",
+   "numberSource": "printed",
+   "seq": 40,
+   "title": "Resolution Calling Public Hearing Regarding a Capital Improvement for the Proposed Lateral Water Main Extension for the Peconic River Hotel at 127 East Main Street, Riverhead, New York; District 0600, Section 127, Block 01, lot 14",
+   "category": "capital",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : Developer Funds :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [
+    {
+     "amount": 683000.0,
+     "role": "other",
+     "clause": "whereas",
+     "quote": "\u2026Owner. The estimated project cost to implement the replacement of water main to serve the Development is $683,000.00. These costs also include\u2026"
+    },
+    {
+     "amount": 9.1,
+     "role": "rate",
+     "clause": "whereas",
+     "quote": "\u2026subject to Key Money Fees based on a projected water usage of 14,166 gallons per day. Key Money Fees are $9.10 per gallon for a total assessed key\u2026"
+    },
+    {
+     "amount": 124815.6,
+     "role": "rate",
+     "clause": "whereas",
+     "quote": "\u2026of 14,166 gallons per day. Key Money Fees are $9.10 per gallon for a total assessed key money fee of $124,815.60 including credits due for the existing\u2026"
+    }
+   ],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
+    "reason": "A capital or debt item marked 'no fiscal impact' still moves money the Town must fund.",
+    "flag": "understated",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": true,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1107",
+   "numberSource": "printed",
+   "seq": 41,
+   "title": "Authorizes Town Clerk To Publish And Post Public Notice To Consider A Local Law To Amend Chapter 255 Of The Riverhead Town Code Entitled \u201cParades, Assemblies and Special Events\u201d",
+   "category": "permit",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "No direct cost",
+    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "flag": "fair",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": false,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1108",
+   "numberSource": "printed",
+   "seq": 42,
+   "title": "Authorizes Town Clerk to Publish and Post Public Notice for Public Hearing for the Special Permit Application Entitled 54 W Main Street, 54 W Main Street, Riverhead, NY, SCTM No. 600-128-6-19.1",
+   "category": "permit",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "No direct cost",
+    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "flag": "fair",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": true,
+    "accountingDated": false
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1109",
+   "numberSource": "printed",
+   "seq": 43,
+   "title": "Authorizes Town Clerk to Publish and Post Public Notice for Public Hearing for the Change of Zone Application Entitled Riverhead Polish Independent Club, Which Requests a Change of Zone From Residence A-40 (RA40) to Village Center (VC) for the Property Located at 214 Marcy Avenue, Riverhead NY, SCTM No. 600-124-2-50.2",
+   "category": "legislative",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "No direct cost",
+    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "flag": "fair",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": true,
+    "accountingDated": false
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1110",
+   "numberSource": "printed",
+   "seq": 44,
+   "title": "Authorizes Town Clerk to Publish and Post Public Notice for Public Hearing for the Change of Zone Application Entitled Silverback Holdings LLC, Which Requests a Change of Zone From Residence A-40 (RA40) to Village Center (VC) for the Property Located at 203 Sweezy Avenue, Riverhead NY, SCTM No. 600-124-2-50.1",
+   "category": "legislative",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "No direct cost",
+    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "flag": "fair",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": false,
+    "accountingDated": false
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1111",
+   "numberSource": "printed",
+   "seq": 45,
+   "title": "Adopts a Local Law to Amend Chapter 105 of the Riverhead Town Code titled \u201cBoards, Commissions and Councils\u201d",
+   "category": "appointment-volunteer",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "No direct cost",
+    "reason": "Appointment to an unpaid advisory board, committee, or task force \u2014 no salary attached.",
+    "flag": "fair",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": false,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1112",
+   "numberSource": "printed",
+   "seq": 46,
+   "title": "Adopts Local Law to Amend Chapter 301, Article X of the Riverhead Town Code Entitled \"Hamlet Center (HC) Zoning Use District\"",
+   "category": "legislative",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "No direct cost",
+    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "flag": "fair",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": false,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1113",
+   "numberSource": "printed",
+   "seq": 47,
+   "title": "Adopts Local Law to Amend Chapter 301, Article XI of the Riverhead Town Code Entitled \"Village Center (VC) Zoning Use District",
+   "category": "legislative",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "No direct cost",
+    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "flag": "fair",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": false,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1114",
+   "numberSource": "printed",
+   "seq": 48,
+   "title": "Adopts Local Law to Amend Chapter 301, Article XVIII of the Riverhead Town Code Entitled \"Business Center (BC) Zoning Use District\"",
+   "category": "legislative",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "No direct cost",
+    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "flag": "fair",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": false,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1115",
+   "numberSource": "printed",
+   "seq": 49,
+   "title": "Adopts Local Law to Amend Chapter 301, Article XIX of the Riverhead Town Code Entitled \"Business CR (BUS CR) Zoning Use District\"",
+   "category": "legislative",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "No direct cost",
+    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "flag": "fair",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": false,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1116",
+   "numberSource": "printed",
+   "seq": 50,
+   "title": "Adopts Local Law to Amend Chapter 301, Article XLV of the Riverhead Town Code Entitled \"Supplementary Use Regulations\"",
+   "category": "legislative",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "No direct cost",
+    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "flag": "fair",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": false,
+    "accountingDated": false
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1117",
+   "numberSource": "printed",
+   "seq": 51,
+   "title": "Approves Special Event Chapter 255 Application for The Greater Long Island Running Club, Inc. (Calverton 5K)",
+   "category": "permit",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [
+    {
+     "amount": 187.5,
+     "role": "fee",
+     "clause": "whereas",
+     "quote": "\u2026or shine; and WHEREAS, the applicant has paid the requisite Chapter 255 non-profit Application fee of $187.50; and WHEREAS, A Comprehensive\u2026"
+    },
+    {
+     "amount": 100.0,
+     "role": "fee",
+     "clause": "resolved",
+     "quote": "\u2026of a License Agreement with the Town of Riverhead within 7 days of the event and a fee of not less than $100.00; and be it further, RESOLVED, that\u2026"
+    }
+   ],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "No direct cost",
+    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "flag": "fair",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": true,
+    "accountingDated": true
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1118",
+   "numberSource": "printed",
+   "seq": 52,
+   "title": "Pays Bills",
+   "category": "warrant",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "Authorizes payment \u2014 the money leaves here",
+    "reason": "A warrant is the Board signing off on actual disbursement: checks written and funds transferred. The obligations were incurred earlier, so this is not new spending \u2014 but it is the moment the cash goes out, and the resolution that releases it is the one place the total is put in front of the Board.",
+    "flag": "disbursement",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": true,
+    "accountingDated": false
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1119",
+   "numberSource": "printed",
+   "seq": 53,
+   "title": "Authorizes Town Clerk to Publish and Post Public Notice to Consider a Local Law to Amend Chapter 289 of the Riverhead Town Code Titled \u201cVehicles, Traffic and Parking Regulations\u201d, Article IV \u201cParking, Standing and Stopping\u201d",
+   "category": "legislative",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "No direct cost",
+    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "flag": "fair",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": false,
+    "accountingDated": false
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1120",
+   "numberSource": "printed",
+   "seq": 54,
+   "title": "Authorizes Town Clerk to Publish and Post Public Notice to Consider a Local Law to Amend Chapter 289 of the Riverhead Town Code Titled \u201cVehicles, Traffic and Parking Regulations\u201d, Article I \u201cTerminology\u201d",
+   "category": "legislative",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "No direct cost",
+    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "flag": "fair",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": false,
+    "accountingDated": false
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1121",
+   "numberSource": "printed",
+   "seq": 55,
+   "title": "Authorizes Town Clerk to Publish and Post Public Notice to Consider a Local Law to Amend Chapter 301 of the Riverhead Town Code Titled \u201cZoning and Land Development\u201d, Article XLV \u201cSupplementary Use Regulations\u201d",
+   "category": "legislative",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "No direct cost",
+    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "flag": "fair",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": false,
+    "accountingDated": false
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1122",
+   "numberSource": "printed",
+   "seq": 56,
+   "title": "Authorizes Town Attorney To Retain Special Counsel For Perfection Of An Appeal",
+   "category": "procedural",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "No direct cost",
+    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "flag": "fair",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": false,
+    "accountingDated": false
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1123",
+   "numberSource": "printed",
+   "seq": 57,
+   "title": "Authorize the Supervisor to Sign License Agreement with Riverhead Volunteer Ambulance Corps. for the Use of Riverhead Town Hall Basement for Board of Directors Meetings",
+   "category": "appointment-volunteer",
+   "townFiscalImpact": "No",
+   "townTreatment": "described",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "realistic": {
+    "verdict": "No direct cost",
+    "reason": "Appointment to an unpaid advisory board, committee, or task force \u2014 no salary attached.",
+    "flag": "fair",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": false,
+    "accountingDated": false
+   },
+   "vote": null
+  },
+  {
+   "number": "2026-1124",
+   "numberSource": "printed",
+   "seq": 58,
+   "title": "Appoints Assistant Town Engineer",
+   "category": "personnel",
+   "townFiscalImpact": "Yes",
+   "townTreatment": "absorbed",
+   "amount": null,
+   "funding": {
+    "source": null,
+    "sources": [],
+    "sourceText": ": : : :",
+    "fundCodes": [],
+    "funds": [],
+    "amount": null,
+    "accounts": [],
+    "fundBalanceAccounts": [],
+    "fundBalanceFunds": [],
+    "fundBalanceDraw": null,
+    "fundBalanceClasses": [],
+    "drawsFundBalance": false,
+    "matchRequired": null,
+    "matchPercent": null,
+    "reimbursementBasis": false,
+    "splitAcross": 0,
+    "createsAccounts": []
+   },
+   "statedAmounts": [
+    {
+     "amount": 150000.0,
+     "role": "rate",
+     "clause": "resolved",
+     "quote": "\u2026position of Assistant Town Engineer effective December 28, 2026, and sets his salary at a rate of pay of $150,000.00 per annum with all other benefits and\u2026"
+    }
+   ],
+   "statedCost": null,
+   "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Assistant Town Engineer",
+    "effective": "2026-12-28",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 150000.0
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED that, pending the results of a successfully completed background investigation, this Town Board hereby accepts the appointment of Thomas Houghton to the position of Assistant Town Engineer effective December 28, 2026, and sets his salary at a rate of pay of $150,000.00 per annum with all other benefits and terms and conditions to be determined in an individualized agreement at a later date. "
+   },
+   "realistic": {
+    "verdict": "Real, recurring cost",
+    "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
+    "flag": "reserve-draw",
+    "evidence": "category"
+   },
+   "signoff": {
+    "preparerDated": true,
+    "accountingDated": false
+   },
+   "vote": null
+  }
+ ]
+}

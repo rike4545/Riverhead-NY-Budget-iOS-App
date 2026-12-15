@@ -1,6 +1,6 @@
 {
  "note": "Each adopted personnel resolution in the Town Board's agenda packets, as its own words state it: the job, the pay rate and start date for a hire; the job title and date for a departure; the board, the person and the term for a board seat. A figure or date the resolution does not state is null. Departures carry no names. Built by etl/build_resolution_events.py from the fiscal companions.",
- "meetings": 23,
+ "meetings": 24,
  "counts": {
   "events": 294,
   "hires": 123,
@@ -21,7 +21,7 @@
    "status-change": 2,
    "termination": 8
   },
-  "notAdopted": 3
+  "notAdopted": 22
  },
  "headcount": {
   "year": 2026,

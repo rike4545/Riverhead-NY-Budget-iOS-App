@@ -7,7 +7,7 @@
   "title": "Town of Riverhead Town Board Meeting Schedule",
   "url": "https://townofriverheadny.gov/282/Town-Board-Meeting-Schedule"
  },
- "generatedAt": "2026-12-13",
+ "generatedAt": "2026-12-15",
  "officialScheduleDates": [
   "2026-01-06",
   "2026-01-21",
@@ -253,7 +253,278 @@
    "type": "Town Board Meeting",
    "agendaPublished": true,
    "itemsSource": "published-agenda",
-   "docket": [],
+   "docket": [
+    {
+     "seq": 1,
+     "number": "2026-1067",
+     "title": "Water District Capital Project 82517 Summerwind Farm Subdivision Budget Adjustment"
+    },
+    {
+     "seq": 2,
+     "number": "2026-1068",
+     "title": "Water District Capital Project #82626 Maple Tree BBQ 812 & 820 W Main St. Water Service Installation Budget Adoption"
+    },
+    {
+     "seq": 4,
+     "number": "2026-1070",
+     "title": "Ratifies Acceptance of Donation of Daffodil Bulbs for Town Hall Campus"
+    },
+    {
+     "seq": 5,
+     "number": "2026-1071",
+     "title": "Ratifies Highway Department Budget Transfer for Drainage Repairs At Intersection Of North Wading River Road & North Country Road"
+    },
+    {
+     "seq": 6,
+     "number": "2026-1072",
+     "title": "Authorizes Removal of Fixed Assets"
+    },
+    {
+     "seq": 7,
+     "number": "2026-1073",
+     "title": "Ratifies Budget Transfer for 2026 Legal Fees"
+    },
+    {
+     "seq": 8,
+     "number": "2026-1074",
+     "title": "Establishes Standard Work Day for Elected and Appointed Officials"
+    },
+    {
+     "seq": 10,
+     "number": "2026-1076",
+     "title": "Ratifies the Appointment of a Justice Court Clerk"
+    },
+    {
+     "seq": 11,
+     "number": "2026-1077",
+     "title": "Ratifies the Reinstatement of a Police Department Employee"
+    },
+    {
+     "seq": 12,
+     "number": "2026-1078",
+     "title": "Appoints an Office Assistant to the Town Clerk's Office"
+    },
+    {
+     "seq": 13,
+     "number": "2026-1079",
+     "title": "Reappoints Town Attorney"
+    },
+    {
+     "seq": 14,
+     "number": "2026-1080",
+     "title": "Reappoints John Hogan To Serve As Vice Chairman Of The Planning"
+    },
+    {
+     "seq": 15,
+     "number": "2026-1081",
+     "title": "Reappoints Edward Densieski To Serve As Chairman Of The Planning"
+    },
+    {
+     "seq": 16,
+     "number": "2026-1082",
+     "title": "Reappoints Matt Wells to the Farmland Preservation Committee"
+    },
+    {
+     "seq": 17,
+     "number": "2026-1083",
+     "title": "Reappoints Eve Kaplan to the Farmland Preservation Committee"
+    },
+    {
+     "seq": 18,
+     "number": "2026-1084",
+     "title": "Reappoints Ken Zilnicki to the Farmland Reservation Committee"
+    },
+    {
+     "seq": 19,
+     "number": "2026-1085",
+     "title": "Reappoints Pastor Elias Salcedo to the Hispanic Development Empowerment and Education Committee"
+    },
+    {
+     "seq": 20,
+     "number": "2026-1086",
+     "title": "Reappoints Montserrat Ruiz to the Hispanic Development Empowerment and Education Committee"
+    },
+    {
+     "seq": 21,
+     "number": "2026-1087",
+     "title": "Reappoints Alexander Escobar to the Hispanic Development Empowerment and Education Committee"
+    },
+    {
+     "seq": 22,
+     "number": "2026-1088",
+     "title": "Reappoints Otto Wittmeier To Serve As Chairman Of The Zoning Board Of"
+    },
+    {
+     "seq": 23,
+     "number": "2026-1089",
+     "title": "Reappoints Ralph Gazzillo To Serve As Vice-Chairman Of The Zoning"
+    },
+    {
+     "seq": 24,
+     "number": "2026-1090",
+     "title": "Accepts the Resignation of a Part-Time Code Enforcement Officer"
+    },
+    {
+     "seq": 25,
+     "number": "2026-1091",
+     "title": "Accepts the Retirement of an Auto Mechanic IV"
+    },
+    {
+     "seq": 26,
+     "number": "2026-1092",
+     "title": "Accepts the Retirement of an Account Clerk"
+    },
+    {
+     "seq": 27,
+     "number": "2026-1093",
+     "title": "Ratifies Amendment to Resolution 2025-979 (Planning Board Counsel) Tocci, Senior Citizens Program Director Melissa Peeker, Payroll Supervisor"
+    },
+    {
+     "seq": 30,
+     "number": "2026-1096",
+     "title": "Authorizes Employee Attendance At Fire Investigator Class (Burns)"
+    },
+    {
+     "seq": 31,
+     "number": "2026-1097",
+     "title": "Awards Bid for Installation of Water Main & Appurtenances - Summerwind Subdivision"
+    },
+    {
+     "seq": 32,
+     "number": "2026-1098",
+     "title": "Ratifies Order Establishing Lateral Water Main Extension For 1001 Scott Avenue, Calverton, New York"
+    },
+    {
+     "seq": 33,
+     "number": "2026-1099",
+     "title": "Corrects Town Board Resolution 2026-991"
+    },
+    {
+     "seq": 34,
+     "number": "2026-1100",
+     "title": "Approves United States Department Of The Interior Fish And Wildlife Service Access For Continued Use Of HYFI Water Level Logging Equipment At Wading River Boat Ramp"
+    },
+    {
+     "seq": 35,
+     "number": "2026-1101",
+     "title": "Resolution Granting the State of New York Authority to Perform the Adjustment for the Owner and Agreeing to Maintain Facilities Adjusted Via State-Let Contract"
+    },
+    {
+     "seq": 36,
+     "number": "2026-1102",
+     "title": "Authorize Supervisor to Execute a License Agreement with Race Track Not Street LLC to Utilize Runway at EPCAL"
+    },
+    {
+     "seq": 37,
+     "number": "2026-1103",
+     "title": "Ratifies Authorization for the Supervisor To Execute An Agreement With DiLandro Andrews Engineering for 1177 Osborn Avenue Salt Barns"
+    },
+    {
+     "seq": 38,
+     "number": "2026-1104",
+     "title": "Terminates Agreement Authorized by Resolution # 2026-795 and Ratifies Authorization for the Supervisor to Sign Replacement License Agreement with Suffolk County Emergency Medical Service Division for Use of the Riverhead Town Hall Basement for EMT Course Instruction"
+    },
+    {
+     "seq": 39,
+     "number": "2026-1105",
+     "title": "Resolution Calling Public Hearing Regarding a Capital Improvement for the Proposed Lateral Water Main Extension for the Town Square & Riverfront Playground in Riverhead, New York; District 0600 Section 128 Block 06 Lot 86.1"
+    },
+    {
+     "seq": 40,
+     "number": "2026-1106",
+     "title": "Resolution Calling Public Hearing Regarding a Capital Improvement for the Proposed Lateral Water Main Extension for the Peconic River Hotel at 127 East Main Street, Riverhead, New York; District 0600, Section 127, Block 01, lot 14"
+    },
+    {
+     "seq": 41,
+     "number": "2026-1107",
+     "title": "Authorizes Town Clerk To Publish And Post Public Notice To Consider A Local Law To Amend Chapter 255 Of The Riverhead Town Code Entitled \u201cParades, Assemblies and Special Events\u201d"
+    },
+    {
+     "seq": 42,
+     "number": "2026-1108",
+     "title": "Authorizes Town Clerk to Publish and Post Public Notice for Public Hearing for the Special Permit Application Entitled 54 W Main Street, 54 W Main Street, Riverhead, NY, SCTM No. 600-128-6-19.1"
+    },
+    {
+     "seq": 43,
+     "number": "2026-1109",
+     "title": "Authorizes Town Clerk to Publish and Post Public Notice for Public Hearing for the Change of Zone Application Entitled Riverhead Polish Independent Club, Which Requests a Change of Zone From Residence A-40 (RA40) to Village Center (VC) for the Property Located at 214 Marcy Avenue, Riverhead NY, SCTM No. 600-124-2-50.2"
+    },
+    {
+     "seq": 44,
+     "number": "2026-1110",
+     "title": "Authorizes Town Clerk to Publish and Post Public Notice for Public Hearing for the Change of Zone Application Entitled Silverback Holdings LLC, Which Requests a Change of Zone From Residence A-40 (RA40) to Village Center (VC) for the Property Located at 203 Sweezy Avenue, Riverhead NY, SCTM No. 600-124-2-50.1"
+    },
+    {
+     "seq": 45,
+     "number": "2026-1111",
+     "title": "Adopts a Local Law to Amend Chapter 105 of the Riverhead Town Code titled \u201cBoards, Commissions and Councils\u201d"
+    },
+    {
+     "seq": 46,
+     "number": "2026-1112",
+     "title": "Adopts Local Law to Amend Chapter 301, Article X of the Riverhead Town Code Entitled \"Hamlet Center (HC) Zoning Use District\""
+    },
+    {
+     "seq": 47,
+     "number": "2026-1113",
+     "title": "Adopts Local Law to Amend Chapter 301, Article XI of the Riverhead Town Code Entitled \"Village Center (VC) Zoning Use District"
+    },
+    {
+     "seq": 48,
+     "number": "2026-1114",
+     "title": "Adopts Local Law to Amend Chapter 301, Article XVIII of the Riverhead Town Code Entitled \"Business Center (BC) Zoning Use District\""
+    },
+    {
+     "seq": 49,
+     "number": "2026-1115",
+     "title": "Adopts Local Law to Amend Chapter 301, Article XIX of the Riverhead Town Code Entitled \"Business CR (BUS CR) Zoning Use District\""
+    },
+    {
+     "seq": 50,
+     "number": "2026-1116",
+     "title": "Adopts Local Law to Amend Chapter 301, Article XLV of the Riverhead Town Code Entitled \"Supplementary Use Regulations\""
+    },
+    {
+     "seq": 51,
+     "number": "2026-1117",
+     "title": "Approves Special Event Chapter 255 Application for The Greater Long Island Running Club, Inc. (Calverton 5K)"
+    },
+    {
+     "seq": 52,
+     "number": "2026-1118",
+     "title": "Pays Bills"
+    },
+    {
+     "seq": 53,
+     "number": "2026-1119",
+     "title": "Authorizes Town Clerk to Publish and Post Public Notice to Consider a Local Law to Amend Chapter 289 of the Riverhead Town Code Titled \u201cVehicles, Traffic and Parking Regulations\u201d, Article IV \u201cParking, Standing and Stopping\u201d"
+    },
+    {
+     "seq": 54,
+     "number": "2026-1120",
+     "title": "Authorizes Town Clerk to Publish and Post Public Notice to Consider a Local Law to Amend Chapter 289 of the Riverhead Town Code Titled \u201cVehicles, Traffic and Parking Regulations\u201d, Article I \u201cTerminology\u201d"
+    },
+    {
+     "seq": 55,
+     "number": "2026-1121",
+     "title": "Authorizes Town Clerk to Publish and Post Public Notice to Consider a Local Law to Amend Chapter 301 of the Riverhead Town Code Titled \u201cZoning and Land Development\u201d, Article XLV \u201cSupplementary Use Regulations\u201d"
+    },
+    {
+     "seq": 56,
+     "number": "2026-1122",
+     "title": "Authorizes Town Attorney To Retain Special Counsel For Perfection Of An Appeal"
+    },
+    {
+     "seq": 57,
+     "number": "2026-1123",
+     "title": "Authorize the Supervisor to Sign License Agreement with Riverhead Volunteer Ambulance Corps. for the Use of Riverhead Town Hall Basement for Board of Directors Meetings"
+    },
+    {
+     "seq": 58,
+     "number": "2026-1124",
+     "title": "Appoints Assistant Town Engineer"
+    }
+   ],
    "hearings": [
     "Amend Chapter 241 Art.IV - Landmarks and Historic"
    ]

@@ -16,6 +16,11 @@
   }
  },
  "meetings": {
+  "2026-12-15": {
+   "eventId": 6458,
+   "name": "Town Board Meeting",
+   "portal": "https://riverheadny.portal.civicclerk.com/event/6458"
+  },
   "2026-12-01": {
    "eventId": 6445,
    "name": "Town Board Meeting",

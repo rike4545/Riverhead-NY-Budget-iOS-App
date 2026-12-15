@@ -3,6 +3,22 @@
  "rosterHighest": "001308",
  "actions": [
   {
+   "meeting": "2026-12-15",
+   "resolution": "2026-1077",
+   "title": "RATIFIES THE REINSTATEMENT OF A POLICE DEPARTMENT EMPLOYEE",
+   "kind": "discipline",
+   "fileNumber": "000347",
+   "quote": "WHEREAS, The Chief of Police, Edward J. Frost, has filed disciplinary charges against employee #GFZ000347",
+   "result": "MOVER: Councilwoman Denise Merrifield",
+   "people": [],
+   "source": "etl/data/meetings/2026-12-15-vote-packet.txt",
+   "redacted": [],
+   "review": {
+    "state": "pending"
+   },
+   "later": []
+  },
+  {
    "meeting": "2026-10-20",
    "resolution": "2026-962",
    "title": "POLICE DISCIPLINARY CHARGES",
@@ -26,7 +42,13 @@
     "reviewAgainBy": "2027-01-22",
     "basis": "The site owner asked on October 21, 2026 that employees named only by file number in disciplinary, termination and separation resolutions be identified. The number is on the roster once. The payroll lists this person as a Police Officer in Squad 1 through 2025, which fits charges filed by the Chief of Police. The quote is the resolution's first clause and carries no redactable item. Re-reviewed in three months because the charges are pending and a determination may follow."
    },
-   "later": []
+   "later": [
+    {
+     "meeting": "2026-12-15",
+     "resolution": "2026-1077",
+     "title": "RATIFIES THE REINSTATEMENT OF A POLICE DEPARTMENT EMPLOYEE"
+    }
+   ]
   },
   {
    "meeting": "2026-10-20",

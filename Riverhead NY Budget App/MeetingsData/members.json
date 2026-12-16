@@ -19,7 +19,7 @@
    ],
    "moved": 0,
    "seconded": 0,
-   "meetingsVoted": 23,
+   "meetingsVoted": 24,
    "dissents": [
     {
      "slug": "2026-04-07",
@@ -110,15 +110,17 @@
    ],
    "byYear": {
     "2026": {
-     "aye": 1053,
+     "aye": 1056,
      "abstain": 7,
-     "nay": 5
+     "nay": 5,
+     "absent": 55
     }
    },
    "career": {
-    "aye": 1053,
+    "aye": 1056,
     "abstain": 7,
-    "nay": 5
+    "nay": 5,
+    "absent": 55
    },
    "ayePct": 98.9
   },
@@ -134,9 +136,9 @@
     "2025",
     "2026"
    ],
-   "moved": 535,
-   "seconded": 546,
-   "meetingsVoted": 50,
+   "moved": 549,
+   "seconded": 561,
+   "meetingsVoted": 51,
    "dissents": [
     {
      "slug": "2024-01-03",
@@ -250,12 +252,12 @@
      "abstain": 2
     },
     "2026": {
-     "aye": 1063,
+     "aye": 1121,
      "abstain": 2
     }
    },
    "career": {
-    "aye": 2160,
+    "aye": 2218,
     "nay": 10,
     "abstain": 4
    },
@@ -273,9 +275,9 @@
     "2025",
     "2026"
    ],
-   "moved": 525,
-   "seconded": 539,
-   "meetingsVoted": 50,
+   "moved": 539,
+   "seconded": 553,
+   "meetingsVoted": 51,
    "dissents": [
     {
      "slug": "2025-01-07",
@@ -311,11 +313,11 @@
      "nay": 2
     },
     "2026": {
-     "aye": 1065
+     "aye": 1123
     }
    },
    "career": {
-    "aye": 2171,
+    "aye": 2229,
     "abstain": 1,
     "nay": 2
    },
@@ -335,9 +337,9 @@
     "2025",
     "2026"
    ],
-   "moved": 589,
-   "seconded": 544,
-   "meetingsVoted": 50,
+   "moved": 604,
+   "seconded": 558,
+   "meetingsVoted": 51,
    "dissents": [
     {
      "slug": "2023-01-04",
@@ -423,14 +425,14 @@
      "absent": 1
     },
     "2026": {
-     "aye": 1060,
+     "aye": 1118,
      "abstain": 3,
      "nay": 1,
      "absent": 1
     }
    },
    "career": {
-    "aye": 2226,
+    "aye": 2284,
     "nay": 5,
     "abstain": 4,
     "absent": 2
@@ -451,9 +453,9 @@
     "2025",
     "2026"
    ],
-   "moved": 559,
-   "seconded": 584,
-   "meetingsVoted": 50,
+   "moved": 574,
+   "seconded": 599,
+   "meetingsVoted": 51,
    "dissents": [
     {
      "slug": "2023-01-04",
@@ -587,14 +589,14 @@
      "nay": 7
     },
     "2026": {
-     "aye": 1057,
+     "aye": 1115,
      "nay": 5,
      "absent": 1,
      "abstain": 2
     }
    },
    "career": {
-    "aye": 2227,
+    "aye": 2285,
     "nay": 14,
     "absent": 1,
     "abstain": 2

@@ -2,36 +2,36 @@
  "note": "Each adopted personnel resolution in the Town Board's agenda packets, as its own words state it: the job, the pay rate and start date for a hire; the job title and date for a departure; the board, the person and the term for a board seat. A figure or date the resolution does not state is null. Departures carry no names. Built by etl/build_resolution_events.py from the fiscal companions.",
  "meetings": 24,
  "counts": {
-  "events": 294,
-  "hires": 123,
-  "departures": 47,
-  "boardSeats": 120,
+  "events": 312,
+  "hires": 127,
+  "departures": 51,
+  "boardSeats": 130,
   "byKind": {
    "amendment": 4,
-   "appointment": 84,
+   "appointment": 87,
    "board-appointment": 31,
-   "board-reappointment": 89,
+   "board-reappointment": 99,
    "promotion": 7,
-   "reappointment": 5,
+   "reappointment": 6,
    "reclassification": 7,
-   "resignation": 24,
-   "retirement": 15,
+   "resignation": 25,
+   "retirement": 17,
    "salary-adjustment": 4,
    "salary-schedule": 14,
    "status-change": 2,
-   "termination": 8
+   "termination": 9
   },
-  "notAdopted": 22
+  "notAdopted": 3
  },
  "headcount": {
   "year": 2026,
   "source": "Town Board January 2026 salary resolutions (web/public/data/salary/authorized-2026.json), salaried titles only",
   "january": 313,
-  "hired": 43,
-  "left": 37,
-  "leftTitleNotStated": 3,
+  "hired": 45,
+  "left": 40,
+  "leftTitleNotStated": 4,
   "leftNotOnSalariedList": 5,
-  "now": 319,
+  "now": 318,
   "titles": [
    {
     "title": "Automotive Equipment Operator",
@@ -74,6 +74,16 @@
     "onJanuaryList": true
    },
    {
+    "title": "Account Clerk",
+    "january": 13,
+    "hired": 2,
+    "left": 2,
+    "movedIn": 0,
+    "movedOut": 1,
+    "now": 12,
+    "onJanuaryList": true
+   },
+   {
     "title": "Maintenance Mechanic III",
     "january": 4,
     "hired": 1,
@@ -81,16 +91,6 @@
     "movedIn": 1,
     "movedOut": 1,
     "now": 3,
-    "onJanuaryList": true
-   },
-   {
-    "title": "Account Clerk",
-    "january": 13,
-    "hired": 2,
-    "left": 1,
-    "movedIn": 0,
-    "movedOut": 1,
-    "now": 13,
     "onJanuaryList": true
    },
    {
@@ -184,6 +184,16 @@
     "onJanuaryList": true
    },
    {
+    "title": "Office Assistant",
+    "january": 2,
+    "hired": 1,
+    "left": 0,
+    "movedIn": 0,
+    "movedOut": 1,
+    "now": 2,
+    "onJanuaryList": true
+   },
+   {
     "title": "Senior Account Clerk",
     "january": 2,
     "hired": 0,
@@ -234,6 +244,16 @@
     "onJanuaryList": false
    },
    {
+    "title": "Auto Mechanic IV",
+    "january": 1,
+    "hired": 0,
+    "left": 1,
+    "movedIn": 0,
+    "movedOut": 0,
+    "now": 0,
+    "onJanuaryList": true
+   },
+   {
     "title": "Custodial Worker I",
     "january": 1,
     "hired": 1,
@@ -251,6 +271,16 @@
     "movedIn": 0,
     "movedOut": 0,
     "now": 2,
+    "onJanuaryList": true
+   },
+   {
+    "title": "Justice Court Clerk",
+    "january": 2,
+    "hired": 1,
+    "left": 0,
+    "movedIn": 0,
+    "movedOut": 0,
+    "now": 3,
     "onJanuaryList": true
    },
    {
@@ -282,16 +312,6 @@
     "movedOut": 0,
     "now": 1,
     "onJanuaryList": false
-   },
-   {
-    "title": "Office Assistant",
-    "january": 2,
-    "hired": 0,
-    "left": 0,
-    "movedIn": 0,
-    "movedOut": 1,
-    "now": 1,
-    "onJanuaryList": true
    },
    {
     "title": "Ordinance Inspector",
@@ -968,6 +988,16 @@
   ],
   "Farmland Preservation Committee": [
    {
+    "person": "Eve Kaplan",
+    "chair": false,
+    "termStart": "2026-12-31",
+    "termEnd": "2028-12-31",
+    "termYears": 2,
+    "unpaid": false,
+    "number": "2026-1083",
+    "meeting": "2026-12-15"
+   },
+   {
     "person": "Johnathan Sujecki",
     "chair": false,
     "termStart": "2026-05-10",
@@ -978,6 +1008,16 @@
     "meeting": "2026-05-05"
    },
    {
+    "person": "Ken Zilnicki",
+    "chair": false,
+    "termStart": "2026-12-31",
+    "termEnd": "2028-12-31",
+    "termYears": 2,
+    "unpaid": false,
+    "number": "2026-1084",
+    "meeting": "2026-12-15"
+   },
+   {
     "person": "Matt Schmitt",
     "chair": false,
     "termStart": "2026-01-15",
@@ -986,6 +1026,16 @@
     "unpaid": false,
     "number": "2026-74",
     "meeting": "2026-01-21"
+   },
+   {
+    "person": "Matt Wells",
+    "chair": false,
+    "termStart": "2026-12-31",
+    "termEnd": "2028-12-31",
+    "termYears": 2,
+    "unpaid": false,
+    "number": "2026-1082",
+    "meeting": "2026-12-15"
    }
   ],
   "Helicopter Noise Task Force": [
@@ -1048,6 +1098,38 @@
     "unpaid": true,
     "number": "2026-948",
     "meeting": "2026-10-20"
+   }
+  ],
+  "Hispanic Development Empowerment and Education Committee": [
+   {
+    "person": "Alexander Escobar",
+    "chair": false,
+    "termStart": "2027-01-01",
+    "termEnd": "2028-12-31",
+    "termYears": 2,
+    "unpaid": false,
+    "number": "2026-1087",
+    "meeting": "2026-12-15"
+   },
+   {
+    "person": "Montserrat Ruiz",
+    "chair": false,
+    "termStart": "2027-01-01",
+    "termEnd": "2028-12-31",
+    "termYears": 2,
+    "unpaid": false,
+    "number": "2026-1086",
+    "meeting": "2026-12-15"
+   },
+   {
+    "person": "Pastor Elias Salcedo",
+    "chair": false,
+    "termStart": "2027-01-01",
+    "termEnd": "2028-12-31",
+    "termYears": 2,
+    "unpaid": false,
+    "number": "2026-1085",
+    "meeting": "2026-12-15"
    }
   ],
   "Hispanic Development, Empowerment and Education Committee": [
@@ -1302,12 +1384,12 @@
    {
     "person": "Edward Densieski",
     "chair": true,
-    "termStart": "2026-01-01",
+    "termStart": "2027-01-01",
     "termEnd": null,
     "termYears": null,
     "unpaid": false,
-    "number": "2026-32",
-    "meeting": "2026-01-06"
+    "number": "2026-1081",
+    "meeting": "2026-12-15"
    },
    {
     "person": "John Hogan",
@@ -1488,6 +1570,18 @@
     "meeting": "2026-07-07"
    }
   ],
+  "Vice Chairman of the Planning Board": [
+   {
+    "person": "John Hogan",
+    "chair": true,
+    "termStart": "2027-01-01",
+    "termEnd": null,
+    "termYears": null,
+    "unpaid": false,
+    "number": "2026-1080",
+    "meeting": "2026-12-15"
+   }
+  ],
   "Wildlife Management Advisory Committee": [
    {
     "person": "Chris Witt",
@@ -1584,26 +1678,350 @@
    {
     "person": "Otto Wittmeier",
     "chair": true,
-    "termStart": "2026-01-01",
+    "termStart": "2027-01-01",
     "termEnd": null,
     "termYears": null,
     "unpaid": false,
-    "number": "2026-31",
-    "meeting": "2026-01-06"
+    "number": "2026-1088",
+    "meeting": "2026-12-15"
    },
    {
     "person": "Ralph Gazzillo",
     "chair": true,
-    "termStart": "2026-01-01",
+    "termStart": "2027-01-01",
     "termEnd": null,
     "termYears": null,
     "unpaid": false,
-    "number": "2026-30",
-    "meeting": "2026-01-06"
+    "number": "2026-1089",
+    "meeting": "2026-12-15"
    }
   ]
  },
  "events": [
+  {
+   "meeting": "2026-12-15",
+   "number": "2026-1075",
+   "title": "Appoints Official Print Newspaper for The Town of Riverhead 2027",
+   "kind": "appointment",
+   "group": "hire",
+   "position": null,
+   "effective": "2027-01-01",
+   "through": null,
+   "pay": null,
+   "partTime": false,
+   "people": 1,
+   "quote": "RESOLVED, pursuant to New York State Town Law §64 (11), the Town Board of the Town of Riverhead hereby designates the News-Review as the Official Newspaper for the publication of a notice, local law, resolution, or other matters pertaining to the affairs of the Town of Riverhead effective January 1, 2027; and be it further, RESOLVED, pursuant to New York State Town Law §64 (11), the Town Board of the Town of Riverhea",
+   "account": null
+  },
+  {
+   "meeting": "2026-12-15",
+   "number": "2026-1076",
+   "title": "Ratifies the Appointment of a Justice Court Clerk",
+   "kind": "appointment",
+   "group": "hire",
+   "position": "Justice Court Clerk",
+   "effective": "2026-12-14",
+   "through": null,
+   "pay": {
+    "basis": "annual",
+    "amount": 55260.85,
+    "group": "11",
+    "step": "P",
+    "schedule": "CSEA Clerical & Supervisory Salary Schedule"
+   },
+   "partTime": false,
+   "people": 1,
+   "quote": "RESOLVED that this Town Board hereby appoints Laine Girolamo to the position of Justice Court Clerk effective December 14, 2026 and sets her salary at a rate of pay as found on Group 11, Step P of the CSEA Clerical & Supervisory Salary Schedule which is $55,260.85 per annum prorated in the 2026 year. RESOLVED, a copy of this resolution be forwarded to payroll, and ",
+   "account": {
+    "code": "A01-1-1110-101-NON-00000",
+    "name": "Justice Court - F/T",
+    "fund": "A01"
+   }
+  },
+  {
+   "meeting": "2026-12-15",
+   "number": "2026-1078",
+   "title": "Appoints an Office Assistant to the Town Clerk's Office",
+   "kind": "appointment",
+   "group": "hire",
+   "position": "Office Assistant",
+   "effective": "2027-01-04",
+   "through": null,
+   "pay": {
+    "basis": "annual",
+    "amount": 46974.4,
+    "group": "4",
+    "step": "P",
+    "schedule": "CSEA Clerical & Supervisory Salary Schedule"
+   },
+   "partTime": false,
+   "people": 1,
+   "quote": "RESOLVED that this Town Board hereby appoints Anneth Romero Ochoa to the position of Office Assistant effective January 4, 2027 and sets her salary at a rate of pay as found on Group 4, Step P of the CSEA Clerical & Supervisory Salary Schedule which is $46,974.40 per annum prorated in the 2027 year. RESOLVED, a copy of this resolution be forwarded to payroll, and ",
+   "account": {
+    "code": "A01-1-1410-101-NON-00000",
+    "name": "Town Clerk - F/T",
+    "fund": "A01"
+   }
+  },
+  {
+   "meeting": "2026-12-15",
+   "number": "2026-1079",
+   "title": "Reappoints Town Attorney",
+   "kind": "reappointment",
+   "group": "hire",
+   "position": null,
+   "effective": "2027-01-01",
+   "through": "2028-12-31",
+   "pay": null,
+   "partTime": false,
+   "people": 1,
+   "quote": "RESOLVED, that Erik C. Howard be and is hereby reappointed as Town Attorney for the Town of Riverhead for a two (2) year term effective January 1, 2027 through December 31, 2028 in accordance with Section 24 of Town Law; and be it further, RESOLVED, that all other terms and conditions of Erik C. Howard’s employment shall continue as set forth in resolution 2022-133 and as amended from time to time thereafter; and be ",
+   "account": null
+  },
+  {
+   "meeting": "2026-12-15",
+   "number": "2026-1080",
+   "title": "Reappoints John Hogan To Serve As Vice Chairman Of The Planning Board Of The Town Of Riverhead",
+   "kind": "board-reappointment",
+   "group": "board",
+   "board": "Vice Chairman of the Planning Board",
+   "chair": true,
+   "termYears": null,
+   "termStart": "2027-01-01",
+   "termEnd": null,
+   "pay": {
+    "basis": "set-elsewhere",
+    "amount": null
+   },
+   "people": 1,
+   "quote": "RESOLVED, that as of January 1, 2027, John Hogan is hereby reappointed Vice Chairman of the Planning Board of the Town of Riverhead for the calendar year 2027, at an annual salary as determined by the Town Board; and be it further, RESOLVED, that the ",
+   "account": null,
+   "person": "John Hogan"
+  },
+  {
+   "meeting": "2026-12-15",
+   "number": "2026-1081",
+   "title": "Reappoints Edward Densieski To Serve As Chairman Of The Planning Board Of The Town Of Riverhead",
+   "kind": "board-reappointment",
+   "group": "board",
+   "board": "Planning Board",
+   "chair": true,
+   "termYears": null,
+   "termStart": "2027-01-01",
+   "termEnd": null,
+   "pay": {
+    "basis": "set-elsewhere",
+    "amount": null
+   },
+   "people": 1,
+   "quote": "RESOLVED, that as of January 1, 2027, Edward Densieski is hereby reappointed Chairman of the Planning Board of the Town of Riverhead for the calendar year 2027, at an annual salary as determined by the Town Board; and be it further, RESOLVED, that the ",
+   "account": null,
+   "person": "Edward Densieski"
+  },
+  {
+   "meeting": "2026-12-15",
+   "number": "2026-1082",
+   "title": "Reappoints Matt Wells to the Farmland Preservation Committee",
+   "kind": "board-reappointment",
+   "group": "board",
+   "board": "Farmland Preservation Committee",
+   "chair": false,
+   "termYears": 2,
+   "termStart": "2026-12-31",
+   "termEnd": "2028-12-31",
+   "pay": null,
+   "people": 1,
+   "quote": "RESOLVED, that the Town Board hereby reappoints Matt Wells to the Farmland Preservation Committee to serve a two (2) year term commencing December 31, 2026, and expiring on December 31, 2028; and be it further, RESOLVED, that the Town Clerk is hereby authorized to forward a Certified copy of this resolution to the Office of the Town Attorney and the Town Board Coordinator, who shall forward this resolution to the Far",
+   "account": null,
+   "person": "Matt Wells"
+  },
+  {
+   "meeting": "2026-12-15",
+   "number": "2026-1083",
+   "title": "Reappoints Eve Kaplan to the Farmland Preservation Committee",
+   "kind": "board-reappointment",
+   "group": "board",
+   "board": "Farmland Preservation Committee",
+   "chair": false,
+   "termYears": 2,
+   "termStart": "2026-12-31",
+   "termEnd": "2028-12-31",
+   "pay": null,
+   "people": 1,
+   "quote": "RESOLVED, that the Town Board hereby reappoints Eve Kaplan to the Farmland Preservation Committee to serve a two (2) year term commencing December 31, 2026, and expires on December 31, 2028; and be it further RESOLVED, that the Town Clerk is hereby authorized to forward a Certified copy of this resolution to the Office of the Town Attorney and to the Town Board Coordinator, who shall forward this resolution to the Fa",
+   "account": null,
+   "person": "Eve Kaplan"
+  },
+  {
+   "meeting": "2026-12-15",
+   "number": "2026-1084",
+   "title": "Reappoints Ken Zilnicki to the Farmland Preservation Committee",
+   "kind": "board-reappointment",
+   "group": "board",
+   "board": "Farmland Preservation Committee",
+   "chair": false,
+   "termYears": 2,
+   "termStart": "2026-12-31",
+   "termEnd": "2028-12-31",
+   "pay": null,
+   "people": 1,
+   "quote": "RESOLVED, that the Town Board hereby reappoints Ken Zilnicki to the Farmland Preservation Committee to serve a two (2) year term commencing December 31, 2026, and will expire on December 31, 2028; and be it further RESOLVED, that the Town Clerk is hereby authorized to forward a Certified copy of this resolution to the Office of the Town Attorney and to the Town Board Coordinator, who shall forward this resolution to ",
+   "account": null,
+   "person": "Ken Zilnicki"
+  },
+  {
+   "meeting": "2026-12-15",
+   "number": "2026-1085",
+   "title": "Reappoints Pastor Elias Salcedo to the Hispanic Development Empowerment and Education Committee",
+   "kind": "board-reappointment",
+   "group": "board",
+   "board": "Hispanic Development Empowerment and Education Committee",
+   "chair": false,
+   "termYears": 2,
+   "termStart": "2027-01-01",
+   "termEnd": "2028-12-31",
+   "pay": null,
+   "people": 1,
+   "quote": "RESOLVED, that the Town Board hereby reappoints Pastor Elias Salcedo to the Hispanic Development Empowerment and Education Committee to serve a two (2) year term commencing January 1, 2027 and expiring December 31, 2028; and be it further, RESOLVED, that the ",
+   "account": null,
+   "person": "Pastor Elias Salcedo"
+  },
+  {
+   "meeting": "2026-12-15",
+   "number": "2026-1086",
+   "title": "Reappoints Montserrat Ruiz to the Hispanic Development Empowerment and Education Committee",
+   "kind": "board-reappointment",
+   "group": "board",
+   "board": "Hispanic Development Empowerment and Education Committee",
+   "chair": false,
+   "termYears": 2,
+   "termStart": "2027-01-01",
+   "termEnd": "2028-12-31",
+   "pay": null,
+   "people": 1,
+   "quote": "RESOLVED, that the Town Board hereby reappoints Montserrat Ruiz to the Hispanic Development Empowerment and Education Committee to serve a two (2) year term commencing January 1, 2027 and expiring December 31, 2028; and be it further, RESOLVED, that the ",
+   "account": null,
+   "person": "Montserrat Ruiz"
+  },
+  {
+   "meeting": "2026-12-15",
+   "number": "2026-1087",
+   "title": "Reappoints Alexander Escobar to the Hispanic Development Empowerment and Education Committee",
+   "kind": "board-reappointment",
+   "group": "board",
+   "board": "Hispanic Development Empowerment and Education Committee",
+   "chair": false,
+   "termYears": 2,
+   "termStart": "2027-01-01",
+   "termEnd": "2028-12-31",
+   "pay": null,
+   "people": 1,
+   "quote": "RESOLVED, that the Town Board hereby reappoints Alexander Escobar to the Hispanic Development Empowerment and Education Committee to serve a two (2) year term, commencing January 1, 2027 and expiring December 31, 2028; and be it further, RESOLVED, that the ",
+   "account": null,
+   "person": "Alexander Escobar"
+  },
+  {
+   "meeting": "2026-12-15",
+   "number": "2026-1088",
+   "title": "Reappoints Otto Wittmeier To Serve As Chairman Of The Zoning Board Of Appeals Of The Town Of Riverhead",
+   "kind": "board-reappointment",
+   "group": "board",
+   "board": "Zoning Board of Appeals",
+   "chair": true,
+   "termYears": null,
+   "termStart": "2027-01-01",
+   "termEnd": null,
+   "pay": {
+    "basis": "set-elsewhere",
+    "amount": null
+   },
+   "people": 1,
+   "quote": "RESOLVED, that as of January 1, 2027, Otto Wittmeier is hereby reappointed Chairman of the Zoning Board of Appeals of the Town of Riverhead for the calendar year 2027, at an annual salary as determined by the Town Board; and it is further, RESOLVED, that the Town Clerk be and is hereby directed to forward a Certified copy that the ",
+   "account": null,
+   "person": "Otto Wittmeier"
+  },
+  {
+   "meeting": "2026-12-15",
+   "number": "2026-1089",
+   "title": "Reappoints Ralph Gazzillo To Serve As Vice-Chairman Of The Zoning Board Of Appeals Of The Town Of Riverhead",
+   "kind": "board-reappointment",
+   "group": "board",
+   "board": "Zoning Board of Appeals",
+   "chair": true,
+   "termYears": null,
+   "termStart": "2027-01-01",
+   "termEnd": null,
+   "pay": {
+    "basis": "set-elsewhere",
+    "amount": null
+   },
+   "people": 1,
+   "quote": "RESOLVED, that as of January 1, 2027, Ralph Gazzillo is hereby reappointed Vice-Chairman of the Zoning Board of Appeals of the Town of Riverhead for the calendar year 2027, at an annual salary as determined by the Town Board; and it is further, RESOLVED, that the ",
+   "account": null,
+   "person": "Ralph Gazzillo"
+  },
+  {
+   "meeting": "2026-12-15",
+   "number": "2026-1090",
+   "title": "Accepts the Resignation of a Part-Time Code Enforcement Officer",
+   "kind": "resignation",
+   "group": "departure",
+   "effective": null,
+   "position": "Code Enforcement Officer",
+   "partTime": true,
+   "people": 1,
+   "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Chloe Ferguson from her position. ",
+   "account": null
+  },
+  {
+   "meeting": "2026-12-15",
+   "number": "2026-1091",
+   "title": "Accepts the Retirement of an Auto Mechanic IV",
+   "kind": "retirement",
+   "group": "departure",
+   "effective": null,
+   "position": "Auto Mechanic IV",
+   "partTime": false,
+   "people": 1,
+   "quote": "RESOLVED, that this Town Board hereby accepts the retirement of employee Michael Curtis from his position. ",
+   "account": null,
+   "estimatedSalary": {
+    "amount": 87163.32,
+    "basis": "median January 2026 salary for the title",
+    "holders": 1
+   }
+  },
+  {
+   "meeting": "2026-12-15",
+   "number": "2026-1092",
+   "title": "Accepts the Retirement of an Account Clerk",
+   "kind": "retirement",
+   "group": "departure",
+   "effective": null,
+   "position": "Account Clerk",
+   "partTime": false,
+   "people": 1,
+   "quote": "RESOLVED, that this Town Board hereby accepts the retirement of Cheryl Behr; and be it further RESOLVED, that the ",
+   "account": null,
+   "estimatedSalary": {
+    "amount": 66969.48,
+    "basis": "median January 2026 salary for the title",
+    "holders": 13
+   }
+  },
+  {
+   "meeting": "2026-12-15",
+   "number": "2026-1104",
+   "title": "Terminates Agreement Authorized by Resolution # 2026-795 and Ratifies Authorization for the Supervisor to Sign Replacement License Agreement with Suffolk County Emergency Medical Service Division for Use of the Riverhead Town Hall Basement for EMT Course Instruction",
+   "kind": "termination",
+   "group": "departure",
+   "effective": null,
+   "position": null,
+   "partTime": false,
+   "people": 1,
+   "quote": null,
+   "account": null
+  },
   {
    "meeting": "2026-12-01",
    "number": "2026-1033",

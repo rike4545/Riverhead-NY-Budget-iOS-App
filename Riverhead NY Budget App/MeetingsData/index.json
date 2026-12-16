@@ -4,13 +4,29 @@
   "url": "https://www.townofriverheadny.gov/129/Agendas-Minutes"
  },
  "totals": {
-  "meetings": 54,
-  "votes": 2273,
+  "meetings": 55,
+  "votes": 2331,
   "contested": 50,
   "failed": 2,
   "tabled": 12
  },
  "meetings": [
+  {
+   "slug": "2026-12-15",
+   "date": "December 15, 2026",
+   "type": "Regular Meeting",
+   "total": 58,
+   "unanimous": 58,
+   "contested": 0,
+   "failed": 0,
+   "tabled": 0,
+   "officialRecordStatus": "vote-record-parsed",
+   "voteSource": "minutes",
+   "minutesRevisionCount": 0,
+   "verifiedResolutionCount": 0,
+   "resolutionSourceCount": 0,
+   "sourceVersionAt": "2026-12-16T21:22:48Z"
+  },
   {
    "slug": "2026-12-01",
    "date": "December 1, 2026",

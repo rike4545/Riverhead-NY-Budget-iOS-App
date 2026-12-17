@@ -120,6 +120,7 @@ enum BudgetLiveParityCatalog {
             .init(title: "School Resource Officers", path: "/school-resource-officers/", systemImage: "building.columns.circle.fill", detail: "Review school-resource-officer costs, agreements, and fiscal context."),
             .init(title: "Supervisors & Council History", path: "/town-history/", systemImage: "clock.arrow.circlepath", detail: "Review Riverhead's supervisor and council history."),
             .init(title: "Board Elections", path: "/board-elections/", systemImage: "checkmark.rectangle.stack.fill", detail: "Explore Town Board election history and context."),
+            .init(title: "Running for Town Office", path: "/run-for-office/", systemImage: "signature", detail: "Who can run, the seven Town seats on the November 2027 ballot, how many petition signatures are needed, and the steps and dates."),
             .init(title: "Election Map", path: "/election-map/", systemImage: "map.fill", detail: "Compare candidates and years district by district across Riverhead’s 22 election districts."),
             .init(title: "Campaign Finance", path: "/campaign-finance/", systemImage: "dollarsign.circle.fill", detail: "Load current NYS campaign-finance filings and donor context."),
             .init(title: "Donation Map", path: "/donation-map/", systemImage: "mappin.and.ellipse", detail: "See where each committee’s itemized contributions came from, by ZIP code."),

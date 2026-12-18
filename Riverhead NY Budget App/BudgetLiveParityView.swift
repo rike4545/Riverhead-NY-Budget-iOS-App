@@ -125,6 +125,7 @@ enum BudgetLiveParityCatalog {
             .init(title: "Campaign Finance", path: "/campaign-finance/", systemImage: "dollarsign.circle.fill", detail: "Load current NYS campaign-finance filings and donor context."),
             .init(title: "Donation Map", path: "/donation-map/", systemImage: "mappin.and.ellipse", detail: "See where each committee’s itemized contributions came from, by ZIP code."),
             .init(title: "Board Votes", path: "/board-votes/", systemImage: "hand.raised.fill", detail: "See how each Town Board member voted when the Board split, and who votes with whom."),
+            .init(title: "Board Attendance", path: "/board-attendance/", systemImage: "person.crop.circle.badge.xmark", detail: "How many Town Board meetings and votes each member has missed since January 2025, and what an absence changes."),
             .init(title: "Candidate Watch", path: "/candidate-watch/", systemImage: "eye.fill", detail: "Review current candidate information and sourced claims."),
             .init(title: "Candidate Proposals", path: "/candidate-cost-benefit/", systemImage: "scale.3d", detail: "Review candidate proposals through a cost-benefit lens."),
             .init(title: "Supervisor’s Promises", path: "/supervisor-promises/", systemImage: "checkmark.bubble.fill", detail: "Track documented promises against sourced actions and outcomes."),

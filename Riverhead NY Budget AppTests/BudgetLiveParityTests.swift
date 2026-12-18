@@ -4,7 +4,7 @@ import Testing
 
 struct BudgetLiveParityCatalogTests {
     @Test func routeCatalogMatchesCurrentWebNavigation() {
-        #expect(BudgetLiveParityCatalog.routeCount == 97)
+        #expect(BudgetLiveParityCatalog.routeCount == 98)
         #expect(BudgetLiveParityCatalog.orderedRoutes.map(\.path).contains("/fiscal-history/"))
         #expect(BudgetLiveParityCatalog.hasUniquePaths)
         #expect(BudgetLiveParityCatalog.orderedRoutes.map(\.path).contains("/programs/"))
@@ -29,6 +29,7 @@ struct BudgetLiveParityCatalogTests {
         #expect(BudgetLiveParityCatalog.orderedRoutes.map(\.path).contains("/election-map/"))
         #expect(BudgetLiveParityCatalog.orderedRoutes.map(\.path).contains("/donation-map/"))
         #expect(BudgetLiveParityCatalog.orderedRoutes.map(\.path).contains("/board-votes/"))
+        #expect(BudgetLiveParityCatalog.orderedRoutes.map(\.path).contains("/board-attendance/"))
         #expect(BudgetLiveParityCatalog.orderedRoutes.map(\.path).contains("/budget-flow/"))
         #expect(BudgetLiveParityCatalog.orderedRoutes.map(\.path).contains("/assessment/"))
         #expect(BudgetLiveParityCatalog.orderedRoutes.map(\.path).contains("/legal-costs/"))

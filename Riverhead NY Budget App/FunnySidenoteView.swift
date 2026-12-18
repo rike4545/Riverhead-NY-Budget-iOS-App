@@ -115,7 +115,7 @@ private struct FunnySidenoteVideoRow: View {
         }
         .padding(.vertical, 10)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(video.title), \(video.subtitle)")
+        .accessibilityLabel(Text(verbatim: "\(video.title), \(video.subtitle)"))
     }
 }
 

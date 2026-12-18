@@ -596,7 +596,7 @@ struct CivicImprovementsHubView: View {
         .buttonStyle(.plain)
         .simultaneousGesture(TapGesture().onEnded { remember(item.destination) })
         .accessibilityLabel(item.title)
-        .accessibilityHint("Opens \(item.title).")
+        .accessibilityHint(Text(verbatim: "Opens \(item.title)."))
     }
 
     // MARK: - Goal cards
@@ -712,7 +712,7 @@ struct CivicImprovementsHubView: View {
         .accessibilityElement(children: .combine)
         .accessibilityLabel(item.title)
         .accessibilityValue(item.subtitle)
-        .accessibilityHint("Opens \(item.title).")
+        .accessibilityHint(Text(verbatim: "Opens \(item.title)."))
     }
 
     // MARK: - All tools directory
@@ -743,12 +743,7 @@ struct CivicImprovementsHubView: View {
                         toolGroupSection(group)
                     }
                 }
-                .background(RiverheadTheme.Surface.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .strokeBorder(RiverheadTheme.softBorder, lineWidth: 0.8)
-                )
-                .shadow(color: RiverheadTheme.cardShadow(scheme), radius: 6, x: 0, y: 3)
+                .riverheadCard(padding: 0)
             }
         }
     }
@@ -871,11 +866,7 @@ struct CivicImprovementsHubView: View {
                         }
                     }
                 }
-                .background(RiverheadTheme.Surface.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .strokeBorder(RiverheadTheme.softBorder, lineWidth: 0.8)
-                )
+                .riverheadCard(padding: 0)
             }
         }
     }
@@ -1026,7 +1017,7 @@ struct UniversalSearchView: View {
             }
         }
         .simultaneousGesture(TapGesture().onEnded { remember(item.destination) })
-        .accessibilityHint("Opens \(item.title).")
+        .accessibilityHint(Text(verbatim: "Opens \(item.title)."))
     }
 
     private func favoriteButton(for destination: CivicDestination) -> some View {
@@ -1268,16 +1259,16 @@ struct SavedScenariosView: View {
     private func scenarioActionButtons(for scenario: SavedBudgetScenario) -> some View {
         Button("Duplicate") { duplicate(scenario) }
             .buttonStyle(.bordered)
-            .accessibilityLabel("Duplicate \(scenario.name)")
+            .accessibilityLabel(Text(verbatim: "Duplicate \(scenario.name)"))
         Button("Restore Inputs") { restore(scenario) }
             .buttonStyle(.borderedProminent)
             .tint(RiverheadTheme.accent)
-            .accessibilityLabel("Restore \(scenario.name) into the input fields")
+            .accessibilityLabel(Text(verbatim: "Restore \(scenario.name) into the input fields"))
         ShareLink(item: shareText(for: scenario)) {
             Label("Share", systemImage: "square.and.arrow.up")
         }
         .buttonStyle(.bordered)
-        .accessibilityLabel("Share \(scenario.name)")
+        .accessibilityLabel(Text(verbatim: "Share \(scenario.name)"))
     }
 
     private func saveScenario() {
@@ -1379,7 +1370,7 @@ struct BudgetScorecardView: View {
                     }
                     .padding(.vertical, 6)
                     .accessibilityElement(children: .combine)
-                    .accessibilityLabel("\(signal.title), \(signal.level.rawValue), \(signal.value). \(signal.explanation) Next step: \(signal.nextStep)")
+                    .accessibilityLabel(Text(verbatim: "\(signal.title), \(signal.level.rawValue), \(signal.value). \(signal.explanation) Next step: \(signal.nextStep)"))
                 }
             }
         }
@@ -1607,7 +1598,7 @@ struct BudgetPDFSearchView: View {
                                     Label("Share/open source", systemImage: "square.and.arrow.up")
                                         .font(.caption.weight(.semibold))
                                 }
-                                .accessibilityLabel("Share or open source for \(result.documentTitle)")
+                                .accessibilityLabel(Text(verbatim: "Share or open source for \(result.documentTitle)"))
                             }
                         }
                         .padding(.vertical, 5)
@@ -1778,7 +1769,7 @@ struct BudgetTermGlossaryView: View {
                     }
                     .padding(.vertical, 5)
                     .accessibilityElement(children: .combine)
-                    .accessibilityLabel("\(entry.term). \(entry.shortDefinition) Why it matters: \(entry.whyItMatters) Example: \(entry.example)")
+                    .accessibilityLabel(Text(verbatim: "\(entry.term). \(entry.shortDefinition) Why it matters: \(entry.whyItMatters) Example: \(entry.example)"))
                 }
             }
         }

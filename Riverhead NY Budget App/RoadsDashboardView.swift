@@ -309,7 +309,7 @@ struct RoadsDashboardView: View {
                     .padding(.vertical, 8)
                     .padding(.horizontal, 4)
                     .accessibilityElement(children: .combine)
-                    .accessibilityLabel("\(town.name): highway fund \(shortMoney(town.highwayFundTotal)), \(Int(town.roadMiles)) road miles, \(shortMoney(town.spendPerMile)) per mile")
+                    .accessibilityLabel(Text(verbatim: "\(town.name): highway fund \(shortMoney(town.highwayFundTotal)), \(Int(town.roadMiles)) road miles, \(shortMoney(town.spendPerMile)) per mile"))
 
                     if town.name != peers.last?.name {
                         Divider().padding(.leading, 16)
@@ -396,7 +396,7 @@ struct RoadsDashboardView: View {
                             .frame(width: 52, alignment: .trailing)
                     }
                     .accessibilityElement(children: .combine)
-                    .accessibilityLabel("\(town.name): \(shortMoney(town.spendPerMile)) per mile across \(Int(town.roadMiles)) maintained miles")
+                    .accessibilityLabel(Text(verbatim: "\(town.name): \(shortMoney(town.spendPerMile)) per mile across \(Int(town.roadMiles)) maintained miles"))
                 }
 
                 Divider().padding(.vertical, 2)
@@ -524,7 +524,7 @@ struct RoadsDashboardView: View {
         }
         .padding(.vertical, 2)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(title). \(detail)")
+        .accessibilityLabel(Text(verbatim: "\(title). \(detail)"))
     }
 
     private func shortMoney(_ value: Double) -> String {

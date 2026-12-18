@@ -179,7 +179,7 @@ struct NativeTownHistoryParityView: View {
             }
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(person.name), \(person.party ?? "party not sourced"), \(TownHistoryFormatting.term(start: person.termStart, end: person.termEnd))")
+        .accessibilityLabel(Text(verbatim: "\(person.name), \(person.party ?? "party not sourced"), \(TownHistoryFormatting.term(start: person.termStart, end: person.termEnd))"))
     }
 }
 

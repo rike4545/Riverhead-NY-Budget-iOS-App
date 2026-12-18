@@ -11,14 +11,18 @@
   "markedNo": 37,
   "markedYes": 12,
   "understated": 21,
-  "understatedMarkedNo": 15,
-  "identifiedDollarsAtStake": 1204721.82,
-  "pricedResolutions": 4,
-  "largestUnderstatedMarkedNo": null,
+  "understatedMarkedNo": 16,
+  "identifiedDollarsAtStake": 1854721.82,
+  "pricedResolutions": 5,
+  "largestUnderstatedMarkedNo": [
+   650000.0,
+   "2026-767",
+   "Authorizes Budget Transfer For Sewer District VACTOR Truck"
+  ],
   "withAccounts": 12,
   "accountEvidence": 8,
-  "fundBalanceDraws": 3,
-  "fundBalanceDrawTotal": 451284.25,
+  "fundBalanceDraws": 4,
+  "fundBalanceDrawTotal": 1101284.25,
   "statedCostResolutions": 2,
   "statementBelowTable": 1,
   "statedCostMarkedNo": 1,
@@ -110,7 +114,10 @@
      "fund": "A01",
      "name": "Appropriated Fund Balance",
      "amount": 280000.0,
-     "row": "A01-9999-000-00000-0 Appropriated Fund Balance $280,000"
+     "row": "A01-9999-000-00000-0 Appropriated Fund Balance $280,000",
+     "reads": "draw",
+     "fundName": "General Fund",
+     "tier": null
     }
    ],
    "budgetTables": [
@@ -224,7 +231,10 @@
      "fund": "DA1",
      "name": "Appropriated Fund Balance",
      "amount": 171284.25,
-     "row": "DA1-9999-000-00000-0 Appropriated Fund Balance $171,284.25"
+     "row": "DA1-9999-000-00000-0 Appropriated Fund Balance $171,284.25",
+     "reads": "draw",
+     "fundName": "Highway Fund",
+     "tier": null
     }
    ],
    "budgetTables": [
@@ -272,7 +282,7 @@
    "category": "capital",
    "townFiscalImpact": "No",
    "townTreatment": "described",
-   "amount": null,
+   "amount": 650000.0,
    "funding": {
     "source": null,
     "sources": [],
@@ -326,7 +336,10 @@
      "fund": "ES7",
      "name": "Appropriated Fund Balance",
      "amount": 650000.0,
-     "row": "ES7-9999-000-00000-0 Appropriated Fund Balance $650,000.00"
+     "row": "ES7-9999-000-00000-0 Appropriated Fund Balance $650,000.00",
+     "reads": "draw",
+     "fundName": "Sewer Denitrification Reserve (ES7)",
+     "tier": null
     }
    ],
    "budgetTables": [
@@ -362,10 +375,10 @@
     }
    ],
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A capital or debt item marked 'no fiscal impact' still moves money the Town must fund.",
-    "flag": "understated",
-    "evidence": "category"
+    "verdict": "Draws fund balance \u2014 on the budget table the Board adopted",
+    "reason": "The budget table the Board adopted moves $650,000 out of Appropriated Fund Balance in the Sewer Denitrification Reserve (ES7) and into spending lines (\u201cES7-9999-000-00000-0 Appropriated Fund Balance $650,000.00\u201d). Section G of the statement names no fund-balance account, but the vote is the appropriation: every dollar of it is surplus that is no longer available for anything else.",
+    "flag": "reserve-draw",
+    "evidence": "adopted-table"
    },
    "signoff": {
     "preparerDated": false,

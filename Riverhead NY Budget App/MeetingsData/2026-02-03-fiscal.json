@@ -220,7 +220,10 @@
      "fund": "EW1",
      "name": "Fund Balance",
      "amount": 420310.0,
-     "row": "EW1-9999-000-00000-0 Fund Balance $420,310.00"
+     "row": "EW1-9999-000-00000-0 Fund Balance $420,310.00",
+     "reads": "draw",
+     "fundName": "Water District",
+     "tier": null
     }
    ],
    "budgetTables": [

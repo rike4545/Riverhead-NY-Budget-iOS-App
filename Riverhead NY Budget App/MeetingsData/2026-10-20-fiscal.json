@@ -111,7 +111,10 @@
      "fund": "A01",
      "name": "Assigned Unappropriated FB - CBF-S Power",
      "amount": 480.0,
-     "row": "A01-9999-000-00000-0 Assigned Unappropriated FB - CBF-S Power $480.00"
+     "row": "A01-9999-000-00000-0 Assigned Unappropriated FB - CBF-S Power $480.00",
+     "reads": "draw",
+     "fundName": "General Fund",
+     "tier": "Assigned"
     }
    ],
    "budgetTables": [
@@ -425,7 +428,10 @@
      "fund": "EW1",
      "name": "Appropriated Fund Balance",
      "amount": 135000.0,
-     "row": "EW1-9999-000-00000-0 Appropriated Fund Balance $135,000.00"
+     "row": "EW1-9999-000-00000-0 Appropriated Fund Balance $135,000.00",
+     "reads": "draw",
+     "fundName": "Water District",
+     "tier": null
     }
    ],
    "budgetTables": [
@@ -662,7 +668,10 @@
      "fund": "DA1",
      "name": "Appropriated Fund Balance",
      "amount": 100000.0,
-     "row": "DA1-9999-000-00000-0 Appropriated Fund Balance $100,000"
+     "row": "DA1-9999-000-00000-0 Appropriated Fund Balance $100,000",
+     "reads": "draw",
+     "fundName": "Highway Fund",
+     "tier": null
     }
    ],
    "budgetTables": [
@@ -1123,7 +1132,10 @@
      "fund": "A01",
      "name": "Appropriated Fund Balance",
      "amount": 70000.0,
-     "row": "A01-9999-000-00000-0 Appropriated Fund Balance $ 70,000"
+     "row": "A01-9999-000-00000-0 Appropriated Fund Balance $ 70,000",
+     "reads": "return",
+     "fundName": "General Fund",
+     "tier": null
     }
    ],
    "budgetTables": [

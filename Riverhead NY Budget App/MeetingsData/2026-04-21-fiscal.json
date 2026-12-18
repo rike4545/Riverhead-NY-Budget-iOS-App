@@ -203,14 +203,20 @@
      "fund": "A01",
      "name": "Assigned Unappropriated Fund Balance \u2013 CBF - Nextera Community Health & Wellness",
      "amount": 5000.0,
-     "row": "A01-9999-000-00000-0 Assigned Unappropriated Fund Balance \u2013 CBF - Nextera Community Health & Wellness $5,000"
+     "row": "A01-9999-000-00000-0 Assigned Unappropriated Fund Balance \u2013 CBF - Nextera Community Health & Wellness $5,000",
+     "reads": "draw",
+     "fundName": "General Fund",
+     "tier": "Assigned"
     },
     {
      "code": "A01-9999-000-00000-0",
      "fund": "A01",
      "name": "Assigned Unappropriated Fund Balance \u2013 CBF - Nextera Easement Phase 1",
      "amount": 108613.0,
-     "row": "A01-9999-000-00000-0 Assigned Unappropriated Fund Balance \u2013 CBF - Nextera Easement Phase 1 $108,613"
+     "row": "A01-9999-000-00000-0 Assigned Unappropriated Fund Balance \u2013 CBF - Nextera Easement Phase 1 $108,613",
+     "reads": "draw",
+     "fundName": "General Fund",
+     "tier": "Assigned"
     }
    ],
    "budgetTables": [

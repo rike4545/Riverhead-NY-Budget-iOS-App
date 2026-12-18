@@ -246,7 +246,10 @@
      "fund": "SM1",
      "name": "Ambulance District Fund Balance",
      "amount": 45000.0,
-     "row": "SM1-9999-000-00000-0 Ambulance District Fund Balance $45,000.00"
+     "row": "SM1-9999-000-00000-0 Ambulance District Fund Balance $45,000.00",
+     "reads": "draw",
+     "fundName": "Ambulance District",
+     "tier": null
     }
    ],
    "budgetTables": [
@@ -370,7 +373,10 @@
      "fund": "A01",
      "name": "Appropriated Fund Balance",
      "amount": 40000.0,
-     "row": "A01-9999-000-00000-0 Appropriated Fund Balance $40,000.00"
+     "row": "A01-9999-000-00000-0 Appropriated Fund Balance $40,000.00",
+     "reads": "draw",
+     "fundName": "General Fund",
+     "tier": null
     }
    ],
    "budgetTables": [
@@ -490,7 +496,10 @@
      "fund": "A01",
      "name": "Appropriated Fund Balance",
      "amount": 375000.0,
-     "row": "A01-9999-000-00000-0 Appropriated Fund Balance $375,000.00"
+     "row": "A01-9999-000-00000-0 Appropriated Fund Balance $375,000.00",
+     "reads": "draw",
+     "fundName": "General Fund",
+     "tier": null
     }
    ],
    "budgetTables": [
@@ -2367,7 +2376,10 @@
      "fund": "A01",
      "name": "Appropriated Fund Balance",
      "amount": 300000.0,
-     "row": "A01-9999-000-00000-0 Appropriated Fund Balance $300,000.00"
+     "row": "A01-9999-000-00000-0 Appropriated Fund Balance $300,000.00",
+     "reads": "draw",
+     "fundName": "General Fund",
+     "tier": null
     }
    ],
    "budgetTables": [

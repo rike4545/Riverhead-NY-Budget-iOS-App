@@ -316,7 +316,10 @@
      "fund": "SL1",
      "name": "Appropriated Fund Balance",
      "amount": 98000.0,
-     "row": "SL1-9999-000-00000-0 Appropriated Fund Balance $98,000.00"
+     "row": "SL1-9999-000-00000-0 Appropriated Fund Balance $98,000.00",
+     "reads": "draw",
+     "fundName": "Street Lighting District",
+     "tier": null
     }
    ],
    "budgetTables": [
@@ -432,7 +435,10 @@
      "fund": "EW1",
      "name": "ApproprIated Fund Balance",
      "amount": 35000.0,
-     "row": "EW1-9999-000-00000-0 ApproprIated Fund Balance $35,000.00"
+     "row": "EW1-9999-000-00000-0 ApproprIated Fund Balance $35,000.00",
+     "reads": "draw",
+     "fundName": "Water District",
+     "tier": null
     }
    ],
    "budgetTables": [
@@ -2980,7 +2986,10 @@
      "fund": "A01",
      "name": "Appropriated Fund Balance",
      "amount": 1874218.0,
-     "row": "A01-9999-000-00000-0 Appropriated Fund Balance $1,874,218.00"
+     "row": "A01-9999-000-00000-0 Appropriated Fund Balance $1,874,218.00",
+     "reads": "draw",
+     "fundName": "General Fund",
+     "tier": null
     }
    ],
    "budgetTables": [

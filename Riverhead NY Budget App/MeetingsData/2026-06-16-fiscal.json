@@ -379,7 +379,10 @@
      "fund": "A01",
      "name": "Assigned Unappropriated Fund Balance \u2013 CBF - Nextera Easement Phase 1",
      "amount": 17972.55,
-     "row": "A01-9999-000-00000-0 Assigned Unappropriated Fund Balance \u2013 CBF - Nextera Easement Phase 1 $17,972.55"
+     "row": "A01-9999-000-00000-0 Assigned Unappropriated Fund Balance \u2013 CBF - Nextera Easement Phase 1 $17,972.55",
+     "reads": "return",
+     "fundName": "General Fund",
+     "tier": "Assigned"
     }
    ],
    "budgetTables": [
@@ -938,7 +941,10 @@
      "fund": "A01",
      "name": "Assigned Unappropriated Fund Balance \u2013 CBF - Nextera Phase 2",
      "amount": 1500.0,
-     "row": "A01-9999-000-00000-0 Assigned Unappropriated Fund Balance \u2013 CBF - Nextera Phase 2 $1,500.00"
+     "row": "A01-9999-000-00000-0 Assigned Unappropriated Fund Balance \u2013 CBF - Nextera Phase 2 $1,500.00",
+     "reads": "return",
+     "fundName": "General Fund",
+     "tier": "Assigned"
     }
    ],
    "budgetTables": [

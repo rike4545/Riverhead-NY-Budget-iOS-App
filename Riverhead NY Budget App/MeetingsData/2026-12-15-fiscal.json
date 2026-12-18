@@ -479,7 +479,10 @@
      "fund": "DA1",
      "name": "Appropriated Fund Balance",
      "amount": 60000.0,
-     "row": "DA1-9999-000-00000-0 Appropriated Fund Balance $60,000"
+     "row": "DA1-9999-000-00000-0 Appropriated Fund Balance $60,000",
+     "reads": "draw",
+     "fundName": "Highway Fund",
+     "tier": null
     }
    ],
    "budgetTables": [

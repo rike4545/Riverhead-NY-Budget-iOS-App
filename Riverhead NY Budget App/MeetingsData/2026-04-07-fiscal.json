@@ -12,13 +12,13 @@
   "markedYes": 32,
   "understated": 47,
   "understatedMarkedNo": 29,
-  "identifiedDollarsAtStake": 296058.84,
-  "pricedResolutions": 10,
+  "identifiedDollarsAtStake": 1200348.84,
+  "pricedResolutions": 13,
   "largestUnderstatedMarkedNo": null,
   "withAccounts": 23,
   "accountEvidence": 14,
-  "fundBalanceDraws": 1,
-  "fundBalanceDrawTotal": 30000.0,
+  "fundBalanceDraws": 4,
+  "fundBalanceDrawTotal": 934290.0,
   "statedCostResolutions": 8,
   "statementBelowTable": 0,
   "statedCostMarkedNo": 0,
@@ -883,7 +883,10 @@
      "fund": "Z14",
      "name": "Fund Balance",
      "amount": 30000.0,
-     "row": "Z14-9999-000-00000-0 \u2013 Fund Balance $30,000.00"
+     "row": "Z14-9999-000-00000-0 \u2013 Fund Balance $30,000.00",
+     "reads": "draw",
+     "fundName": "Calverton Parks Community Development Agency",
+     "tier": null
     }
    ],
    "budgetTables": [
@@ -1465,7 +1468,7 @@
    "category": "capital",
    "townFiscalImpact": "Yes",
    "townTreatment": "absorbed",
-   "amount": null,
+   "amount": 399625.0,
    "funding": {
     "source": null,
     "sources": [],
@@ -1521,7 +1524,10 @@
      "fund": "DA1",
      "name": "Appropriated Fund Balance",
      "amount": 399625.0,
-     "row": "DA1-9999-000-00000-0 - Appropriated Fund Balance $ 399,625.00"
+     "row": "DA1-9999-000-00000-0 - Appropriated Fund Balance $ 399,625.00",
+     "reads": "draw",
+     "fundName": "Highway Fund",
+     "tier": null
     }
    ],
    "budgetTables": [
@@ -1545,10 +1551,10 @@
     }
    ],
    "realistic": {
-    "verdict": "Understated \u2014 'absorbed by existing budget'",
-    "reason": "It commits capital or debt-service dollars, typically drawn from reserves, fund balance, or borrowing \u2014 not truly cost-free even if 'absorbed'.",
+    "verdict": "Draws fund balance \u2014 on the budget table the Board adopted",
+    "reason": "The budget table the Board adopted moves $399,625 out of Appropriated Fund Balance in the Highway Fund and into spending lines (\u201cDA1-9999-000-00000-0 - Appropriated Fund Balance $ 399,625.00\u201d). Section G of the statement names no fund-balance account, but the vote is the appropriation: every dollar of it is surplus that is no longer available for anything else.",
     "flag": "reserve-draw",
-    "evidence": "category"
+    "evidence": "adopted-table"
    },
    "signoff": {
     "preparerDated": true,
@@ -1569,7 +1575,7 @@
    "category": "capital",
    "townFiscalImpact": "Yes",
    "townTreatment": "absorbed",
-   "amount": null,
+   "amount": 256395.0,
    "funding": {
     "source": null,
     "sources": [],
@@ -1625,7 +1631,10 @@
      "fund": "DA1",
      "name": "Appropriated Fund Balance",
      "amount": 256395.0,
-     "row": "DA1-9999-000-00000-0 - Appropriated Fund Balance $ 256,395.00"
+     "row": "DA1-9999-000-00000-0 - Appropriated Fund Balance $ 256,395.00",
+     "reads": "draw",
+     "fundName": "Highway Fund",
+     "tier": null
     }
    ],
    "budgetTables": [
@@ -1649,10 +1658,10 @@
     }
    ],
    "realistic": {
-    "verdict": "Understated \u2014 'absorbed by existing budget'",
-    "reason": "It commits capital or debt-service dollars, typically drawn from reserves, fund balance, or borrowing \u2014 not truly cost-free even if 'absorbed'.",
+    "verdict": "Draws fund balance \u2014 on the budget table the Board adopted",
+    "reason": "The budget table the Board adopted moves $256,395 out of Appropriated Fund Balance in the Highway Fund and into spending lines (\u201cDA1-9999-000-00000-0 - Appropriated Fund Balance $ 256,395.00\u201d). Section G of the statement names no fund-balance account, but the vote is the appropriation: every dollar of it is surplus that is no longer available for anything else.",
     "flag": "reserve-draw",
-    "evidence": "category"
+    "evidence": "adopted-table"
    },
    "signoff": {
     "preparerDated": true,
@@ -1673,7 +1682,7 @@
    "category": "capital",
    "townFiscalImpact": "Yes",
    "townTreatment": "absorbed",
-   "amount": null,
+   "amount": 248270.0,
    "funding": {
     "source": null,
     "sources": [],
@@ -1729,7 +1738,10 @@
      "fund": "DA1",
      "name": "Appropriated Fund Balance",
      "amount": 248270.0,
-     "row": "DA1-9999-000-00000-0 - Appropriated Fund Balance $ 248,270.00"
+     "row": "DA1-9999-000-00000-0 - Appropriated Fund Balance $ 248,270.00",
+     "reads": "draw",
+     "fundName": "Highway Fund",
+     "tier": null
     }
    ],
    "budgetTables": [
@@ -1753,10 +1765,10 @@
     }
    ],
    "realistic": {
-    "verdict": "Understated \u2014 'absorbed by existing budget'",
-    "reason": "It commits capital or debt-service dollars, typically drawn from reserves, fund balance, or borrowing \u2014 not truly cost-free even if 'absorbed'.",
+    "verdict": "Draws fund balance \u2014 on the budget table the Board adopted",
+    "reason": "The budget table the Board adopted moves $248,270 out of Appropriated Fund Balance in the Highway Fund and into spending lines (\u201cDA1-9999-000-00000-0 - Appropriated Fund Balance $ 248,270.00\u201d). Section G of the statement names no fund-balance account, but the vote is the appropriation: every dollar of it is surplus that is no longer available for anything else.",
     "flag": "reserve-draw",
-    "evidence": "category"
+    "evidence": "adopted-table"
    },
    "signoff": {
     "preparerDated": true,

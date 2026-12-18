@@ -104,7 +104,10 @@
      "fund": "A01",
      "name": "Appropriated Fund Balance",
      "amount": 60000.0,
-     "row": "A01-9999-000-00000-0 Appropriated Fund Balance $60,000.00"
+     "row": "A01-9999-000-00000-0 Appropriated Fund Balance $60,000.00",
+     "reads": "draw",
+     "fundName": "General Fund",
+     "tier": null
     }
    ],
    "budgetTables": [

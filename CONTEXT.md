@@ -27,8 +27,9 @@ Expected: `** BUILD SUCCEEDED **` and `** TEST SUCCEEDED **`. UI tests are not p
 ## Open questions / deferred
 - Issue #35: web parity drift (2 drift). Issue #7: full parity.
 - Open PRs #57 (scope workflow tokens, https web view) and #65 (actions bump).
+- GUI: 3 more bespoke cards could adopt `riverheadCard` once their tint borders are settled (`BudgetPolicyInsightsView`, `Budget2026Explore+Shift`); ~45 interpolated accessibility strings still parse as markdown (only the fetched-prose ones were moved to `Text(verbatim:)`).
 
 ## Pick up here
 Clear the parity drift in issue #35.
 
-_Last updated: 2026-12-06_
+_Last updated: 2026-12-18_

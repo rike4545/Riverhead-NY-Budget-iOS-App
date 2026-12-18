@@ -312,7 +312,7 @@ struct NativeOfficialsParityView: View {
         }
         .officialsCard(edge: tint)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(official.name), \(officeLine(official)). \(statusLabel).")
+        .accessibilityLabel(Text(verbatim: "\(official.name), \(officeLine(official)). \(statusLabel)."))
     }
 
     /// Office and party on one line, the way the web page joins them, with the

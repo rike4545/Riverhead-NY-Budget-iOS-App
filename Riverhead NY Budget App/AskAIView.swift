@@ -213,7 +213,7 @@ struct AskAIView: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityElement(children: .combine)
-                    .accessibilityLabel("Suggested prompt: \(prompt)")
+                    .accessibilityLabel(Text(verbatim: "Suggested prompt: \(prompt)"))
                     .accessibilityHint("Copies this prompt into the question field.")
                 }
             }

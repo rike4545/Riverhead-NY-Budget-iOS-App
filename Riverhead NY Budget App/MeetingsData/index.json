@@ -6,7 +6,7 @@
  "totals": {
   "meetings": 55,
   "votes": 2331,
-  "contested": 50,
+  "contested": 51,
   "failed": 2,
   "tabled": 12
  },
@@ -304,8 +304,8 @@
    "date": "March 17, 2026",
    "type": "Regular Meeting",
    "total": 45,
-   "unanimous": 44,
-   "contested": 0,
+   "unanimous": 43,
+   "contested": 1,
    "failed": 0,
    "tabled": 1,
    "officialRecordStatus": "vote-record-parsed",

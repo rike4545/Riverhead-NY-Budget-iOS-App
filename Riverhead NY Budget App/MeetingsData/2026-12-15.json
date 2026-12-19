@@ -425,7 +425,7 @@
    "mover": "Denise Merrifield",
    "seconder": "Joann Waski",
    "votes": {
-    "Halpin": "aye",
+    "Halpin": "absent",
     "Rothwell": "aye",
     "Kern": "aye",
     "Merrifield": "aye",
@@ -509,7 +509,7 @@
    "mover": "Denise Merrifield",
    "seconder": "Joann Waski",
    "votes": {
-    "Halpin": "aye",
+    "Halpin": "absent",
     "Rothwell": "aye",
     "Kern": "aye",
     "Merrifield": "aye",
@@ -656,7 +656,7 @@
    "mover": "Robert Kern",
    "seconder": "Denise Merrifield",
    "votes": {
-    "Halpin": "aye",
+    "Halpin": "absent",
     "Rothwell": "aye",
     "Kern": "aye",
     "Merrifield": "aye",
@@ -1266,10 +1266,10 @@
   "Halpin": {
    "name": "Jerry Halpin",
    "title": "Supervisor",
-   "aye": 3,
+   "aye": 0,
    "nay": 0,
    "abstain": 0,
-   "absent": 55,
+   "absent": 58,
    "moved": 0,
    "seconded": 0
   },

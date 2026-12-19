@@ -2,7 +2,38 @@
  "date": "September 29, 2025",
  "type": "Special Meeting",
  "calledToOrder": null,
- "roster": [],
+ "roster": [
+  {
+   "last": "Hubbard",
+   "name": "Tim Hubbard",
+   "title": "Supervisor",
+   "party": "Republican"
+  },
+  {
+   "last": "Rothwell",
+   "name": "Kenneth Rothwell",
+   "title": "Councilman",
+   "party": "Republican"
+  },
+  {
+   "last": "Merrifield",
+   "name": "Denise Merrifield",
+   "title": "Councilmember",
+   "party": "Republican"
+  },
+  {
+   "last": "Waski",
+   "name": "Joann Waski",
+   "title": "Councilmember",
+   "party": "Republican"
+  },
+  {
+   "last": "Kern",
+   "name": "Robert Kern",
+   "title": "Councilman",
+   "party": "Republican"
+  }
+ ],
  "resolutions": [
   {
    "seq": 1,
@@ -15,7 +46,13 @@
    "naysCount": 1,
    "mover": "Kenneth Rothwell",
    "seconder": "Robert Kern",
-   "votes": {},
+   "votes": {
+    "Hubbard": "aye",
+    "Rothwell": "aye",
+    "Merrifield": "aye",
+    "Waski": "aye",
+    "Kern": "nay"
+   },
    "officialDocumentVerified": false,
    "officialDocumentFileIds": []
   }
@@ -28,7 +65,58 @@
   "failed": 0,
   "tabled": 0
  },
- "memberTallies": {},
+ "memberTallies": {
+  "Hubbard": {
+   "name": "Tim Hubbard",
+   "title": "Supervisor",
+   "aye": 1,
+   "nay": 0,
+   "abstain": 0,
+   "absent": 0,
+   "moved": 0,
+   "seconded": 0
+  },
+  "Rothwell": {
+   "name": "Kenneth Rothwell",
+   "title": "Councilman",
+   "aye": 1,
+   "nay": 0,
+   "abstain": 0,
+   "absent": 0,
+   "moved": 1,
+   "seconded": 0
+  },
+  "Merrifield": {
+   "name": "Denise Merrifield",
+   "title": "Councilmember",
+   "aye": 1,
+   "nay": 0,
+   "abstain": 0,
+   "absent": 0,
+   "moved": 0,
+   "seconded": 0
+  },
+  "Waski": {
+   "name": "Joann Waski",
+   "title": "Councilmember",
+   "aye": 1,
+   "nay": 0,
+   "abstain": 0,
+   "absent": 0,
+   "moved": 0,
+   "seconded": 0
+  },
+  "Kern": {
+   "name": "Robert Kern",
+   "title": "Councilman",
+   "aye": 0,
+   "nay": 1,
+   "abstain": 0,
+   "absent": 0,
+   "moved": 0,
+   "seconded": 1
+  }
+ },
  "officialRecord": {
   "status": "vote-record-parsed",
   "sourceVersionAt": "2026-09-08T01:22:38Z",

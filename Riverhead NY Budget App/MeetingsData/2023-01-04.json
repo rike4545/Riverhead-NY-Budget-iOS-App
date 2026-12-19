@@ -16,9 +16,9 @@
    "party": "Republican"
   },
   {
-   "last": "Jr.",
+   "last": "Beyrodt",
    "name": "Beyrodt Jr.",
-   "title": "Councilmember",
+   "title": "Councilman",
    "party": null
   },
   {
@@ -49,7 +49,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -68,7 +68,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -87,7 +87,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -106,7 +106,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -125,7 +125,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -144,7 +144,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -163,7 +163,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -182,7 +182,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -201,7 +201,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -220,7 +220,7 @@
    "votes": {
     "Aguiar": "nay",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -239,7 +239,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -258,7 +258,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -277,7 +277,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -296,7 +296,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -315,7 +315,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -334,7 +334,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -353,7 +353,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -372,7 +372,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -391,7 +391,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -410,7 +410,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "nay",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -429,7 +429,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -448,7 +448,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -467,7 +467,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -486,7 +486,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -505,7 +505,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -524,7 +524,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -543,7 +543,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -562,7 +562,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -581,7 +581,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -600,7 +600,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -619,7 +619,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -638,7 +638,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -657,7 +657,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -676,7 +676,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -695,7 +695,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -714,7 +714,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -733,7 +733,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -752,7 +752,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -771,7 +771,7 @@
    "votes": {
     "Aguiar": "nay",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "nay",
     "Kern": "nay"
    }
@@ -790,7 +790,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -809,7 +809,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -828,7 +828,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -847,7 +847,7 @@
    "votes": {
     "Aguiar": "aye",
     "Hubbard": "aye",
-    "Jr.": "absent",
+    "Beyrodt": "aye",
     "Rothwell": "aye",
     "Kern": "aye"
    }
@@ -882,13 +882,13 @@
    "moved": 12,
    "seconded": 10
   },
-  "Jr.": {
+  "Beyrodt": {
    "name": "Beyrodt Jr.",
-   "title": "Councilmember",
-   "aye": 0,
-   "nay": 0,
+   "title": "Councilman",
+   "aye": 42,
+   "nay": 1,
    "abstain": 0,
-   "absent": 43,
+   "absent": 0,
    "moved": 11,
    "seconded": 12
   },

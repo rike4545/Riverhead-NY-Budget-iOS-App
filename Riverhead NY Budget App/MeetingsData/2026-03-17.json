@@ -755,13 +755,13 @@
    "title": "Zenith Building Addition Site Plan Preliminary Approval 301 E. Main Street & 12 McDermott Ave, Riverhead, NY SCTM Nos. 600-129-4-1 & 600-129-4-5.2",
    "result": "ADOPTED [4 - 0]",
    "adopted": true,
-   "tag": "unanimous",
+   "tag": "split",
    "ayesCount": 4,
    "naysCount": 0,
    "mover": "Joann Waski",
    "seconder": "Kenneth Rothwell",
    "votes": {
-    "Halpin": "aye",
+    "Halpin": "abstain",
     "Rothwell": "aye",
     "Kern": "aye",
     "Merrifield": "aye",
@@ -984,8 +984,8 @@
  "slug": "2026-03-17",
  "stats": {
   "total": 45,
-  "unanimous": 44,
-  "contested": 0,
+  "unanimous": 43,
+  "contested": 1,
   "failed": 0,
   "tabled": 1
  },
@@ -993,9 +993,9 @@
   "Halpin": {
    "name": "Jerry Halpin",
    "title": "Supervisor",
-   "aye": 45,
+   "aye": 44,
    "nay": 0,
-   "abstain": 0,
+   "abstain": 1,
    "absent": 0,
    "moved": 0,
    "seconded": 0

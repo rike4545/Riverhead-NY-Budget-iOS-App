@@ -2408,7 +2408,7 @@
    },
    "vote": {
     "adopted": true,
-    "tag": "unanimous",
+    "tag": "split",
     "ayes": 4,
     "nays": 0
    }

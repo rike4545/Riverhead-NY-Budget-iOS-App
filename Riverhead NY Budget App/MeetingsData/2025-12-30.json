@@ -10,6 +10,12 @@
    "party": "Republican"
   },
   {
+   "last": "Kern",
+   "name": "Robert Kern",
+   "title": "Councilmember",
+   "party": "Republican"
+  },
+  {
    "last": "Merrifield",
    "name": "Denise Merrifield",
    "title": "Councilwoman",
@@ -36,6 +42,7 @@
    "seconder": "Joann Waski",
    "votes": {
     "Hubbard": "aye",
+    "Kern": "aye",
     "Merrifield": "aye",
     "Waski": "aye"
    },
@@ -55,6 +62,7 @@
    "seconder": "Denise Merrifield",
    "votes": {
     "Hubbard": "aye",
+    "Kern": "nay",
     "Merrifield": "aye",
     "Waski": "aye"
    },
@@ -76,6 +84,16 @@
    "title": "Supervisor",
    "aye": 2,
    "nay": 0,
+   "abstain": 0,
+   "absent": 0,
+   "moved": 0,
+   "seconded": 0
+  },
+  "Kern": {
+   "name": "Robert Kern",
+   "title": "Councilmember",
+   "aye": 1,
+   "nay": 1,
    "abstain": 0,
    "absent": 0,
    "moved": 0,

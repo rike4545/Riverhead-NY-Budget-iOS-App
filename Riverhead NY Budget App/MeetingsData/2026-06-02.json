@@ -593,7 +593,7 @@
    "mover": "Denise Merrifield",
    "seconder": "Joann Waski",
    "votes": {
-    "Halpin": "abstain",
+    "Halpin": "nay",
     "Rothwell": "aye",
     "Kern": "abstain",
     "Merrifield": "aye",
@@ -868,8 +868,8 @@
    "name": "Jerry Halpin",
    "title": "Supervisor",
    "aye": 38,
-   "nay": 0,
-   "abstain": 1,
+   "nay": 1,
+   "abstain": 0,
    "absent": 0,
    "moved": 0,
    "seconded": 0

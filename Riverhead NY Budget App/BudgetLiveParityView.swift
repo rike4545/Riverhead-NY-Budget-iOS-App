@@ -68,6 +68,7 @@ enum BudgetLiveParityCatalog {
         .startHere: [
             .init(title: "My Taxes", path: "/tax-bill/", systemImage: "house.and.flag.fill", detail: "Estimate a property tax bill from assessed value."),
             .init(title: "Payroll", path: "/payroll/", systemImage: "person.text.rectangle.fill", detail: "Explore employee earnings, salary comparisons, and payroll history."),
+            .init(title: "Top Earners and Overtime", path: "/top-earners/", systemImage: "chart.bar.xaxis", detail: "How many people the Town paid $100,000 and $200,000 or more, how much was overtime and buy-outs, and how it changed from 2018 to 2025."),
             .init(title: "Board Votes", path: "/meetings/", systemImage: "checklist.checked", detail: "Review Town Board votes resolution by resolution."),
             .init(title: "Search", path: "/search/", systemImage: "magnifyingglass", detail: "Search the unified public-record index.")
         ],

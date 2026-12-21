@@ -418,11 +418,14 @@ struct NativeUnifiedSearchView: View {
     private var queryCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             if mode == .find {
-                TextField("Try: police overtime · sewer · paving…", text: $query)
+                // What to type, as the website's label says it, less the meeting dates
+                // this search can't match. The examples under the box carry the
+                // searches, so the prompt is short enough for a small phone.
+                TextField("Name, topic or place", text: $query)
                     .textFieldStyle(.roundedBorder)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
-                    .accessibilityLabel("Search all Riverhead budget data")
+                    .accessibilityLabel("Search for a name, a topic or a place")
 
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 7) {
@@ -462,11 +465,15 @@ struct NativeUnifiedSearchView: View {
                 .frame(maxWidth: .infinity)
                 .padding(24)
         } else if let indexError, coreEntries.isEmpty {
-            ContentUnavailableView(
-                "Search index unavailable",
-                systemImage: "magnifyingglass",
-                description: Text(indexError)
-            )
+            // As on the website: what happened, why, what still works, and a way to try again.
+            ContentUnavailableView {
+                Label("The search couldn’t load its index", systemImage: "magnifyingglass")
+            } description: {
+                Text("\(indexError) The rest of the app still works.")
+            } actions: {
+                Button("Try again") { Task { await loadCoreIfNeeded() } }
+                    .buttonStyle(.bordered)
+            }
             .searchParityCard()
         } else if RiverheadSearchScorer.findTerms(query).isEmpty {
             VStack(alignment: .leading, spacing: 8) {
@@ -571,7 +578,8 @@ struct NativeUnifiedSearchView: View {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Label(entry.t.label, systemImage: entry.t.systemImage)
                     .font(.caption2.weight(.bold))
-                    .foregroundStyle(typeTint(entry.t))
+                    // The words and the symbol carry the kind; the website stopped tinting kinds in status colours too.
+                    .foregroundStyle(RiverheadTheme.textSecondary)
                 Spacer()
                 if let value = entry.v {
                     Text(value.formatted(.currency(code: "USD").precision(.fractionLength(0))))
@@ -834,17 +842,6 @@ struct NativeUnifiedSearchView: View {
             aiError = error.localizedDescription
         }
         isAskingAI = false
-    }
-
-    private func typeTint(_ type: RiverheadSearchEntryType) -> Color {
-        switch type {
-        case .fund: RiverheadTheme.accent
-        case .lineItem: .green
-        case .payroll: .orange
-        case .salary: .pink
-        case .resolution: .purple
-        case .page: .secondary
-        }
     }
 }
 

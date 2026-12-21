@@ -3459,8 +3459,8 @@
    }
   },
   {
-   "number": null,
-   "numberSource": "title",
+   "number": "2026-1124",
+   "numberSource": "printed",
    "seq": 58,
    "title": "Appoints Assistant Town Engineer",
    "category": "personnel",
@@ -3486,9 +3486,29 @@
     "splitAcross": 0,
     "createsAccounts": []
    },
-   "statedAmounts": [],
+   "statedAmounts": [
+    {
+     "amount": 150000.0,
+     "role": "rate",
+     "clause": "resolved",
+     "quote": "\u2026position of Assistant Town Engineer effective December 28, 2026, and sets his salary at a rate of pay of $150,000.00 per annum with all other benefits and\u2026"
+    }
+   ],
    "statedCost": null,
    "statementBelowTable": null,
+   "personnel": {
+    "kind": "appointment",
+    "position": "Assistant Town Engineer",
+    "effective": "2026-12-28",
+    "through": null,
+    "pay": {
+     "basis": "annual",
+     "amount": 150000.0
+    },
+    "partTime": false,
+    "people": 1,
+    "quote": "RESOLVED that, pending the results of a successfully completed background investigation, this Town Board hereby accepts the appointment of Thomas Houghton to the position of Assistant Town Engineer effective December 28, 2026, and sets his salary at a rate of pay of $150,000.00 per annum with all other benefits and terms and conditions to be determined in an individualized agreement at a later date. "
+   },
    "realistic": {
     "verdict": "Real, recurring cost",
     "reason": "A salary, raise, contract, or fee change that commits ongoing money.",

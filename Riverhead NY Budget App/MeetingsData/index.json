@@ -22,10 +22,10 @@
    "tabled": 0,
    "officialRecordStatus": "vote-record-parsed",
    "voteSource": "minutes",
-   "minutesRevisionCount": 0,
+   "minutesRevisionCount": 1,
    "verifiedResolutionCount": 0,
    "resolutionSourceCount": 0,
-   "sourceVersionAt": "2026-12-16T21:22:48Z"
+   "sourceVersionAt": "2026-12-21T21:17:28Z"
   },
   {
    "slug": "2026-12-01",

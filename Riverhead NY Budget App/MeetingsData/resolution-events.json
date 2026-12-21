@@ -2,13 +2,13 @@
  "note": "Each adopted personnel resolution in the Town Board's agenda packets, as its own words state it: the job, the pay rate and start date for a hire; the job title and date for a departure; the board, the person and the term for a board seat. A figure or date the resolution does not state is null. Departures carry no names. Built by etl/build_resolution_events.py from the fiscal companions.",
  "meetings": 24,
  "counts": {
-  "events": 312,
-  "hires": 127,
+  "events": 313,
+  "hires": 128,
   "departures": 51,
   "boardSeats": 130,
   "byKind": {
    "amendment": 4,
-   "appointment": 87,
+   "appointment": 88,
    "board-appointment": 31,
    "board-reappointment": 99,
    "promotion": 7,
@@ -27,11 +27,11 @@
   "year": 2026,
   "source": "Town Board January 2026 salary resolutions (web/public/data/salary/authorized-2026.json), salaried titles only",
   "january": 313,
-  "hired": 45,
+  "hired": 46,
   "left": 40,
   "leftTitleNotStated": 4,
   "leftNotOnSalariedList": 5,
-  "now": 318,
+  "now": 319,
   "titles": [
    {
     "title": "Automotive Equipment Operator",
@@ -235,6 +235,16 @@
    },
    {
     "title": "Assistant Chief Fire Marshal",
+    "january": 0,
+    "hired": 1,
+    "left": 0,
+    "movedIn": 0,
+    "movedOut": 0,
+    "now": 1,
+    "onJanuaryList": false
+   },
+   {
+    "title": "Assistant Town Engineer",
     "january": 0,
     "hired": 1,
     "left": 0,
@@ -2020,6 +2030,24 @@
    "partTime": false,
    "people": 1,
    "quote": null,
+   "account": null
+  },
+  {
+   "meeting": "2026-12-15",
+   "number": "2026-1124",
+   "title": "Appoints Assistant Town Engineer",
+   "kind": "appointment",
+   "group": "hire",
+   "position": "Assistant Town Engineer",
+   "effective": "2026-12-28",
+   "through": null,
+   "pay": {
+    "basis": "annual",
+    "amount": 150000.0
+   },
+   "partTime": false,
+   "people": 1,
+   "quote": "RESOLVED that, pending the results of a successfully completed background investigation, this Town Board hereby accepts the appointment of Thomas Houghton to the position of Assistant Town Engineer effective December 28, 2026, and sets his salary at a rate of pay of $150,000.00 per annum with all other benefits and terms and conditions to be determined in an individualized agreement at a later date. ",
    "account": null
   },
   {

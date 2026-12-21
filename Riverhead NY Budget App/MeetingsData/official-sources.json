@@ -1,6 +1,6 @@
 {
  "version": 2,
- "sourceVersionAt": "2026-12-16T21:22:48Z",
+ "sourceVersionAt": "2026-12-21T21:17:28Z",
  "source": "Town of Riverhead CivicClerk published files",
  "meetings": {
   "2025-01-07": {
@@ -2422,18 +2422,18 @@
    "eventId": 6458,
    "eventName": "Town Board Meeting",
    "startDateTime": "2026-12-15T14:00:00Z",
-   "sourceVersionAt": "2026-12-16T21:22:48Z",
+   "sourceVersionAt": "2026-12-21T21:17:28Z",
    "officialRecordStatus": "vote-record-parsed",
    "minutes": {
-    "fileId": 12700,
+    "fileId": 12710,
     "type": "Minutes",
     "name": "Minutes",
-    "sha256": "fcb084d53d60ad674037de3863347702176857680aa0c403a3421b8fd1b5224b",
-    "bytes": 461765,
+    "sha256": "e9b4603dc196ae8c6f93a4c3b55a9dbfc1c5b4b2245f23657db5c01ac968ef9b",
+    "bytes": 461768,
     "pages": 14,
-    "changedAt": "2026-12-16T21:22:48Z",
-    "revisionCount": 0,
-    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12700,plainText=false)",
+    "changedAt": "2026-12-21T21:17:28Z",
+    "revisionCount": 1,
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12710,plainText=false)",
     "hasVoteSummary": true
    },
    "votePacket": {
@@ -2545,15 +2545,15 @@
    },
    "voteSourceKind": "minutes",
    "voteSource": {
-    "fileId": 12700,
+    "fileId": 12710,
     "type": "Minutes",
     "name": "Minutes",
-    "sha256": "fcb084d53d60ad674037de3863347702176857680aa0c403a3421b8fd1b5224b",
-    "bytes": 461765,
+    "sha256": "e9b4603dc196ae8c6f93a4c3b55a9dbfc1c5b4b2245f23657db5c01ac968ef9b",
+    "bytes": 461768,
     "pages": 14,
-    "changedAt": "2026-12-16T21:22:48Z",
-    "revisionCount": 0,
-    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12700,plainText=false)",
+    "changedAt": "2026-12-21T21:17:28Z",
+    "revisionCount": 1,
+    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12710,plainText=false)",
     "hasVoteSummary": true
    },
    "resolutionSources": [],

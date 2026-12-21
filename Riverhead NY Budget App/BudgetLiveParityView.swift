@@ -68,6 +68,7 @@ enum BudgetLiveParityCatalog {
         .startHere: [
             .init(title: "My Taxes", path: "/tax-bill/", systemImage: "house.and.flag.fill", detail: "Estimate a property tax bill from assessed value."),
             .init(title: "Payroll", path: "/payroll/", systemImage: "person.text.rectangle.fill", detail: "Explore employee earnings, salary comparisons, and payroll history."),
+            .init(title: "Top Earners and Overtime", path: "/top-earners/", systemImage: "chart.bar.xaxis", detail: "How many people the Town paid $100,000 and $200,000 or more, how Riverhead compares with Newsday’s 2025 count of Long Island’s towns and cities, and what makes up its police pay, the region’s highest on average."),
             .init(title: "Board Votes", path: "/meetings/", systemImage: "checklist.checked", detail: "Review Town Board votes resolution by resolution."),
             .init(title: "Search", path: "/search/", systemImage: "magnifyingglass", detail: "Search the unified public-record index.")
         ],

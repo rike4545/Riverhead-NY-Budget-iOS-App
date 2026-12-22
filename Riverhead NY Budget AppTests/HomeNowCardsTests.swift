@@ -76,6 +76,40 @@ struct HomeNowCardsTests {
                 == "The December 15, 2026 regular meeting: its votes are not in the published minutes yet.")
     }
 
+    /// A date that is only on the Board's calendar is not a posted meeting: the
+    /// votes screen's Coming up card does not list it, so the home card must not
+    /// send a resident there for its agenda.
+    @Test func calendarOnlyDatesAreNotPostedMeetings() throws {
+        func schedule(dates: String, meetings: String) throws -> MeetingSchedule {
+            let json = """
+            {"source": {"title": "Agendas and minutes", "url": "https://example.com/agendas"},
+             "scheduleSource": {"title": "Town Board meeting schedule", "url": "https://example.com/schedule"},
+             "generatedAt": "2099-01-01",
+             "officialScheduleDates": \(dates),
+             "meetings": \(meetings)}
+            """
+            return try JSONDecoder().decode(MeetingSchedule.self, from: Data(json.utf8))
+        }
+
+        let calendarOnly = try schedule(dates: #"["2099-01-06", "2099-01-20"]"#, meetings: "[]")
+        let fromCalendar = try #require(TownHallText.nextMeeting(in: calendarOnly, todayKey: "2099-01-01"))
+        #expect(fromCalendar.posted == false)
+        #expect(TownHallText.calendarOnlyLine(fromCalendar)
+                == "Tuesday, January 6, 2099, on the Board's calendar. No agenda is posted yet.")
+
+        let posted = try schedule(
+            dates: #"["2099-01-06"]"#,
+            meetings: #"[{"slug": "2099-01-06", "date": "2099-01-06", "startDateTime": "2099-01-06T14:00:00Z", "type": "Town Board Meeting", "agendaPublished": false, "docket": [], "hearings": []}]"#
+        )
+        let fromPosting = try #require(TownHallText.nextMeeting(in: posted, todayKey: "2099-01-01"))
+        #expect(fromPosting.posted)
+        #expect(fromPosting.text.hasPrefix("Tuesday, January 6, 2099"))
+        #expect(fromPosting.text.hasSuffix("2:00 PM"))
+
+        let nothingAhead = try schedule(dates: #"["2026-12-15"]"#, meetings: "[]")
+        #expect(TownHallText.nextMeeting(in: nothingAhead, todayKey: "2099-01-01") == nil)
+    }
+
     @Test func datesReadInRiverheadsOwnTimezone() {
         #expect(homeLongDate("2026-12-15") == "December 15, 2026")
         #expect(homeLongDate("not a date") == "not a date")

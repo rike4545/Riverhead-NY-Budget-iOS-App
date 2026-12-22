@@ -158,16 +158,30 @@ enum TownHallText {
         return "\(lead) \(summary)."
     }
 
-    /// The next meeting from today in Riverhead: a scheduled meeting with its
-    /// posted time, else a date on the Board's adopted calendar, else nil.
-    static func nextMeeting(in schedule: MeetingSchedule?, todayKey: String) -> String? {
+    /// The next Board meeting as the home card shows it. `posted` is a meeting
+    /// the Town has posted, with its time, which the votes screen's Coming up
+    /// card lists. Otherwise it is a date on the Board's adopted calendar alone:
+    /// the votes screen does not list it and it has no agenda yet, so the card
+    /// points to the Town's schedule instead.
+    struct NextMeeting: Sendable {
+        let text: String
+        let posted: Bool
+    }
+
+    /// The next meeting from today in Riverhead, or nil when no date lies ahead.
+    static func nextMeeting(in schedule: MeetingSchedule?, todayKey: String) -> NextMeeting? {
         if let event = RBMeetingsData.upcomingMeetings(in: schedule).first {
-            return RBMeetingsData.formatMeeting(event.startDateTime)
+            return NextMeeting(text: RBMeetingsData.formatMeeting(event.startDateTime), posted: true)
         }
         guard let day = (schedule?.officialScheduleDates ?? []).filter({ $0 >= todayKey }).sorted().first else {
             return nil
         }
-        return RBMeetingsData.formatMeeting(day)
+        return NextMeeting(text: RBMeetingsData.formatMeeting(day), posted: false)
+    }
+
+    /// "Tuesday, January 5, 2027, on the Board's calendar. No agenda is posted yet."
+    static func calendarOnlyLine(_ next: NextMeeting) -> String {
+        "\(next.text), on the Board's calendar. No agenda is posted yet."
     }
 
     /// "The Town's published schedule lists no meeting after December 15, 2026 yet."
@@ -357,8 +371,9 @@ struct HomeTownHallCard: View {
             }
 
             subheading("Next Board meeting")
-            if let next = TownHallText.nextMeeting(in: schedule, todayKey: riverheadTodayKey()) {
-                Text(next + ".")
+            let next = TownHallText.nextMeeting(in: schedule, todayKey: riverheadTodayKey())
+            if let next, next.posted {
+                Text(next.text + ".")
                     .font(.subheadline)
                     .foregroundStyle(.primary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -369,7 +384,7 @@ struct HomeTownHallCard: View {
                 }
                 .buttonStyle(.plain)
             } else {
-                Text(TownHallText.noMeetingLine(schedule))
+                Text(next.map(TownHallText.calendarOnlyLine) ?? TownHallText.noMeetingLine(schedule))
                     .font(.subheadline)
                     .foregroundStyle(.primary)
                     .fixedSize(horizontal: false, vertical: true)

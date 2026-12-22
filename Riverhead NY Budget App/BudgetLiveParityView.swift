@@ -107,7 +107,7 @@ enum BudgetLiveParityCatalog {
             .init(title: "Train Station Project", path: "/train-station/", systemImage: "tram.fill", detail: "The Town's parking lot across from the train station: what has been tried since 1997, where the 2026 request for developers stands, and what to ask before a deal is signed."),
             .init(title: "Downtown Arts District", path: "/arts-district/", systemImage: "paintpalette", detail: "The 1997 arts overlay downtown, the 2003 plan to widen it, options for doing so, and why the arts matter for community life."),
             .init(title: "Energy Bills and Albany", path: "/energy-bills/", systemImage: "bolt.fill", detail: "What the State Comptroller found about rising utility bills, what it means for LIPA and National Grid customers, and what the Legislature could do."),
-            .init(title: "The Former Armory and the YMCA", path: "/armory/", systemImage: "shield.lefthalf.filled", detail: "See what State law allows at the former armory, the bill to lease it to the YMCA, and the Town's letter of intent.")
+            .init(title: "The Former Armory and the YMCA", path: "/armory/", systemImage: "shield.lefthalf.filled", detail: "The State law signed in December 2026 that lets the Town lease the former armory to the YMCA, and the Town's letter of intent.")
         ],
         .government: [
             .init(title: "Resident Answers", path: "/answers/", systemImage: "questionmark.bubble.fill", detail: "Plain-language answers to common resident questions."),

@@ -225,14 +225,14 @@ struct HomeTownTaxCard: View {
     @Environment(\.colorScheme) private var scheme
     let estimate: TypicalTownTax
 
-    // The website's series colours (site.css --rbl-series-blue, -teal, -indigo),
+    // The website's fund colours (web/lib/fund-colors.ts: blue, gold, indigo),
     // with their dark-mode values. Each fund is named beside its swatch, so colour
     // is never the only way to tell them apart.
     private var blue: Color {
         scheme == .dark ? Color(red: 0.463, green: 0.718, blue: 0.949) : Color(red: 0.180, green: 0.435, blue: 0.718)
     }
-    private var teal: Color {
-        scheme == .dark ? Color(red: 0.357, green: 0.827, blue: 0.769) : Color(red: 0.063, green: 0.569, blue: 0.518)
+    private var gold: Color {
+        scheme == .dark ? Color(red: 0.894, green: 0.741, blue: 0.408) : Color(red: 0.725, green: 0.518, blue: 0.086)
     }
     private var indigo: Color {
         scheme == .dark ? Color(red: 0.710, green: 0.627, blue: 0.961) : Color(red: 0.506, green: 0.345, blue: 0.800)
@@ -273,7 +273,7 @@ struct HomeTownTaxCard: View {
                 splitBar
 
                 fundRow("General Fund", estimate.generalFund, color: blue)
-                fundRow("Highway Fund", estimate.highway, color: teal)
+                fundRow("Highway Fund", estimate.highway, color: gold)
                 fundRow("Street Lighting", estimate.streetLighting, color: indigo)
 
                 Text(note)
@@ -302,7 +302,7 @@ struct HomeTownTaxCard: View {
     private var splitBar: some View {
         let all: [(amount: Double, color: Color)] = [
             (amount: estimate.generalFund, color: blue),
-            (amount: estimate.highway, color: teal),
+            (amount: estimate.highway, color: gold),
             (amount: estimate.streetLighting, color: indigo)
         ]
         let parts = all.filter { $0.amount > 0 }

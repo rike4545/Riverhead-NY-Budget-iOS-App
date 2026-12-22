@@ -662,7 +662,7 @@ private struct ProjectDetailSheet: View {
                         openButton("Vision Plan (Town PDF)", TownSquareCoreTerms.downtownVisionPlanURL.absoluteString)
                         openButton("Final Pattern Book (Town PDF)", TownSquareCoreTerms.downtownPatternBookURL.absoluteString)
                         openButton("Railroad Avenue TOD Plan (Town PDF)", TownSquareCoreTerms.railroadTODPlanURL.absoluteString)
-                        openButton("Railroad Avenue TOD Redevelopment RFQ (Town PDF)", TownSquareCoreTerms.railroadTODRFQURL.absoluteString)
+                        openButton("Railroad Avenue TOD RFQ, 2021, closed (Town PDF)", TownSquareCoreTerms.railroadTODRFQURL.absoluteString)
                         openButton("First Mile / Last Mile Pilot Study (Town PDF)", TownSquareCoreTerms.firstMileLastMileStudyURL.absoluteString)
                         openButton("East Main Street Urban Renewal Plan (Town PDF)", TownSquareCoreTerms.eastMainUrbanRenewalPlanURL.absoluteString)
                         openButton("2024 Annual Financial Report Update (Town PDF)", TownSquareCoreTerms.annualFinancialReport2024URL.absoluteString)

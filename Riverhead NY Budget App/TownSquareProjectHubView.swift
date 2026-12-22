@@ -31,7 +31,7 @@ struct TownSquareProjectHubView: View {
                     bullet("**Downtown grant pipeline:** reporting said Riverhead secured money for sewer, water, road, and amphitheater work.")
                     bullet("**Peconic River corridor:** the Town's corridor page ties downtown redevelopment to the Route 25/Peconic River BOA study, traffic, parking, pedestrian, bicycle, and historic-structure materials.")
                     bullet("**Planning materials:** Vision Plan, Final Pattern Book, corridor studies, and East Main Street Urban Renewal plan.")
-                    bullet("**Transit materials:** Railroad Avenue TOD plan, RFQ, and First Mile/Last Mile pilot study.")
+                    bullet("**Transit materials:** Railroad Avenue TOD plan, the 2021 RFQ (closed), and First Mile/Last Mile pilot study.")
                 }
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
@@ -171,7 +171,7 @@ struct TownSquareProjectHubView: View {
                 Button {
                     openURL(TownSquareCoreTerms.railroadTODRFQURL)
                 } label: {
-                    Label("Railroad Avenue TOD RFQ (PDF)", systemImage: "doc.text.magnifyingglass")
+                    Label("Railroad Avenue TOD RFQ, 2021, closed (PDF)", systemImage: "doc.text.magnifyingglass")
                 }
 
                 Button {

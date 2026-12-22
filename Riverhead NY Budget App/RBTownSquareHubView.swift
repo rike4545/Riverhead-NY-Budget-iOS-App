@@ -229,7 +229,7 @@ struct RBTownSquareHubView: View {
                 LinkRow(title: "Vision Plan (PDF)", url: TownSquareCoreTerms.downtownVisionPlanURL)
                 LinkRow(title: "Final Pattern Book (PDF)", url: TownSquareCoreTerms.downtownPatternBookURL)
                 LinkRow(title: "Railroad Avenue TOD Plan (PDF)", url: TownSquareCoreTerms.railroadTODPlanURL)
-                LinkRow(title: "Railroad Avenue TOD Redevelopment RFQ (PDF)", url: TownSquareCoreTerms.railroadTODRFQURL)
+                LinkRow(title: "Railroad Avenue TOD RFQ, 2021, closed (PDF)", url: TownSquareCoreTerms.railroadTODRFQURL)
                 LinkRow(title: "First Mile / Last Mile Pilot Study (PDF)", url: TownSquareCoreTerms.firstMileLastMileStudyURL)
                 LinkRow(title: "East Main Street Urban Renewal Plan (PDF)", url: TownSquareCoreTerms.eastMainUrbanRenewalPlanURL)
                 LinkRow(title: "2024 Annual Financial Report Update (PDF)", url: TownSquareCoreTerms.annualFinancialReport2024URL)

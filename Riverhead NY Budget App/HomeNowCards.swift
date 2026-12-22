@@ -158,16 +158,30 @@ enum TownHallText {
         return "\(lead) \(summary)."
     }
 
-    /// The next meeting from today in Riverhead: a scheduled meeting with its
-    /// posted time, else a date on the Board's adopted calendar, else nil.
-    static func nextMeeting(in schedule: MeetingSchedule?, todayKey: String) -> String? {
+    /// The next Board meeting as the home card shows it. `posted` is a meeting
+    /// the Town has posted, with its time, which the votes screen's Coming up
+    /// card lists. Otherwise it is a date on the Board's adopted calendar alone:
+    /// the votes screen does not list it and it has no agenda yet, so the card
+    /// points to the Town's schedule instead.
+    struct NextMeeting: Sendable {
+        let text: String
+        let posted: Bool
+    }
+
+    /// The next meeting from today in Riverhead, or nil when no date lies ahead.
+    static func nextMeeting(in schedule: MeetingSchedule?, todayKey: String) -> NextMeeting? {
         if let event = RBMeetingsData.upcomingMeetings(in: schedule).first {
-            return RBMeetingsData.formatMeeting(event.startDateTime)
+            return NextMeeting(text: RBMeetingsData.formatMeeting(event.startDateTime), posted: true)
         }
         guard let day = (schedule?.officialScheduleDates ?? []).filter({ $0 >= todayKey }).sorted().first else {
             return nil
         }
-        return RBMeetingsData.formatMeeting(day)
+        return NextMeeting(text: RBMeetingsData.formatMeeting(day), posted: false)
+    }
+
+    /// "Tuesday, January 5, 2027, on the Board's calendar. No agenda is posted yet."
+    static func calendarOnlyLine(_ next: NextMeeting) -> String {
+        "\(next.text), on the Board's calendar. No agenda is posted yet."
     }
 
     /// "The Town's published schedule lists no meeting after December 15, 2026 yet."
@@ -211,14 +225,14 @@ struct HomeTownTaxCard: View {
     @Environment(\.colorScheme) private var scheme
     let estimate: TypicalTownTax
 
-    // The website's series colours (site.css --rbl-series-blue, -teal, -indigo),
+    // The website's fund colours (web/lib/fund-colors.ts: blue, gold, indigo),
     // with their dark-mode values. Each fund is named beside its swatch, so colour
     // is never the only way to tell them apart.
     private var blue: Color {
         scheme == .dark ? Color(red: 0.463, green: 0.718, blue: 0.949) : Color(red: 0.180, green: 0.435, blue: 0.718)
     }
-    private var teal: Color {
-        scheme == .dark ? Color(red: 0.357, green: 0.827, blue: 0.769) : Color(red: 0.063, green: 0.569, blue: 0.518)
+    private var gold: Color {
+        scheme == .dark ? Color(red: 0.894, green: 0.741, blue: 0.408) : Color(red: 0.725, green: 0.518, blue: 0.086)
     }
     private var indigo: Color {
         scheme == .dark ? Color(red: 0.710, green: 0.627, blue: 0.961) : Color(red: 0.506, green: 0.345, blue: 0.800)
@@ -259,7 +273,7 @@ struct HomeTownTaxCard: View {
                 splitBar
 
                 fundRow("General Fund", estimate.generalFund, color: blue)
-                fundRow("Highway Fund", estimate.highway, color: teal)
+                fundRow("Highway Fund", estimate.highway, color: gold)
                 fundRow("Street Lighting", estimate.streetLighting, color: indigo)
 
                 Text(note)
@@ -288,7 +302,7 @@ struct HomeTownTaxCard: View {
     private var splitBar: some View {
         let all: [(amount: Double, color: Color)] = [
             (amount: estimate.generalFund, color: blue),
-            (amount: estimate.highway, color: teal),
+            (amount: estimate.highway, color: gold),
             (amount: estimate.streetLighting, color: indigo)
         ]
         let parts = all.filter { $0.amount > 0 }
@@ -357,8 +371,9 @@ struct HomeTownHallCard: View {
             }
 
             subheading("Next Board meeting")
-            if let next = TownHallText.nextMeeting(in: schedule, todayKey: riverheadTodayKey()) {
-                Text(next + ".")
+            let next = TownHallText.nextMeeting(in: schedule, todayKey: riverheadTodayKey())
+            if let next, next.posted {
+                Text(next.text + ".")
                     .font(.subheadline)
                     .foregroundStyle(.primary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -369,7 +384,7 @@ struct HomeTownHallCard: View {
                 }
                 .buttonStyle(.plain)
             } else {
-                Text(TownHallText.noMeetingLine(schedule))
+                Text(next.map(TownHallText.calendarOnlyLine) ?? TownHallText.noMeetingLine(schedule))
                     .font(.subheadline)
                     .foregroundStyle(.primary)
                     .fixedSize(horizontal: false, vertical: true)

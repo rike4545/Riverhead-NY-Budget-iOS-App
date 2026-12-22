@@ -31,6 +31,10 @@ struct HomeView: View {
         string: "https://www.townofriverheadny.gov/462/Channel-22---Live-Streams-and-Video-Arch"
     )!
 
+    /// The typical home's Town tax at the newest adopted rates (HomeNowCards.swift),
+    /// from the bundled budget stages and assessment roll; nil if either is missing.
+    private var typicalTax: TypicalTownTax? { TypicalTownTax.bundled }
+
     private let codeEnforcementURL = URL(
         string: "https://www.townofriverheadny.gov/FormCenter/Code-Enforcement-10/Online-Code-Enforcement-Violation-Compla-53"
     )!
@@ -47,6 +51,16 @@ struct HomeView: View {
                     VStack(spacing: 20) {
                         heroHeader
                         dataStatusBanner
+
+                        // As the website's home page opens: the Town tax and Town Hall cards.
+                        HStack(alignment: .top, spacing: 16) {
+                            if let typicalTax {
+                                HomeTownTaxCard(estimate: typicalTax)
+                                    .frame(maxWidth: .infinity, alignment: .top)
+                            }
+                            HomeTownHallCard()
+                                .frame(maxWidth: .infinity, alignment: .top)
+                        }
 
                         HStack(alignment: .top, spacing: 16) {
                             VStack(spacing: 16) {
@@ -69,6 +83,11 @@ struct HomeView: View {
                     LazyVStack(spacing: 20) {
                         heroHeader
                         dataStatusBanner
+                        // As the website's home page opens: the Town tax and Town Hall cards.
+                        if let typicalTax {
+                            HomeTownTaxCard(estimate: typicalTax)
+                        }
+                        HomeTownHallCard()
                         budgetSection
                         quickLinksSection
                         infoSection

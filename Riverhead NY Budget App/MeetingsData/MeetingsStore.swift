@@ -48,6 +48,8 @@ struct MeetingSummary: Decodable, Identifiable {
     let tabled: Int
     let preliminary: Bool?
     let docketCount: Int?
+    /// "minutes" when the votes come from the Town's published minutes; absent before they do.
+    let voteSource: String?
 
     var id: String { slug }
     var isPreliminary: Bool { preliminary ?? false }

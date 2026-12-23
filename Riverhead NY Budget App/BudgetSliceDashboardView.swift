@@ -37,12 +37,7 @@ struct BudgetSliceDashboardView: View {
             categoryDonut
             barChart
         }
-        .padding(14)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .stroke(Color.white.opacity(0.08))
-        )
+        .riverheadCard(padding: 14, radius: 16)
         .accessibilityElement(children: .contain)
     }
 

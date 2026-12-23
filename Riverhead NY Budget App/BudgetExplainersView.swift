@@ -419,17 +419,7 @@ struct BudgetExplainersView: View {
         }
         .padding(20)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            LinearGradient(
-                colors: [
-                    RiverheadTheme.brandSky.opacity(0.22),
-                    RiverheadTheme.gold.opacity(0.14),
-                    RiverheadTheme.cardBackground
-                ],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-        )
+        .background(RiverheadTheme.cardBackground)
         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 24, style: .continuous)
@@ -770,10 +760,6 @@ struct BudgetExplainersView: View {
 
     private func oscResourceRowContent(title: String, category: String, tint: Color) -> some View {
         HStack(alignment: .center, spacing: 10) {
-            RoundedRectangle(cornerRadius: 6, style: .continuous)
-                .fill(tint.opacity(0.15))
-                .frame(width: 4, height: 36)
-
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(.subheadline.weight(.medium))

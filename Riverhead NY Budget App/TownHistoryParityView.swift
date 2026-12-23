@@ -4,8 +4,9 @@
 //
 //  Native parity for Riverhead Budget Live's /town-history/ route.
 //
-//  Fetched from the web app's published town-history.json rather than restated
-//  in Swift, so the roster and its sourcing cannot drift from the web page.
+//  Who is in office now comes from the shared terms file (OfficeTerms.swift).
+//  Who served before is fetched from the web app's published town-history.json
+//  rather than restated in Swift, so neither can drift from the web page.
 //
 
 import SwiftUI
@@ -24,8 +25,9 @@ struct TownHistoryParityDocument: Decodable, Sendable {
         /// registration could not be sourced. Absent party is not "independent".
         let party: String?
         let termStart: String
-        /// Null means still serving. Four council members and one supervisor
-        /// carry no end date, so this must not be required.
+        /// The day after the last day in office. Null means still serving. Four
+        /// council members and one supervisor carry no end date, so this must
+        /// not be required.
         let termEnd: String?
         let note: String
         let sources: [String]
@@ -53,18 +55,21 @@ enum TownHistoryParityClient {
 }
 
 enum TownHistoryFormatting {
-    /// Dates arrive as ISO calendar days. Only the year is shown, so this takes
-    /// the leading component rather than parsing a Date: a term boundary of
-    /// "2010-01-01" is a January 1 swearing-in, and running it through a
-    /// time-zone-aware parser is how "today" ended up computed in UTC
-    /// elsewhere in this app.
-    static func year(_ iso: String) -> String {
-        String(iso.prefix(4))
+    /// "January 2004 to December 2009", or "Since January 2026" for someone still
+    /// serving, as the website words it. The month comes from the text rather
+    /// than a parsed Date: running a January 1 boundary through a time zone is
+    /// how "today" ended up computed in UTC elsewhere in this app.
+    static func term(start: String, end: String?) -> String {
+        guard let end else { return "Since \(homeMonthYear(start))" }
+        return "\(homeMonthYear(start)) to \(homeMonthYear(dayBefore(end)))"
     }
 
-    static func term(start: String, end: String?) -> String {
-        guard let end else { return "\(year(start)) – present" }
-        return "\(year(start)) – \(year(end))"
+    /// The month someone last served in. The file stores the day after a last
+    /// day in office, so a term that ran through 2009 ends "2010-01-01" there.
+    private static func dayBefore(_ iso: String) -> String {
+        let parts = iso.split(separator: "-").compactMap { Int($0) }
+        guard parts.count == 3, parts[2] == 1 else { return iso }
+        return parts[1] == 1 ? "\(parts[0] - 1)-12" : "\(parts[0])-\(parts[1] - 1)"
     }
 }
 
@@ -100,6 +105,8 @@ struct NativeTownHistoryParityView: View {
     private func content(_ data: TownHistoryParityDocument) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
+                inOfficeNow
+
                 VStack(alignment: .leading, spacing: 8) {
                     Text(data.title).font(.headline)
                     Text(data.asOf)
@@ -130,6 +137,49 @@ struct NativeTownHistoryParityView: View {
             }
             .padding(16)
         }
+    }
+
+    /// Every elected official in office today, with the term and the next election.
+    @ViewBuilder
+    private var inOfficeNow: some View {
+        let terms = OfficeTerms.bundled
+        let officials = terms.inOffice()
+        if !officials.isEmpty {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("In office now").font(.headline)
+                Text("Riverhead elects \(terms.offices.values.reduce(0) { $0 + $1.seats }) officials. A term starts on January 1 after the election and ends on December 31.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                ForEach(officials, id: \.self) { term in
+                    Divider()
+                    officialRow(term, next: terms.next(after: term), title: terms.title(term))
+                }
+            }
+            .historyCard()
+        }
+    }
+
+    private func officialRow(_ term: OfficeTerm, next: OfficeTerm?, title: String) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(term.name)
+                .font(.subheadline.weight(.semibold))
+            Text(title)
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.secondary)
+            Text("\(homeLongDate(term.starts)) to \(homeLongDate(term.ends))")
+                .font(.caption)
+            if let next {
+                Text("Then \(homeLongDate(next.starts)) to \(homeLongDate(next.ends))" + (next.unofficial == true ? ", on a count the County still marks unofficial" : ""))
+                    .font(.caption)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Text("Next on the ballot: \(homeLongDate((next ?? term).ballotDay))")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .accessibilityElement(children: .combine)
     }
 
     private func roster(_ title: String, _ people: [TownHistoryParityDocument.Officeholder]) -> some View {
@@ -185,8 +235,7 @@ struct NativeTownHistoryParityView: View {
 
 private extension View {
     func historyCard() -> some View {
-        // Delegates to the shared card so every screen in the app matches
-        // and Reduce Transparency is honoured in one place.
+        // Delegates to the shared card so every screen in the app matches.
         riverheadCard()
     }
 }

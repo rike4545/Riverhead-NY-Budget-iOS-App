@@ -94,6 +94,7 @@ struct HomeNowCardsTests {
         let calendarOnly = try schedule(dates: #"["2099-01-06", "2099-01-20"]"#, meetings: "[]")
         let fromCalendar = try #require(TownHallText.nextMeeting(in: calendarOnly, todayKey: "2099-01-01"))
         #expect(fromCalendar.posted == false)
+        #expect(fromCalendar.day == "2099-01-06")
         #expect(TownHallText.calendarOnlyLine(fromCalendar)
                 == "Tuesday, January 6, 2099, on the Board's calendar. No agenda is posted yet.")
 
@@ -103,6 +104,7 @@ struct HomeNowCardsTests {
         )
         let fromPosting = try #require(TownHallText.nextMeeting(in: posted, todayKey: "2099-01-01"))
         #expect(fromPosting.posted)
+        #expect(fromPosting.day == "2099-01-06")
         #expect(fromPosting.text.hasPrefix("Tuesday, January 6, 2099"))
         #expect(fromPosting.text.hasSuffix("2:00 PM"))
 
@@ -113,8 +115,20 @@ struct HomeNowCardsTests {
     @Test func datesReadInRiverheadsOwnTimezone() {
         #expect(homeLongDate("2026-12-15") == "December 15, 2026")
         #expect(homeLongDate("not a date") == "not a date")
+        #expect(homeMonthYear("2026-12-15") == "December 2026")
+        #expect(homeMonthYear("2010-01") == "January 2010")
+        #expect(homeMonthYear("not a date") == "not a date")
         // 03:30 UTC on December 16 is still December 15 in New York.
         let lateEvening = Date(timeIntervalSince1970: 1_797_391_800) // 2026-12-16T03:30:00Z
         #expect(riverheadTodayKey(lateEvening) == "2026-12-15")
+    }
+
+    @Test func calendarLeafShowsTheMonthAndDay() throws {
+        let leaf = try #require(homeLeaf("2026-12-05"))
+        #expect(leaf.month == "Dec")
+        #expect(leaf.day == "5")
+        #expect(homeLeaf("2027-01-05T14:00:00Z")?.month == "Jan")
+        #expect(homeLeaf("December 5") == nil)
+        #expect(homeLeaf("2026-13-05") == nil)
     }
 }

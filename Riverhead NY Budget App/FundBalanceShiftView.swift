@@ -197,7 +197,6 @@ public struct FundBalanceShiftView: View {
 
 // MARK: - Simple Card styling
 fileprivate struct Card<Content: View>: View {
-    @Environment(\.colorScheme) private var scheme
     let content: Content
 
     init(@ViewBuilder content: () -> Content) {
@@ -206,15 +205,7 @@ fileprivate struct Card<Content: View>: View {
 
     var body: some View {
         content
-            .padding(16)
-            .background(
-                .thinMaterial,
-                in: RoundedRectangle(cornerRadius: 16, style: .continuous)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .strokeBorder(Color.primary.opacity(scheme == .dark ? 0.10 : 0.06))
-            )
+            .riverheadCard()
     }
 }
 

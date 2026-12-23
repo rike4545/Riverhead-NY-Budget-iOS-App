@@ -10,6 +10,8 @@ Keep it under ~40 lines. Update it at the end of every working session. This rep
 - Pinned banner ads, fixed 320x50 (PRs #66, #73).
 - Never described as free (PR #71).
 - Canonical data comes from the web repo; don't hand-edit synced data.
+- The menu follows the website's nine topics; terms of office come only from the synced `office-terms.json`.
+- Cards are flat and use the website's colours: no shadows, gradients or side stripes (`RiverheadTheme.swift`, `RiverheadCard.swift`).
 
 ## Verify (run before calling anything done)
 ```bash
@@ -29,6 +31,6 @@ Expected: `** BUILD SUCCEEDED **` and `** TEST SUCCEEDED **`. UI tests are not p
 - Open PRs #57 (scope workflow tokens, https web view) and #65 (actions bump).
 
 ## Pick up here
-Clear the parity drift in issue #35.
+PR #94 (the website's look, topic menu and terms of office) waits for the website's PR #256 to merge first: until then the drift check reports its new pages as missing. It has not been built in Xcode; look at Home, All topics, Town History and the Council Scorecard in light and dark mode. Then clear the parity drift in issue #35.
 
-_Last updated: 2026-12-06_
+_Last updated: 2026-12-23_

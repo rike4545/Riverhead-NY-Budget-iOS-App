@@ -112,15 +112,7 @@ struct SixSigmaProcessImprovementShiftView: View {
     }
 
     private var background: some View {
-        LinearGradient(
-            colors: [
-                Color(.systemGroupedBackground),
-                Color(.secondarySystemGroupedBackground)
-            ],
-            startPoint: .topLeading,
-            endPoint: .bottomTrailing
-        )
-        .ignoresSafeArea()
+        RiverheadTheme.background.ignoresSafeArea()
     }
 
     private var headerCard: some View {

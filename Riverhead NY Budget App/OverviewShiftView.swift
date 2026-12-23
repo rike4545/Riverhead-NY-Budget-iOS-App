@@ -237,12 +237,6 @@ private struct BudgetCard<Content: View>: View {
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
                     .strokeBorder(borderColor)
             )
-            .shadow(
-                color: .black.opacity(scheme == .dark ? 0.55 : 0.16),
-                radius: 18,
-                x: 0,
-                y: 10
-            )
     }
 }
 

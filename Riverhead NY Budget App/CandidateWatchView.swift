@@ -18,6 +18,8 @@ struct CandidateWatchCandidate: Identifiable {
     let id = UUID()
     let name: String
     let party: String
+    /// The ballot line in words, where the party code alone would mislead.
+    var partyLabel: String? = nil
     let incumbent: Bool
     let websiteURL: URL?
     let socialMediaLabel: String?
@@ -63,6 +65,7 @@ enum CandidateWatchData {
         .init(
             name: "Jerome (Jerry) Halpin",
             party: "D",
+            partyLabel: "Democratic line · not enrolled in a party",
             incumbent: true,
             websiteURL: URL(string: "https://www.votejerryhalpin.com/"),
             socialMediaLabel: "Facebook",
@@ -212,7 +215,7 @@ struct CandidateWatchView: View {
                     .background(candidate.incumbent ? RiverheadTheme.brandNavy : RiverheadTheme.brandNavy.opacity(0.12))
                     .foregroundStyle(candidate.incumbent ? .white : RiverheadTheme.brandNavy)
                     .clipShape(Capsule())
-                Text(partyName(candidate.party))
+                Text(candidate.partyLabel ?? partyName(candidate.party))
                     .font(.caption2.weight(.bold))
                     .padding(.horizontal, 9).padding(.vertical, 3)
                     .background((isDem ? Color.blue : Color.red).opacity(0.14))

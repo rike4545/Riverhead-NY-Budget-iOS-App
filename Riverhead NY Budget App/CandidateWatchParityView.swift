@@ -194,7 +194,7 @@ struct NativeCandidateWatchParityView: View {
                     }
                 }
                 .buttonStyle(.plain)
-                .riverheadCard(accentEdge: RiverheadTheme.brandTeal)
+                .riverheadCard(tint: RiverheadTheme.brandTeal)
 
                 ForEach(Array(data.races.enumerated()), id: \.offset) { _, race in
                     raceSection(race, calendar: data.electionCalendar)
@@ -218,7 +218,7 @@ struct NativeCandidateWatchParityView: View {
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                .riverheadCard(accentEdge: .orange)
+                .riverheadCard(tint: .orange)
             }
             .padding(16)
         }
@@ -307,7 +307,7 @@ struct NativeCandidateWatchParityView: View {
                     .padding(.top, 2)
             }
         }
-        .riverheadCard(accentEdge: tint)
+        .riverheadCard(tint: tint)
         .accessibilityElement(children: .contain)
         .accessibilityLabel(Text(verbatim:
             "\(candidate.name), \(candidate.incumbent ? "incumbent" : "challenger"), \(candidate.partyDisplay)"

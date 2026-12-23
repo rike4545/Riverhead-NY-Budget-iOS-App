@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct FunnySidenoteView: View {
-    @Environment(\.colorScheme) private var scheme
 
     private let videos: [FunnySidenoteVideo] = [
         .init(
@@ -69,14 +68,7 @@ struct FunnySidenoteView: View {
                 }
             }
         }
-        .padding(14)
-        .background(RiverheadTheme.headerGradient)
-        .overlay {
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .strokeBorder(Color.white.opacity(0.18), lineWidth: 1)
-        }
-        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .shadow(color: RiverheadTheme.cardShadow(scheme, elevated: true), radius: 14, x: 0, y: 8)
+        .townHeader()
     }
 }
 

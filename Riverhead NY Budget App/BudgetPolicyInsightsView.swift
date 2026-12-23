@@ -625,7 +625,6 @@ private struct ActionCard: View {
         .padding(14)
         .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(cardFill))
         .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(borderColor))
-        .shadow(color: .black.opacity(scheme == .dark ? 0.45 : 0.12), radius: 12, x: 0, y: 6)
     }
 }
 
@@ -676,7 +675,6 @@ private struct FundingCard: View {
         .padding(14)
         .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(cardFill))
         .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(borderColor))
-        .shadow(color: .black.opacity(scheme == .dark ? 0.45 : 0.12), radius: 12, x: 0, y: 6)
     }
 }
 

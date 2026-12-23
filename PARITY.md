@@ -1,27 +1,36 @@
 # Riverhead Budget Live → iOS parity
 
-This document defines parity against the current user-facing navigation in
-`Riverhead-NY-Budget-Web-App/web/components/SiteNav.tsx`.
+This document defines parity against the website's current menu,
+`Riverhead-NY-Budget-Web-App/web/lib/site-menu.ts`.
 
 ## Current parity layer
 
-`BudgetLiveParityView` exposes every current web navigation destination inside
-the iOS app. The catalog contains **89 entries** across the same five
-navigation groups used by the web product:
+`BudgetLiveParityView` exposes every page in the website's menu inside the iOS
+app. As of 2026-12-23 the catalog holds **102 entries**: search, and nine topics
+split into headed sections of five pages at most, as on the website.
 
-- Start Here — 4
-- Explore — 29
-- Government — 21
-- 2027 & Analysis — 27
-- Evidence — 10
+- Taxes: 10
+- 2027 budget: 10
+- Finances: 12
+- Spending: 13
+- Pay and staff: 9
+- Town Board: 11
+- Land and projects: 14
+- Elections: 8
+- Help: 14
 
-The Budget tab exposes this catalog from the navigation bar. The catalog now matches the current web SiteNav exactly (91 entries over 91 distinct routes and 90 distinct pages, as of 2026-11-12; the workforce page carries two entries, the roster and the organization chart anchored inside it). A drift check compares the table against the live navigation on every pull request, so it no longer takes an audit to notice a new route, including Revenue, Fund Balance Draws, Management Pay, Police Spending & Crime, School Resource Officers, Supervisor’s Promises, Open Meetings Law, 2027 Tentative Budget, and Budget Adoption. On 2026-11-07 it added nine pages the web app had gained: Preserved Land and Transfer of Development Rights (Explore); Election Map, Donation Map and Board Votes (Government); and Budget Flow, Assessment Roll, Legal Costs and Regional CPF Counsel (2027 & Analysis). All nine open as web fallbacks. On 2026-11-08 it added Grants (Explore) and State of the Town Addresses (Government), also as web fallbacks, and then Comprehensive Plan Tracker (Explore). On 2026-11-10 it added How the Town's Books Work, the Fiscal Impact Statement Helper, Department Efficiency and Supervisor's Office Pay Compared, all as web fallbacks. The same day the website's Fiscal Impact page gained a section on statements that contradict themselves; the route is a web fallback, so the app shows it unchanged. On 2026-11-11 the `/tentative-2027/` entry was renamed *The 2027 Budget*: the Town has published its Preliminary, and the website's menu already calls the page "The 2027 budget". The route and the count are unchanged. The same day it added the Resolution Builder (2027 & Analysis, beside the Fiscal Impact Statement Helper), as a web fallback. On 2026-11-12 it added IDA Tax Breaks (`/ida/`, beside Town Square), also as a web fallback, and then EPCAL (`/epcal/`) and Downtown Pattern Book (`/pattern-book/`) in Explore, beside the Comprehensive Plan Tracker, as web fallbacks. Routes with a
+Each topic has the website's colour and icon (`BudgetLiveTopic.swift`). The Home
+tab shows the topics, and the Budget tab's toolbar opens the whole catalog, which
+can be searched. The newest pages are Paid parking downtown, A 90-day
+communications plan and the Train station project, all as web fallbacks.
+
+The workforce page carries two entries, the roster and the organization chart anchored inside it. A drift check compares the table against the live navigation on every pull request, so it no longer takes an audit to notice a new route, including Revenue, Fund Balance Draws, Management Pay, Police Spending & Crime, School Resource Officers, Supervisor’s Promises, Open Meetings Law, 2027 Tentative Budget, and Budget Adoption. On 2026-11-07 it added nine pages the web app had gained: Preserved Land and Transfer of Development Rights (Explore); Election Map, Donation Map and Board Votes (Government); and Budget Flow, Assessment Roll, Legal Costs and Regional CPF Counsel (2027 & Analysis). All nine open as web fallbacks. On 2026-11-08 it added Grants (Explore) and State of the Town Addresses (Government), also as web fallbacks, and then Comprehensive Plan Tracker (Explore). On 2026-11-10 it added How the Town's Books Work, the Fiscal Impact Statement Helper, Department Efficiency and Supervisor's Office Pay Compared, all as web fallbacks. The same day the website's Fiscal Impact page gained a section on statements that contradict themselves; the route is a web fallback, so the app shows it unchanged. On 2026-11-11 the `/tentative-2027/` entry was renamed *The 2027 Budget*: the Town has published its Preliminary, and the website's menu already calls the page "The 2027 budget". The route and the count are unchanged. The same day it added the Resolution Builder (2027 & Analysis, beside the Fiscal Impact Statement Helper), as a web fallback. On 2026-11-12 it added IDA Tax Breaks (`/ida/`, beside Town Square), also as a web fallback, and then EPCAL (`/epcal/`) and Downtown Pattern Book (`/pattern-book/`) in Explore, beside the Comprehensive Plan Tracker, as web fallbacks. Routes with a
 verified native counterpart open SwiftUI directly; every other destination uses
 the existing `WebContentView` / `WKWebView` implementation and therefore keeps
 loading the current GitHub Pages version until its native replacement is ready.
 
-This is **complete functional access parity**, not a claim that all 87 pages
-have already been rewritten as native SwiftUI screens.
+This is **complete functional access parity**, not a claim that every page
+has already been rewritten as native SwiftUI screens.
 
 The drift check reported two routes unreachable — not even as a web fallback.
 `/records/` was closed by PR #25 on 2026-10-27, which also removed a duplicate
@@ -38,7 +47,7 @@ PR #25 shipped.
 
 ## Native routes in the parity hub
 
-16 of 86 pages render natively. This list is generated from
+16 of the 102 entries render natively. This list is generated from
 `BudgetLiveParityCatalog.nativePaths` and the `parityDestination` switch; it
 went twelve routes stale once, so update it in the same commit that adds a
 route.

@@ -337,7 +337,7 @@ struct NativeTaxCapParityView: View {
                 .font(.subheadline)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .riverheadCard(accentEdge: .red)
+        .riverheadCard(tint: .red)
     }
 
     private func complianceRecord(_ data: TaxCapParityDocument) -> some View {
@@ -414,7 +414,7 @@ struct NativeTaxCapParityView: View {
             }
             .padding(.top, 2)
         }
-        .riverheadCard(accentEdge: .orange)
+        .riverheadCard(tint: .orange)
     }
 
     private func whatTheCapLimits(_ data: TaxCapParityDocument) -> some View {
@@ -471,7 +471,7 @@ struct NativeTaxCapParityView: View {
                 }
             }
         }
-        .riverheadCard(accentEdge: RiverheadTheme.brandTeal)
+        .riverheadCard(tint: RiverheadTheme.brandTeal)
     }
 
     private func implications(_ data: TaxCapParityDocument) -> some View {

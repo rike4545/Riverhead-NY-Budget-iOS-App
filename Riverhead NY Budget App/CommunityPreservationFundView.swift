@@ -79,8 +79,6 @@ enum CommunityPreservationFundData {
 }
 
 private struct GlassCard<Content: View>: View {
-    @Environment(\.colorScheme) private var scheme
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
     let title: String?
     let subtitle: String?
@@ -106,18 +104,7 @@ private struct GlassCard<Content: View>: View {
             }
             content
         }
-        .padding(14)
-        .background(
-            (reduceTransparency
-             ? AnyShapeStyle(RiverheadTheme.Surface.card)
-             : AnyShapeStyle(scheme == .dark ? .ultraThinMaterial : .regularMaterial)),
-            in: RoundedRectangle(cornerRadius: 16, style: .continuous)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .strokeBorder(RiverheadTheme.border.opacity(scheme == .dark ? 0.35 : 0.2))
-        )
-        .shadow(color: .black.opacity(scheme == .dark ? 0.25 : 0.06), radius: 10, x: 0, y: 4)
+        .riverheadCard(padding: 14)
     }
 }
 

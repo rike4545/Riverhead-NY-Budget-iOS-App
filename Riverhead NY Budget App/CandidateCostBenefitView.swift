@@ -36,13 +36,13 @@ private struct CBCandidate: Identifiable {
 }
 
 private enum CandidateCBData {
-    static let electionLine = "November 3, 2026 · Town Supervisor · the only Town seat on this ballot"
+    static let electionLine = "November 3, 2026 · Town Supervisor · the only Town seat on that ballot"
     static let disclaimer = "This is analysis of each candidate's stated positions, weighed evenly. Costs and benefits are estimates tied to the Town's own figures, not campaign estimates or predictions of what will actually be proposed. Every plank is shown with both a benefit and a cost."
 
     static let candidates: [CBCandidate] = [
         CBCandidate(
             name: "Jerome (Jerry) Halpin",
-            partyLabel: "Democrat",
+            partyLabel: "Democratic line · not enrolled in a party",
             isDem: true,
             incumbent: true,
             background: "Incumbent Supervisor; won by 37 votes in November 2025 running against the 2025 budget's 7.89% tax increase.",

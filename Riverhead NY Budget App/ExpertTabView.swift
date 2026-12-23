@@ -929,11 +929,5 @@ fileprivate struct Card<Content: View>: View {
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .strokeBorder(borderColor)
             )
-            .shadow(
-                color: .black.opacity(scheme == .dark ? 0.55 : 0.10),
-                radius: 14,
-                x: 0,
-                y: 8
-            )
     }
 }

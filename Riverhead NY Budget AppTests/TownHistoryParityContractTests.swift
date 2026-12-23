@@ -72,17 +72,12 @@ struct TownHistoryParityContractTests {
         #expect(hubbard.isServing)
     }
 
-    @Test func termRangesReadFromTheYearOnly() {
-        #expect(TownHistoryFormatting.term(start: "2004-01-01", end: "2010-01-01") == "2004 – 2010")
-        #expect(TownHistoryFormatting.term(start: "2024-01-01", end: nil) == "2024 – present")
-    }
-
-    /// The year is taken from the leading component rather than parsed as a
-    /// Date. A January 1 boundary run through a time-zone-aware parser is how
-    /// "today" ended up computed in UTC elsewhere in this app, which rolled the
-    /// date over at 8pm Eastern.
-    @Test func januaryFirstBoundaryDoesNotShiftAYear() {
-        #expect(TownHistoryFormatting.year("2010-01-01") == "2010")
-        #expect(TownHistoryFormatting.year("2015-11-01") == "2015")
+    /// Worded as the website words them. The file stores the day after a last
+    /// day in office, so "2010-01-01" is a term that ran through December 2009.
+    @Test func termsReadAsMonths() {
+        #expect(TownHistoryFormatting.term(start: "2004-01-01", end: "2010-01-01") == "January 2004 to December 2009")
+        #expect(TownHistoryFormatting.term(start: "2009-11-01", end: "2016-01-01") == "November 2009 to December 2015")
+        #expect(TownHistoryFormatting.term(start: "2015-11-05", end: "2016-03-15") == "November 2015 to March 2016")
+        #expect(TownHistoryFormatting.term(start: "2024-01-01", end: nil) == "Since January 2024")
     }
 }

@@ -294,6 +294,5 @@ struct FundBalancePoliciesView: View {
                 RoundedRectangle(cornerRadius: 18, style: .continuous)
                     .strokeBorder(RiverheadTheme.cardStroke, lineWidth: 1)
             )
-            .shadow(color: .black.opacity(0.08), radius: 10, x: 0, y: 6)
     }
 }

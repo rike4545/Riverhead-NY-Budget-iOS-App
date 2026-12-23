@@ -2,8 +2,8 @@
 //  RiverheadTheme.swift
 //  Riverhead NY Budget App
 //
-//  Unified theme tuned to the official Town of Riverhead website.
-//  Swift 6 • iOS 17+
+//  One theme for the app, in the website's colours: a flat page, plain cards
+//  with a thin border, and navy headers. No gradients and no shadows.
 //
 //  IMPORTANT
 //  - Many views in this project reference `RiverheadTheme.Surface.page` and `.card`.
@@ -41,26 +41,23 @@ enum RiverheadTheme {
     /// Warm civic accent for alerts, deadlines, and calls to action.
     static let brandCoral: Color = Color(red: 0.775, green: 0.314, blue: 0.235)
 
-    /// Light/dark adaptive page background.
-    static let brandBackground: Color = Color(
-        uiColor: UIColor { trait in
-            if trait.userInterfaceStyle == .dark {
-                // Deep blue-gray tuned for readable dark-mode contrast.
-                return UIColor(red: 0.043, green: 0.057, blue: 0.075, alpha: 1.0)
-            }
-            return UIColor(red: 0.914, green: 0.943, blue: 0.953, alpha: 1.0)
-        }
-    )
+    /// The page behind everything: the website's `--rbl-page`.
+    static let brandBackground: Color = web(0xF0F4F7, 0x0C141D)
 
-    /// Light/dark adaptive card background.
-    static let brandCard: Color = Color(
-        uiColor: UIColor { trait in
-            if trait.userInterfaceStyle == .dark {
-                return UIColor(red: 0.094, green: 0.118, blue: 0.153, alpha: 1.0)
-            }
-            return UIColor(red: 0.984, green: 0.992, blue: 0.988, alpha: 1.0)
-        }
-    )
+    /// A card on that page: the website's `--rbl-surface`.
+    static let brandCard: Color = web(0xFFFFFF, 0x172331)
+
+    /// The navy behind a screen's heading: the website's `--rbl-fill-brand`.
+    /// Text on it is white in both modes.
+    static let headerFill: Color = web(0x1D405D, 0x102B42)
+
+    /// One of the website's colours, from its light and dark hex values
+    /// (web/app/layout.tsx and web/app/site.css).
+    static func web(_ light: UInt32, _ dark: UInt32) -> Color {
+        Color(uiColor: UIColor { trait in
+            UIColor(webHex: trait.userInterfaceStyle == .dark ? dark : light)
+        })
+    }
 
     // MARK: - Core Tokens (used by the app)
 
@@ -104,16 +101,9 @@ enum RiverheadTheme {
         /// Card / tile background
         static var card: Color { RiverheadTheme.cardBackground }
 
-        /// More pronounced panel surface for headers and important controls.
-        static var elevated: Color {
-            Color(
-                uiColor: UIColor { trait in
-                    trait.userInterfaceStyle == .dark
-                    ? UIColor(red: 0.120, green: 0.153, blue: 0.194, alpha: 1.0)
-                    : UIColor.white
-                }
-            )
-        }
+        /// A step up from a card, for controls that sit on one: `--rbl-surface-2`
+        /// in dark mode, white in light.
+        static let elevated: Color = RiverheadTheme.web(0xFFFFFF, 0x1C2A39)
 
         /// Slightly different surface you can use for inset areas
         static var inset: Color { RiverheadTheme.background.opacity(0.985) }
@@ -148,53 +138,17 @@ enum RiverheadTheme {
     /// Legacy alias used by some older views.
     static let slateText: Color = textSecondary
 
-    // MARK: - Utility Gradients
+    // MARK: - Flat fills kept as gradients
 
-    /// Gradient inspired by the site’s shoreline hero (sky blue into soft bg).
+    /// The flat navy of a screen's heading. A `LinearGradient` in type only, for
+    /// the screens written when it blended four colours.
     static var headerGradient: LinearGradient {
-        LinearGradient(
-            colors: [
-                brandNavy,
-                brandSky.opacity(0.92),
-                brandTeal.opacity(0.78),
-                brandGold.opacity(0.62)
-            ],
-            startPoint: .topLeading,
-            endPoint: .bottomTrailing
-        )
+        LinearGradient(colors: [headerFill, headerFill], startPoint: .top, endPoint: .bottom)
     }
 
-    /// Subtle background gradient you can use under whole screens.
-    /// Uses UIColor-adaptive stops so dark mode gets a blue-gray ramp
-    /// instead of stacking dark navy on an already-dark background.
+    /// The flat page. A `LinearGradient` in type only, for the same reason.
     static var backgroundGradient: LinearGradient {
-        LinearGradient(
-            colors: [
-                Color(uiColor: UIColor { trait in
-                    trait.userInterfaceStyle == .dark
-                    ? UIColor(red: 0.055, green: 0.082, blue: 0.118, alpha: 1.0)
-                    : UIColor(red: 0.157, green: 0.290, blue: 0.412, alpha: 0.14)
-                }),
-                Color(uiColor: UIColor { trait in
-                    trait.userInterfaceStyle == .dark
-                    ? UIColor(red: 0.043, green: 0.063, blue: 0.090, alpha: 1.0)
-                    : UIColor(red: 0.259, green: 0.522, blue: 0.655, alpha: 0.18)
-                }),
-                brandBackground,
-                Color(uiColor: UIColor { trait in
-                    trait.userInterfaceStyle == .dark
-                    ? UIColor(red: 0.035, green: 0.051, blue: 0.071, alpha: 1.0)
-                    : UIColor(red: 0.553, green: 0.729, blue: 0.745, alpha: 0.14)
-                }),
-                Color(uiColor: UIColor { trait in
-                    trait.userInterfaceStyle == .dark
-                    ? UIColor(red: 0.028, green: 0.039, blue: 0.055, alpha: 1.0)
-                    : UIColor(red: 0.976, green: 0.982, blue: 0.969, alpha: 1.0)
-                })
-            ],
-            startPoint: .top,
-            endPoint: .bottom
-        )
+        LinearGradient(colors: [background, background], startPoint: .top, endPoint: .bottom)
     }
 
     static let townAccentPalette: [Color] = [
@@ -210,9 +164,17 @@ enum RiverheadTheme {
         let scalarTotal = key.unicodeScalars.reduce(0) { $0 + Int($1.value) }
         return townAccentPalette[abs(scalarTotal) % townAccentPalette.count]
     }
+}
 
-    static func cardShadow(_ scheme: ColorScheme, elevated: Bool = false) -> Color {
-        Color.black.opacity(scheme == .dark ? (elevated ? 0.42 : 0.28) : (elevated ? 0.14 : 0.08))
+extension UIColor {
+    /// A colour from a web hex value: `UIColor(webHex: 0x1D405D)`.
+    convenience init(webHex hex: UInt32) {
+        self.init(
+            red: CGFloat((hex >> 16) & 0xFF) / 255,
+            green: CGFloat((hex >> 8) & 0xFF) / 255,
+            blue: CGFloat(hex & 0xFF) / 255,
+            alpha: 1
+        )
     }
 }
 

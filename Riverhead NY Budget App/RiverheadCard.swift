@@ -2,21 +2,10 @@
 //  RiverheadCard.swift
 //  Riverhead NY Budget App
 //
-//  One card surface for the whole app.
-//
-//  RiverheadTheme already carried the palette, the adaptive surfaces and
-//  cardShadow(_:elevated:), and the older screens (YearlyEarnings,
-//  FundBalanceTrendView, PeerReserveBenchmarkView and six more) already built a
-//  good card on top of it: material when transparency is allowed, an opaque
-//  surface when it is not, and border and shadow tuned per colour scheme.
-//
-//  The newer parity screens each grew their own copy instead, and the copies
-//  drifted into two families — padding 14 against 16, .regularMaterial against
-//  .thinMaterial, RiverheadTheme.border at 0.35 against the system separator at
-//  0.22 — so screens one tap apart did not match. None of the copies honoured
-//  Reduce Transparency, which the older screens had handled all along.
-//
-//  This generalises the older pattern so there is one implementation to fix.
+//  One card surface for the whole app: a flat fill with a thin border, as on the
+//  website. It used to be a translucent material with a shadow, which needed the
+//  page's gradient behind it to read as a card; the page is one flat colour now,
+//  so the card is plain, and there is nothing for Reduce Transparency to turn off.
 //
 
 import SwiftUI
@@ -43,21 +32,13 @@ extension RiverheadTheme {
     }
 }
 
-/// The app's card surface: material where the reader allows it, an opaque
-/// surface where they do not, with the border and shadow weighted for the
-/// current colour scheme.
+/// The app's card surface. A card that carries a status says so in its own box:
+/// `tint` colours the border and washes the fill, never a stripe down one side
+/// (the website's DESIGN.md), and the card's text always names the status too.
 struct RiverheadCardStyle: ViewModifier {
-    @Environment(\.colorScheme) private var scheme
-    // The older screens honour this and the newer ones did not. Reduce
-    // Transparency is a readability setting, not a cosmetic one: over the app's
-    // background gradient, translucent cards are exactly what it turns off.
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
-
     let padding: CGFloat
     let radius: CGFloat
-    /// A 4pt status stripe down the leading edge, as the officials roster uses
-    /// to carry pension status without relying on colour alone for meaning.
-    let accentEdge: Color?
+    let tint: Color?
     let elevated: Bool
 
     func body(content: Content) -> some View {
@@ -66,35 +47,13 @@ struct RiverheadCardStyle: ViewModifier {
         return content
             .padding(padding)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(fill, in: shape)
-            .overlay(alignment: .leading) { stripe }
-            .overlay(shape.strokeBorder(RiverheadTheme.softBorder, lineWidth: 0.8))
-            .shadow(
-                color: RiverheadTheme.cardShadow(scheme, elevated: elevated),
-                radius: elevated ? 10 : 8,
-                x: 0,
-                y: elevated ? 4 : 3
-            )
+            .background((tint ?? .clear).opacity(0.07), in: shape)
+            .background(elevated ? RiverheadTheme.Surface.elevated : RiverheadTheme.Surface.card, in: shape)
+            .overlay(shape.strokeBorder(border, lineWidth: 1))
     }
 
-    private var fill: AnyShapeStyle {
-        if reduceTransparency {
-            return AnyShapeStyle(elevated ? RiverheadTheme.Surface.elevated : RiverheadTheme.Surface.card)
-        }
-        // Dark mode gets the thinner material: the regular one over an already
-        // dark gradient reads as a flat grey slab rather than a raised card.
-        return AnyShapeStyle(scheme == .dark ? .ultraThinMaterial : .regularMaterial)
-    }
-
-    @ViewBuilder
-    private var stripe: some View {
-        if let accentEdge {
-            Rectangle()
-                .fill(accentEdge)
-                .frame(width: 4)
-                .clipShape(RoundedRectangle(cornerRadius: 2, style: .continuous))
-                .padding(.vertical, 6)
-        }
+    private var border: Color {
+        tint.map { $0.opacity(0.55) } ?? RiverheadTheme.softBorder
     }
 }
 
@@ -103,14 +62,14 @@ extension View {
     func riverheadCard(
         padding: CGFloat = RiverheadTheme.CardPadding.standard,
         radius: CGFloat = RiverheadTheme.Radius.card,
-        accentEdge: Color? = nil,
+        tint: Color? = nil,
         elevated: Bool = false
     ) -> some View {
         modifier(
             RiverheadCardStyle(
                 padding: padding,
                 radius: radius,
-                accentEdge: accentEdge,
+                tint: tint,
                 elevated: elevated
             )
         )

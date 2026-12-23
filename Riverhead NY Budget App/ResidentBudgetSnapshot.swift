@@ -116,19 +116,7 @@ struct ResidentBudgetSnapshot: View {
                 .font(.caption)
                 .foregroundStyle(RiverheadTheme.textSecondary)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(14)
-        .background(snapshotSurface, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .overlay(alignment: .leading) {
-            RoundedRectangle(cornerRadius: 2)
-                .fill(accent)
-                .frame(width: 4)
-                .padding(.vertical, 12)
-        }
-        .overlay(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .strokeBorder(RiverheadTheme.border.opacity(scheme == .dark ? 0.35 : 0.2))
-        )
+        .riverheadCard(padding: 14, tint: accent)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(label): \(value), \(caption)")
     }

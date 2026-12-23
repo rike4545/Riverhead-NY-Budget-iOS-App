@@ -67,13 +67,19 @@ enum BoardElectionsData {
               result: "Top vote-getter for the two open council seats with 4,992 votes (29.9%) in a four-way race."),
     ]
 
-    static let note = "Vote counts are the winning candidate's own total, from the Suffolk County Board of Elections' final certified results (including the 2025 supervisor recount). The registered-voter denominator is the November 2025 figure; the 2023 winners are compared against it as an approximate reference. Percentages are the winner's votes divided by each denominator — not a turnout rate."
+    static let note = "Vote counts are the winning candidate's own total, from the Suffolk County Board of Elections' final certified results (including the 2025 supervisor recount). The registered-voter denominator is the November 2025 figure; the 2023 winners are compared against it as an approximate reference. Percentages are the winner's votes divided by each denominator — not a turnout rate. The 2026 Supervisor figures are the County's unofficial count and are not certified."
 
-    static let sources = "RiverheadLOCAL / Riverhead News-Review 2025 and 2023 election results · Suffolk County Board of Elections, Election Results (incl. 2019/2021/2025 general-election Riverhead town pages) · U.S. Census Bureau, 2020 Census — Town of Riverhead."
+    static let sources = "RiverheadLOCAL / Riverhead News-Review 2025 and 2023 election results · Suffolk County Board of Elections, Election Results (incl. 2019/2021/2025/2026 general-election Riverhead town pages) · U.S. Census Bureau, 2020 Census — Town of Riverhead."
 
     static let priorElectionsNote = "Prior Riverhead town general-election results from the Suffolk County Board of Elections. Totals combine each candidate's party lines (e.g. Republican + Conservative). Turnout stayed near 39% in 2019 and 2021 and fell to about 32% in 2025 — the same low-participation pattern that decides who controls the Town's budget."
 
     static let priorElections: [PriorElection] = [
+        .init(year: 2026, turnoutNote: "Unofficial: 12,938 votes in the race.", races: [
+            .init(office: "Supervisor", seats: 1, note: "Jerry Halpin leads by 627 votes, for a two-year term from January 1, 2027. The County has not certified the count.", candidates: [
+                .init(name: "Jerome (Jerry) Halpin", party: "D/TF", votes: 6_779, won: true),
+                .init(name: "Kenneth T. Rothwell", party: "R/C", votes: 6_152, won: false),
+            ]),
+        ]),
         .init(year: 2025, turnoutNote: "7,879 of 24,429 voted for supervisor (32.3%).", races: [
             .init(office: "Supervisor", seats: 1, note: "Jerry Halpin flipped the seat for the Democrats by 37 votes, confirmed on a full manual recount.", candidates: [
                 .init(name: "Jerome (Jerry) Halpin", party: "D/TF", votes: 3_958, won: true),
@@ -103,7 +109,7 @@ enum BoardElectionsData {
                 .init(name: "Yvette Aguiar", party: "R/C", votes: 4_647, won: true),
                 .init(name: "Laura M. Jens-Smith", party: "D/WF/I", votes: 3_940, won: false),
             ]),
-            .init(office: "Councilman", seats: 2, note: "Timothy Hubbard — later supervisor, defeated in 2025 — first won a council seat here.", candidates: [
+            .init(office: "Councilman", seats: 2, note: "Timothy Hubbard, first elected in 2015, was re-elected here, and was later Supervisor from 2024 to 2025.", candidates: [
                 .init(name: "Timothy C. Hubbard", party: "R/C", votes: 4_924, won: true),
                 .init(name: "Frank R. Beyrodt Jr.", party: "R/C", votes: 4_564, won: true),
                 .init(name: "Diane E. Tucci", party: "D", votes: 3_634, won: false),
@@ -158,6 +164,12 @@ struct BoardElectionsView: View {
                         Text("\(m.office) · \(m.party)")
                             .font(.caption)
                             .foregroundStyle(.secondary)
+                        if let line = OfficeTerms.bundled.endsLine(m.name) {
+                            Text(line)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
 
                         HStack(alignment: .firstTextBaseline, spacing: 6) {
                             Text(m.votes.formatted())

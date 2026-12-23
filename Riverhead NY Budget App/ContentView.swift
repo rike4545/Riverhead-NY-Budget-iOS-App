@@ -209,12 +209,6 @@ struct ContentView: View {
                 .strokeBorder(borderColor.opacity(0.6), lineWidth: 0.7)
         )
         .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .shadow(
-            color: .black.opacity(scheme == .dark ? 0.4 : 0.10),
-            radius: scheme == .dark ? 10 : 4,
-            x: 0,
-            y: scheme == .dark ? 6 : 2
-        )
     }
 
     // MARK: - Info Card
@@ -279,12 +273,6 @@ struct ContentView: View {
             .overlay(
                 RoundedRectangle(cornerRadius: 18, style: .continuous)
                     .strokeBorder(borderColor, lineWidth: 1)
-            )
-            .shadow(
-                color: .black.opacity(scheme == .dark ? 0.45 : 0.12),
-                radius: 14,
-                x: 0,
-                y: 8
             )
     }
 }

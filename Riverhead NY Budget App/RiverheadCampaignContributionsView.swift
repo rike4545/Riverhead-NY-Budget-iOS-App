@@ -36,7 +36,7 @@ struct RiverheadCampaignContributionsView: View {
             }
             .padding(20)
         }
-        .background(backgroundGradient.ignoresSafeArea())
+        .background(RiverheadTheme.backgroundGradient.ignoresSafeArea())
         .navigationTitle("Campaign Donations")
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -400,17 +400,6 @@ private extension RiverheadCampaignContributionsView {
             }
         }
     }
-
-    var backgroundGradient: LinearGradient {
-        LinearGradient(
-            colors: [
-                Color(.systemGroupedBackground),
-                Color(.secondarySystemGroupedBackground)
-            ],
-            startPoint: .top,
-            endPoint: .bottom
-        )
-    }
 }
 
 private struct DonationExample: Identifiable {
@@ -460,7 +449,6 @@ private struct InfoCard<Content: View>: View {
             RoundedRectangle(cornerRadius: 20, style: .continuous)
                 .stroke(Color.primary.opacity(0.08), lineWidth: 1)
         )
-        .shadow(radius: 8, y: 3)
     }
 }
 

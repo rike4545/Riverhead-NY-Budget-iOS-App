@@ -150,8 +150,8 @@ struct CreditRatingView: View {
                             .padding(.leading, 8)
                             .overlay(alignment: .leading) {
                                 Rectangle()
-                                    .fill(RiverheadTheme.brandSky)
-                                    .frame(width: 3)
+                                    .fill(Color.secondary.opacity(0.35))
+                                    .frame(width: 2)
                             }
                         if let attribution = event.quoteAttribution {
                             Text("— \(attribution)")

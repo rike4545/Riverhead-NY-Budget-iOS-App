@@ -690,42 +690,12 @@ struct BudgetSimulator2027View: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            ZStack {
-                LinearGradient(
-                    colors: [
-                        RiverheadTheme.brandSky.opacity(0.24),
-                        RiverheadTheme.brandTeal.opacity(0.20),
-                        RiverheadTheme.cardBackground
-                    ],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
-
-                Circle()
-                    .fill(RadialGradient(colors: [RiverheadTheme.gold.opacity(0.22), .clear], center: .center, startRadius: 8, endRadius: 140))
-                    .frame(width: 180, height: 180)
-                    .offset(x: 120, y: -70)
-
-                Circle()
-                    .fill(RadialGradient(colors: [RiverheadTheme.brandSky.opacity(0.16), .clear], center: .center, startRadius: 8, endRadius: 120))
-                    .frame(width: 150, height: 150)
-                    .offset(x: -120, y: 70)
-            }
-        )
+        .background(RiverheadTheme.cardBackground)
         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .stroke(
-                    LinearGradient(
-                        colors: [Color.white.opacity(0.55), RiverheadTheme.softBorder],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    ),
-                    lineWidth: 1
-                )
+                .stroke(RiverheadTheme.softBorder, lineWidth: 1)
         )
-        .shadow(color: RiverheadTheme.brandNavy.opacity(0.06), radius: 20, x: 0, y: 10)
     }
 
     private var heroHeaderText: some View {
@@ -1573,22 +1543,12 @@ struct BudgetSimulator2027View: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            ZStack(alignment: .topLeading) {
-                RiverheadTheme.cardBackground
-                LinearGradient(
-                    colors: [Color.white.opacity(0.18), .clear],
-                    startPoint: .topLeading,
-                    endPoint: .center
-                )
-            }
-        )
+        .background(RiverheadTheme.cardBackground)
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 22, style: .continuous)
                 .stroke(RiverheadTheme.softBorder, lineWidth: 1)
         )
-        .shadow(color: RiverheadTheme.brandNavy.opacity(0.04), radius: 12, x: 0, y: 6)
     }
 
     private func simulatorMetric(_ title: String, value: String, tint: Color) -> some View {
@@ -1605,13 +1565,7 @@ struct BudgetSimulator2027View: View {
         }
         .padding(12)
         .frame(maxWidth: .infinity, minHeight: 88, alignment: .topLeading)
-        .background(
-            LinearGradient(
-                colors: [tint.opacity(0.10), RiverheadTheme.Surface.inset],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-        )
+        .background(tint.opacity(0.08))
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 18, style: .continuous)
@@ -1898,13 +1852,7 @@ struct BudgetSimulator2027View: View {
             }
         }
         .padding(12)
-        .background(
-            LinearGradient(
-                colors: [section.tint.opacity(0.08), RiverheadTheme.Surface.inset.opacity(0.55)],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-        )
+        .background(section.tint.opacity(0.06))
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 18, style: .continuous)

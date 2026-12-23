@@ -563,14 +563,7 @@ struct MoreView: View {
                     headerPill("Media", "play.tv.fill")
                 }
             }
-            .padding(14)
-            .background(RiverheadTheme.headerGradient)
-            .overlay {
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .strokeBorder(Color.white.opacity(0.18), lineWidth: 1)
-            }
-            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .shadow(color: RiverheadTheme.cardShadow(scheme, elevated: true), radius: 14, x: 0, y: 8)
+            .townHeader()
             .listRowInsets(EdgeInsets(top: 12, leading: 16, bottom: 10, trailing: 16))
             .listRowBackground(Color.clear)
         }
@@ -968,13 +961,7 @@ private struct DiscountsHubView: View {
                     introPill("Grouped by category", icon: "square.grid.2x2.fill")
                 }
             }
-            .padding(16)
-            .background(RiverheadTheme.headerGradient)
-            .overlay(
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .strokeBorder(Color.white.opacity(0.16), lineWidth: 1)
-            )
-            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .townHeader()
             .listRowInsets(EdgeInsets(top: 12, leading: 16, bottom: 8, trailing: 16))
             .listRowBackground(Color.clear)
         }

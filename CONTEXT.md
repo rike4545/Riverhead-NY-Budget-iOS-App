@@ -11,6 +11,7 @@ Keep it under ~40 lines. Update it at the end of every working session. This rep
 - Pinned banner ads, fixed 320x50 (PRs #66, #73).
 - Never described as free (PR #71).
 - Canonical data comes from the web repo; don't hand-edit synced data.
+- Xcode bundles everything in `Riverhead NY Budget App/`, so any file put there ships inside the app. The State's lists of campaign filers, with street addresses, were removed for that reason; no code read them.
 - The menu follows the website's nine topics; terms of office come only from the synced `office-terms.json`.
 - The Council Scorecard's committees, totals and limits follow the website's `campaign-finance.json`, `campaign-finance-totals.json` and `lib/campaign-finance.ts`. A donor is family only when the filing says so. Raise `snapshotFormat` when the figures are worked out differently, so phones drop the ones they saved.
 - Cards are flat and use the website's colours: no shadows, gradients or side stripes (`RiverheadTheme.swift`, `RiverheadCard.swift`).
@@ -31,7 +32,6 @@ Expected: `** BUILD SUCCEEDED **` and `** TEST SUCCEEDED **`. UI tests are not p
 ## Open questions / deferred
 - Issue #35: web parity drift (2 drift). Issue #7: full parity.
 - Open PRs #86 (`AGENTS.md`) and #88 (shared card, VoiceOver text).
-- `COMMCAND.CSV` (the State's whole list of campaign filers, 64,085 rows with street addresses, 11.5 MB) still ships in the app, and no code reads it. The 27-row Riverhead extract is gone. Removing the big one is the owner's call.
 - GitHub lists this repo as public, but `CLAUDE.md`, the Makefile, two workflow comments and two agents still call it private and warn about billed macOS minutes.
 
 ## Pick up here

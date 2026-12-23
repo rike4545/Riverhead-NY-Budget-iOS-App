@@ -15,7 +15,7 @@ here disagrees with the website, the website's data and `web/lib/` are right.
   (`@testable import Riverhead_NY_Budget_App`).
 - `Riverhead NY Budget AppUITests/`: UI tests. They tap the tab titles "Home",
   "Budget", "Civic", "Tools" and "More"; don't rename them.
-- `BudgetLiveParityView.swift`: the catalog of every website page (102 entries
+- `BudgetLiveParityView.swift`: the catalog of every website page (106 entries
   as of December 23, 2026), in the website's nine topics. `BudgetLiveTopic.swift`
   holds each topic's colour and icon. `PARITY.md` records how it tracks the
   website.

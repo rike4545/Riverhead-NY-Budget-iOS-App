@@ -131,9 +131,10 @@ enum BudgetLiveParityCatalog {
             .init(title: "A 0% or 1% levy for 2027", path: "/zero-percent-2027/", systemImage: "0.circle.fill", detail: "What holding the 2027 levy increase to zero or one percent would take."),
             .init(title: "IDA tax breaks", path: "/ida/", systemImage: "building.columns", detail: "What the Riverhead Industrial Development Agency’s projects were spared in taxes, paid back in PILOTs and reported in jobs.")
         ]),
-        .init(title: "Other household bills", routes: [
+        .init(title: "Household budgets", routes: [
             .init(title: "Energy bills and Albany", path: "/energy-bills/", systemImage: "bolt.fill", detail: "What the State Comptroller found about rising utility bills, what it means for LIPA and National Grid customers, and what the Legislature could do."),
-            .init(title: "Optimum cable franchise and Verizon", path: "/cable-franchise/", systemImage: "tv.fill", detail: "The 2016 Optimum franchise terms, the fees the Town receives, when it is due for renewal, and whether Verizon could compete.")
+            .init(title: "Optimum cable franchise and Verizon", path: "/cable-franchise/", systemImage: "tv.fill", detail: "The 2016 Optimum franchise terms, the fees the Town receives, when it is due for renewal, and whether Verizon could compete."),
+            .init(title: "Social Security and Riverhead", path: "/social-security/", systemImage: "person.text.rectangle.fill", detail: "What the 2026 Trustees Report says about a shortfall in 2032, and what it would mean for Riverhead households and the Town.")
         ])
     ]
 
@@ -147,6 +148,7 @@ enum BudgetLiveParityCatalog {
         ]),
         .init(title: "Forecasts and what-ifs", routes: [
             .init(title: "2027 forecast", path: "/predict-2027/", systemImage: "chart.line.uptrend.xyaxis.circle.fill", detail: "This site’s September model beside the Tentative, Preliminary and adopted 2027 budget."),
+            .init(title: "Three-year outlook, 2028 to 2030", path: "/three-year-outlook/", systemImage: "calendar.badge.clock", detail: "This site’s own projection of the General Fund: what today’s services would cost, with sliders to test it."),
             .init(title: "Ways to cut 2027 spending", path: "/spending-reduction-2027/", systemImage: "scissors.circle.fill", detail: "How the retirement incentive and sourced line trims could have closed the gap the website’s September model projected."),
             .init(title: "Try your own budget", path: "/scenarios/", systemImage: "slider.horizontal.3", detail: "Close the gap between projected 2027 spending and the tax cap with your own mix of trims, savings and revenue.")
         ]),
@@ -168,6 +170,7 @@ enum BudgetLiveParityCatalog {
             .init(title: "Savings and reserves", path: "/reserves/", systemImage: "banknote.fill", detail: "The Town’s savings, its own minimum, the rules of nearby towns, and what spending some would do."),
             .init(title: "How savings were used", path: "/fund-balance-draws/", systemImage: "arrow.down.right.circle.fill", detail: "Every 2026 resolution that spent savings beyond what the adopted budget set aside."),
             .init(title: "Projects and borrowing", path: "/capital-debt/", systemImage: "building.2.crop.circle", detail: "Every bond and note outstanding, the repayment schedule, and a borrowing calculator."),
+            .init(title: "Capital spending, 2019 to 2025", path: "/capital-spending/", systemImage: "hammer.fill", detail: "Where $41.5 million went, who paid for it, and how the Town’s reports to the State compare with the audits."),
             .init(title: "Credit rating", path: "/credit-rating/", systemImage: "seal.fill", detail: "Riverhead’s Moody’s rating beside other Suffolk towns, and what moves a rating.")
         ]),
         .init(title: "Results over time", routes: [
@@ -243,10 +246,11 @@ enum BudgetLiveParityCatalog {
             .init(title: "Downtown Pattern Book", path: "/pattern-book/", systemImage: "building.2", detail: "The 2021 downtown design guide, why it was never written into the zoning code, and why doing that now may be a hard sell."),
             .init(title: "Downtown Arts District", path: "/arts-district/", systemImage: "paintpalette", detail: "The 1997 arts overlay downtown, the 2003 plan to widen it, options for doing so, and why the arts matter for community life.")
         ]),
-        .init(title: "Other Town sites", routes: [
+        .init(title: "Elsewhere in Town", routes: [
             .init(title: "EPCAL at Calverton", path: "/epcal/", systemImage: "airplane", detail: "Where the failed sale of the Town’s Calverton land and the lawsuit stand, what the land earns and costs, and what to weigh next."),
             .init(title: "New Justice Court at 200 Howell", path: "/justice-court/", systemImage: "building.columns.fill", detail: "The plan to turn the former Town Hall into the Justice Court, its $6.5 million bond, and the grants that could help."),
-            .init(title: "The former armory and the YMCA", path: "/armory/", systemImage: "shield.lefthalf.filled", detail: "The State law signed in December 2026 that lets the Town lease the former armory to the YMCA, and the Town’s letter of intent.")
+            .init(title: "The former armory and the YMCA", path: "/armory/", systemImage: "shield.lefthalf.filled", detail: "The State law signed in December 2026 that lets the Town lease the former armory to the YMCA, and the Town’s letter of intent."),
+            .init(title: "WoodSpring Suites rezoning", path: "/woodspring-hotel/", systemImage: "bed.double.fill", detail: "Why most of the Town Board resists an extended-stay hotel by Tanger, and what the record shows.")
         ]),
         .init(title: "Plans and housing", routes: [
             .init(title: "Comprehensive Plan tracker", path: "/comprehensive-plan/", systemImage: "map.circle.fill", detail: "Which 2024 Comprehensive Plan recommendations the Town Board has adopted, and which show no action."),

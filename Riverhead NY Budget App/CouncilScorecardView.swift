@@ -3210,7 +3210,7 @@ struct CouncilScorecardView: View {
                 .transparency:   "Has asked pointed procedural questions at meetings. Score depends on whether those questions consistently produce written staff responses.",
                 .housing:        "Supported business-district revival framing. Housing score contingent on whether affordable units are required conditions or treated as optional.",
                 .responsiveness: "Veterans and traffic safety committee liaisons suggest constituent-track record. Watch meeting attendance and amendment introduction rate.",
-                .ethics:         "Largest campaign fundraiser on the board by a significant margin ($146K reported). Petrocelli and Scott Pointe contribution flags warrant watching on related land-use votes.",
+                .ethics:         "Largest campaign fundraiser on the board by a significant margin (about $198K in State filings as of December 7, 2026). Petrocelli and Scott Pointe contribution flags warrant watching on related land-use votes.",
                 .capital:        "Strong capital-planning instinct. Score limited by whether phasing plans include debt-service projections and CHIPS eligibility documentation."
             ]
         } else if member.name.contains("Waski") {
@@ -3352,19 +3352,19 @@ struct CouncilScorecardView: View {
     private func keyQuestions(for member: CouncilMember) -> [String] {
         if member.name.contains("Halpin") {
             return [
-                "Will the 2027 budget distinguish recurring revenues from one-time fund balance draws, and will that distinction be published in the adopted budget document?",
+                "Will the 2028 budget distinguish recurring revenues from one-time fund balance draws, and will that distinction be published in the budget document?",
                 "Which senior administration roles (CFO, Town Attorney, Planning Director) have been filled, and what are their qualifications?",
-                "How does the Town plan to refinance or retire the estimated $22M in BANs coming due in 2026 for Town Hall and Town Square properties?",
+                "What is the plan for the $19.25M Town Hall note, which State law gives the Town until February 2028 to turn into long-term bonds?",
                 "Will you commit to publishing Town Board meeting agendas at least 72 hours before each session with supporting documents?",
                 "What is the administration's policy on using fund balance to offset the tax levy — under what conditions and with what replenishment timeline?"
             ]
         } else if member.name.contains("Rothwell") {
             return [
-                "Given that your campaign committee raised $146K — the largest on the board — have you recused yourself from any votes involving major donors?",
-                "As a Supervisor candidate, how do you separate your governing record on the current board from your campaign platform?",
-                "What specific changes to the IDA incentive package review process would you require as Supervisor?",
+                "Given that your campaign committees have raised about $198K — the most on the board — have you recused yourself from any votes involving major donors?",
+                "You ran for Supervisor on lowering the cost of taxes. Which of those proposals will you bring to the Board as a councilman?",
+                "What specific changes to the IDA incentive package review process would you ask the Board to support?",
                 "Which of the Town's top three capital needs would you fund first, and what financing tool would you use?",
-                "How would your first 100-day budget review differ from the current Supervisor's approach?"
+                "The 2027 budget amendments you proposed moved $201,237 of equipment out of the budget, to be bought from savings. When will those purchases come to a vote?"
             ]
         } else if member.name.contains("Waski") {
             return [
@@ -3385,7 +3385,7 @@ struct CouncilScorecardView: View {
         } else if member.name.contains("Merrifield") {
             return [
                 "Disability Advisory: has the Town completed an ADA Transition Plan, and what is the current compliance backlog for public facilities?",
-                "Senior Citizen Advisory: which senior services are facing funding reductions in the 2027 budget proposal, and what is your position?",
+                "Senior Citizen Advisory: how does the 2027 adopted budget change funding for senior services, and what is your position?",
                 "Climate Smart Community Task Force: has Riverhead adopted a formal Climate Smart resolution, and what is the binding commitment timeline?",
                 "Parking District Advisory: how does the Town's parking pricing and supply policy affect housing density in the downtown corridor?",
                 "Code Revision Committee: which code amendments proposed in 2024 or 2025 are still pending, and what is holding them up?"

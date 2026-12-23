@@ -5,8 +5,8 @@
 //  Native parity for Riverhead Budget Live's /candidate-watch/ route.
 //
 //  Fetched from the published candidate-watch.json rather than restated in
-//  Swift. This page carries what named candidates say they will do, during a
-//  live election; a stale copy would misrepresent them.
+//  Swift. This page carries what named candidates said they would do; a stale
+//  copy would misrepresent them.
 //
 //  Document prose goes through Text(verbatim:). A Text built from a string
 //  literal containing interpolation is a LocalizedStringKey and gets
@@ -209,7 +209,7 @@ struct NativeCandidateWatchParityView: View {
                     // Supervisor seat" above a list showing two races, to voters,
                     // during a live election.
                     if let onlyRace = data.races.first, data.races.count == 1 {
-                        Text(verbatim: "Only the \(onlyRace.office) seat is on this ballot.")
+                        Text(verbatim: "The only Town seat on this ballot: \(onlyRace.office).")
                             .font(.caption.weight(.bold))
                             .fixedSize(horizontal: false, vertical: true)
                     }

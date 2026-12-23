@@ -956,11 +956,11 @@ struct BudgetSimulator2027View: View {
 
     private var taxCapRiskCallout: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Label("Tax-Cap Risk: Override Conversation Likely", systemImage: "exclamationmark.triangle.fill")
+            Label("The tax cap: what this model expected, and what happened", systemImage: "arrow.left.arrow.right")
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(RiverheadTheme.brandCoral)
 
-            Text("Short answer: very possibly, yes. A normal 2.0% levy increase on the app's current Riverhead levy base yields about \(Budget2027ScenarioModel.taxCapLevelLevyYield.formatted(.currency(code: "USD"))), while the published-rate pension increase alone is estimated at \(Budget2027PensionPressureModel.increaseLowText) to \(Budget2027PensionPressureModel.increaseHighText) townwide.")
+            Text("The Board adopted a levy across all funds up 1.79%, under a 2% line, and no override law is in the record for 2027. This model, made before the Tentative, expected a closer call: a normal 2.0% levy increase on the app's 2026 levy base yields about \(Budget2027ScenarioModel.taxCapLevelLevyYield.formatted(.currency(code: "USD"))), while it put the published-rate pension increase alone at \(Budget2027PensionPressureModel.increaseLowText) to \(Budget2027PensionPressureModel.increaseHighText) townwide.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -971,7 +971,7 @@ struct BudgetSimulator2027View: View {
                 summaryRow("Pension gap before other costs", value: Budget2027ScenarioModel.pensionPressureAboveTwoPercentLevy, highlight: .orange)
             }
 
-            Text("A final legal answer depends on the OSC tax-cap worksheet: tax-base growth, PILOT changes, carryover, reserve offsets, transfer adjustments, and narrow exclusions. But on the current trend, Riverhead is headed toward a tax-cap override discussion unless it offsets several hundred thousand dollars to more than $1M of recurring pressure through cuts, recurring revenue, fund-balance use, or formula room.")
+            Text("A final legal answer depends on the OSC tax-cap worksheet: tax-base growth, PILOT changes, carryover, reserve offsets, transfer adjustments, and narrow exclusions. The question returns with the 2028 budget: recurring pressure that is not offset by cuts, recurring revenue, or formula room lands on the levy.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)

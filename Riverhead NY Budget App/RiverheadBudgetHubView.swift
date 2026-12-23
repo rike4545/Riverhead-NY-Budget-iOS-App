@@ -652,9 +652,9 @@ fileprivate enum BudgetRecommendations2027 {
     static let addedServiceInvestments = Budget2027ScenarioModel.recurringServiceInvestmentsTotal
     static let balanceAfterRevenueAndInvestments = balanceAfterRevenuePackage - addedServiceInvestments
 
-    static let residentSummary = "The 2027 budget should be built around a simple promise: cover salary pressure, protect core services, and keep reserves as a backstop rather than a habit. Riverhead can still invest in Building, Code Enforcement, and service delivery, but only if the recurring plan is honest about labor costs, disciplined about savings, and careful with the tax levy."
+    static let residentSummary = "This app's 2027 plan, made before the budget was adopted, was built around a simple promise: cover salary pressure, protect core services, and keep reserves as a backstop rather than a habit. It added money for Building, Code Enforcement, and service delivery only where the recurring plan was honest about labor costs, disciplined about savings, and careful with the tax levy."
 
-    static let expertSummary = "The current 2027 model starts with about $936.7K of automatic payroll pressure, including about $907.9K of union salary growth and a fixed approved CSEA 2027 action, then adds a published-rate pension pressure range of about $1.4M to $1.85M townwide. The best 2027 framework is therefore a structurally balanced recurring package first, explicit service investments second, elected raises held out of the baseline, and reserve deployment only for one-time transition, capital, or debt purposes under a tighter fund-balance rule."
+    static let expertSummary = "This app's 2027 model, made before the Tentative, starts with about $936.7K of automatic payroll pressure, including about $907.9K of union salary growth and a fixed approved CSEA 2027 action, then adds a published-rate pension pressure range of about $1.4M to $1.85M townwide. The framework it recommends is a structurally balanced recurring package first, explicit service investments second, elected raises held out of the baseline, and reserve deployment only for one-time transition, capital, or debt purposes under a tighter fund-balance rule."
 
     static let residentLines: [BudgetRecommendationLine] = [
         .init(
@@ -763,12 +763,12 @@ fileprivate enum BudgetRecommendations2027 {
         .init(
             title: "Explicitly budget modeled union salary settlements",
             impact: "Transparency",
-            detail: "Break out the projected 2027 PBA, SOA, and CSEA wage actions as a separate recurring pressure line so policymakers and residents can see that union salary growth is driving most of the modeled payroll increase."
+            detail: "Break out each year's PBA, SOA, and CSEA raises as a separate recurring line, so policymakers and residents can see how much of the payroll increase the contracts set."
         ),
         .init(
             title: "Mandate >=20% premium share for senior staff and elected officials",
             impact: "Fairness",
-            detail: "Build the 2027 tentative budget on the assumption that elected offices and designated senior staff/exempt leadership positions contribute at least 20% of the health insurance premium. The current planning model uses 22 eligible positions and the current NYSHIP participating-agency Empire Plan individual premium rate as a conservative floor, producing about $85.1K of recurring relief before any family-plan mix is added."
+            detail: "Build the 2028 tentative budget on the assumption that elected offices and designated senior staff/exempt leadership positions contribute at least 20% of the health insurance premium. The current planning model uses 22 eligible positions and the current NYSHIP participating-agency Empire Plan individual premium rate as a conservative floor, producing about $85.1K of recurring relief before any family-plan mix is added."
         ),
         .init(
             title: "Adopt a tiered fund-balance deployment policy",
@@ -803,12 +803,12 @@ fileprivate enum BudgetRecommendations2027 {
         .init(
             title: "Publish a peer-style levy and benefits summary",
             impact: "Transparency",
-            detail: "East Hampton's 2026 adopted budget makes three useful moves Riverhead should copy: it separates appropriated surplus from applied reserves in the levy analysis, publishes a town-wide employee-benefits summary by category, and shows homeowner tax-impact examples tied to the adopted rate. Riverhead's 2027 book should do the same."
+            detail: "East Hampton's 2026 adopted budget makes three useful moves Riverhead should copy: it separates appropriated surplus from applied reserves in the levy analysis, publishes a town-wide employee-benefits summary by category, and shows homeowner tax-impact examples tied to the adopted rate. The Supervisor's 2027 letter gives the tax on one example home; Riverhead's 2028 book should do all three."
         ),
         .init(
             title: "Separate tax-supported costs from service-specific user fees",
             impact: "Transparency",
-            detail: "Brookhaven's 2026 adopted budget explicitly broke out refuse and recycling costs into a dollar-for-dollar residential user fee so residents can track that service separately from the levy. Riverhead's own official 2025-2026 Receiver of Taxes sheet already shows the same kind of local practice, including a $482.40 single-family refuse-collection charge plus separate Riverhead and Calverton sewer-rent lines, and Town Code separately provides that Calverton sewer rents are set each November by Town Board resolution with the sewer budget and collected by the Receiver of Taxes. The 2027 budget should build from that existing transparency rather than blurring service-specific cost back into the tax levy."
+            detail: "Brookhaven's 2026 adopted budget explicitly broke out refuse and recycling costs into a dollar-for-dollar residential user fee so residents can track that service separately from the levy. Riverhead's own official 2025-2026 Receiver of Taxes sheet already shows the same kind of local practice, including a $482.40 single-family refuse-collection charge plus separate Riverhead and Calverton sewer-rent lines, and Town Code separately provides that Calverton sewer rents are set each November by Town Board resolution with the sewer budget and collected by the Receiver of Taxes. The 2028 budget should build from that existing transparency rather than blurring service-specific cost back into the tax levy."
         ),
         .init(
             title: "Mandate a Schedule of Fund Balance and Projections in every budget book",
@@ -823,7 +823,7 @@ fileprivate enum BudgetRecommendations2027 {
         .init(
             title: "Zero-base noncontractual exempt and elected raises",
             impact: "Accountability",
-            detail: "Do not budget automatic discretionary raises for elected or exempt leadership positions in 2027. Any adjustment should be a separately stated board action, not embedded in the baseline."
+            detail: "Do not budget automatic discretionary raises for elected or exempt leadership positions in 2028. Any adjustment should be a separately stated board action, not embedded in the baseline."
         ),
         .init(
             title: "Require finance-role qualifications and independent budget capacity",
@@ -911,7 +911,7 @@ fileprivate enum BudgetRecommendations2027 {
         .init(
             title: "ES1 Sewer shows layered reserve use that needs board-level explanation",
             status: "Reserve dependence",
-            detail: "ES1 revenues include $2,225,000 of appropriated fund balance in the 2027 Adopted Budget, while expenditures also show a $500,000 fund balance contribution line (ES1-9-9990). That presentation should be reconciled in the hearing narrative."
+            detail: "ES1 revenues include $2,225,000 of appropriated fund balance in the 2027 Adopted Budget, while expenditures also show a $500,000 fund balance contribution line (ES1-9-9990). The budget book should explain why it does both."
         ),
         .init(
             title: "ES3 Calverton Sewer still relies on nonrecurring balance support",
@@ -1048,7 +1048,7 @@ fileprivate enum BudgetRecommendations2027 {
 
     static let expertInvestmentNotes: [String] = [
         "Add Building Department headcount to improve permit throughput, inspection capacity, and customer response. Current planning placeholder: $180,000 recurring.",
-        "Fund online platform modernization and workflow updates. Current planning placeholder: $85,000, treated here as a 2027 cost requirement.",
+        "Fund online platform modernization and workflow updates. Planning placeholder: $85,000, treated in this model as a 2027 cost.",
         "Add 2 Code Enforcement Officers at about $70,249.89 each, using 2026 ordinance inspector pay as the planning proxy.",
         "Add 1 Town Clerk staff position at about $58,661.49, using the 2026 deputy town clerk rate as the planning proxy.",
         "Add 2 police officers at about $72,066.67 each, using the lowest current full-time 2026 police officer salary as the planning proxy.",
@@ -1473,7 +1473,7 @@ fileprivate struct ExecutiveBudgetSummaryView: View {
     }
 
     private var bridgeCard: some View {
-        GlassCard(title: "2027 Recurring Bridge", subtitle: "A planning view of what must be absorbed before Riverhead moves into 2027.") {
+        GlassCard(title: "2027 Recurring Bridge", subtitle: "This app's earlier view of what the 2027 budget had to absorb, made before the Tentative.") {
             VStack(alignment: .leading, spacing: 14) {
                 VStack(alignment: .leading, spacing: 10) {
                     ForEach(bridgeItems) { item in
@@ -1503,7 +1503,7 @@ fileprivate struct ExecutiveBudgetSummaryView: View {
             VStack(alignment: .leading, spacing: 10) {
                 executiveTakeaway(
                     "Treat labor growth as structural",
-                    detail: "The 2027 model starts with \(moneyShort(BudgetRecommendations2027.modeledAutomaticPayrollPressure)) of payroll pressure, then layers in a published-rate pension increase that now looks closer to $1.4M to $1.85M townwide before other inflation, utility, or health-insurance pressure.",
+                    detail: "The 2027 model starts with \(moneyShort(BudgetRecommendations2027.modeledAutomaticPayrollPressure)) of payroll pressure, then layers in a published-rate pension increase estimated at $1.4M to $1.85M townwide before other inflation, utility, or health-insurance pressure.",
                     tint: RiverheadTheme.brandCoral
                 )
                 executiveTakeaway(
@@ -3740,19 +3740,19 @@ fileprivate struct BudgetGlossaryView: View {
                   shortDefinition: "State municipal aid that should be shown clearly in the budget.",
                   longExplanation: mode == .resident
                     ? "AIM is New York's regular municipal aid for towns and is paid in September. TMA is a newer extra state payment on top of AIM. If Riverhead uses either one in the budget, the two should be shown separately so people can tell what is regular aid and what is the temporary add-on."
-                    : "OSC's municipal-aid page states that towns receive AIM annually in September. It also states that the 2025-26 Enacted State Budget continues Temporary Municipal Assistance (TMA), paid in August, in the same proportional share of aggregate AIM and recorded with account code 3089. For 2027 modeling, Riverhead should distinguish recurring AIM from the newer TMA layer instead of collapsing both into a generic state-aid line.",
+                    : "OSC's municipal-aid page states that towns receive AIM annually in September. It also states that the 2025-26 Enacted State Budget continues Temporary Municipal Assistance (TMA), paid in August, in the same proportional share of aggregate AIM and recorded with account code 3089. In its budgets, Riverhead should distinguish recurring AIM from the newer TMA layer instead of collapsing both into a generic state-aid line.",
                   tags: ["state aid", "revenues", "AIM", "TMA"]),
             .init(term: "OSC Management Guides",
                   shortDefinition: "Practical state guidance for reserve, capital, and multiyear budget decisions.",
                   longExplanation: mode == .resident
                     ? "The Comptroller's office publishes plain-language guides that local governments can use when they set reserve rules, plan capital projects, or build a longer-term budget plan."
-                    : "OSC's Local Government Publications library includes management guides directly relevant to Riverhead's 2027 work, including Financial Condition Analysis, Understanding the Budget Process, Reserve Funds (February 2022), Capital Projects Fund (September 2019), Capital Assets (July 2024), Multiyear Financial Planning (September 2017), Seeking Competition in Procurement, Shared Services in Local Government, and Personal Service Cost Containment. Those guides provide a stronger technical base for policy design than ad hoc local practice alone. The financial-condition guide defines fiscal health as the ability to fund recurring expenditures with recurring revenues while maintaining services, recommends reviewing environmental, financial, and organizational indicators over roughly a 5-to-10-year horizon, and points to budget-to-actual variances, debt levels, and recurring revenue/expenditure trends as practical warning signals. The budget-process guide says budgeting is a team effort led by the budget officer, built on a formal calendar, department estimate forms, realistic assumptions, a balanced tentative budget, public hearing review, and monthly budget-to-actual monitoring after adoption. The Reserve Funds guide specifically calls for a written reserve plan, periodic board review of reasonableness, and transparent resolutions when reserve money is transferred. The Multiyear Financial Planning guide defines a best-practice 3-to-5-year outlook built from historical trends, explicit assumptions, all relevant major funds, and annual updates when conditions change. The procurement guide emphasizes board-adopted procurement policies, broad solicitation, lawful cooperative purchasing, and avoiding artificial contract splitting to bypass thresholds. The shared-services guide points to Article 5-G authority, early needs assessment, broad inclusion of stakeholders, and starting with simpler projects to build momentum. The personal-service guide adds more specific labor-cost levers: periodic health-plan competition with NYSHIP as a benchmark, cash payments in lieu of coverage where lawful, Section 125 pre-tax savings, invoice and eligibility checks on health-insurance bills, review of whether unemployment reimbursement is cheaper than tax contributions for a stable workforce, workers' compensation classification and claims controls, and written overtime plans with alternate schedule analysis where service delivery allows.",
+                    : "OSC's Local Government Publications library includes management guides directly relevant to Riverhead's budget work, including Financial Condition Analysis, Understanding the Budget Process, Reserve Funds (February 2022), Capital Projects Fund (September 2019), Capital Assets (July 2024), Multiyear Financial Planning (September 2017), Seeking Competition in Procurement, Shared Services in Local Government, and Personal Service Cost Containment. Those guides provide a stronger technical base for policy design than ad hoc local practice alone. The financial-condition guide defines fiscal health as the ability to fund recurring expenditures with recurring revenues while maintaining services, recommends reviewing environmental, financial, and organizational indicators over roughly a 5-to-10-year horizon, and points to budget-to-actual variances, debt levels, and recurring revenue/expenditure trends as practical warning signals. The budget-process guide says budgeting is a team effort led by the budget officer, built on a formal calendar, department estimate forms, realistic assumptions, a balanced tentative budget, public hearing review, and monthly budget-to-actual monitoring after adoption. The Reserve Funds guide specifically calls for a written reserve plan, periodic board review of reasonableness, and transparent resolutions when reserve money is transferred. The Multiyear Financial Planning guide defines a best-practice 3-to-5-year outlook built from historical trends, explicit assumptions, all relevant major funds, and annual updates when conditions change. The procurement guide emphasizes board-adopted procurement policies, broad solicitation, lawful cooperative purchasing, and avoiding artificial contract splitting to bypass thresholds. The shared-services guide points to Article 5-G authority, early needs assessment, broad inclusion of stakeholders, and starting with simpler projects to build momentum. The personal-service guide adds more specific labor-cost levers: periodic health-plan competition with NYSHIP as a benchmark, cash payments in lieu of coverage where lawful, Section 125 pre-tax savings, invoice and eligibility checks on health-insurance bills, review of whether unemployment reimbursement is cheaper than tax contributions for a stable workforce, workers' compensation classification and claims controls, and written overtime plans with alternate schedule analysis where service delivery allows.",
                   tags: ["OSC", "guidance", "capital", "reserves"]),
             .init(term: "Financial Condition",
                   shortDefinition: "Whether the Town can sustain services with recurring revenues and healthy reserves over time.",
                   longExplanation: mode == .resident
                     ? "Financial condition is the bigger picture behind a single-year budget. A town is in better financial condition when its regular revenues can keep up with regular costs, services stay stable, and reserves are not being drained just to get through the year."
-                    : "OSC's Financial Condition Analysis guide defines financial condition as the ability to balance recurring expenditure needs with recurring revenue sources while providing services on a continuing basis. The guide stresses that no single metric is enough: officials should review environmental indicators such as population, property value, income, unemployment, and poverty trends, along with financial indicators such as recurring revenue performance, recurring expenditure growth, debt service, tax-limit pressure, and budget-to-actual variances over a 5-to-10-year horizon. Riverhead's 2027 process should therefore treat structural balance, reserve use, debt burden, and service sustainability as part of one continuing fiscal-condition test rather than isolated budget-year decisions.",
+                    : "OSC's Financial Condition Analysis guide defines financial condition as the ability to balance recurring expenditure needs with recurring revenue sources while providing services on a continuing basis. The guide stresses that no single metric is enough: officials should review environmental indicators such as population, property value, income, unemployment, and poverty trends, along with financial indicators such as recurring revenue performance, recurring expenditure growth, debt service, tax-limit pressure, and budget-to-actual variances over a 5-to-10-year horizon. Riverhead's budget process should therefore treat structural balance, reserve use, debt burden, and service sustainability as part of one continuing fiscal-condition test rather than isolated budget-year decisions.",
                   tags: ["financial condition", "fiscal stress", "OSC", "trends"]),
             .init(term: "Structural Balance by District",
                   shortDefinition: "Whether each major operating district can stand on recurring revenue without reserve support.",
@@ -3985,8 +3985,8 @@ fileprivate struct HearingToolkitView: View {
 
     private var quantifiedScenarioSubtitle: String {
         mode == .resident
-        ? "This is an illustrative 2027 starting point using the app's 2026 payroll snapshot, including union salary pressure and reserve-policy choices."
-        : "Modeled from 328 tracked 2026 payroll rows using the app's current contract-group mapping, 2027 wage actions, and an explicit fund-balance policy lens."
+        ? "This app's model of 2027 pressures, made before the budget was adopted. It uses the app's 2026 payroll snapshot, with union salary pressure and reserve-policy choices."
+        : "Modeled before the budget was adopted, from 328 tracked 2026 payroll rows, using the app's current contract-group mapping, 2027 wage actions, and an explicit fund-balance policy lens."
     }
 
     private var modeledRevenueLines: [BudgetRevenueLine] {
@@ -4376,6 +4376,10 @@ fileprivate struct HearingToolkitView: View {
                             summaryRow("SOA 2027 fallback at 2.5%", value: BudgetRecommendations2027.modeledSOAIncrease)
                             summaryRow("CSEA 2027 action", value: BudgetRecommendations2027.modeledCSEAIncrease)
                             summaryRow("Non-contract 2027 fallback at 2.5%", value: BudgetRecommendations2027.modeledExemptIncrease)
+                            Text("The PBA and SOA rates are this model's fallback. On November 17, 2026 the Board approved 3.75% a year for both, plus $500 in 2027 (Resolutions 2026-1020 and 2026-1021).")
+                                .font(.caption2)
+                                .foregroundStyle(RiverheadTheme.textSecondary)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
                     } else {
                         Text("This estimate already assumes automatic union and exempt payroll growth for 2027 before any corrective policy action is taken, so residents can see the real salary pressure before discussing cuts or taxes.")
@@ -4424,7 +4428,7 @@ fileprivate struct HearingToolkitView: View {
                     }
 
                     HStack {
-                        Text("Recurring gap still to solve")
+                        Text("Recurring gap left in the model")
                             .font(.caption.weight(.semibold))
                         Spacer()
                         Text(BudgetRecommendations2027.remainingRecurringGap, format: .currency(code: "USD"))
@@ -4459,23 +4463,23 @@ fileprivate struct HearingToolkitView: View {
                     )
 
                     quickReadRow(
-                        title: "Will it pierce the tax cap?",
+                        title: "Did it pierce the tax cap?",
                         detail: mode == .resident
-                            ? "Very possibly. A normal 2% levy increase produces about $973K, while the pension increase alone is estimated at $1.4M to $1.85M before other cost growth."
-                            : "The 2027 budget is headed toward an override conversation unless Riverhead offsets several hundred thousand dollars to more than $1M of recurring pressure through cuts, recurring revenue, fund-balance use, or tax-cap formula room.",
+                            ? "No. The Board adopted a levy across all funds up 1.79%, under a 2% line. This model had expected a closer call: a normal 2% levy increase produces about $973K, and it put the pension increase alone at $1.4M to $1.85M."
+                            : "No. The adopted levy across all funds rose 1.79%, and no override local law is in the record for 2027. This model had put recurring pressure several hundred thousand dollars to more than $1M over a 2% levy increase, before cuts, recurring revenue, fund-balance use, or tax-cap formula room.",
                         tint: RiverheadTheme.brandCoral
                     )
 
                     quickReadRow(
                         title: "Independent cross-check: line-by-line model",
                         detail: mode == .resident
-                            ? "A separate model that grows every 2026 budget line item by its own category trend (not just payroll and pension) reaches the same conclusion from a different angle: 2027 spending lands near $126.2M and the tax levy near $69.3M — about $2.6M over the roughly 2% the cap allows."
-                            : "Growing all 848 2026 adopted line items by category-specific rates (Personal Services 3.5%, Employee Benefits 8% — the fastest-growing category, Contractual 3.5%, Equipment 3%, Interfund 3%, Other 0%, calibrated to the real 2024–2026 trend) projects 2027 appropriations of about $126.2M (+4.16%) and an implied levy of about $69.27M (+6.0%), roughly $2.6M above the ~2% cap ceiling (~$66.65M). Independently converges with the payroll/pension-pressure estimate above on the same qualitative answer: yes, absent an offset or an override.",
+                            ? "A separate model, made in September, grew every 2026 budget line by its own category trend (not just payroll and pension). It put 2027 spending near $125.8M and the levy near $69.0M, about $2.3M over a 2% increase. The Board adopted $120.9M of spending and a $66.5M levy."
+                            : "Growing all 848 2026 adopted line items by category-specific rates (Personal Services 3.8%, Employee Benefits 8% — the fastest-growing category, Contractual 3.5%, Equipment 3%, Interfund 3%, Other 0%, with bond payments on the Town's own schedule) projected 2027 appropriations of $125,849,378 (+3.91%) and a levy of $68,967,074 (+5.5%), $2,316,256 above a flat 2% increase. The Board adopted $120,854,219 and $66,516,005 (+1.79%). Most of the difference in spending is debt the Board paid down in 2026.",
                         tint: RiverheadTheme.brandGold
                     )
 
                     quickReadRow(
-                        title: "How to counter the cap risk",
+                        title: "What could offset the pressure",
                         detail: mode == .resident
                             ? "The practical offset package starts with Police Uniform OT. Recovering part of the 2024 overrun, plus selective refill after retirements, a small vacancy factor, healthcare sharing for senior staff, raise holds, and better recurring fees or rentals, can cover several hundred thousand dollars and, with stronger cost recovery, just over $1M."
                             : "A realistic recurring package is about $858K, including a $250K Police Uniform OT recovery target tied to the 2024 overrun, targeted retirement refill control, a 1% civilian vacancy factor, healthcare contribution policy, exempt/elected raise holds, and base recurring revenue adds. A $250K stretch target for fees, rentals, and service-cost recovery brings the package to roughly $1.1M.",
@@ -4499,7 +4503,7 @@ fileprivate struct HearingToolkitView: View {
                     )
 
                     quickReadRow(
-                        title: "What the Town is trying to control",
+                        title: "Where the model's savings come from",
                         detail: mode == .resident
                             ? "The savings side leans on healthcare sharing, Police OT discipline, ordinary turnover, and more selective refilling of vacancies."
                             : "The offset package is built on healthcare contribution, Police Uniform OT recovery, vacancy-factor relief, and targeted retirement-refill control rather than a broad staff reduction.",
@@ -4507,7 +4511,7 @@ fileprivate struct HearingToolkitView: View {
                     )
 
                     quickReadRow(
-                        title: "What Riverhead still wants to add",
+                        title: "What the model would add",
                         detail: mode == .resident
                             ? "The model still adds visible service capacity in Building, Code Enforcement, the Town Clerk's office, and policing."
                             : "The plan pairs labor-discipline assumptions with explicit recurring adds in Building, Code Enforcement, Town Clerk staffing, and police coverage.",

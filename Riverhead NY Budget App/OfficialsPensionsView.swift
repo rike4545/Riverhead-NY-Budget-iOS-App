@@ -232,7 +232,7 @@ struct OfficialsPensionsView: View {
 
             Section("The 2026 Supervisor Election") {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Jerry Halpin was re-elected on November 3, 2026, over Council Member Kenneth Rothwell, 6,779 to 6,152 in the County's unofficial count. The new two-year term starts January 1, 2027. New York's move to even-year local elections put the office on the ballot just a year after the last race.")
+                    Text("Jerry Halpin leads Council Member Kenneth Rothwell, 6,779 to 6,152, in the County's unofficial count of the November 3, 2026 election. The new two-year term starts January 1, 2027. New York's move to even-year local elections put the office on the ballot just a year after the last race.")
                         .font(.subheadline)
                     Text("Sources: Suffolk County Board of Elections, unofficial results for November 3, 2026 · NYS Board of Elections, even-year local-elections guidance (2025).")
                         .font(.footnote)

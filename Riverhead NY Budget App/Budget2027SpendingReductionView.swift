@@ -365,9 +365,9 @@ struct Budget2027SpendingReductionView: View {
 
                 Divider()
 
-                Text("Two different “gaps” — and which one actually binds")
+                Text("The September model’s two “gaps”")
                     .font(.headline)
-                Text("There are two numbers. The payroll-pressure gap (\(payrollPressureGap, format: .currency(code: "USD").precision(.fractionLength(0)))) is the recurring cost of standing still. The one that actually forces a decision is bigger: the projected 2027 levy overshoots New York's 2% property-tax cap by about \(capGap, format: .currency(code: "USD").precision(.fractionLength(0))) (a ~\(CloseTheGap2027.predictedLevyPct.formatted())% levy against a ~\(Int(CloseTheGap2027.capBasePct))% ceiling). That is the real overage to resolve.")
+                Text("There are two numbers. The payroll-pressure gap (\(payrollPressureGap, format: .currency(code: "USD").precision(.fractionLength(0)))) is the recurring cost of standing still. The larger one was how far the model’s 2027 levy ran past a flat 2% increase: about \(capGap, format: .currency(code: "USD").precision(.fractionLength(0))) (a ~\(CloseTheGap2027.predictedLevyPct.formatted())% levy against a ~\(Int(CloseTheGap2027.capBasePct))% line).")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -394,7 +394,7 @@ struct Budget2027SpendingReductionView: View {
     @ViewBuilder private var retirementLeverSection: some View {
         Section {
             VStack(alignment: .leading, spacing: 8) {
-                Text("The Town Board unanimously approved three voluntary retirement incentives on July 7, 2026 (\(CloseTheGap2027.RetirementIncentive.resolutions)). The Town projects \(CloseTheGap2027.RetirementIncentive.projectedSavingsLow, format: .currency(code: "USD").precision(.fractionLength(0)))–\(CloseTheGap2027.RetirementIncentive.projectedSavingsHigh, format: .currency(code: "USD").precision(.fractionLength(0))) in savings over \(CloseTheGap2027.RetirementIncentive.savingsWindow).")
+                Text("The Town Board unanimously approved three voluntary retirement incentives on July 7, 2026 (\(CloseTheGap2027.RetirementIncentive.resolutions)). In July the Town projected \(CloseTheGap2027.RetirementIncentive.projectedSavingsLow, format: .currency(code: "USD").precision(.fractionLength(0)))–\(CloseTheGap2027.RetirementIncentive.projectedSavingsHigh, format: .currency(code: "USD").precision(.fractionLength(0))) in savings over \(CloseTheGap2027.RetirementIncentive.savingsWindow).")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)

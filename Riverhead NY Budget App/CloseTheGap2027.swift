@@ -59,8 +59,8 @@ enum CloseTheGap2027 {
         let union: String
         let payrollSharePct: Double
         let ratePct: Double
-        /// False when the contract expires 12/31/2026 with no successor public —
-        /// the rate shown is that unit's own trailing average, used as a placeholder.
+        /// False when the unit had no successor contract when the September model was
+        /// made: the rate shown is that unit's own trailing average, used as a placeholder.
         let known2027: Bool
         let term: String?
         let source: String
@@ -145,7 +145,7 @@ enum CloseTheGap2027 {
         static let savingsWindow = "the rest of 2026 and the full 2027 budget year"
         static let electionDeadline = "September 1, 2026"
         static let retireBy = "October 1, 2026"
-        static let note = "The savings figure is the Town's own projection; the final number depends on how many of the 53 eligible employees actually retire by the September 1, 2026 deadline, and on how each vacated post is refilled. Source: RiverheadLOCAL, July 9, 2026."
+        static let note = "The savings figure is the Town's own estimate from July. Ten of the 53 eligible employees took the incentive, three CSEA members and seven PBA members, and the Supervisor's 2027 budget letter counts $819,000 of General Fund savings for 2027. Sources: RiverheadLOCAL, July 9, 2026; 2027 Tentative Budget, Supervisor's letter."
     }
 
     // How each lever fares on a divided board (1 Democratic Supervisor + a

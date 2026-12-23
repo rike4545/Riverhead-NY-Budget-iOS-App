@@ -30,7 +30,6 @@ Expected: `** BUILD SUCCEEDED **` and `** TEST SUCCEEDED **`. UI tests are not p
 ## Open questions / deferred
 - Issue #35: web parity drift (2 drift). Issue #7: full parity.
 - Open PRs #86 (`AGENTS.md`) and #88 (shared card, VoiceOver text).
-- `CandidateCostBenefitView.swift` still says the police contracts will settle through arbitration, but the Board approved both on November 17, 2026 (Resolutions 2026-1020 and 2026-1021). The website's wording is right; copy it.
 - GitHub lists this repo as public, but `CLAUDE.md`, the Makefile, two workflow comments and two agents still call it private and warn about billed macOS minutes.
 
 ## Pick up here

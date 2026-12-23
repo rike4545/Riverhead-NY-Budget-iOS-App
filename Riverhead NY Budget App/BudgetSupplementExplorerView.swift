@@ -298,7 +298,7 @@ private enum BudgetSupplementExplorerData {
         .init(title: "Vehicles and fleet replacement", amount: 525_000, note: "Use cash for justified replacements to reduce future debt, lease, and repair pressure."),
         .init(title: "Software improvements", amount: 150_000, note: "Prioritize systems that reduce manual work, paper handling, duplicate entry, or outside service costs."),
         .init(title: "Training and tuition programs", amount: 150_000, note: "Improve retention, succession planning, certifications, and internal promotion pathways."),
-        .init(title: "Contract and labor pressure reserve", amount: 1_200_000, note: "Reserve for the approved CSEA 2026-2029 wage/stipend path, longevity and health-benefit effects, payroll/fringe spillover, and PBA/SOA successor-contract risk so labor costs do not quietly become 2027 levy pressure."),
+        .init(title: "Contract and labor pressure reserve", amount: 1_200_000, note: "Reserve for the approved CSEA 2026-2029 wage/stipend path, longevity and health-benefit effects, payroll/fringe spillover, and the PBA and SOA raises approved for 2027 to 2030, so labor costs do not quietly become levy pressure."),
         .init(title: "Tax stabilization fund", amount: 2_000_000, note: "Hold one-time surplus for smoothing levy shocks, not for recurring salaries or benefits."),
         .init(title: "Classification and compensation investments", amount: 175_000, note: "Fund class and compensation reclassification, title changes, and targeted additional headcount where the budget documents a service need.")
     ]
@@ -370,7 +370,7 @@ private enum BudgetSupplementExplorerData {
         .init(title: "Pair surplus with levy reduction", amount: 1_660_000, direction: .revenue, action: "Use the $5M surplus for one-time parks, vehicles, and software, then reduce the 2027 levy only by recurring savings and recurring revenue offsets.", labControl: "Tax reduction"),
         .init(title: "Apply conservative revenue recognition", amount: 400_000, direction: .revenue, action: "Treat new cannabis revenue as provisional until actual receipts support the estimate; avoid using uncertain revenue for permanent spending.", labControl: "Recurring revenue"),
         .init(title: "Separate capital from operations", amount: 336_000, direction: .expense, action: "Keep vehicle and fleet decisions in capital planning or fund-balance analysis instead of treating one-time outlays as recurring operating capacity.", labControl: "Capital and reserves"),
-        .init(title: "Document material request variances", amount: 578_574, direction: .expense, action: "Require written budget notes for material request-to-tentative differences before using the tentative amount as the 2027 starting baseline.", labControl: "Budget notes")
+        .init(title: "Document material request variances", amount: 578_574, direction: .expense, action: "Require written budget notes for material request-to-tentative differences before using the tentative amount as the next year's starting baseline.", labControl: "Budget notes")
     ]
 }
 
@@ -511,7 +511,7 @@ struct BudgetSupplementExplorerView: View {
     private var levyReductionPanel: some View {
         Group {
             Section("Use $5M Without Creating a 2028 Hole") {
-                Text("The surplus plan separates one-time priorities from recurring levy reduction. Parks, vehicles, and software can use cash once; the 2027 tax levy should come down only by recurring savings or recurring revenue.")
+                Text("The surplus plan separates one-time priorities from recurring levy reduction. Parks, vehicles, and software can use cash once; a tax levy should come down only by recurring savings or recurring revenue.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
 

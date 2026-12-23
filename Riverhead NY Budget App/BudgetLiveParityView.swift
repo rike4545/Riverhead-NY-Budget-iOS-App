@@ -275,8 +275,8 @@ enum BudgetLiveParityCatalog {
             .init(title: "Running for Town office", path: "/run-for-office/", systemImage: "signature", detail: "Who can run, the seven Town seats on the November 2027 ballot, how many petition signatures are needed, and the steps and dates.")
         ]),
         .init(title: "Money and law", routes: [
-            .init(title: "Campaign finance", path: "/campaign-finance/", systemImage: "dollarsign.circle.fill", detail: "Every current and recent Board member’s campaign committee, live from New York State data."),
-            .init(title: "Donation map", path: "/donation-map/", systemImage: "mappin.and.ellipse", detail: "Where each committee’s itemized contributions came from, by ZIP code."),
+            .init(title: "Campaign finance", path: "/campaign-finance/", systemImage: "dollarsign.circle.fill", detail: "What all 13 elected officials’ committees, both party committees and recent former Board members raised and owe, and which committees are open."),
+            .init(title: "Donation map", path: "/donation-map/", systemImage: "mappin.and.ellipse", detail: "Where the itemized contributions to each official and party committee came from, by ZIP code."),
             .init(title: "Election law case", path: "/election-law-case/", systemImage: "scroll.fill", detail: "What the Town spent fighting New York’s even-year election law, and how the case ended.")
         ])
     ]

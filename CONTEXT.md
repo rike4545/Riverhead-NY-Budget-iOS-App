@@ -11,7 +11,9 @@ Keep it under ~40 lines. Update it at the end of every working session. This rep
 - Pinned banner ads, fixed 320x50 (PRs #66, #73).
 - Never described as free (PR #71).
 - Canonical data comes from the web repo; don't hand-edit synced data.
+- Xcode bundles everything in `Riverhead NY Budget App/`, so any file put there ships inside the app. The State's lists of campaign filers, with street addresses, were removed for that reason; no code read them.
 - The menu follows the website's nine topics; terms of office come only from the synced `office-terms.json`.
+- The Council Scorecard's committees, totals and limits follow the website's `campaign-finance.json`, `campaign-finance-totals.json` and `lib/campaign-finance.ts`. A donor is family only when the filing says so. Raise `snapshotFormat` when the figures are worked out differently, so phones drop the ones they saved.
 - Cards are flat and use the website's colours: no shadows, gradients or side stripes (`RiverheadTheme.swift`, `RiverheadCard.swift`).
 
 ## Verify (run before calling anything done)
@@ -33,6 +35,6 @@ Expected: `** BUILD SUCCEEDED **` and `** TEST SUCCEEDED **`. UI tests are not p
 - GitHub lists this repo as public, but `CLAUDE.md`, the Makefile, two workflow comments and two agents still call it private and warn about billed macOS minutes.
 
 ## Pick up here
-No one has seen PR #94's screens on a device yet: look at Home, All topics, Town History and the Council Scorecard in light and dark mode. Then release it, and clear the parity drift in issue #35.
+No one has seen PR #94's screens on a device yet: look at Home, All topics, Town History and the Council Scorecard (and its campaign figures, which changed since) in light and dark mode. Then release it, and clear the parity drift in issue #35.
 
 _Last updated: 2026-12-23_

@@ -136,6 +136,10 @@ website's menu on every pull request; [PARITY.md](PARITY.md) explains how.
 - **Terms of office.** Town History, the scorecard, the pensions page and the
   election screens all read each official's term from one shared file, with its
   sources.
+- **The scorecard's campaign figures, corrected.** A loan counts as what the latest
+  report says is still owed. Former members' cards use their real committees. The
+  contribution limits are the County's for 2026, and a donor is called family only
+  when the filing says so.
 - **The November 3 Supervisor result** is on the election screens, marked
   unofficial until Suffolk County certifies the count.
 - **Search** says what you can type and, if it can't load, why, with a way to try

@@ -105,7 +105,7 @@ the developer, who may earn a credit or commission. They are not Town services.
 
 ## The website's pages, in the app
 
-**All topics** has all 102 entries in the website's menu (December 23, 2026),
+**All topics** has all 106 entries in the website's menu (December 23, 2026),
 sorted the same way. Sixteen open as native screens. Most of those read the
 website's own published data, and show the web page if they can't:
 
@@ -127,6 +127,9 @@ website's menu on every pull request; [PARITY.md](PARITY.md) explains how.
 ## What's new
 
 ### December 2026
+- **Four more website pages** in All topics: the WoodSpring Suites rezoning, a
+  three-year outlook for the Town budget, Social Security and Riverhead, and seven
+  years of capital spending.
 - **The website's look and its nine topics.** Home now opens with the Town itself,
   your Town tax and the latest from Town Hall. Cards are flat, and each topic has
   its colour.

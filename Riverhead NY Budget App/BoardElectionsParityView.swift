@@ -144,6 +144,12 @@ struct NativeBoardElectionsParityView: View {
                                         Text("\(member.office) · \(member.party)")
                                             .font(.caption)
                                             .foregroundStyle(.secondary)
+                                        if let line = OfficeTerms.bundled.endsLine(member.name) {
+                                            Text(line)
+                                                .font(.caption)
+                                                .foregroundStyle(.secondary)
+                                                .fixedSize(horizontal: false, vertical: true)
+                                        }
                                     }
                                     Spacer(minLength: 8)
                                     Text(member.electionLabel)

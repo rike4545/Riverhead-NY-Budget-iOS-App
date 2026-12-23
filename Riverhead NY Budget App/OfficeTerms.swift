@@ -89,6 +89,16 @@ struct OfficeTerms: Decodable, Sendable {
         boardSince[last] ?? terms.filter { $0.last == last && $0.isOnBoard }.map(\.starts).min()
     }
 
+    /// "Term ends December 31, 2026; re-elected through December 31, 2028", or nil for someone who
+    /// is not in office. `name` is as a screen writes it, such as "James M. Wooten".
+    func endsLine(_ name: String, on day: String = riverheadTodayKey()) -> String? {
+        guard let term = inOffice(on: day).first(where: { name.hasSuffix($0.last) }) else { return nil }
+        let line = "Term ends \(homeLongDate(term.ends))"
+        guard let next = next(after: term) else { return line }
+        return line + "; re-elected through \(homeLongDate(next.ends))"
+            + (next.unofficial == true ? ", on a count the County still marks unofficial" : "")
+    }
+
     // MARK: Days
 
     /// The Tuesday after the first Monday in November, "2028-11-07".

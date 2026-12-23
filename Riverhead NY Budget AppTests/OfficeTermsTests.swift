@@ -68,6 +68,17 @@ struct OfficeTermsTests {
         #expect(terms.joinedBoard("Nobody") == nil)
     }
 
+    @Test func aScreenSaysWhenATermEnds() throws {
+        let terms = try Self.terms()
+        #expect(terms.endsLine("Jerome (Jerry) Halpin", on: "2026-12-23")
+            == "Term ends December 31, 2026; re-elected through December 31, 2028, on a count the County still marks unofficial")
+        #expect(terms.endsLine("Jerome (Jerry) Halpin", on: "2027-01-01") == "Term ends December 31, 2028")
+        // Now the Town Clerk; the Council term that ended in 2019 is left out.
+        #expect(terms.endsLine("James M. Wooten", on: "2026-12-23") == "Term ends December 31, 2027")
+        // A former Supervisor holds no office now.
+        #expect(terms.endsLine("Timothy C. Hubbard", on: "2026-12-23") == nil)
+    }
+
     @Test func theBallotIsTheTuesdayAfterTheFirstMondayInNovember() throws {
         #expect([2025, 2026, 2027, 2028].map(OfficeTerms.electionDay) == ["2025-11-04", "2026-11-03", "2027-11-02", "2028-11-07"])
         let rothwell = try #require(try Self.terms().boardTerm(of: "Rothwell", on: "2026-12-23"))

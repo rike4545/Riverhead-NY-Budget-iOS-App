@@ -149,7 +149,7 @@ enum OfficeQualifications {
     static let oddYearBody: [String] = [
         "On November 7, 2024 the Town Board adopted Local Law No. 30-2024, which states that the Supervisor, Town Council, Town Clerk, Receiver of Taxes, Highway Superintendent and Board of Assessors “shall be held on the Tuesday next succeeding the first Monday in November of every odd-numbered year.” Its findings trace the practice to 1899 and rest the Town’s authority on Article IX of the State Constitution and Municipal Home Rule Law § 10(1)(a)(1).",
         "New York’s 2023 Even-Year Election Law moves most town elections to even-numbered years. Riverhead joined the federal challenge to that law, paid outside counsel, and withdrew in June 2026; on June 29, 2026 the court dismissed the government plaintiffs’ claims with prejudice and the even-year law stands.",
-        "So the Town has a local law on its books saying odd years, and a state law — upheld — saying even. In practice the 2026 election is proceeding on the even-year calendar. Which instrument ultimately controls is a legal question this app cannot answer; it is flagged because a resident reading the Town Code alone would come away with the wrong idea about when their officials are elected.",
+        "So the Town has a local law on its books saying odd years, and a state law — upheld — saying even. In practice the 2026 election was held on the even-year calendar, on November 3, 2026. Which instrument ultimately controls is a legal question this app cannot answer; it is flagged because a resident reading the Town Code alone would come away with the wrong idea about when their officials are elected.",
     ]
 
     static let staffTitle = "The Supervisor’s senior staff"

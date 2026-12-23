@@ -221,22 +221,20 @@ struct CouncilScorecardView: View {
         let lastReported: Date?
     }
 
-    // Riverhead Town-race contribution limits under NY Election Law § 14-114, computed by
-    // the Business Council of NYS from the registered-voter-count formula. Published August
-    // 2022, so it reflects that cycle's registered-voter count, not necessarily the current
-    // one - voter rolls (and therefore these dollar caps) shift over time, so treat this as a
-    // concrete recent reference point rather than this exact cycle's number.
+    // The Town of Riverhead line of the Suffolk County Board of Elections' "Campaign Contribution
+    // Limit Index for 2026" (April 23, 2026). The County sets the limits each year from its voter
+    // counts. The same figures as the website's lib/campaign-finance.ts.
     private enum RiverheadContributionLimits {
         struct Limit {
             let individual: Double
             let family: Double
         }
 
-        static let asOfYear = 2022
-        static let source = "Business Council of New York State, \"NYS Campaign Contribution Limits\""
-        static let general = Limit(individual: 1109.30, family: 5546.50)
-        static let democraticPrimary = Limit(individual: 1000, family: 1538.00)
-        static let republicanPrimary = Limit(individual: 1000, family: 2000.75)
+        static let asOfYear = 2026
+        static let source = "Suffolk County Board of Elections, \"Campaign Contribution Limit Index for 2026\" (April 23, 2026)"
+        static let general = Limit(individual: 1219.30, family: 6096.50)
+        static let democraticPrimary = Limit(individual: 1000, family: 1685.75)
+        static let republicanPrimary = Limit(individual: 1000, family: 2148.50)
     }
 
     private struct TopContribution: Codable {
@@ -269,12 +267,6 @@ struct CouncilScorecardView: View {
     /// Schedule N (Outstanding Liabilities/Loans) grouped by election_year — its sched_date
     /// carries the loan's ORIGINAL transaction date forward on every re-report, so the only
     /// reliable way to find "the latest reported balance" is the highest election_year, not date.
-    private struct OutstandingLoanRow: Decodable {
-        let filer_id: String
-        let election_year: String?
-        let amount: String?
-    }
-
     private struct LoanDetailRow: Decodable {
         let filer_id: String
         let election_year: String?
@@ -301,6 +293,8 @@ struct CouncilScorecardView: View {
         let filing_desc: String?
         let filing_sched_abbrev: String?
         let amount: String?
+        /// What is still owed, on Schedule N rows.
+        let still_owed: String?
         let last_reported: String?
         let row_count: String?
     }
@@ -401,6 +395,10 @@ struct CouncilScorecardView: View {
     @AppStorage("council_scorecard_fetched_campaign_snapshots_json") private var fetchedSnapshotsJSON: String = ""
     @AppStorage("council_scorecard_previous_campaign_snapshots_json") private var previousSnapshotsJSON: String = ""
     @AppStorage("council_scorecard_filings_last_updated_iso") private var filingsLastUpdatedISO: String = ""
+    @AppStorage("council_scorecard_snapshot_format") private var savedSnapshotFormat: Int = 1
+    /// Raise this when the figures below are worked out differently, so ones an older version saved
+    /// are dropped rather than shown. 2: every committee, and loans still owed from the latest report.
+    private static let snapshotFormat = 2
     @AppStorage("council_scorecard_weight_budget") private var budgetWeight: Double = 1
     @AppStorage("council_scorecard_weight_transparency") private var transparencyWeight: Double = 1
     @AppStorage("council_scorecard_weight_housing") private var housingWeight: Double = 1
@@ -619,11 +617,11 @@ struct CouncilScorecardView: View {
                 campaignCommitteeName: "Friends of Jerry Halpin",
                 campaignFilerID: "506796",
                 additionalCampaignFilings: [],
-                campaignFilingNote: "COMMCAND fields: candidate ID 506792, Jerome Halpin, County, TERMINATED, Supervisor, Suffolk / Riverhead Town. Committee/filer ID 506796, Friends of Jerry Halpin, County, ACTIVE, Authorized Single Candidate Committee, Suffolk / Riverhead Town, contact Kristen Halpin. Because the contact shares the Halpin name and address, Kristen is included in the Halpin family-financing watch list.",
-                campaignRaised: 18_440.74,
-                campaignDirectContributions: 18_440.74,
+                campaignFilingNote: "One committee. New York's move to even-year elections cut the Supervisor's term elected in 2025 from two years to one.",
+                campaignRaised: 26_273.04,
+                campaignDirectContributions: 26_273.04,
                 campaignTransfersIn: 0,
-                campaignLastReported: makeDate(year: 2026, month: 6, day: 12),
+                campaignLastReported: makeDate(year: 2026, month: 11, day: 14),
                 campaignLoanAmount: 5_600.00,
                 campaignLoanLastReported: makeDate(year: 2026, month: 4, day: 22)
             ),
@@ -657,16 +655,16 @@ struct CouncilScorecardView: View {
                     CampaignFilingRef(
                         committeeName: "Ken Rothwell Supervisor filing",
                         filerID: "154926",
-                        note: "COMMCAND candidate record: County, ACTIVE, Supervisor, Suffolk / Riverhead Town."
+                        note: "Rothwell's own candidate filing for the November 3, 2026 Supervisor race."
                     )
                 ],
-                campaignFilingNote: "COMMCAND fields: candidate ID 154926, Kenneth T Rothwell, County, ACTIVE, Supervisor, Suffolk / Riverhead Town. Committee/filer ID 154927, Friends of Ken Rothwell, County, ACTIVE, Authorized Single Candidate Committee, Suffolk / Riverhead Town, contact Neil A. Manzella. This card combines filer IDs 154927 and 154926 because Rothwell ran for Supervisor in 2026.",
-                campaignRaised: 163_624.61,
-                campaignDirectContributions: 163_624.61,
-                campaignTransfersIn: 0,
-                campaignLastReported: makeDate(year: 2026, month: 6, day: 3),
-                campaignLoanAmount: nil,
-                campaignLoanLastReported: nil
+                campaignFilingNote: "This card combines the committee with Rothwell's candidate filing for the 2026 Supervisor race. That race decided the Supervisor's post only; the council seat runs to December 31, 2028.",
+                campaignRaised: 197_682.61,
+                campaignDirectContributions: 197_532.61,
+                campaignTransfersIn: 150.00,
+                campaignLastReported: makeDate(year: 2026, month: 11, day: 4),
+                campaignLoanAmount: 5_000.00,
+                campaignLoanLastReported: makeDate(year: 2021, month: 3, day: 21)
             ),
             .init(
                 name: "Joann Waski",
@@ -696,7 +694,7 @@ struct CouncilScorecardView: View {
                 campaignCommitteeName: "Friends of Joann Waski",
                 campaignFilerID: "320293",
                 additionalCampaignFilings: [],
-                campaignFilingNote: "COMMCAND fields: candidate ID 320292, Joann Waski, County, TERMINATED, Council Member, Suffolk / Riverhead Town. Committee/filer ID 320293, Friends of Joann Waski, County, ACTIVE, Authorized Single Candidate Committee, Suffolk / Riverhead Town, contact Danny Manzella.",
+                campaignFilingNote: "One committee, from the November 2023 council race.",
                 campaignRaised: 19_460.00,
                 campaignDirectContributions: 18_460.00,
                 campaignTransfersIn: 1_000.00,
@@ -735,16 +733,16 @@ struct CouncilScorecardView: View {
                     CampaignFilingRef(
                         committeeName: "Friends of Bob Kern",
                         filerID: "154941",
-                        note: "COMMCAND legacy committee: County, ACTIVE, Authorized Single Candidate Committee, Suffolk / Riverhead Town, contact Nancy Marks."
+                        note: "The earlier committee."
                     )
                 ],
-                campaignFilingNote: "COMMCAND fields: current committee/filer ID 527501, Friends of Robert Kern, County, ACTIVE, Authorized Single Candidate Committee, Suffolk / Riverhead Town, contact Shawn Hyms. COMMCAND also shows legacy candidate ID 154940, Robert Kern, County, TERMINATED, Council Member, Suffolk / Riverhead Town, and legacy committee/filer ID 154941, Friends of Bob Kern. This card includes both committee filer IDs for the 2005–2026 review window.",
+                campaignFilingNote: "This card combines the current committee with the earlier one.",
                 campaignRaised: 62_838.80,
                 campaignDirectContributions: 62_638.80,
                 campaignTransfersIn: 200.00,
                 campaignLastReported: makeDate(year: 2025, month: 10, day: 14),
-                campaignLoanAmount: nil,
-                campaignLoanLastReported: nil
+                campaignLoanAmount: 4_500.00,
+                campaignLoanLastReported: makeDate(year: 2021, month: 7, day: 13)
             ),
             .init(
                 name: "Denise Merrifield",
@@ -770,9 +768,15 @@ struct CouncilScorecardView: View {
                 termSourceURL: URL(string: "https://www.townofriverheadny.gov/244/Town-Board"),
                 campaignFinanceURL: nyCampaignDisclosureURL,
                 campaignCommitteeName: "Committee to Elect Denise Merrifield",
-                campaignFilerID: "319756",
-                additionalCampaignFilings: [],
-                campaignFilingNote: "COMMCAND fields: candidate ID 319755, Denise M. Merrifield, County, TERMINATED, Council Member, Suffolk / Riverhead Town. Committee/filer ID 319756, Committee to Elect Denise Merrifield, County, TERMINATED, Authorized Single Candidate Committee, Suffolk / Riverhead Town, contact Peter Timmons. The two filings share an address, which does not by itself establish a family relationship.",
+                campaignFilerID: "602664",
+                additionalCampaignFilings: [
+                    CampaignFilingRef(
+                        committeeName: "Committee to Elect Denise Merrifield",
+                        filerID: "319756",
+                        note: "The committee from the 2023 race, now closed."
+                    )
+                ],
+                campaignFilingNote: "Two committees share this name: a new one, and the one from the 2023 race. On December 23, 2026 the new one had reported nothing itemized yet.",
                 campaignRaised: 17_579.75,
                 campaignDirectContributions: 15_579.75,
                 campaignTransfersIn: 2_000.00,
@@ -800,16 +804,22 @@ struct CouncilScorecardView: View {
                 profileURL: nil,
                 termSourceURL: URL(string: "https://www.townofriverheadny.gov/244/Town-Board"),
                 campaignFinanceURL: nyCampaignDisclosureURL,
-                campaignCommitteeName: "Friends of Tim Hubbard",
-                campaignFilerID: "154933",
-                additionalCampaignFilings: [],
-                campaignFilingNote: "Former Town Supervisor (2024–2025), Riverhead Town; previously an 8-year Town Councilman. COMMCAND filer ID 154933 (Friends of Tim Hubbard) — verify against NY COMMCAND as records may be terminated. Included for Petrocelli-related campaign finance review across the 2005–2026 window.",
-                campaignRaised: nil,
-                campaignDirectContributions: nil,
-                campaignTransfersIn: nil,
-                campaignLastReported: nil,
-                campaignLoanAmount: nil,
-                campaignLoanLastReported: nil
+                campaignCommitteeName: "Tim Hubbard for Supervisor",
+                campaignFilerID: "319970",
+                additionalCampaignFilings: [
+                    CampaignFilingRef(
+                        committeeName: "Friends of Tim Hubbard",
+                        filerID: "3085",
+                        note: "The committee from the council years."
+                    )
+                ],
+                campaignFilingNote: "This card combines the committee from the Supervisor campaigns with the one from the council years.",
+                campaignRaised: 121_547.68,
+                campaignDirectContributions: 120_047.68,
+                campaignTransfersIn: 1_500.00,
+                campaignLastReported: makeDate(year: 2026, month: 1, day: 5),
+                campaignLoanAmount: 400.00,
+                campaignLoanLastReported: makeDate(year: 2015, month: 6, day: 8)
             ),
             .init(
                 name: "Jodi Giglio",
@@ -826,16 +836,27 @@ struct CouncilScorecardView: View {
                 profileURL: nil,
                 termSourceURL: URL(string: "https://www.townofriverheadny.gov/244/Town-Board"),
                 campaignFinanceURL: nyCampaignDisclosureURL,
-                campaignCommitteeName: "Friends of Jodi Giglio",
-                campaignFilerID: "155155",
-                additionalCampaignFilings: [],
-                campaignFilingNote: "Former Councilwoman, Riverhead Town; later elected to NY Assembly AD-2. COMMCAND filer ID 155155 (Friends of Jodi Giglio) — verify against NY COMMCAND as records may be terminated or consolidated with her Assembly committee. Included for Petrocelli-related campaign finance review across the 2005–2026 window.",
-                campaignRaised: nil,
-                campaignDirectContributions: nil,
-                campaignTransfersIn: nil,
-                campaignLastReported: nil,
-                campaignLoanAmount: nil,
-                campaignLoanLastReported: nil
+                campaignCommitteeName: "Jodi Giglio for Riverhead Town Council",
+                campaignFilerID: "9841",
+                additionalCampaignFilings: [
+                    CampaignFilingRef(
+                        committeeName: "Friends of Jodi Giglio",
+                        filerID: "3421",
+                        note: nil
+                    ),
+                    CampaignFilingRef(
+                        committeeName: "Taxpayers for Jodi Giglio",
+                        filerID: "16750",
+                        note: nil
+                    )
+                ],
+                campaignFilingNote: "Town races only. Giglio's State Assembly committees are left out.",
+                campaignRaised: 422_030.50,
+                campaignDirectContributions: 421_520.50,
+                campaignTransfersIn: 510.00,
+                campaignLastReported: makeDate(year: 2020, month: 2, day: 28),
+                campaignLoanAmount: 600.00,
+                campaignLoanLastReported: makeDate(year: 2009, month: 9, day: 10)
             ),
             .init(
                 name: "Yvette Aguiar",
@@ -853,15 +874,15 @@ struct CouncilScorecardView: View {
                 termSourceURL: URL(string: "https://www.townofriverheadny.gov/244/Town-Board"),
                 campaignFinanceURL: nyCampaignDisclosureURL,
                 campaignCommitteeName: "Taxpayers for Aguiar",
-                campaignFilerID: "66984",
+                campaignFilerID: "18707",
                 additionalCampaignFilings: [],
-                campaignFilingNote: "Former Supervisor, Riverhead Town. Committee name: Taxpayers for Aguiar, filer ID 66984 — verify against NY COMMCAND as records may be terminated. Included for Petrocelli-related campaign finance review across the 2005–2026 window.",
-                campaignRaised: nil,
-                campaignDirectContributions: nil,
-                campaignTransfersIn: nil,
-                campaignLastReported: nil,
-                campaignLoanAmount: nil,
-                campaignLoanLastReported: nil
+                campaignFilingNote: "One committee, whose first reports are from 2019.",
+                campaignRaised: 170_818.00,
+                campaignDirectContributions: 170_818.00,
+                campaignTransfersIn: 0,
+                campaignLastReported: makeDate(year: 2022, month: 12, day: 27),
+                campaignLoanAmount: 76_500.00,
+                campaignLoanLastReported: makeDate(year: 2021, month: 12, day: 8)
             )
         ]
     }
@@ -1607,7 +1628,7 @@ struct CouncilScorecardView: View {
                     ContentUnavailableView(
                         "No Filings Found",
                         systemImage: "magnifyingglass",
-                        description: Text("Try a candidate name, committee, filer ID, donor flag, or COMMCAND contact.")
+                        description: Text("Try a candidate name, committee, filer ID or donor flag.")
                     )
                 }
             } else {
@@ -1777,8 +1798,9 @@ struct CouncilScorecardView: View {
                         .foregroundStyle(.secondary)
                 }
                 if let donorCount = snapshot?.donorCount, let avg = snapshot?.avgDonationPerDonor {
-                    filingMetricRow("Avg. donation per donor (this cycle)", avg)
-                    Text("\(donorCount) donor\(donorCount == 1 ? "" : "s") this cycle")
+                    // These are itemized contributions, not people: one donor who gives twice is two.
+                    filingMetricRow("Average contribution (this cycle)", avg)
+                    Text("\(donorCount) itemized contribution\(donorCount == 1 ? "" : "s") this cycle")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -1806,10 +1828,14 @@ struct CouncilScorecardView: View {
             }
 
             if let byYear = snapshot?.historicalByYear, !byYear.isEmpty {
-                Section("Direct Contributions by Year") {
+                Section {
                     ForEach(byYear, id: \.year) { year in
                         yearDisclosureRow(year)
                     }
+                } header: {
+                    Text("Direct Contributions by Year of the Report")
+                } footer: {
+                    Text("A gift made late in one year is often in the next January's report, and counts in that report's year.")
                 }
             }
 
@@ -1949,19 +1975,19 @@ struct CouncilScorecardView: View {
                     ForEach(Array(loans.enumerated()), id: \.offset) { _, loan in
                         topContributionRow(title: "Matched self/family row", contribution: loan, tint: .red)
                     }
-                    Text("Matches rows marked Candidate/Candidate Spouse or Candidate Family Member, plus explicitly mapped family names. Candidate self-funding and family support are shown here even when BOE records classify them as contribution rows rather than loan schedules.")
+                    Text("Matches rows the filing marks Candidate/Candidate Spouse or Candidate Family Member, gifts from other candidates' committees, and the candidate's own name. Someone is counted as family only when the filing says so; a shared surname or address is not enough.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 } else {
-                    Text("No candidate/self, spouse, or explicitly mapped family financing rows found in the \(campaignFilingYearRangeLabel) filing window.")
+                    Text("No candidate, spouse or family financing rows found in the \(campaignFilingYearRangeLabel) filing window.")
                         .foregroundStyle(.secondary)
                 }
             }
 
             Section {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("This is the general shape of the law (NY Election Law § 14-114) — those formulas produce an actual dollar cap once you know the district's registered-voter count. For a Riverhead Town race, the Business Council of New York State computed that cap as of \(String(RiverheadContributionLimits.asOfYear)):")
+                    Text("This is the general shape of the law (NY Election Law § 14-114) — those formulas produce an actual dollar cap once you know the district's registered-voter count. For a Riverhead Town race, the Suffolk County Board of Elections' \(String(RiverheadContributionLimits.asOfYear)) index gives:")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -1982,7 +2008,7 @@ struct CouncilScorecardView: View {
                         title: "The candidate's own money",
                         detail: "no cap at all. New York's self-funding limit only applies to candidates in the state's public campaign-financing program — local town races aren't part of it, so a candidate (or, per the cap above, their family) can put in far more than any ordinary donor could."
                     )
-                    Text("Registered-voter counts (and therefore these dollar caps) shift over time, so treat these as a concrete, real reference point rather than a guarantee for the current cycle — confirm the up-to-date figure with the Suffolk County Board of Elections' own Comprehensive Limits Report before treating any specific donor or committee as over or under the line. Source: \(RiverheadContributionLimits.source).")
+                    Text("The County sets these every year from its voter counts, so check the index for the year of the race before treating any donor or committee as over or under the line. Source: \(RiverheadContributionLimits.source).")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -2675,9 +2701,9 @@ struct CouncilScorecardView: View {
     private func yearDisclosureRow(_ year: YearBreakdown) -> some View {
         let title = "\(year.year) — \(currencyText(year.raised))"
         DisclosureGroup(title) {
-            let donorLabel = "\(year.donorCount) donor" + (year.donorCount == 1 ? "" : "s")
-            let avgLabel = year.avgDonationPerDonor.map { ", avg " + currencyText($0) } ?? ""
-            Text(donorLabel + avgLabel)
+            let countLabel = "\(year.donorCount) contribution" + (year.donorCount == 1 ? "" : "s")
+            let avgLabel = year.avgDonationPerDonor.map { ", averaging " + currencyText($0) } ?? ""
+            Text(countLabel + avgLabel)
                 .font(.caption)
                 .foregroundStyle(.secondary)
             ForEach(year.typeBreakdown, id: \.type) { bucket in
@@ -3201,7 +3227,7 @@ struct CouncilScorecardView: View {
                 .transparency:   "First months set the tone for agenda lead time, meeting audio/video, and whether action-item follow-up is published. Score pending record.",
                 .housing:        "Downtown and workforce-housing posture TBD. Key early signal: whether IDA or CP applications include any income-restricted units.",
                 .responsiveness: "Campaign emphasized responsiveness. Monitor whether constituent emails receive dated written replies and whether public-comment periods are upheld.",
-                .ethics:         "Campaign committee contact shares Halpin name and address — standard disclosure watch. No conflict flags in first term yet.",
+                .ethics:         "No Petrocelli or Scott's Pointe contributions in State filings as of December 23, 2026. Watch disclosures when a donor's business comes before the Board.",
                 .capital:        "Town Hall BAN ($22M exposure), highway garage authorization ($1.88M), and fleet requests all need sequenced capital decision-making in 2026."
             ]
         } else if member.name.contains("Rothwell") {
@@ -3219,7 +3245,7 @@ struct CouncilScorecardView: View {
                 .transparency:   "Downtown Revitalization liaison provides natural platform for public-facing progress reporting. Score based on how actively that platform is used.",
                 .housing:        "Landmarks and farmland preservation liaisons signal a quality-over-quantity posture. Key question: how are affordable units built into downtown projects she supports?",
                 .responsiveness: "Constituent-oriented record in first term. Personnel liaison also gives insight into staffing decisions that affect service delivery.",
-                .ethics:         "No significant campaign-finance flags. Committee to Manzella-linked treasurer is a standard watch item consistent with other Suffolk Democratic filings.",
+                .ethics:         "No Petrocelli or Scott's Pointe contributions in State filings as of December 23, 2026.",
                 .capital:        "East Creek and farmland preservation involve capital-adjacent decisions (conservation easements, infrastructure). Watch cost-per-acre and maintenance burden."
             ]
         } else if member.name.contains("Kern") {
@@ -3237,7 +3263,7 @@ struct CouncilScorecardView: View {
                 .transparency:   "Code Revision Committee work should produce a public change log. Score based on whether proposed revisions are published in advance with plain-English summaries.",
                 .housing:        "Climate Smart and Parking District liaisons are indirectly housing-adjacent. Watch whether she connects parking policy to missing-middle housing discussions.",
                 .responsiveness: "Highest responsiveness score reflects senior and disability constituent access focus. Sustained by consistent meeting attendance and follow-up record.",
-                .ethics:         "Committee chair shares address with candidate. Standard watch item, no hard conflict flags as of last review. TERMINATED status on committee record is consistent with post-election wind-down.",
+                .ethics:         "No Petrocelli or Scott's Pointe contributions in State filings as of December 23, 2026. The 2023 committee is closed, and a new one is open.",
                 .capital:        "No direct capital committee liaison. Score reflects general pattern of raising constituent service questions rather than capital-project sequencing questions."
             ]
         }
@@ -3622,7 +3648,7 @@ struct CouncilScorecardView: View {
             }
 
             if contributions.isEmpty {
-                Text("No candidate household donor rows were found. This bucket is for immediate-family, spouse, household, or explicitly mapped candidate-family support only; corporate and project-related donor groups appear in their own project-interest watch sections.")
+                Text("No candidate household donor rows were found. This bucket holds only donors the filing itself marks as the candidate, a spouse or a family member; corporate and project-related donor groups appear in their own project-interest watch sections.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -3803,7 +3829,7 @@ struct CouncilScorecardView: View {
 
         var sentences: [String] = []
         if donorCount > 0 {
-            sentences.append("\(shortName) has raised \(currencyText(cycleRaised)) from \(donorCount) donor\(donorCount == 1 ? "" : "s") this cycle\(electionClause).")
+            sentences.append("\(shortName) has raised \(currencyText(cycleRaised)) in \(donorCount) itemized contribution\(donorCount == 1 ? "" : "s") this cycle\(electionClause).")
         } else {
             sentences.append("\(shortName) has no reported contributions for the \(campaignFilingEndYear) cycle yet\(electionClause).")
         }
@@ -3940,6 +3966,22 @@ struct CouncilScorecardView: View {
 
     private func campaignFilerIDs(for member: CouncilMember) -> [String] {
         campaignFilings(for: member).map(\.filerID)
+    }
+
+    /// A committee's name with case, spaces and punctuation set aside, to match it across filings.
+    private func committeeKey(_ name: String) -> String {
+        name.lowercased().filter { $0.isLetter || $0.isNumber }
+    }
+
+    /// Where a report falls in the order committees file them. One not named here (Off Cycle, a
+    /// special election's) sorts after the July Periodic, as on the website.
+    private func reportRank(_ row: ScheduleBreakdownRow) -> Double {
+        let order = [
+            "January Periodic", "32-Day Pre-Primary", "11-Day Pre-Primary", "10-Day Post-Primary",
+            "July Periodic", "32-Day Pre-General", "11-Day Pre-General", "27-Day Post-General"
+        ]
+        let position = order.firstIndex(of: row.filing_desc ?? "").map { Double($0) } ?? 4.5
+        return (Double(row.election_year ?? "") ?? 0) * 100 + position
     }
 
     private func parseAPIDate(_ value: String?) -> Date? {
@@ -4081,10 +4123,12 @@ struct CouncilScorecardView: View {
         }
     }
 
+    /// Gifts the filing marks as the candidate's, a spouse's or a family member's, and the
+    /// candidate's own when it lists them as an individual's.
     private func isPossibleFamilyLinkedContribution(_ row: ContributionRow, for member: CouncilMember) -> Bool {
-        guard isIndividualContribution(row) else { return false }
-
-        return isCandidateOrFamilyContribution(row, for: member)
+        let type = row.cntrbr_type_desc?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() ?? ""
+        if type == "candidate/candidate spouse" || type == "candidate family member" { return true }
+        return isIndividualContribution(row) && candidateSelfNames(for: member).contains(donorName(for: row).lowercased())
     }
 
     private func isCandidateOrFamilyLoan(_ row: LoanDetailRow, for member: CouncilMember) -> Bool {
@@ -4115,12 +4159,9 @@ struct CouncilScorecardView: View {
             return true
         }
 
-        let normalizedDonor = donorName.lowercased()
-        if candidateSelfNames(for: member).contains(normalizedDonor) {
-            return true
-        }
-
-        return candidateFamilyNames(for: member).contains(normalizedDonor)
+        // The candidate's own name. There is no list of relatives: someone is family only when
+        // the filing says so, because a shared surname or address is not evidence.
+        return candidateSelfNames(for: member).contains(donorName.lowercased())
     }
 
     private func candidateSelfNames(for member: CouncilMember) -> Set<String> {
@@ -4179,26 +4220,6 @@ struct CouncilScorecardView: View {
             guard parts.count >= 2, let first = parts.first, let last = parts.last else { return nil }
             return donorNameKey(last: String(last), first: String(first))
         })
-    }
-
-    private func candidateFamilyNames(for member: CouncilMember) -> Set<String> {
-        if member.name.contains("Jerome Halpin") {
-            return [
-                "dennis halpin",
-                "chloe halpin",
-                "patrick halpin",
-                "kristen halpin"
-            ]
-        } else if member.name.contains("Rothwell") {
-            // A $2,500 loan each from Werner Rothwell and Alexander Rothwell to "Friends of Ken
-            // Rothwell" (filer 154927), originally dated 2021-03-21, re-reported as an
-            // outstanding liability (schedule N) in every periodic/pre-election filing since.
-            return [
-                "werner rothwell",
-                "alexander rothwell"
-            ]
-        }
-        return []
     }
 
     private func contributionSummary(for row: ContributionRow) -> TopContribution? {
@@ -4269,29 +4290,24 @@ struct CouncilScorecardView: View {
         let filingYearFilter = campaignFilingYearWhereClause
         let raisedQuery = "$select=filer_id,sum(org_amt) as total_raised,max(sched_date) as last_reported&$where=filer_id in (\(inClause)) and \(filingYearFilter) and filing_sched_abbrev in('A','B','C','G')&$group=filer_id"
         let breakdownQuery = "$select=filer_id,filing_sched_abbrev,sum(org_amt) as amount,max(sched_date) as last_reported&$where=filer_id in (\(inClause)) and \(filingYearFilter) and filing_sched_abbrev in('A','B','C','G')&$group=filer_id,filing_sched_abbrev"
-        let currentYearBreakdownQuery = "$select=filer_id,election_year,filing_abbrev,filing_desc,filing_sched_abbrev,sum(org_amt) as amount,max(sched_date) as last_reported,count(*) as row_count&$where=filer_id in (\(inClause)) and \(filingYearFilter)&$group=filer_id,election_year,filing_abbrev,filing_desc,filing_sched_abbrev"
-        let contributionQuery = "$select=filer_id,election_year,filing_abbrev,filing_desc,filing_sched_abbrev,filing_sched_desc,cntrbr_type_desc,flng_ent_name,flng_ent_first_name,flng_ent_middle_name,flng_ent_last_name,org_amt,sched_date&$where=filer_id in (\(inClause)) and \(filingYearFilter) and filing_sched_abbrev in('A','B','C')&$limit=5000"
-        // Schedule I = Loans Received (new money that period, safe to sum across years). Schedule
-        // N = Outstanding Liabilities/Loans (a running balance RE-REPORTED every filing, so summing
-        // it across years double-counts — handled separately below via outstandingLoanQuery).
-        // Neither schedule exists in the itemized-contributions dataset (4j2b-6a2j) at all — both
-        // queries below must hit e9ss-239a, the per-filing aggregate dataset, or they'll always
-        // return empty.
+        let currentYearBreakdownQuery = "$select=filer_id,election_year,filing_abbrev,filing_desc,filing_sched_abbrev,sum(org_amt) as amount,sum(owed_amt) as still_owed,max(sched_date) as last_reported,count(*) as row_count&$where=filer_id in (\(inClause)) and \(filingYearFilter)&$group=filer_id,election_year,filing_abbrev,filing_desc,filing_sched_abbrev&$limit=50000"
+        let contributionQuery = "$select=filer_id,election_year,filing_abbrev,filing_desc,filing_sched_abbrev,filing_sched_desc,cntrbr_type_desc,flng_ent_name,flng_ent_first_name,flng_ent_middle_name,flng_ent_last_name,org_amt,sched_date&$where=filer_id in (\(inClause)) and \(filingYearFilter) and filing_sched_abbrev in('A','B','C','G')&$limit=50000"
+        // Schedule I = Loans Received (new money that period, safe to sum across years). It is not in
+        // the itemized-contributions dataset (4j2b-6a2j), so the loan queries must hit e9ss-239a.
+        // Schedule N, what is still owed, comes from currentYearBreakdownQuery, report by report.
         let loanFilter = "(filing_sched_abbrev in('I','J','K','N') or lower(filing_sched_desc) like '%loan%' or lower(loan_other_desc) like '%loan%')"
         let loanQuery = "$select=filer_id,sum(coalesce(owed_amt, org_amt)) as loan_amt,max(sched_date) as last_reported_loan&$where=filer_id in (\(inClause)) and \(filingYearFilter) and filing_sched_abbrev='I'&$group=filer_id"
-        let outstandingLoanQuery = "$select=filer_id,election_year,sum(org_amt) as amount&$where=filer_id in (\(inClause)) and \(filingYearFilter) and filing_sched_abbrev='N'&$group=filer_id,election_year&$order=election_year DESC"
-        let loanDetailQuery = "$select=filer_id,election_year,filing_abbrev,filing_desc,filing_sched_abbrev,filing_sched_desc,cntrbr_type_desc,flng_ent_name,flng_ent_first_name,flng_ent_middle_name,flng_ent_last_name,org_amt,owed_amt,sched_date,loan_lib_number,loan_other_desc&$where=filer_id in (\(inClause)) and \(filingYearFilter) and \(loanFilter)&$limit=5000"
+        let loanDetailQuery = "$select=filer_id,election_year,filing_abbrev,filing_desc,filing_sched_abbrev,filing_sched_desc,cntrbr_type_desc,flng_ent_name,flng_ent_first_name,flng_ent_middle_name,flng_ent_last_name,org_amt,owed_amt,sched_date,loan_lib_number,loan_other_desc&$where=filer_id in (\(inClause)) and \(filingYearFilter) and \(loanFilter)&$limit=50000"
         // Grouped by filing (not by schedule), so each row here is one filing SUBMISSION —
         // e.g. "January Periodic, Original, Itemized, State/Local" — rather than one
         // itemized transaction within it.
-        let filingEventsQuery = "$select=filer_id,election_year,filing_desc,r_amend,filing_cat_desc,election_type,sum(org_amt) as amount,count(*) as row_count,max(sched_date) as last_activity&$where=filer_id in (\(inClause)) and \(filingYearFilter)&$group=filer_id,election_year,filing_desc,r_amend,filing_cat_desc,election_type&$order=election_year DESC&$limit=2000"
+        let filingEventsQuery = "$select=filer_id,election_year,filing_desc,r_amend,filing_cat_desc,election_type,sum(org_amt) as amount,count(*) as row_count,max(sched_date) as last_activity&$where=filer_id in (\(inClause)) and \(filingYearFilter)&$group=filer_id,election_year,filing_desc,r_amend,filing_cat_desc,election_type&$order=election_year DESC&$limit=50000"
 
         guard let raisedURL = URL(string: "https://data.ny.gov/resource/4j2b-6a2j.json?\(raisedQuery.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")"),
               let breakdownURL = URL(string: "https://data.ny.gov/resource/4j2b-6a2j.json?\(breakdownQuery.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")"),
               let currentYearBreakdownURL = URL(string: "https://data.ny.gov/resource/e9ss-239a.json?\(currentYearBreakdownQuery.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")"),
               let contributionURL = URL(string: "https://data.ny.gov/resource/4j2b-6a2j.json?\(contributionQuery.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")"),
               let loanURL = URL(string: "https://data.ny.gov/resource/e9ss-239a.json?\(loanQuery.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")"),
-              let outstandingLoanURL = URL(string: "https://data.ny.gov/resource/e9ss-239a.json?\(outstandingLoanQuery.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")"),
               let loanDetailURL = URL(string: "https://data.ny.gov/resource/e9ss-239a.json?\(loanDetailQuery.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")"),
               let filingEventsURL = URL(string: "https://data.ny.gov/resource/e9ss-239a.json?\(filingEventsQuery.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")") else {
             filingsUpdateStatus = "Could not build filings query URL."
@@ -4304,11 +4320,10 @@ struct CouncilScorecardView: View {
             async let currentYearBreakdownRowsReq: [ScheduleBreakdownRow] = fetchCampaignRows(from: currentYearBreakdownURL)
             async let contributionRowsReq: [ContributionRow] = fetchCampaignRows(from: contributionURL)
             async let loanRowsReq: [LoanRow] = fetchCampaignRows(from: loanURL)
-            async let outstandingLoanRowsReq: [OutstandingLoanRow] = fetchCampaignRows(from: outstandingLoanURL)
             async let loanDetailRowsReq: [LoanDetailRow] = fetchCampaignRows(from: loanDetailURL)
             async let filingEventsRowsReq: [FilingEventRow] = fetchCampaignRows(from: filingEventsURL)
 
-            let (raisedRows, breakdownRows, currentYearBreakdownRows, contributionRows, loanRows, outstandingLoanRows, loanDetailRows, filingEventsRows) = try await (raisedRowsReq, breakdownRowsReq, currentYearBreakdownRowsReq, contributionRowsReq, loanRowsReq, outstandingLoanRowsReq, loanDetailRowsReq, filingEventsRowsReq)
+            let (raisedRows, breakdownRows, currentYearBreakdownRows, contributionRows, loanRows, loanDetailRows, filingEventsRows) = try await (raisedRowsReq, breakdownRowsReq, currentYearBreakdownRowsReq, contributionRowsReq, loanRowsReq, loanDetailRowsReq, filingEventsRowsReq)
 
             var raisedByFiler: [String: RaisedRow] = [:]
             for row in raisedRows { raisedByFiler[row.filer_id] = row }
@@ -4334,17 +4349,6 @@ struct CouncilScorecardView: View {
             var loanByFiler: [String: LoanRow] = [:]
             for row in loanRows { loanByFiler[row.filer_id] = row }
 
-            // Keep only the highest election_year per filer — that's the most recently reported
-            // outstanding balance, since summing across years would double-count a balance that
-            // gets re-stated (not re-incurred) at every subsequent filing.
-            var outstandingByFiler: [String: OutstandingLoanRow] = [:]
-            for row in outstandingLoanRows {
-                let year = row.election_year ?? ""
-                if let existing = outstandingByFiler[row.filer_id], (existing.election_year ?? "") >= year {
-                    continue
-                }
-                outstandingByFiler[row.filer_id] = row
-            }
             var loanDetailRowsByFiler: [String: [LoanDetailRow]] = [:]
             for row in loanDetailRows {
                 loanDetailRowsByFiler[row.filer_id, default: []].append(row)
@@ -4365,7 +4369,8 @@ struct CouncilScorecardView: View {
             var petrocelliByFiler: [String: [TopContribution]] = [:]
             var scottPointeByFiler: [String: [TopContribution]] = [:]
             var contributionRowsByFiler: [String: [ContributionRow]] = [:]
-            for row in contributionRows {
+            let transferRows = contributionRows.filter { $0.filing_sched_abbrev?.uppercased() == "G" }
+            for row in contributionRows where row.filing_sched_abbrev?.uppercased() != "G" {
                 guard let contribution = contributionSummary(for: row) else { continue }
                 contributionRowsByFiler[row.filer_id, default: []].append(row)
 
@@ -4400,14 +4405,20 @@ struct CouncilScorecardView: View {
                     raisedByFiler[fid] != nil || directByFiler[fid] != nil || transferByFiler[fid] != nil
                 }
 
+                // Money that moved in from the member's own other or earlier committee is not newly raised.
+                let ownNames = Set(filingRefs.map { committeeKey($0.committeeName) })
+                let ownTransfers = transferRows
+                    .filter { memberFilerIDs.contains($0.filer_id) && ownNames.contains(committeeKey(donorName(for: $0))) }
+                    .reduce(0) { $0 + (parseAmount($1.org_amt) ?? 0) }
+
                 let raised = hasFetchedContributionData
-                    ? memberFilerIDs.reduce(0) { $0 + (parseAmount(raisedByFiler[$1]?.total_raised) ?? 0) }
+                    ? memberFilerIDs.reduce(0) { $0 + (parseAmount(raisedByFiler[$1]?.total_raised) ?? 0) } - ownTransfers
                     : member.campaignRaised
                 let directContributions = hasFetchedContributionData
                     ? memberFilerIDs.reduce(0) { $0 + (directByFiler[$1] ?? 0) }
                     : member.campaignDirectContributions
                 let transfersIn = hasFetchedContributionData
-                    ? memberFilerIDs.reduce(0) { $0 + (transferByFiler[$1] ?? 0) }
+                    ? memberFilerIDs.reduce(0) { $0 + (transferByFiler[$1] ?? 0) } - ownTransfers
                     : member.campaignTransfersIn
 
                 let reported = memberFilerIDs
@@ -4596,9 +4607,17 @@ struct CouncilScorecardView: View {
                 }
                 .sorted { $0.year > $1.year }
 
-                let outstandingRow = memberFilerIDs.compactMap { outstandingByFiler[$0] }.max { ($0.election_year ?? "") < ($1.election_year ?? "") }
-                let outstandingLoanAmount = outstandingRow.flatMap { parseAmount($0.amount) }
-                let outstandingLoanYear = outstandingRow?.election_year
+                // Every report repeats the loans and bills still open, so what is owed is Schedule N
+                // in the latest report alone. A latest report without one means nothing is owed.
+                let latestReport = termJanuaryRows.max { reportRank($0) < reportRank($1) }
+                let stillOwed = termJanuaryRows
+                    .filter { row in
+                        guard let latestReport, row.filing_sched_abbrev?.uppercased() == "N" else { return false }
+                        return reportRank(row) == reportRank(latestReport)
+                    }
+                    .reduce(0) { $0 + (parseAmount($1.still_owed) ?? 0) }
+                let outstandingLoanAmount: Double? = stillOwed > 0 ? stillOwed : nil
+                let outstandingLoanYear = latestReport.map { "\($0.election_year ?? "") \($0.filing_desc ?? "")" }
 
                 updated[member.id] = CampaignSnapshot(
                     committeeName: filingRefs.map(\.committeeName).joined(separator: " + "),
@@ -4742,6 +4761,13 @@ struct CouncilScorecardView: View {
     }
 
     private func loadCachedCampaignSnapshots() {
+        if savedSnapshotFormat < Self.snapshotFormat {
+            fetchedSnapshotsJSON = ""
+            previousSnapshotsJSON = ""
+            filingsLastUpdatedISO = ""
+            savedSnapshotFormat = Self.snapshotFormat
+        }
+
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
 

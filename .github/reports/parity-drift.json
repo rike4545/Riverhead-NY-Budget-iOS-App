@@ -1,16 +1,27 @@
 {
-  "generatedAt": "2026-12-22T20:53:34.410Z",
+  "generatedAt": "2026-12-23T20:46:15.861Z",
   "dataRoot": "https://rike4545.github.io/Riverhead-NY-Budget-Web-App/data",
   "endpointsInContract": 15,
   "endpointsChecked": 15,
-  "swiftTypesRead": 925,
+  "swiftTypesRead": 943,
   "counts": {
     "break": 0,
-    "drift": 2,
+    "drift": 3,
     "note": 1,
     "transport": 0
   },
   "findings": [
+    {
+      "kind": "nav-route-missing",
+      "severity": "drift",
+      "endpoint": "navigation",
+      "route": "/cannabis/",
+      "swift": "BudgetLiveParityView.swift",
+      "schemaPath": "",
+      "examplePath": "",
+      "detail": "the web app's navigation offers `/cannabis/` and the app's route table does not, so the page is unreachable from the app — not even as a web fallback",
+      "occurrences": 1
+    },
     {
       "kind": "unknown-key",
       "severity": "drift",

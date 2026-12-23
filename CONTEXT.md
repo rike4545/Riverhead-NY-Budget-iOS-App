@@ -5,6 +5,7 @@ Keep it under ~40 lines. Update it at the end of every working session. This rep
 
 ## Current focus
 - Live on the App Store; keep native SwiftUI parity with Riverhead Budget Live (issue #7).
+- Merged December 23, 2026 (PR #94): the website's look, its nine-topic menu and terms of office. GitHub built it in Xcode and all 160 unit tests passed. It is not in an App Store release yet.
 
 ## Decisions locked
 - Pinned banner ads, fixed 320x50 (PRs #66, #73).
@@ -28,9 +29,10 @@ Expected: `** BUILD SUCCEEDED **` and `** TEST SUCCEEDED **`. UI tests are not p
 
 ## Open questions / deferred
 - Issue #35: web parity drift (2 drift). Issue #7: full parity.
-- Open PRs #57 (scope workflow tokens, https web view) and #65 (actions bump).
+- Open PRs #86 (`AGENTS.md`) and #88 (shared card, VoiceOver text).
+- GitHub lists this repo as public, but `CLAUDE.md`, the Makefile, two workflow comments and two agents still call it private and warn about billed macOS minutes.
 
 ## Pick up here
-PR #94 (the website's look, topic menu and terms of office) waits for the website's PR #256 to merge first: until then the drift check reports its new pages as missing. It has not been built in Xcode; look at Home, All topics, Town History and the Council Scorecard in light and dark mode. Then clear the parity drift in issue #35.
+No one has seen PR #94's screens on a device yet: look at Home, All topics, Town History and the Council Scorecard in light and dark mode. Then release it, and clear the parity drift in issue #35.
 
 _Last updated: 2026-12-23_

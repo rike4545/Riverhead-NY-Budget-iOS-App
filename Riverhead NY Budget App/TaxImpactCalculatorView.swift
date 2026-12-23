@@ -366,7 +366,7 @@ struct TaxImpactCalculatorView: View {
                     .font(.caption2).foregroundStyle(RiverheadTheme.textSecondary)
                 Text("• Total taxable AV: derived from the levy ÷ rate. County, school, fire district, and special district levies are separate and are NOT included.")
                     .font(.caption2).foregroundStyle(RiverheadTheme.textSecondary)
-                Text("• This calculator models the General Fund levy only. The actual 2027 budget will include a formal tax cap calculation. Confirm your assessed value on your tax bill; it may differ from the slider default.")
+                Text("• This calculator models the General Fund levy only. The Town files its tax cap calculation with the State Comptroller and doesn't print it in the budget. Confirm your assessed value on your tax bill; it may differ from the slider default.")
                     .font(.caption2).foregroundStyle(RiverheadTheme.textSecondary)
             }
         }

@@ -138,36 +138,36 @@ struct RiverheadDebtSavingsView: View {
             .init(
                 title: "Adopt a formal debt management policy",
                 standardBasis: "GFOA debt-management guidance says governing-board approval gives credibility, transparency, and a shared framework for evaluating debt.",
-                budgetAdoptionAction: "Attach the policy as a 2027 budget appendix and require Town Board review before any new bonds, BAN renewals, direct borrowings, or refundings.",
-                draftLanguage: "The 2027 Budget shall include a Debt Management Policy requiring a public debt schedule, refunding savings test, useful-life match, post-issuance compliance review, and written municipal-advisor/bond-counsel recommendation before issuance.",
+                budgetAdoptionAction: "Attach the policy as a 2028 budget appendix and require Town Board review before any new bonds, BAN renewals, direct borrowings, or refundings.",
+                draftLanguage: "The 2028 Budget shall include a Debt Management Policy requiring a public debt schedule, refunding savings test, useful-life match, post-issuance compliance review, and written municipal-advisor/bond-counsel recommendation before issuance.",
                 tint: RiverheadTheme.brandNavy
             ),
             .init(
                 title: "Create a GASB 88-style debt disclosure dashboard",
                 standardBasis: "GASB 88 defines debt for note disclosures and emphasizes information about debt terms, risks, and future resource flows.",
                 budgetAdoptionAction: "Publish a budget schedule that reconciles audit debt, BANs, direct placements, call dates, maturity dates, and debt service by fund.",
-                draftLanguage: "Beginning with the 2027 Budget, the Supervisor's budget shall include a debt disclosure schedule showing principal, interest, maturity, call provisions, pledged revenues, default or acceleration terms, and annual debt service for each obligation.",
+                draftLanguage: "Beginning with the 2028 Budget, the Supervisor's budget shall include a debt disclosure schedule showing principal, interest, maturity, call provisions, pledged revenues, default or acceleration terms, and annual debt service for each obligation.",
                 tint: RiverheadTheme.brandSky
             ),
             .init(
                 title: "Require capital requests to identify useful life and funding source",
                 standardBasis: "GFOA capital-planning guidance links debt to useful life, fiscal capacity, reserve impact, and future operating costs.",
                 budgetAdoptionAction: "Use the 2028 capital plan to classify projects as pay-go, grant-funded, EFC/SRF-eligible, BAN-financed, or bond-financed before the 2028 budget is adopted.",
-                draftLanguage: "No 2027 capital appropriation should be adopted without a useful-life estimate, full project cost, expected operating impact, grant/EFC screening result, and recommended funding source.",
+                draftLanguage: "No 2028 capital appropriation should be adopted without a useful-life estimate, full project cost, expected operating impact, grant/EFC screening result, and recommended funding source.",
                 tint: RiverheadTheme.brandMint
             ),
             .init(
                 title: "Protect reserves while allowing targeted principal paydown",
                 standardBasis: "GASB 54-style fund-balance discipline distinguishes restricted, committed, assigned, and unassigned balances; policy should define when one-time resources can be used.",
-                budgetAdoptionAction: "Set a 2027 reserve floor, a target range, and a limited debt-paydown rule for balances above target.",
-                draftLanguage: "The 2027 Budget may appropriate excess unassigned General Fund balance for one-time principal retirement only after preserving the adopted reserve floor and identifying a replenishment path for any drawdown.",
+                budgetAdoptionAction: "Set a 2028 reserve floor, a target range, and a limited debt-paydown rule for balances above target.",
+                draftLanguage: "The 2028 Budget may appropriate excess unassigned General Fund balance for one-time principal retirement only after preserving the adopted reserve floor and identifying a replenishment path for any drawdown.",
                 tint: RiverheadTheme.brandGold
             ),
             .init(
                 title: "Pair debt strategy with OPEB visibility",
                 standardBasis: "GASB 75 makes retiree health obligations visible in financial reporting; the budget should not treat bonded debt as the only long-term exposure.",
-                budgetAdoptionAction: "Add an annual OPEB and pension liability page to the 2027 budget so debt savings are not offset by hidden benefit-cost growth.",
-                draftLanguage: "The 2027 Budget shall include a long-term obligations schedule covering bonded debt, BANs, leases or direct borrowings, compensated absences, pensions, and OPEB, with the latest audit or actuarial measurement date.",
+                budgetAdoptionAction: "Add an annual OPEB and pension liability page to the 2028 budget so debt savings are not offset by hidden benefit-cost growth.",
+                draftLanguage: "The 2028 Budget shall include a long-term obligations schedule covering bonded debt, BANs, leases or direct borrowings, compensated absences, pensions, and OPEB, with the latest audit or actuarial measurement date.",
                 tint: RiverheadTheme.brandCoral
             )
         ]

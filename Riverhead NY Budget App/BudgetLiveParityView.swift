@@ -147,7 +147,7 @@ enum BudgetLiveParityCatalog {
         ]),
         .init(title: "Forecasts and what-ifs", routes: [
             .init(title: "2027 forecast", path: "/predict-2027/", systemImage: "chart.line.uptrend.xyaxis.circle.fill", detail: "This site’s September model beside the Tentative, Preliminary and adopted 2027 budget."),
-            .init(title: "Ways to cut 2027 spending", path: "/spending-reduction-2027/", systemImage: "scissors.circle.fill", detail: "How the retirement incentive and sourced line trims could close the projected tax-cap gap."),
+            .init(title: "Ways to cut 2027 spending", path: "/spending-reduction-2027/", systemImage: "scissors.circle.fill", detail: "How the retirement incentive and sourced line trims could have closed the gap the website’s September model projected."),
             .init(title: "Try your own budget", path: "/scenarios/", systemImage: "slider.horizontal.3", detail: "Close the gap between projected 2027 spending and the tax cap with your own mix of trims, savings and revenue.")
         ]),
         .init(title: "Neighboring towns", routes: [

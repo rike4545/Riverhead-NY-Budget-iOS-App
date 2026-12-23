@@ -103,10 +103,10 @@
   }
  },
  "summary": {
-  "titles": 60,
-  "comparedWithSouthampton2026": 59,
-  "riverheadHigherThanSouthampton2026": 27,
-  "medianRiverheadVsSouthampton2026Pct": -2.22
+  "titles": 61,
+  "comparedWithSouthampton2026": 60,
+  "riverheadHigherThanSouthampton2026": 28,
+  "medianRiverheadVsSouthampton2026Pct": -2.12
  },
  "titles": [
   {
@@ -536,6 +536,98 @@
     "Southold": {
      "mid": 12.54,
      "current": 13.95
+    }
+   }
+  },
+  {
+   "title": "Town Clerk",
+   "group": "Elected",
+   "towns": {
+    "Riverhead": {
+     "start": {
+      "year": 2022,
+      "count": 1,
+      "median": 83846.0,
+      "low": 83846.0,
+      "high": 83846.0
+     },
+     "mid": {
+      "year": 2024,
+      "count": 1,
+      "median": 88038.0,
+      "low": 88038.0,
+      "high": 88038.0
+     },
+     "current": {
+      "year": 2026,
+      "count": 1,
+      "median": 96085.0,
+      "low": 96085.0,
+      "high": 96085.0
+     },
+     "nominalChangePct": 14.6,
+     "realChangePct": -1.18
+    },
+    "Southampton": {
+     "start": {
+      "year": 2022,
+      "count": 1,
+      "median": 125000.0,
+      "low": 125000.0,
+      "high": 125000.0
+     },
+     "mid": {
+      "year": 2024,
+      "count": 1,
+      "median": 132738.0,
+      "low": 132738.0,
+      "high": 132738.0
+     },
+     "current": {
+      "year": 2026,
+      "count": 1,
+      "median": 141837.0,
+      "low": 141837.0,
+      "high": 141837.0
+     },
+     "nominalChangePct": 13.47,
+     "realChangePct": -2.15
+    },
+    "Southold": {
+     "start": {
+      "year": 2021,
+      "count": 1,
+      "median": 109994.0,
+      "low": 109994.0,
+      "high": 109994.0
+     },
+     "mid": {
+      "year": 2024,
+      "count": 1,
+      "median": 117299.0,
+      "low": 117299.0,
+      "high": 117299.0
+     },
+     "current": {
+      "year": 2026,
+      "count": 1,
+      "median": 122038.0,
+      "low": 122038.0,
+      "high": 122038.0
+     },
+     "nominalChangePct": 10.95,
+     "realChangePct": -9.83
+    }
+   },
+   "riverheadVsPct": {
+    "Southampton": {
+     "start": -32.92,
+     "mid": -33.68,
+     "current": -32.26
+    },
+    "Southold": {
+     "mid": -24.95,
+     "current": -21.27
     }
    }
   },
@@ -2560,13 +2652,13 @@
      },
      "current": {
       "year": 2026,
-      "count": 4,
-      "median": 71019.46,
+      "count": 6,
+      "median": 77286.21,
       "low": 60697.76,
-      "high": 81341.16
+      "high": 83981.59
      },
-     "nominalChangePct": 11.07,
-     "realChangePct": -4.22
+     "nominalChangePct": 20.87,
+     "realChangePct": 4.23
     },
     "Southampton": {
      "start": {
@@ -2598,7 +2690,7 @@
     "Southampton": {
      "start": -6.51,
      "mid": -6.15,
-     "current": -2.79
+     "current": 5.79
     }
    }
   },

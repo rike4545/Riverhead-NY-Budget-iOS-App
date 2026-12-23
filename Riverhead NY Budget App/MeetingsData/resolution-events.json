@@ -26,12 +26,12 @@
  "headcount": {
   "year": 2026,
   "source": "Town Board January 2026 salary resolutions (web/public/data/salary/authorized-2026.json), salaried titles only",
-  "january": 313,
+  "january": 310,
   "hired": 46,
-  "left": 40,
+  "left": 41,
   "leftTitleNotStated": 4,
-  "leftNotOnSalariedList": 5,
-  "now": 319,
+  "leftNotOnSalariedList": 4,
+  "now": 315,
   "titles": [
    {
     "title": "Automotive Equipment Operator",
@@ -85,12 +85,12 @@
    },
    {
     "title": "Maintenance Mechanic III",
-    "january": 4,
+    "january": 6,
     "hired": 1,
     "left": 2,
     "movedIn": 1,
     "movedOut": 1,
-    "now": 3,
+    "now": 5,
     "onJanuaryList": true
    },
    {
@@ -181,6 +181,16 @@
     "movedIn": 0,
     "movedOut": 0,
     "now": 5,
+    "onJanuaryList": true
+   },
+   {
+    "title": "Network and Systems Specialist II",
+    "january": 1,
+    "hired": 1,
+    "left": 1,
+    "movedIn": 0,
+    "movedOut": 0,
+    "now": 1,
     "onJanuaryList": true
    },
    {
@@ -305,16 +315,6 @@
    },
    {
     "title": "Network & Systems Administrator",
-    "january": 0,
-    "hired": 1,
-    "left": 0,
-    "movedIn": 0,
-    "movedOut": 0,
-    "now": 1,
-    "onJanuaryList": false
-   },
-   {
-    "title": "Network & Systems Specialist II",
     "january": 0,
     "hired": 1,
     "left": 0,
@@ -2709,9 +2709,9 @@
    "quote": null,
    "account": null,
    "estimatedSalary": {
-    "amount": 71019.46,
+    "amount": 77286.21,
     "basis": "median January 2026 salary for the title",
-    "holders": 4
+    "holders": 6
    }
   },
   {
@@ -3328,7 +3328,12 @@
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the retirement of Network & Systems Specialist II Theresa DeFilippis, from her position and expresses gratitude for her years of service to the Town of Riverhead; and be it further, ",
-   "account": null
+   "account": null,
+   "estimatedSalary": {
+    "amount": 92566.32,
+    "basis": "median January 2026 salary for the title",
+    "holders": 1
+   }
   },
   {
    "meeting": "2026-08-18",
@@ -7447,9 +7452,9 @@
    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Jesse Balzarano from his position. ",
    "account": null,
    "estimatedSalary": {
-    "amount": 71019.46,
+    "amount": 77286.21,
     "basis": "median January 2026 salary for the title",
-    "holders": 4
+    "holders": 6
    }
   },
   {

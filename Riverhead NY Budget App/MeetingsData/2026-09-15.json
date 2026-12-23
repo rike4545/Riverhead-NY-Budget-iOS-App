@@ -369,7 +369,11 @@
     "Waski": "aye"
    },
    "officialDocumentVerified": false,
-   "officialDocumentFileIds": []
+   "officialDocumentFileIds": [],
+   "recordConflict": {
+    "minutes": "ADOPTED [UNANIMOUS]",
+    "packet": "Tabled"
+   }
   },
   {
    "seq": 17,

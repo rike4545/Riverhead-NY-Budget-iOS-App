@@ -10,10 +10,10 @@
   "agreement": "Agreement"
  },
  "counts": {
-  "resolutions": 103,
-  "withVendor": 93,
+  "resolutions": 106,
+  "withVendor": 95,
   "withAmount": 18,
-  "meetings": 22
+  "meetings": 23
  },
  "awards": [
   {
@@ -484,7 +484,7 @@
    "amount": null,
    "basis": "none",
    "quote": null,
-   "clause": "RESOLVED, that the Supervisor is hereby authorized to execute an Agreement with P.W.",
+   "clause": "RESOLVED, that the Supervisor is hereby authorized to execute an Agreement with P.W. Grosser Consulting Engineering & Hydrogeologist, D.P.C., in substantially the same form as attached",
    "funds": [],
    "townFiscalImpact": "Yes",
    "result": "ADOPTED [UNANIMOUS]",
@@ -1034,7 +1034,7 @@
    "amount": null,
    "basis": "none",
    "quote": null,
-   "clause": "RESOLVED, that the Town Board of the Town of Riverhead hereby ratifies the appointment of Siegel & Sitler, PLLC to defend or appear in the above action commenced in Supreme Court, Suffolk County, entitled Tink & E.",
+   "clause": "RESOLVED, that the Town Board of the Town of Riverhead hereby ratifies the appointment of Siegel & Sitler, PLLC to defend or appear in the above action commenced in Supreme Court, Suffolk County, entitled Tink & E. Co., Inc. v. The New York State Cannabis Control Board, et al., under Index No.: 606551/2026",
    "funds": [],
    "townFiscalImpact": "Yes",
    "result": "ADOPTED [UNANIMOUS]",
@@ -2087,7 +2087,7 @@
    "amount": null,
    "basis": "none",
    "quote": null,
-   "clause": "RESOLVED, that the Town of Riverhead accepts the proposal for ENGINEERING SERVICES FOR INSTALLATION OF WATER MAINS AND APPURTENANCES FOR BOUNDARY EXTENSION NOS. 95, 96, AND 97 - RIVERHEAD WATER DISTRICT from the company indicated below: H2M Architects + Engineers 538 BROADHOLLOW ROAD 4TH FLOOR EAST MELVILLE, NY 11747 BE IT FURTHER RESOLVED, that the Supervisor is authorized to execute the attached Professional Servic",
+   "clause": "RESOLVED, that the Town of Riverhead accepts the proposal for ENGINEERING SERVICES FOR INSTALLATION OF WATER MAINS AND APPURTENANCES FOR BOUNDARY EXTENSION NOS. 95, 96, AND 97 - RIVERHEAD WATER DISTRICT from the company indicated below",
    "funds": [
     "Water District — developer fees"
    ],
@@ -2748,7 +2748,7 @@
    "amount": null,
    "basis": "none",
    "quote": null,
-   "clause": "RESOLVED that the contract for Youngs Avenue Landfill Maintenance and Monitoring be extended nunc pro tunc until December 31, 2027 to the vendor indicated below for pricing, terms, and conditions as the original RFP: D&B Engineers and Architects 330 Crossways Park Drive Woodbury, NY  and",
+   "clause": "RESOLVED that the contract for Youngs Avenue Landfill Maintenance and Monitoring be extended nunc pro tunc until December 31, 2027 to the vendor indicated below for pricing, terms, and conditions as the original RFP",
    "funds": [
     "General Fund"
    ],
@@ -2778,7 +2778,7 @@
    "amount": null,
    "basis": "attached",
    "quote": null,
-   "clause": "RESOLVED that the Town of Riverhead accepts the bid for Annual Emergency Maintenance – Directional Drilling – Riverhead Water District from the company indicated below for the pricing attached herewith: BANCKER CONSTRUCTION CORP. 171 FREEMAN AVE ISLIP, NY 11751  until November 16, 2027",
+   "clause": "RESOLVED that the Town of Riverhead accepts the bid for Annual Emergency Maintenance – Directional Drilling – Riverhead Water District from the company indicated below for the pricing attached herewith … until November 16, 2027",
    "funds": [
     "Water District — developer fees"
    ],
@@ -2808,7 +2808,7 @@
    "amount": null,
    "basis": "attached",
    "quote": null,
-   "clause": "RESOLVED that the Town of Riverhead accepts the bid for Annual Emergency Maintenance – Distribution System – Riverhead Water District from the company indicated below for the pricing attached herewith: EXCAV SERVICES, INC. PO BOX 82 MANORVILLE, NY 11949  until November 16, 2027",
+   "clause": "RESOLVED that the Town of Riverhead accepts the bid for Annual Emergency Maintenance – Distribution System – Riverhead Water District from the company indicated below for the pricing attached herewith … until November 16, 2027",
    "funds": [
     "Water District — developer fees"
    ],
@@ -2832,7 +2832,7 @@
    "amount": null,
    "basis": "attached",
    "quote": null,
-   "clause": "RESOLVED that the Town of Riverhead accepts the bid for Annual Emergency Maintenance – Electrical – Riverhead Water District from the company indicated below for the pricing attached herewith: HINCK ELECTRICAL CONTRACTOR, INC. 75 ORVILLE DR, SUITE 1 BOHEMIA, NY 11716  until November 16, 2027",
+   "clause": "RESOLVED that the Town of Riverhead accepts the bid for Annual Emergency Maintenance – Electrical – Riverhead Water District from the company indicated below for the pricing attached herewith … until November 16, 2027",
    "funds": [
     "Water District"
    ],
@@ -2862,7 +2862,7 @@
    "amount": null,
    "basis": "attached",
    "quote": null,
-   "clause": "RESOLVED that the Town of Riverhead accepts the bid for Annual Emergency Maintenance – Process Control Systems – Riverhead Water District from the company indicated below for the pricing attached herewith: LEXINGTON TECHNOLOGIES 99 ROME ST FARMINGDALE, NY 11735  until November 16, 2027",
+   "clause": "RESOLVED that the Town of Riverhead accepts the bid for Annual Emergency Maintenance – Process Control Systems – Riverhead Water District from the company indicated below for the pricing attached herewith … until November 16, 2027",
    "funds": [
     "Water District"
    ],
@@ -3008,7 +3008,7 @@
    "amount": null,
    "basis": "attached",
    "quote": null,
-   "clause": null,
+   "clause": "RESOLVED that the Town of Riverhead accepts the bid for a Used 2008 or later Yamaha 9.9 HP Outboard Motor from the bidder indicated below for the pricing attached herewith",
    "funds": [
     "General Fund"
    ],
@@ -3023,6 +3023,87 @@
     "Waski": "aye"
    },
    "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12656,plainText=false)"
+  },
+  {
+   "date": "2026-12-15",
+   "resolution": "2026-1097",
+   "title": "Awards Bid for Installation of Water Main & Appurtenances - Summerwind Subdivision",
+   "kind": "bid-award",
+   "vendors": [
+    {
+     "name": "Roadwork Construction Corp",
+     "role": null
+    }
+   ],
+   "amount": null,
+   "basis": "attached",
+   "quote": null,
+   "clause": null,
+   "funds": [
+    "Water District — developer fees"
+   ],
+   "townFiscalImpact": "Yes",
+   "result": "ADOPTED [4 - 0]",
+   "adopted": true,
+   "votes": {
+    "Halpin": "absent",
+    "Rothwell": "aye",
+    "Kern": "aye",
+    "Merrifield": "aye",
+    "Waski": "aye"
+   },
+   "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12711,plainText=false)"
+  },
+  {
+   "date": "2026-12-15",
+   "resolution": "2026-1103",
+   "title": "Ratifies Authorization for the Supervisor To Execute An Agreement With DiLandro Andrews Engineering for 1177 Osborn Avenue Salt Barns",
+   "kind": "agreement",
+   "vendors": [
+    {
+     "name": "DiLandro Andrews Engineering",
+     "role": null
+    }
+   ],
+   "amount": null,
+   "basis": "none",
+   "quote": null,
+   "clause": "RESOLVED, that the Town Board hereby ratifies authorization for the Supervisor to execute a Professional Services Agreement with DiLandro Andrews Engineering in substantially the same form annexed hereto",
+   "funds": [],
+   "townFiscalImpact": "Yes",
+   "result": "ADOPTED [4 - 0]",
+   "adopted": true,
+   "votes": {
+    "Halpin": "absent",
+    "Rothwell": "aye",
+    "Kern": "aye",
+    "Merrifield": "aye",
+    "Waski": "aye"
+   },
+   "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12711,plainText=false)"
+  },
+  {
+   "date": "2026-12-15",
+   "resolution": "2026-1122",
+   "title": "Authorizes Town Attorney To Retain Special Counsel For Perfection Of An Appeal",
+   "kind": "services",
+   "vendors": [],
+   "amount": null,
+   "basis": "none",
+   "quote": null,
+   "clause": "RESOLVED, that the Town Attorney is authorized to retain John M. Wagner, Esq., of Certilman, Balin, Adler & Hyman, LLP as special counsel and perfect an appeal and be compensated at the rate not to exceed that which was previously authorized in this action",
+   "funds": [],
+   "townFiscalImpact": "No",
+   "result": "ADOPTED [4 - 0]",
+   "adopted": true,
+   "votes": {
+    "Halpin": "absent",
+    "Rothwell": "aye",
+    "Kern": "aye",
+    "Merrifield": "aye",
+    "Waski": "aye"
+   },
+   "sourceUrl": "https://riverheadny.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=12711,plainText=false)"
   }
  ]
 }

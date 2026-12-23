@@ -166,17 +166,19 @@ enum TownHallText {
     struct NextMeeting: Sendable {
         let text: String
         let posted: Bool
+        /// The meeting's day, "2027-01-05".
+        let day: String
     }
 
     /// The next meeting from today in Riverhead, or nil when no date lies ahead.
     static func nextMeeting(in schedule: MeetingSchedule?, todayKey: String) -> NextMeeting? {
         if let event = RBMeetingsData.upcomingMeetings(in: schedule).first {
-            return NextMeeting(text: RBMeetingsData.formatMeeting(event.startDateTime), posted: true)
+            return NextMeeting(text: RBMeetingsData.formatMeeting(event.startDateTime), posted: true, day: event.date)
         }
         guard let day = (schedule?.officialScheduleDates ?? []).filter({ $0 >= todayKey }).sorted().first else {
             return nil
         }
-        return NextMeeting(text: RBMeetingsData.formatMeeting(day), posted: false)
+        return NextMeeting(text: RBMeetingsData.formatMeeting(day), posted: false, day: day)
     }
 
     /// "Tuesday, January 5, 2027, on the Board's calendar. No agenda is posted yet."
@@ -218,6 +220,26 @@ func riverheadTodayKey(_ now: Date = Date()) -> String {
 
 // MARK: - Cards
 
+/// A home card's heading: its topic's icon beside the title.
+private struct HomeCardTitle: View {
+    let title: String
+    let topic: BudgetLiveTopic
+
+    var body: some View {
+        HStack(spacing: 9) {
+            Image(systemName: topic.systemImage)
+                .font(.headline)
+                .foregroundStyle(topic.colors.mark)
+                .accessibilityHidden(true)
+            Text(title)
+                .font(.title3.weight(.bold))
+                .foregroundStyle(RiverheadTheme.textPrimary)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
+    }
+}
+
 /// "Your Town tax in 2027": the typical home's Town tax, the change from the year
 /// before and where it goes. The whole card opens the full estimator.
 @MainActor
@@ -239,8 +261,6 @@ struct HomeTownTaxCard: View {
     }
 
     var body: some View {
-        let title = "Your Town tax in \(estimate.year)"
-        let headline = "\(homeDollars(estimate.tax)) for a typical home"
         let note = "A typical home is the median one-family home on the Town's \(AssessmentRollSummary.rollYear) final assessment roll: "
             + "\(homeDollars(estimate.market)) market value, assessed at \(homeDollars(estimate.assessed)). "
             + "Town taxes only, at the adopted \(estimate.year) rate. School, county, fire and library taxes are separate lines on your bill. "
@@ -249,35 +269,13 @@ struct HomeTownTaxCard: View {
         NavigationLink {
             NativeTaxBillParityView()
         } label: {
-            VStack(alignment: .leading, spacing: 8) {
-                Text(title)
-                    .font(.headline)
-                    .foregroundStyle(.primary)
+            VStack(alignment: .leading, spacing: 14) {
+                HomeCardTitle(title: "Your Town tax in \(estimate.year)", topic: .taxes)
 
-                Text(headline)
-                    .font(.title2.weight(.bold))
-                    .foregroundStyle(.primary)
-                    .monospacedDigit()
-                    .fixedSize(horizontal: false, vertical: true)
-
-                Text(estimate.changeLine)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-
-                Text("Where it goes")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                    .padding(.top, 4)
-
-                splitBar
-
-                fundRow("General Fund", estimate.generalFund, color: blue)
-                fundRow("Highway Fund", estimate.highway, color: gold)
-                fundRow("Street Lighting", estimate.streetLighting, color: indigo)
+                answer
 
                 Text(note)
-                    .font(.caption)
+                    .font(.footnote)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
 
@@ -289,12 +287,49 @@ struct HomeTownTaxCard: View {
                 }
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(RiverheadTheme.accent)
-                .padding(.top, 2)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
             .riverheadCard()
         }
         .buttonStyle(.plain)
+    }
+
+    /// The figure, in the taxes topic's own colour, as the website sets it.
+    private var answer: some View {
+        let colors = BudgetLiveTopic.taxes.colors
+        let shape = RoundedRectangle(cornerRadius: RiverheadTheme.Radius.control, style: .continuous)
+
+        return VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: 0) {
+                Text(homeDollars(estimate.tax))
+                    .font(.largeTitle.weight(.bold))
+                    .foregroundStyle(.primary)
+                    .monospacedDigit()
+                Text("for a typical home")
+                    .font(.subheadline)
+                    .foregroundStyle(colors.ink)
+            }
+            .accessibilityElement(children: .combine)
+
+            Text(estimate.changeLine)
+                .font(.subheadline)
+                .foregroundStyle(colors.ink)
+                .fixedSize(horizontal: false, vertical: true)
+
+            Text("Where it goes")
+                .font(.footnote.weight(.bold))
+                .foregroundStyle(.primary)
+                .padding(.top, 6)
+
+            splitBar
+
+            fundRow("General Fund", estimate.generalFund, color: blue)
+            fundRow("Highway Fund", estimate.highway, color: gold)
+            fundRow("Street Lighting", estimate.streetLighting, color: indigo)
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(colors.band, in: shape)
+        .overlay(shape.strokeBorder(colors.line, lineWidth: 1))
     }
 
     /// The three funds' shares of the bill, side by side with 2pt gaps. Drawn
@@ -312,13 +347,14 @@ struct HomeTownTaxCard: View {
             let usable = max(geo.size.width - CGFloat(max(parts.count - 1, 0)) * 2, 0)
             HStack(spacing: 2) {
                 ForEach(Array(parts.enumerated()), id: \.offset) { _, part in
-                    RoundedRectangle(cornerRadius: 3, style: .continuous)
+                    Rectangle()
                         .fill(part.color)
                         .frame(width: total > 0 ? usable * CGFloat(part.amount / total) : 0)
                 }
             }
         }
-        .frame(height: 12)
+        .frame(height: 14)
+        .clipShape(Capsule())
         .accessibilityHidden(true)
     }
 
@@ -342,8 +378,9 @@ struct HomeTownTaxCard: View {
 }
 
 /// "Latest from Town Hall": the newest meeting whose votes are on record and the
-/// next meeting on the Board's calendar. Shows the bundled copy at once, then the
-/// web app's published copy when the network allows, as the meetings screen does.
+/// next meeting on the Board's calendar, each beside its day on a calendar leaf.
+/// Shows the bundled copy at once, then the web app's published copy when the
+/// network allows, as the meetings screen does.
 @MainActor
 struct HomeTownHallCard: View {
     @Environment(\.openURL) private var openURL
@@ -351,63 +388,70 @@ struct HomeTownHallCard: View {
     @State private var schedule: MeetingSchedule? = RBMeetingsData.schedule
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("Latest from Town Hall")
-                .font(.headline)
-                .foregroundStyle(.primary)
+        VStack(alignment: .leading, spacing: 14) {
+            HomeCardTitle(title: "Latest from Town Hall", topic: .board)
 
             if let latest = index?.meetings.first {
-                subheading("Latest votes on record")
-                Text(TownHallText.latestLine(latest))
-                    .font(.subheadline)
-                    .foregroundStyle(.primary)
-                    .fixedSize(horizontal: false, vertical: true)
-                NavigationLink {
-                    MeetingDetailView(slug: latest.slug, date: latest.date)
-                } label: {
-                    linkLabel(latest.voteSource == "minutes" ? "See the votes" : "See the meeting", systemImage: "chevron.right")
-                }
-                .buttonStyle(.plain)
-            }
-
-            subheading("Next Board meeting")
-            let next = TownHallText.nextMeeting(in: schedule, todayKey: riverheadTodayKey())
-            if let next, next.posted {
-                Text(next.text + ".")
-                    .font(.subheadline)
-                    .foregroundStyle(.primary)
-                    .fixedSize(horizontal: false, vertical: true)
-                NavigationLink {
-                    TownBoardVotesView()
-                } label: {
-                    linkLabel("Agenda and timeline", systemImage: "chevron.right")
-                }
-                .buttonStyle(.plain)
-            } else {
-                Text(next.map(TownHallText.calendarOnlyLine) ?? TownHallText.noMeetingLine(schedule))
-                    .font(.subheadline)
-                    .foregroundStyle(.primary)
-                    .fixedSize(horizontal: false, vertical: true)
-                if let url = schedule?.scheduleSource?.link {
-                    Button {
-                        openURL(url)
+                entry("Latest votes on record", day: latest.slug) {
+                    line(TownHallText.latestLine(latest))
+                    NavigationLink {
+                        MeetingDetailView(slug: latest.slug, date: latest.date)
                     } label: {
-                        linkLabel("The Town's meeting schedule", systemImage: "arrow.up.right")
+                        linkLabel(latest.voteSource == "minutes" ? "See the votes" : "See the meeting", systemImage: "chevron.right")
                     }
                     .buttonStyle(.plain)
                 }
             }
+
+            let next = TownHallText.nextMeeting(in: schedule, todayKey: riverheadTodayKey())
+            entry("Next Board meeting", day: next?.day) {
+                if let next, next.posted {
+                    line(next.text + ".")
+                    NavigationLink {
+                        TownBoardVotesView()
+                    } label: {
+                        linkLabel("Agenda and timeline", systemImage: "chevron.right")
+                    }
+                    .buttonStyle(.plain)
+                } else {
+                    line(next.map(TownHallText.calendarOnlyLine) ?? TownHallText.noMeetingLine(schedule))
+                    if let url = schedule?.scheduleSource?.link {
+                        Button {
+                            openURL(url)
+                        } label: {
+                            linkLabel("The Town's meeting schedule", systemImage: "arrow.up.right")
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
         .riverheadCard()
         .task { await refresh() }
     }
 
-    private func subheading(_ text: String) -> some View {
+    private func entry<Content: View>(
+        _ title: String,
+        day: String?,
+        @ViewBuilder content: () -> Content
+    ) -> some View {
+        HStack(alignment: .top, spacing: 14) {
+            HomeCalendarLeaf(isoDay: day)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(.primary)
+                content()
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    private func line(_ text: String) -> some View {
         Text(text)
-            .font(.footnote.weight(.semibold))
-            .foregroundStyle(.secondary)
-            .padding(.top, 4)
+            .font(.subheadline)
+            .foregroundStyle(.primary)
+            .fixedSize(horizontal: false, vertical: true)
     }
 
     private func linkLabel(_ text: String, systemImage: String) -> some View {
@@ -432,4 +476,54 @@ struct HomeTownHallCard: View {
         if let resolvedIndex { index = resolvedIndex }
         if let resolvedSchedule { schedule = resolvedSchedule }
     }
+}
+
+/// "Dec 15" as a leaf off a wall calendar, or a plain calendar when there is no
+/// date to show. The line beside it says the date in full, so it is only drawn.
+private struct HomeCalendarLeaf: View {
+    let isoDay: String?
+
+    var body: some View {
+        let colors = BudgetLiveTopic.board.colors
+        let shape = RoundedRectangle(cornerRadius: 10, style: .continuous)
+
+        return Group {
+            if let leaf = isoDay.flatMap(homeLeaf) {
+                VStack(spacing: 0) {
+                    Text(leaf.month)
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(colors.ink)
+                        .frame(maxWidth: .infinity, minHeight: 20)
+                        .background(colors.band)
+                    Text(leaf.day)
+                        .font(.title3.weight(.bold))
+                        .foregroundStyle(.primary)
+                        .monospacedDigit()
+                        .frame(maxHeight: .infinity)
+                }
+            } else {
+                Image(systemName: "calendar")
+                    .font(.title3)
+                    .foregroundStyle(colors.mark)
+            }
+        }
+        // A leaf is a picture, so it keeps its size when the text beside it grows.
+        .dynamicTypeSize(.large)
+        .frame(width: 50, height: 54)
+        .clipShape(shape)
+        .overlay(shape.strokeBorder(colors.line, lineWidth: 1))
+        .accessibilityHidden(true)
+    }
+}
+
+/// "2026-12-15" -> ("Dec", "15"). Nil for anything that doesn't start with a date.
+func homeLeaf(_ iso: String) -> (month: String, day: String)? {
+    let parts = iso.prefix(10).split(separator: "-")
+    guard parts.count == 3,
+          parts[0].count == 4,
+          let month = Int(parts[1]),
+          let day = Int(parts[2]),
+          (1...12).contains(month),
+          (1...31).contains(day) else { return nil }
+    return (String(homeMonthNames[month - 1].prefix(3)), String(day))
 }

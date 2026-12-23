@@ -12,7 +12,6 @@ import SwiftUI
 
 @MainActor
 struct CouncilScorecardView: View {
-    @Environment(\.colorScheme) private var scheme
 
     private struct CouncilMember: Identifiable {
         var id: String { name }
@@ -1072,7 +1071,6 @@ struct CouncilScorecardView: View {
             RoundedRectangle(cornerRadius: 16, style: .continuous)
                 .strokeBorder(RiverheadTheme.border.opacity(0.24), lineWidth: 0.8)
         )
-        .shadow(color: RiverheadTheme.cardShadow(scheme), radius: 10, x: 0, y: 5)
         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 
@@ -2089,7 +2087,6 @@ struct CouncilScorecardView: View {
             RoundedRectangle(cornerRadius: 18, style: .continuous)
                 .strokeBorder(RiverheadTheme.border.opacity(0.25))
         )
-        .shadow(color: .black.opacity(0.08), radius: 8, x: 0, y: 4)
     }
 
     private func memberDetailView(for member: CouncilMember) -> some View {
@@ -2214,7 +2211,6 @@ struct CouncilScorecardView: View {
                 RoundedRectangle(cornerRadius: 18, style: .continuous)
                     .strokeBorder(RiverheadTheme.border.opacity(0.25))
             )
-            .shadow(color: .black.opacity(0.08), radius: 8, x: 0, y: 4)
             .padding(.horizontal, 16)
             .padding(.top, 16)
             .padding(.bottom, 120)

@@ -17,7 +17,6 @@ import Charts
 struct RoadsDashboardView: View {
 
     @Environment(RBBudgetStore.self) private var store
-    @Environment(\.colorScheme) private var scheme
 
     // MARK: - Riverhead road facts
 
@@ -218,13 +217,7 @@ struct RoadsDashboardView: View {
                             x: .value("Year", point.year),
                             y: .value("Appropriation", point.value)
                         )
-                        .foregroundStyle(
-                            LinearGradient(
-                                colors: [RiverheadTheme.accent.opacity(0.22), .clear],
-                                startPoint: .top,
-                                endPoint: .bottom
-                            )
-                        )
+                        .foregroundStyle(RiverheadTheme.accent.opacity(0.14))
                     }
                     .chartYAxis {
                         AxisMarks(format: .currency(code: "USD").precision(.fractionLength(0)).scale(1))
@@ -501,7 +494,6 @@ struct RoadsDashboardView: View {
             RoundedRectangle(cornerRadius: 14, style: .continuous)
                 .strokeBorder(tint.opacity(0.18), lineWidth: 1)
         )
-        .shadow(color: RiverheadTheme.cardShadow(scheme), radius: 6, x: 0, y: 3)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(title): \(value)")
     }

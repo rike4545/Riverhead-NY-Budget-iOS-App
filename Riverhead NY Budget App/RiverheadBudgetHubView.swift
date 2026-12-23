@@ -23,7 +23,6 @@ struct RiverheadBudgetHubView: View {
 
     @State private var section: BudgetSection = .overview
 
-    @Environment(\.colorScheme) private var scheme
 
     private var mode: BudgetAudienceMode {
         BudgetAudienceMode(rawValue: modeRaw) ?? .resident
@@ -141,41 +140,7 @@ struct RiverheadBudgetHubView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            LinearGradient(
-                colors: [
-                    RiverheadTheme.primaryBlue.opacity(0.98),
-                    RiverheadTheme.brandSky.opacity(0.86),
-                    RiverheadTheme.brandMint.opacity(0.68)
-                ],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-        )
-        .overlay(alignment: .bottomTrailing) {
-            HStack(spacing: 6) {
-                ForEach(0..<8, id: \.self) { index in
-                    RoundedRectangle(cornerRadius: 2, style: .continuous)
-                        .fill(Color.white.opacity(index.isMultiple(of: 2) ? 0.22 : 0.11))
-                        .frame(width: 8, height: CGFloat(16 + index * 4))
-                }
-            }
-            .padding(16)
-            .accessibilityHidden(true)
-        }
-        .overlay(
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .strokeBorder(Color.white.opacity(0.18), lineWidth: 0.8)
-        )
-        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-        .shadow(
-            color: RiverheadTheme.cardShadow(scheme, elevated: true),
-            radius: 18,
-            x: 0,
-            y: 10
-        )
+        .townHeader()
     }
 
     // MARK: - UI pieces
@@ -198,24 +163,8 @@ struct RiverheadBudgetHubView: View {
                         .padding(.horizontal, 10)
                         .padding(.vertical, 6)
                         .background(
-                            Group {
-                                if section == sec {
-                                    RoundedRectangle(cornerRadius: 999, style: .continuous)
-                                        .fill(
-                                            LinearGradient(
-                                                colors: [
-                                                    RiverheadTheme.accent.opacity(0.24),
-                                                    RiverheadTheme.brandTeal.opacity(0.18)
-                                                ],
-                                                startPoint: .topLeading,
-                                                endPoint: .bottomTrailing
-                                            )
-                                        )
-                                } else {
-                                    RoundedRectangle(cornerRadius: 999, style: .continuous)
-                                        .fill(RiverheadTheme.Surface.elevated.opacity(scheme == .dark ? 0.82 : 0.96))
-                                }
-                            }
+                            section == sec ? RiverheadTheme.accent.opacity(0.16) : RiverheadTheme.Surface.card,
+                            in: Capsule()
                         )
                         .overlay(
                             Capsule()
@@ -248,8 +197,6 @@ struct RiverheadBudgetHubView: View {
 // MARK: - Reusable glass card
 
 fileprivate struct GlassCard<Content: View>: View {
-    @Environment(\.colorScheme) private var scheme
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
     let title: String?
     let subtitle: String?
@@ -280,18 +227,7 @@ fileprivate struct GlassCard<Content: View>: View {
 
             content
         }
-        .padding(14)
-        .background(
-            (reduceTransparency
-             ? AnyShapeStyle(RiverheadTheme.Surface.card)
-             : AnyShapeStyle(scheme == .dark ? .ultraThinMaterial : .regularMaterial)),
-            in: RoundedRectangle(cornerRadius: 16, style: .continuous)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .strokeBorder(RiverheadTheme.border.opacity(scheme == .dark ? 0.35 : 0.2))
-        )
-        .shadow(color: .black.opacity(scheme == .dark ? 0.25 : 0.06), radius: 10, x: 0, y: 4)
+        .riverheadCard(padding: 14)
     }
 }
 
@@ -1289,7 +1225,6 @@ fileprivate struct ExecutiveFundRow {
 fileprivate struct ExecutiveBudgetSummaryView: View {
     let mode: BudgetAudienceMode
 
-    @Environment(\.colorScheme) private var scheme
     @State private var loadedSummaries: [RBFundSummary] = []
 
     /// The newest adopted budget on file (budget-stages.json): 2027, adopted November 17, 2026.
@@ -1713,32 +1648,12 @@ fileprivate struct ExecutiveMetricTile: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .top) {
-                ZStack {
-                    Circle()
-                        .fill(metric.tint.opacity(scheme == .dark ? 0.22 : 0.16))
-                    Circle()
-                        .trim(from: 0.18, to: 0.82)
-                        .stroke(
-                            metric.tint.opacity(0.9),
-                            style: StrokeStyle(lineWidth: 3, lineCap: .round)
-                        )
-                        .rotationEffect(.degrees(24))
-                        .padding(5)
-                    Image(systemName: metric.symbol)
-                        .font(.system(size: 15, weight: .bold))
-                        .foregroundStyle(metric.tint)
-                }
-                .frame(width: 42, height: 42)
+            Image(systemName: metric.symbol)
+                .font(.subheadline.weight(.bold))
+                .foregroundStyle(metric.tint)
+                .frame(width: 36, height: 36)
+                .background(metric.tint.opacity(scheme == .dark ? 0.22 : 0.16), in: Circle())
                 .accessibilityHidden(true)
-
-                Spacer(minLength: 8)
-
-                Image(systemName: "sparkline")
-                    .font(.caption.weight(.bold))
-                    .foregroundStyle(metric.tint.opacity(0.52))
-                    .accessibilityHidden(true)
-            }
 
             Text(metric.value)
                 .font(.system(.title3, design: .rounded).weight(.bold))
@@ -1756,54 +1671,17 @@ fileprivate struct ExecutiveMetricTile: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .frame(maxWidth: .infinity, minHeight: 138, alignment: .topLeading)
+        .frame(maxWidth: .infinity, minHeight: 124, alignment: .topLeading)
         .padding(13)
         .background(
-            LinearGradient(
-                colors: [
-                    metric.tint.opacity(scheme == .dark ? 0.22 : 0.14),
-                    RiverheadTheme.Surface.card.opacity(scheme == .dark ? 0.64 : 0.88)
-                ],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            ),
+            metric.tint.opacity(scheme == .dark ? 0.16 : 0.09),
             in: RoundedRectangle(cornerRadius: 14, style: .continuous)
         )
-        .overlay(alignment: .bottomTrailing) {
-            BudgetTileGlyph(tint: metric.tint)
-                .frame(width: 64, height: 42)
-                .opacity(scheme == .dark ? 0.22 : 0.16)
-                .padding(10)
-                .accessibilityHidden(true)
-        }
         .overlay(
             RoundedRectangle(cornerRadius: 14, style: .continuous)
                 .strokeBorder(metric.tint.opacity(scheme == .dark ? 0.36 : 0.26), lineWidth: 0.9)
         )
         .accessibilityElement(children: .combine)
-    }
-}
-
-fileprivate struct BudgetTileGlyph: View {
-    let tint: Color
-
-    var body: some View {
-        GeometryReader { proxy in
-            let width = proxy.size.width
-            let height = proxy.size.height
-            let barWidth = width / 9
-
-            HStack(alignment: .bottom, spacing: barWidth * 0.55) {
-                ForEach(0..<5, id: \.self) { index in
-                    RoundedRectangle(cornerRadius: barWidth / 2, style: .continuous)
-                        .fill(tint)
-                        .frame(
-                            width: barWidth,
-                            height: height * CGFloat([0.45, 0.72, 0.56, 0.9, 0.64][index])
-                        )
-                }
-            }
-        }
     }
 }
 
@@ -1831,8 +1709,7 @@ fileprivate struct ExecutiveFundMixDonut: View {
                         style: StrokeStyle(lineWidth: 18, lineCap: .round, lineJoin: .round)
                     )
                     .rotationEffect(.degrees(-90))
-                    .shadow(color: slice.tint.opacity(scheme == .dark ? 0.18 : 0.12), radius: 3, x: 0, y: 2)
-                    .accessibilityLabel("\(slice.fundName), \(slice.amount.formatted(.currency(code: "USD").precision(.fractionLength(0))))")
+                        .accessibilityLabel("\(slice.fundName), \(slice.amount.formatted(.currency(code: "USD").precision(.fractionLength(0))))")
             }
 
             VStack(spacing: 2) {
@@ -1909,13 +1786,7 @@ fileprivate struct ExecutiveFundingStack: View {
                 HStack(spacing: 3) {
                     ForEach(items) { item in
                         RoundedRectangle(cornerRadius: 7, style: .continuous)
-                            .fill(
-                                LinearGradient(
-                                    colors: [item.tint.opacity(0.95), item.tint.opacity(0.66)],
-                                    startPoint: .top,
-                                    endPoint: .bottom
-                                )
-                            )
+                            .fill(item.tint)
                             .frame(width: max(width * item.amount / safeTotal - 2, 8), height: barHeight)
                             .accessibilityLabel("\(item.label), \(item.amount.formatted(.currency(code: "USD").precision(.fractionLength(0))))")
                     }

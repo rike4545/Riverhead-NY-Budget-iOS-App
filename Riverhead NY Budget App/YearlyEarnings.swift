@@ -435,27 +435,7 @@ struct EmployeeDirectoryView: View {
                 }
             }
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            LinearGradient(
-                colors: [
-                    RiverheadTheme.primaryBlue.opacity(0.95),
-                    Color.black.opacity(0.75)
-                ],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .strokeBorder(Color.white.opacity(0.18), lineWidth: 0.8)
-        )
-        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-        .shadow(
-            color: .black.opacity(scheme == .dark ? 0.55 : 0.18),
-            radius: 18, x: 0, y: 10
-        )
+        .townHeader()
     }
 
     // MARK: Search
@@ -711,8 +691,6 @@ struct EmployeeQuickLookView: View {
     let employee: Employee
 
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.colorScheme) private var scheme
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
     var body: some View {
         NavigationStack {
@@ -827,12 +805,7 @@ struct EmployeeQuickLookView: View {
                         x: .value("Year", item.year),
                         y: .value("Gross", item.data.gross)
                     )
-                    .foregroundStyle(
-                        LinearGradient(
-                            colors: [RiverheadTheme.accent.opacity(0.35), RiverheadTheme.accent.opacity(0.05)],
-                            startPoint: .top, endPoint: .bottom
-                        )
-                    )
+                    .foregroundStyle(RiverheadTheme.accent.opacity(0.16))
                     .interpolationMethod(.catmullRom)
 
                     LineMark(
@@ -1034,15 +1007,10 @@ struct EmployeeQuickLookView: View {
     @ViewBuilder
     private func qlCard() -> some View {
         RoundedRectangle(cornerRadius: 14, style: .continuous)
-            .fill(
-                reduceTransparency
-                ? AnyShapeStyle(RiverheadTheme.Surface.card)
-                : AnyShapeStyle(scheme == .dark ? .ultraThinMaterial : .regularMaterial)
-            )
-            .shadow(color: .black.opacity(scheme == .dark ? 0.2 : 0.05), radius: 8, x: 0, y: 3)
+            .fill(RiverheadTheme.Surface.card)
             .overlay(
                 RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .strokeBorder(RiverheadTheme.border.opacity(scheme == .dark ? 0.35 : 0.18))
+                    .strokeBorder(RiverheadTheme.border)
             )
     }
 }
@@ -1053,8 +1021,6 @@ struct EmployeeQuickLookView: View {
 struct EmployeeDetailView: View {
     let employee: Employee
 
-    @Environment(\.colorScheme) private var scheme
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
     var body: some View {
         ScrollView {
@@ -1083,19 +1049,12 @@ struct EmployeeDetailView: View {
     @ViewBuilder
     private var heroHeader: some View {
         VStack(spacing: 0) {
-            LinearGradient(
-                colors: [
-                    RiverheadTheme.primaryBlue.opacity(0.92),
-                    Color.black.opacity(0.7)
-                ],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
+            RiverheadTheme.headerFill
             .frame(height: 190)
             .overlay(alignment: .bottom) {
                 ZStack {
                     Circle()
-                        .fill(.ultraThinMaterial)
+                        .fill(RiverheadTheme.Surface.page)
                         .frame(width: 90, height: 90)
                     Circle()
                         .fill(employee.avatarGradient)
@@ -1380,15 +1339,10 @@ struct EmployeeDetailView: View {
     @ViewBuilder
     private func detailCard() -> some View {
         RoundedRectangle(cornerRadius: 16, style: .continuous)
-            .fill(
-                reduceTransparency
-                ? AnyShapeStyle(RiverheadTheme.Surface.card)
-                : AnyShapeStyle(scheme == .dark ? .ultraThinMaterial : .regularMaterial)
-            )
-            .shadow(color: .black.opacity(scheme == .dark ? 0.25 : 0.06), radius: 10, x: 0, y: 4)
+            .fill(RiverheadTheme.Surface.card)
             .overlay(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .strokeBorder(RiverheadTheme.border.opacity(scheme == .dark ? 0.35 : 0.2))
+                    .strokeBorder(RiverheadTheme.border)
             )
     }
 
@@ -1633,8 +1587,6 @@ final class WorkforceAnalytics: ObservableObject {
 struct WorkforceDashboardView: View {
     @StateObject private var store     = EmployeeStore.shared
     @StateObject private var analytics = WorkforceAnalytics.shared
-    @Environment(\.colorScheme) private var scheme
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
     var body: some View {
         ScrollView {
@@ -2260,15 +2212,10 @@ struct WorkforceDashboardView: View {
     @ViewBuilder
     private func dashCard() -> some View {
         RoundedRectangle(cornerRadius: 16, style: .continuous)
-            .fill(
-                reduceTransparency
-                ? AnyShapeStyle(RiverheadTheme.Surface.card)
-                : AnyShapeStyle(scheme == .dark ? .ultraThinMaterial : .regularMaterial)
-            )
-            .shadow(color: .black.opacity(scheme == .dark ? 0.25 : 0.06), radius: 10, x: 0, y: 4)
+            .fill(RiverheadTheme.Surface.card)
             .overlay(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .strokeBorder(RiverheadTheme.border.opacity(scheme == .dark ? 0.35 : 0.2))
+                    .strokeBorder(RiverheadTheme.border)
             )
     }
 

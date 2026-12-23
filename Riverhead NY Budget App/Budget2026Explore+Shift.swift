@@ -294,9 +294,7 @@ public struct ExploreView: View {
                     .foregroundStyle(.secondary)
                     .accessibilityHidden(true)
             }
-            .padding(14)
-            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.white.opacity(0.08)))
+            .riverheadCard(padding: 14, radius: 14)
         }
     }
 
@@ -487,9 +485,7 @@ private struct FundCard: View {
             .frame(height: 80)
             .accessibilityHidden(true)
         }
-        .padding(12)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.white.opacity(0.08)))
+        .riverheadCard(padding: 12, radius: 16)
     }
 }
 
@@ -515,9 +511,7 @@ private struct HollowFundCard: View {
                 .font(.title2.weight(.bold))
                 .monospacedDigit()
         }
-        .padding(12)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.white.opacity(0.08)))
+        .riverheadCard(padding: 12, radius: 16)
     }
 }
 

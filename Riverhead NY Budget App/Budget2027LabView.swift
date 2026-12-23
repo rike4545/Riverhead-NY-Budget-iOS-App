@@ -6,7 +6,6 @@ struct Budget2027LabView: View {
     @Environment(RBBudgetStore.self) private var store
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @Environment(\.colorScheme) private var scheme
 
     @State private var selectedPanel: Budget2027LabPanel = .scenario
     @State private var selectedPreset: Budget2027LabPreset = .bestPlan
@@ -128,7 +127,6 @@ struct Budget2027LabView: View {
         } background: {
             RiverheadTheme.headerGradient
         }
-        .shadow(color: RiverheadTheme.cardShadow(scheme, elevated: true), radius: 18, x: 0, y: 10)
     }
 
     private var presetPicker: some View {
@@ -821,7 +819,6 @@ struct Budget2027LabView: View {
 }
 
 private struct LabCard<Content: View, Background: ShapeStyle>: View {
-    @Environment(\.colorScheme) private var scheme
 
     let title: String?
     let subtitle: String?
@@ -866,7 +863,6 @@ private struct LabCard<Content: View, Background: ShapeStyle>: View {
             RoundedRectangle(cornerRadius: 16, style: .continuous)
                 .strokeBorder(RiverheadTheme.softBorder, lineWidth: 1)
         )
-        .shadow(color: RiverheadTheme.cardShadow(scheme), radius: 10, x: 0, y: 5)
     }
 }
 

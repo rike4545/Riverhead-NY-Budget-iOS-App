@@ -2,11 +2,10 @@
 //  HomeView.swift
 //  Riverhead NY Budget App
 //
-//  Resident-facing home screen for the combined civic + budget app.
-//  - Color system aligned with the official Town of Riverhead website
-//  - Quick links: Channel 22, News & Events, Departments, Code Enforcement
-//  - Budget tools: Overview, My Taxes, Expert (newest adopted budget, via BudgetStages)
-//  - Strong “unofficial helper” messaging
+//  The home screen, laid out as the website's home page is: the Town itself and
+//  a search, the Town tax and Town Hall cards, then the nine topics in their
+//  colours. The app's own tools and the Town's services follow, each list in
+//  one card.
 //
 
 import SwiftUI
@@ -15,8 +14,8 @@ import SwiftUI
 struct HomeView: View {
     @Environment(\.openURL) private var openURL
     @Environment(RBBudgetStore.self) private var store
-    @Environment(\.colorScheme) private var scheme
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     // The tab bar keeps its selection here (MainTabView). Writing to it moves the
     // reader to that tab instead of pushing a second copy of it inside Home.
     @AppStorage("Riverhead.selectedTab") private var selectedTabRaw: String = "home"
@@ -31,545 +30,478 @@ struct HomeView: View {
         string: "https://www.townofriverheadny.gov/462/Channel-22---Live-Streams-and-Video-Arch"
     )!
 
-    /// The typical home's Town tax at the newest adopted rates (HomeNowCards.swift),
-    /// from the bundled budget stages and assessment roll; nil if either is missing.
-    private var typicalTax: TypicalTownTax? { TypicalTownTax.bundled }
-
     private let codeEnforcementURL = URL(
         string: "https://www.townofriverheadny.gov/FormCenter/Code-Enforcement-10/Online-Code-Enforcement-Violation-Compla-53"
     )!
 
+    private let preservedLandURL = URL(
+        string: "https://rike4545.github.io/Riverhead-NY-Budget-Web-App/preserved-land/"
+    )!
+
+    /// The typical home's Town tax at the newest adopted rates (HomeNowCards.swift),
+    /// from the bundled budget stages and assessment roll; nil if either is missing.
+    private var typicalTax: TypicalTownTax? { TypicalTownTax.bundled }
+
     // MARK: - Body
 
     var body: some View {
-        ZStack {
-            pageBackground
-                .ignoresSafeArea()
+        ScrollView {
+            if isPadLayout {
+                VStack(spacing: 24) {
+                    hero
+                    dataStatusBanner
 
-            ScrollView {
-                if isPadLayout {
-                    VStack(spacing: 20) {
-                        heroHeader
-                        dataStatusBanner
-
-                        // As the website's home page opens: the Town tax and Town Hall cards.
-                        HStack(alignment: .top, spacing: 16) {
-                            if let typicalTax {
-                                HomeTownTaxCard(estimate: typicalTax)
-                                    .frame(maxWidth: .infinity, alignment: .top)
-                            }
-                            HomeTownHallCard()
-                                .frame(maxWidth: .infinity, alignment: .top)
-                        }
-
-                        HStack(alignment: .top, spacing: 16) {
-                            VStack(spacing: 16) {
-                                budgetSection
-                                infoSection
-                                disclaimerSection
-                            }
-                            .frame(maxWidth: .infinity, alignment: .top)
-
-                            VStack(spacing: 16) {
-                                quickLinksSection
-                            }
-                            .frame(maxWidth: .infinity, alignment: .top)
-                        }
+                    HStack(alignment: .top, spacing: 16) {
+                        nowCards
                     }
-                    .frame(maxWidth: 1120)
-                    .padding(.horizontal, 24)
-                    .padding(.vertical, 24)
-                } else {
-                    LazyVStack(spacing: 20) {
-                        heroHeader
-                        dataStatusBanner
-                        // As the website's home page opens: the Town tax and Town Hall cards.
-                        if let typicalTax {
-                            HomeTownTaxCard(estimate: typicalTax)
+
+                    topicsSection
+
+                    HStack(alignment: .top, spacing: 20) {
+                        VStack(spacing: 24) {
+                            goalsSection
+                            moreToolsSection
                         }
-                        HomeTownHallCard()
-                        budgetSection
-                        quickLinksSection
-                        infoSection
-                        disclaimerSection
+                        .frame(maxWidth: .infinity, alignment: .top)
+
+                        VStack(spacing: 24) {
+                            servicesSection
+                            resourcesSection
+                            disclaimerSection
+                        }
+                        .frame(maxWidth: .infinity, alignment: .top)
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 20)
                 }
+                .frame(maxWidth: 1120)
+                .padding(24)
+                .frame(maxWidth: .infinity)
+            } else {
+                VStack(spacing: 24) {
+                    hero
+                    dataStatusBanner
+                    VStack(spacing: 14) {
+                        nowCards
+                    }
+                    topicsSection
+                    goalsSection
+                    moreToolsSection
+                    servicesSection
+                    resourcesSection
+                    disclaimerSection
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 20)
             }
         }
+        .background(RiverheadTheme.Surface.page.ignoresSafeArea())
     }
 
     // MARK: - Hero
 
-    private var heroHeader: some View {
-        ZStack(alignment: .bottomLeading) {
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .fill(RiverheadTheme.headerGradient)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 20, style: .continuous)
-                        .fill(
-                            scheme == .dark
-                            ? Color.black.opacity(0.48)
-                            : Color.black.opacity(0.16)
-                        )
-                )
-                .overlay(alignment: .topTrailing) {
-                    VStack(spacing: 8) {
-                        ForEach(0..<3, id: \.self) { row in
-                            HStack(spacing: 8) {
-                                ForEach(0..<4, id: \.self) { column in
-                                    RoundedRectangle(cornerRadius: 3, style: .continuous)
-                                        .fill(Color.white.opacity((row + column).isMultiple(of: 2) ? 0.18 : 0.08))
-                                        .frame(width: 24, height: 8)
-                                }
-                            }
-                        }
-                    }
-                    .padding(18)
-                    .accessibilityHidden(true)
+    private var hero: some View {
+        Group {
+            if isPadLayout {
+                HStack(alignment: .center, spacing: 32) {
+                    heroText
+                    heroMap
+                        .frame(maxWidth: 460)
                 }
-                .overlay(
-                    RoundedRectangle(cornerRadius: 20, style: .continuous)
-                        .strokeBorder(RiverheadTheme.softBorder.opacity(0.95), lineWidth: 1)
-                )
-
-            VStack(alignment: .leading, spacing: 10) {
-                Text("Riverhead NY")
-                    .font(.system(.largeTitle, design: .rounded).weight(.bold))
-                    .foregroundStyle(Color.white)
-
-                Text("Unofficial civic & budget companion for Riverhead Town residents.")
-                    .font(.subheadline)
-                    .foregroundStyle(Color.white.opacity(0.95))
-                    .fixedSize(horizontal: false, vertical: true)
-
-                HStack(spacing: 8) {
-                    Image(systemName: "info.circle")
-                        .font(.footnote)
-                        .foregroundStyle(RiverheadTheme.brandGold)
-
-                    Text("Not an official Town app — always verify with townofriverheadny.gov.")
-                        .font(.footnote)
-                        .foregroundStyle(Color.white.opacity(0.88))
-                        .fixedSize(horizontal: false, vertical: true)
+            } else {
+                VStack(alignment: .leading, spacing: 18) {
+                    heroText
+                    heroMap
                 }
             }
-            .padding(16)
         }
-        .accessibilityElement(children: .contain)
-        .shadow(
-            color: RiverheadTheme.cardShadow(scheme, elevated: true),
-            radius: 22,
-            x: 0,
-            y: 12
+        .padding(isPadLayout ? 28 : 20)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            RiverheadTheme.headerFill,
+            in: RoundedRectangle(cornerRadius: RiverheadTheme.Radius.hero, style: .continuous)
         )
     }
 
-    
-    // MARK: - Data Status Banner (compact — only visible when data isn't ready)
+    private var heroText: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Riverhead’s Town budget, from the Town’s own records")
+                .font(.title.weight(.bold))
+                .foregroundStyle(.white)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+
+            Text("An unofficial guide for residents, not a Town app. Check anything important at townofriverheadny.gov.")
+                .font(.subheadline)
+                .foregroundStyle(HeroInk.text)
+                .fixedSize(horizontal: false, vertical: true)
+
+            NavigationLink {
+                NativeUnifiedSearchView()
+            } label: {
+                HStack(spacing: 10) {
+                    Image(systemName: "magnifyingglass")
+                        .accessibilityHidden(true)
+                    Text("Search budget, pay or votes")
+                    Spacer(minLength: 0)
+                }
+                .font(.body)
+                .foregroundStyle(RiverheadTheme.textSecondary)
+                .padding(.horizontal, 14)
+                .frame(minHeight: 48)
+                .background(
+                    RiverheadTheme.Surface.card,
+                    in: RoundedRectangle(cornerRadius: RiverheadTheme.Radius.control, style: .continuous)
+                )
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Search the records")
+            .padding(.top, 4)
+        }
+    }
+
+    private var heroMap: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            TownMap()
+
+            NavigationLink {
+                WebContentView(url: preservedLandURL, title: "Preserved land")
+            } label: {
+                HStack(spacing: 4) {
+                    Text("The green is preserved farmland")
+                    Image(systemName: "chevron.right")
+                        .font(.caption.weight(.bold))
+                        .accessibilityHidden(true)
+                }
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(HeroInk.farmland)
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint("Opens the map of preserved farmland.")
+        }
+    }
+
+    // MARK: - Data status (only while the budget data isn't ready)
 
     @ViewBuilder
     private var dataStatusBanner: some View {
-        let docs = store.documents
-        let fundCount = store.funds.count
-
-        if docs.isEmpty {
-            HStack(spacing: 10) {
-                Image(systemName: "exclamationmark.triangle.fill")
-                    .foregroundStyle(.orange)
-                Text("Budget data is still loading. Charts and numbers will appear shortly.")
-                    .font(.footnote)
-                    .foregroundStyle(secondaryText)
-                    .fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: 0)
-            }
-            .padding(12)
-            .background(
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .fill(Color.orange.opacity(scheme == .dark ? 0.12 : 0.08))
+        if store.documents.isEmpty {
+            statusLine(
+                "Budget data is still loading. Charts and numbers will appear shortly.",
+                systemImage: "exclamationmark.triangle.fill",
+                tint: .orange
             )
-            .overlay(
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .strokeBorder(Color.orange.opacity(0.22), lineWidth: 1)
+        } else if store.funds.isEmpty {
+            statusLine(
+                "Fund details are loading in the background. Charts will update by themselves.",
+                systemImage: "clock.badge",
+                tint: RiverheadTheme.accent
             )
-        } else if fundCount == 0 {
-            HStack(spacing: 10) {
-                Image(systemName: "clock.badge")
-                    .foregroundStyle(RiverheadTheme.accent)
-                Text("Fund details are loading in the background — charts will update automatically.")
-                    .font(.footnote)
-                    .foregroundStyle(secondaryText)
-                    .fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: 0)
-            }
-            .padding(12)
-            .background(
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .fill(RiverheadTheme.accent.opacity(scheme == .dark ? 0.10 : 0.06))
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .strokeBorder(RiverheadTheme.accent.opacity(0.18), lineWidth: 1)
-            )
-        }
-        // When everything is ready, show nothing — no visual noise for the common case.
-    }
-
-// MARK: - Town Services
-
-    private var quickLinksSection: some View {
-        let columns = [GridItem(.adaptive(minimum: horizontalSizeClass == .compact ? 280 : 220), spacing: 12)]
-
-        return VStack(alignment: .leading, spacing: 12) {
-            sectionHeader(title: "Town Services", icon: "building.2.fill")
-
-            LazyVGrid(columns: columns, spacing: 12) {
-                externalQuickCard(
-                    title: "Watch\nChannel 22",
-                    subtitle: "Town meetings & shows.",
-                    systemImage: "tv.fill",
-                    accentOverride: RiverheadTheme.brandNavy
-                ) {
-                    openURL(channel22URL)
-                }
-
-                internalQuickCard(
-                    title: "News & Events",
-                    subtitle: "Hearings, meetings, notices.",
-                    systemImage: "megaphone.fill"
-                ) {
-                    NewsAndEventsView()
-                }
-
-                internalQuickCard(
-                    title: "Departments",
-                    subtitle: "Find the right office or contact.",
-                    systemImage: "list.bullet.rectangle.portrait"
-                ) {
-                    DepartmentsView()
-                }
-
-                internalQuickCard(
-                    title: "Contact Town Hall",
-                    subtitle: "Addresses and phone numbers.",
-                    systemImage: "phone.fill"
-                ) {
-                    ContactView()
-                }
-
-                externalFullWidthCard(
-                    title: "Report a Code Concern",
-                    subtitle: "File a complaint directly with Code Enforcement.",
-                    systemImage: "exclamationmark.bubble.fill",
-                    accentOverride: RiverheadTheme.brandSky
-                ) {
-                    openURL(codeEnforcementURL)
-                }
-            }
         }
     }
 
-    // MARK: - Budget Tools
-
-    private var budgetSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            sectionHeader(title: "Start With Your Goal", icon: "figure.walk.motion")
-
-            Text("Pick what you want to find out. Each card opens one screen.")
+    private func statusLine(_ text: String, systemImage: String, tint: Color) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: systemImage)
+                .foregroundStyle(tint)
+                .accessibilityHidden(true)
+            Text(text)
                 .font(.footnote)
-                .foregroundStyle(secondaryText)
+                .foregroundStyle(RiverheadTheme.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
+        }
+        .riverheadCard(padding: RiverheadTheme.CardPadding.compact, radius: RiverheadTheme.Radius.control, tint: tint)
+    }
 
-            VStack(spacing: 10) {
-                internalFullWidthCard(
-                    title: Budget2027Status.title(),
-                    subtitle: Budget2027Status.summary(),
-                    systemImage: "doc.text.fill",
-                    accentOverride: RiverheadTheme.brandSky
-                ) {
-                    WebContentView(
-                        url: Budget2027Status.url,
-                        title: Budget2027Status.pageTitle
+    // MARK: - Now
+
+    /// As the website's home page opens: the Town tax and Town Hall cards.
+    @ViewBuilder
+    private var nowCards: some View {
+        if let typicalTax {
+            HomeTownTaxCard(estimate: typicalTax)
+                .frame(maxWidth: .infinity, alignment: .top)
+        }
+        HomeTownHallCard()
+            .frame(maxWidth: .infinity, alignment: .top)
+    }
+
+    // MARK: - Topics
+
+    private var topicColumns: [GridItem] {
+        let count: Int
+        if isPadLayout {
+            count = dynamicTypeSize.isAccessibilitySize ? 2 : 5
+        } else {
+            count = dynamicTypeSize.isAccessibilitySize ? 1 : 2
+        }
+        return Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: count)
+    }
+
+    private var topicsSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            sectionTitle("What would you like to understand?")
+
+            LazyVGrid(columns: topicColumns, spacing: 12) {
+                ForEach(BudgetLiveTopic.allCases) { topic in
+                    NavigationLink {
+                        BudgetLiveTopicView(topic: topic)
+                    } label: {
+                        BudgetLiveTopicTile(
+                            title: topic.title,
+                            hint: topic.hint,
+                            systemImage: topic.systemImage,
+                            colors: topic.colors
+                        )
+                    }
+                    .buttonStyle(.plain)
+                }
+
+                // Nine topics leave a gap in the grid; the whole list fills it.
+                NavigationLink {
+                    BudgetLiveParityView()
+                } label: {
+                    BudgetLiveTopicTile(
+                        title: "All topics",
+                        hint: "Browse or search all \(BudgetLiveParityCatalog.routeCount) pages",
+                        systemImage: "square.grid.2x2.fill",
+                        colors: Self.allTopicsColors
                     )
                 }
+                .buttonStyle(.plain)
+            }
+        }
+    }
 
-                internalFullWidthCard(
-                    title: "Translate budget words into pictures",
-                    subtitle: "Whiteboard-style explainers for levy, reserves, fund balance, debt, and recurring costs.",
-                    systemImage: "rectangle.on.rectangle.angled",
-                    accentOverride: RiverheadTheme.brandMint
-                ) {
-                    BudgetExplainersView()
+    /// The plain card's colours, so the last tile doesn't read as a tenth topic.
+    private static let allTopicsColors = BudgetLiveTopic.Colors(
+        band: RiverheadTheme.Surface.card,
+        line: RiverheadTheme.softBorder,
+        mark: RiverheadTheme.accent,
+        ink: RiverheadTheme.accent
+    )
+
+    // MARK: - Goals
+
+    private var goalsSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            sectionTitle("Start with your goal")
+
+            VStack(spacing: 0) {
+                link(Budget2027Status.title(), Budget2027Status.summary(), icon: "doc.text.fill", topic: .budget, isFirst: true) {
+                    WebContentView(url: Budget2027Status.url, title: Budget2027Status.pageTitle)
                 }
-
-                internalFullWidthCard(
-                    title: "What does this mean for my tax bill?",
-                    subtitle: "Estimate the Town portion, see a simple receipt, and understand what drives the number.",
-                    systemImage: "house.and.flag.fill",
-                    accentOverride: RiverheadTheme.brandTeal
+                link(
+                    "What does this mean for my tax bill?",
+                    "Estimate the Town portion, see a simple receipt, and understand what drives the number.",
+                    icon: "house.and.flag.fill", topic: .taxes
                 ) {
                     MyTaxesView()
                 }
-
-                externalFullWidthCard(
-                    title: "Where is the money going?",
-                    subtitle: "Opens the Budget tab: spending, reserves, debt, payroll and source documents.",
-                    systemImage: "chart.pie.fill",
-                    accentOverride: RiverheadTheme.brandSky
+                action(
+                    "Where is the money going?",
+                    "Opens the Budget tab: spending, reserves, debt, payroll and source documents.",
+                    icon: "chart.pie.fill", topic: .finances
                 ) {
                     selectedTabRaw = "budget"
                 }
-
-                internalFullWidthCard(
-                    title: "What should I ask at a meeting?",
-                    subtitle: "Turn budget signals into plain-language questions for the Town Board, using this app's 2027 model.",
-                    systemImage: "person.wave.2.fill",
-                    accentOverride: RiverheadTheme.brandGold
+                link(
+                    "What do the budget words mean?",
+                    "Whiteboard-style explainers for levy, reserves, fund balance, debt and recurring costs.",
+                    icon: "rectangle.on.rectangle.angled", topic: .help
+                ) {
+                    BudgetExplainersView()
+                }
+                link(
+                    "What should I ask at a meeting?",
+                    "Turn budget signals into plain-language questions for the Town Board, using this app’s 2027 model.",
+                    icon: "person.wave.2.fill", topic: .board
                 ) {
                     Budget2027LabView()
                 }
             }
+            .riverheadCard(padding: 0)
 
-            budgetSnapshotCard
-            moreBudgetToolsDisclosure
-        }
-    }
-
-    private var budgetSnapshotCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .top, spacing: 12) {
-                Image(systemName: "checkmark.seal.text.page.fill")
-                    .font(.title3)
-                    .foregroundStyle(RiverheadTheme.brandMint)
-                    .frame(width: 36, height: 36)
-                    .background(
-                        Circle()
-                            .fill(scheme == .dark ? Color.white.opacity(0.08) : Color.white)
-                    )
-
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Know what kind of number you are seeing")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(primaryText)
-
-                    Text("This app mixes official documents, extracted tables, and local modeling. Treat modeled values as decision support, then verify final figures with the Town source.")
-                        .font(.footnote)
-                        .foregroundStyle(secondaryText)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-
-                Spacer(minLength: 0)
-            }
-
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: 8) {
-                    sourceBadge("Official docs", icon: "building.columns.fill", tint: RiverheadTheme.brandNavy)
-                    sourceBadge("Extracted data", icon: "tablecells.fill", tint: RiverheadTheme.brandSky)
-                    sourceBadge("App model", icon: "function", tint: RiverheadTheme.brandGold)
-                }
-
-                VStack(alignment: .leading, spacing: 8) {
-                    sourceBadge("Official docs", icon: "building.columns.fill", tint: RiverheadTheme.brandNavy)
-                    sourceBadge("Extracted data", icon: "tablecells.fill", tint: RiverheadTheme.brandSky)
-                    sourceBadge("App model", icon: "function", tint: RiverheadTheme.brandGold)
-                }
-            }
-        }
-        .padding(14)
-        .background(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .fill(cardFill)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .strokeBorder(cardBorder, lineWidth: 1)
-        )
-        .shadow(
-            color: RiverheadTheme.cardShadow(scheme),
-            radius: 8,
-            x: 0,
-            y: 3
-        )
-    }
-
-    private var moreBudgetToolsDisclosure: some View {
-        VStack(spacing: 10) {
-            // ── Accountability group ──────────────────────────────────────
-            DisclosureGroup {
-                VStack(spacing: 10) {
-                    internalFullWidthCard(
-                        title: "Council Scorecard",
-                        subtitle: "Grades, campaign donations, and accountability flags for every board member.",
-                        systemImage: "checkmark.seal.fill",
-                        accentOverride: RiverheadTheme.brandNavy
-                    ) {
-                        CouncilScorecardView()
-                    }
-
-                    internalFullWidthCard(
-                        title: "Procurement Watch",
-                        subtitle: "Check professional-service, sole-source, and master developer contract exceptions.",
-                        systemImage: "doc.text.magnifyingglass",
-                        accentOverride: RiverheadTheme.brandCoral
-                    ) {
-                        ProcurementPolicyWatchView()
-                    }
-
-                    internalFullWidthCard(
-                        title: "Campaign Donation Ethics",
-                        subtitle: "Understand the $1,000 aggregation rule and the Petrocelli donor watch.",
-                        systemImage: "checkmark.shield",
-                        accentOverride: RiverheadTheme.brandSky
-                    ) {
-                        RiverheadCampaignContributionsView()
-                    }
-
-                    internalFullWidthCard(
-                        title: "Off-Balance Liabilities",
-                        subtitle: "Hidden or delayed costs — debt, pensions, deferred maintenance — that become future budget pressure.",
-                        systemImage: "exclamationmark.triangle.fill",
-                        accentOverride: RiverheadTheme.brandGold
-                    ) {
-                        OffBalanceLiabilitiesView()
-                    }
-
-                    internalFullWidthCard(
-                        title: "Budget Signals",
-                        subtitle: "Funds and departments that show unusual growth, gaps, or risks worth watching.",
-                        systemImage: "waveform.path.ecg.rectangle",
-                        accentOverride: RiverheadTheme.brandCoral
-                    ) {
-                        BudgetSignalsView()
-                    }
-                }
-                .padding(.top, 8)
-            } label: {
-                Label("Accountability & Oversight", systemImage: "eye.fill")
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Know what kind of number you are seeing")
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(primaryText)
-            }
-            .padding(14)
-            .background(
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(cardFill)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .strokeBorder(cardBorder, lineWidth: 1)
-            )
-            .tint(RiverheadTheme.accent)
-            .shadow(color: RiverheadTheme.cardShadow(scheme), radius: 8, x: 0, y: 3)
+                    .foregroundStyle(RiverheadTheme.textPrimary)
 
-            // ── Deep dive group ───────────────────────────────────────────
-            DisclosureGroup {
-                VStack(spacing: 10) {
-                    internalFullWidthCard(
-                        title: "Ask AI",
-                        subtitle: "Get plain-English help with budget questions and hearing prep.",
-                        systemImage: "sparkles.rectangle.stack.fill",
-                        accentOverride: RiverheadTheme.brandGold
-                    ) {
-                        AskAIView()
-                    }
+                Text("This app mixes official documents, tables taken from them, and its own modeling. Treat a modeled figure as a guide, then check the final one with the Town.")
+                    .font(.footnote)
+                    .foregroundStyle(RiverheadTheme.textSecondary)
 
-                    internalFullWidthCard(
-                        title: "Budget Overview",
-                        subtitle: "Town-wide \(BudgetStages.currentYear.map(String.init) ?? "2027") Adopted Budget snapshot and spending by fund.",
-                        systemImage: "chart.pie.fill",
-                        accentOverride: RiverheadTheme.brandSky
-                    ) {
-                        BudgetOverviewShiftView()
-                    }
-
-                    internalFullWidthCard(
-                        title: "Budget Supplement Explorer",
-                        subtitle: "The 2027 Budget Supplement, line by line: what changed from 2026 and where the adopted budget fell short of department requests.",
-                        systemImage: "text.magnifyingglass",
-                        accentOverride: RiverheadTheme.brandMint
-                    ) {
-                        BudgetSupplementExplorerView()
-                    }
-
-                    internalFullWidthCard(
-                        title: "2027 Model Whiteboard",
-                        subtitle: "This app's whiteboard of 2027 pressures, made before the Board adopted the budget on November 17, 2026.",
-                        systemImage: "pencil.and.outline",
-                        accentOverride: RiverheadTheme.brandNavy
-                    ) {
-                        Budget2027ExecutiveWhiteboardView()
-                    }
-
-                    internalFullWidthCard(
-                        title: "Expert View",
-                        subtitle: "Full analyst-level context: fund detail, debt schedules, reserve trends, and more.",
-                        systemImage: "brain.head.profile",
-                        accentOverride: RiverheadTheme.brandNavy
-                    ) {
-                        ExpertTabView()
-                    }
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 8) { sourceBadges }
+                    VStack(alignment: .leading, spacing: 8) { sourceBadges }
                 }
-                .padding(.top, 8)
-            } label: {
-                Label("Budget Deep Dive", systemImage: "chart.bar.doc.horizontal.fill")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(primaryText)
             }
-            .padding(14)
-            .background(
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(cardFill)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .strokeBorder(cardBorder, lineWidth: 1)
-            )
-            .tint(RiverheadTheme.accent)
-            .shadow(color: RiverheadTheme.cardShadow(scheme), radius: 8, x: 0, y: 3)
+            .fixedSize(horizontal: false, vertical: true)
+            .riverheadCard()
         }
     }
 
-    // MARK: - Official Resources
+    @ViewBuilder
+    private var sourceBadges: some View {
+        sourceBadge("Official docs", icon: "building.columns.fill", topic: .board)
+        sourceBadge("Extracted data", icon: "tablecells.fill", topic: .taxes)
+        sourceBadge("App model", icon: "function", topic: .budget)
+    }
 
-    private var infoSection: some View {
+    private func sourceBadge(_ title: String, icon: String, topic: BudgetLiveTopic) -> some View {
+        Label(title, systemImage: icon)
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(topic.colors.ink)
+            .lineLimit(1)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 6)
+            .background(topic.colors.band, in: Capsule())
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel(title)
+    }
+
+    // MARK: - More tools
+
+    private var moreToolsSection: some View {
+        VStack(spacing: 12) {
+            HomeToolGroup(title: "Accountability and oversight", icon: "eye.fill") {
+                link(
+                    "Council Scorecard",
+                    "Grades, campaign donations, and accountability flags for every board member.",
+                    icon: "checkmark.seal.fill", topic: .board
+                ) {
+                    CouncilScorecardView()
+                }
+                link(
+                    "Procurement Watch",
+                    "Check professional-service, sole-source, and master developer contract exceptions.",
+                    icon: "doc.text.magnifyingglass", topic: .spending
+                ) {
+                    ProcurementPolicyWatchView()
+                }
+                link(
+                    "Campaign Donation Ethics",
+                    "Understand the $1,000 aggregation rule and the Petrocelli donor watch.",
+                    icon: "checkmark.shield", topic: .elections
+                ) {
+                    RiverheadCampaignContributionsView()
+                }
+                link(
+                    "Off-Balance Liabilities",
+                    "Costs that come later, such as debt, pensions and deferred maintenance, and press on future budgets.",
+                    icon: "exclamationmark.triangle.fill", topic: .finances
+                ) {
+                    OffBalanceLiabilitiesView()
+                }
+                link(
+                    "Budget Signals",
+                    "Funds and departments that show unusual growth, gaps, or risks worth watching.",
+                    icon: "waveform.path.ecg.rectangle", topic: .spending
+                ) {
+                    BudgetSignalsView()
+                }
+            }
+
+            HomeToolGroup(title: "Budget deep dive", icon: "chart.bar.doc.horizontal.fill") {
+                link(
+                    "Ask AI",
+                    "Get plain-English help with budget questions and hearing prep.",
+                    icon: "sparkles.rectangle.stack.fill", topic: .help
+                ) {
+                    AskAIView()
+                }
+                link(
+                    "Budget Overview",
+                    "Town-wide \(BudgetStages.currentYear.map(String.init) ?? "2027") Adopted Budget snapshot and spending by fund.",
+                    icon: "chart.pie.fill", topic: .finances
+                ) {
+                    BudgetOverviewShiftView()
+                }
+                link(
+                    "Budget Supplement Explorer",
+                    "The 2027 Budget Supplement, line by line: what changed from 2026 and where the adopted budget fell short of department requests.",
+                    icon: "text.magnifyingglass", topic: .budget
+                ) {
+                    BudgetSupplementExplorerView()
+                }
+                link(
+                    "2027 Model Whiteboard",
+                    "This app’s whiteboard of 2027 pressures, made before the Board adopted the budget on November 17, 2026.",
+                    icon: "pencil.and.outline", topic: .budget
+                ) {
+                    Budget2027ExecutiveWhiteboardView()
+                }
+                link(
+                    "Expert View",
+                    "Full analyst-level context: fund detail, debt schedules, reserve trends, and more.",
+                    icon: "brain.head.profile", topic: .finances
+                ) {
+                    ExpertTabView()
+                }
+            }
+        }
+    }
+
+    // MARK: - Town services
+
+    private var servicesSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            sectionHeader(title: "Official Resources", icon: "link")
+            sectionTitle("Town services")
+
+            VStack(spacing: 0) {
+                action("Watch Channel 22", "Town meetings and shows.", icon: "tv.fill", topic: .board, isFirst: true, opensOutside: true) {
+                    openURL(channel22URL)
+                }
+                link("News and events", "Hearings, meetings, notices.", icon: "megaphone.fill", topic: .board) {
+                    NewsAndEventsView()
+                }
+                link("Departments", "Find the right office or contact.", icon: "list.bullet.rectangle.portrait", topic: .board) {
+                    DepartmentsView()
+                }
+                link("Contact Town Hall", "Addresses and phone numbers.", icon: "phone.fill", topic: .board) {
+                    ContactView()
+                }
+                action(
+                    "Report a code concern",
+                    "File a complaint directly with Code Enforcement.",
+                    icon: "exclamationmark.bubble.fill", topic: .board, opensOutside: true
+                ) {
+                    openURL(codeEnforcementURL)
+                }
+            }
+            .riverheadCard(padding: 0)
+        }
+    }
+
+    // MARK: - Official resources
+
+    private var resourcesSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            sectionTitle("Official resources")
 
             VStack(alignment: .leading, spacing: 8) {
-                Text("Town of Riverhead Website")
+                Text("Town of Riverhead website")
                     .font(.headline)
-                    .foregroundStyle(primaryText)
+                    .foregroundStyle(RiverheadTheme.textPrimary)
 
                 Text("When in doubt, check the official website for adopted budgets, legal notices, calendars, and forms.")
                     .font(.subheadline)
-                    .foregroundStyle(secondaryText)
+                    .foregroundStyle(RiverheadTheme.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
 
                 Button {
                     openURL(townWebsiteURL)
                 } label: {
                     Label("Open townofriverheadny.gov", systemImage: "safari")
-                        .font(.footnote.weight(.medium))
+                        .font(.footnote.weight(.semibold))
                         .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.bordered)
+                .controlSize(.large)
                 .tint(RiverheadTheme.accent)
+                .padding(.top, 4)
             }
-            .padding(16)
-            .background(
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(cardFill)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .strokeBorder(cardBorder, lineWidth: 1)
-            )
-            .shadow(
-                color: .black.opacity(scheme == .dark ? 0.4 : 0.08),
-                radius: 10,
-                x: 0,
-                y: 4
-            )
+            .riverheadCard()
         }
     }
 
@@ -578,8 +510,8 @@ struct HomeView: View {
     private var disclaimerSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Important")
-                .font(.caption.bold())
-                .foregroundStyle(RiverheadTheme.gold)
+                .font(.footnote.weight(.bold))
+                .foregroundStyle(RiverheadTheme.textPrimary)
 
             Text("""
 This app is a **community-built, unofficial helper**. It does not issue bills, collect payments, or record official filings. Do not rely on it for legal deadlines or final dollar amounts.
@@ -587,335 +519,152 @@ This app is a **community-built, unofficial helper**. It does not issue bills, c
 Use it to share, analyze, and compare public data from governmental entities throughout New York, especially the Town of Riverhead. The information comes from official government sources and public transparency resources, but the developer cannot guarantee data accuracy or completeness.
 
 Always confirm with:
-• Your actual tax bill and receipts  
-• The Town’s adopted budget documents  
+• Your actual tax bill and receipts
+• The Town’s adopted budget documents
 • The original agency source or responsible government office
 """)
-            .font(.caption)
-            .foregroundStyle(secondaryText)
+            .font(.footnote)
+            .foregroundStyle(RiverheadTheme.textSecondary)
             .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(16)
-        .background(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .fill(cardFill)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .strokeBorder(cardBorder, lineWidth: 1)
-        )
-        .shadow(
-            color: .black.opacity(scheme == .dark ? 0.4 : 0.06),
-            radius: 8,
-            x: 0,
-            y: 3
-        )
+        .riverheadCard()
     }
 
-    // MARK: - Shared Helpers (scheme-aware colors)
+    // MARK: - Shared pieces
 
-    @ViewBuilder
-    private var pageBackground: some View {
-        if isPadLayout {
-            ZStack {
-                LinearGradient(
-                    colors: scheme == .dark
-                    ? [
-                        Color(red: 0.06, green: 0.09, blue: 0.12),
-                        Color(red: 0.10, green: 0.14, blue: 0.18),
-                        Color(red: 0.16, green: 0.13, blue: 0.10)
-                    ]
-                    : [
-                        Color(red: 0.50, green: 0.63, blue: 0.75),
-                        Color(red: 0.71, green: 0.80, blue: 0.86),
-                        Color(red: 0.88, green: 0.84, blue: 0.75)
-                    ],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
-
-                RadialGradient(
-                    colors: [
-                        Color.white.opacity(scheme == .dark ? 0.05 : 0.18),
-                        .clear
-                    ],
-                    center: .top,
-                    startRadius: 30,
-                    endRadius: 700
-                )
-            }
-        } else {
-            ZStack {
-                RiverheadTheme.backgroundGradient
-
-                LinearGradient(
-                    colors: [
-                        RiverheadTheme.brandNavy.opacity(scheme == .dark ? 0.22 : 0.14),
-                        .clear
-                    ],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
-            }
-        }
+    private func sectionTitle(_ title: String) -> some View {
+        Text(title)
+            .font(.title3.weight(.bold))
+            .foregroundStyle(RiverheadTheme.textPrimary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityAddTraits(.isHeader)
     }
 
-    private var primaryText: Color {
-        scheme == .dark ? Color(white: 0.97) : Color(white: 0.08)
-    }
-
-    private var secondaryText: Color {
-        scheme == .dark ? Color(white: 0.82) : Color(white: 0.35)
-    }
-
-    private var cardFill: Color {
-        if isPadLayout {
-            return scheme == .dark
-            ? Color.white.opacity(0.10)
-            : Color.white.opacity(0.82)
-        }
-
-        return scheme == .dark
-        ? Color(white: 0.12)           // dark tiles in dark mode
-            : RiverheadTheme.Surface.elevated
-    }
-
-    private var cardBorder: Color {
-        if isPadLayout {
-            return scheme == .dark
-            ? Color.white.opacity(0.22)
-            : Color.white.opacity(0.72)
-        }
-
-        return scheme == .dark
-        ? Color.white.opacity(0.16)
-        : RiverheadTheme.softBorder.opacity(0.6)
-    }
-
-    private var iconCircleFillDark: Color {
-        Color.white.opacity(0.09)
-    }
-
-    private var iconCircleFillLight: Color {
-        Color.white
-    }
-
-    private func cardGradient(accent: Color, prominent: Bool) -> LinearGradient {
-        LinearGradient(
-            colors: [
-                cardFill,
-                accent.opacity(scheme == .dark ? (prominent ? 0.18 : 0.12) : (prominent ? 0.12 : 0.07)),
-                RiverheadTheme.brandGold.opacity(scheme == .dark ? 0.05 : 0.035)
-            ],
-            startPoint: .topLeading,
-            endPoint: .bottomTrailing
-        )
-    }
-
-    private func sectionHeader(title: String, icon: String) -> some View {
-        HStack(spacing: 8) {
-            Image(systemName: icon)
-                .font(.subheadline)
-                .foregroundStyle(RiverheadTheme.accent)
-            Text(title)
-                .font(.headline)
-                .foregroundStyle(primaryText)
-            Spacer()
-        }
-    }
-
-    private var sourceConfidenceRow: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: 8) {
-                sourceBadge("Official links", icon: "link.badge.plus", tint: RiverheadTheme.brandNavy)
-                sourceBadge("Local cache", icon: "externaldrive.fill", tint: RiverheadTheme.brandMint)
-            }
-
-            VStack(alignment: .leading, spacing: 8) {
-                sourceBadge("Official links", icon: "link.badge.plus", tint: RiverheadTheme.brandNavy)
-                sourceBadge("Local cache", icon: "externaldrive.fill", tint: RiverheadTheme.brandMint)
-            }
-        }
-    }
-
-    private func sourceBadge(_ title: String, icon: String, tint: Color) -> some View {
-        Label(title, systemImage: icon)
-            .font(.caption.weight(.semibold))
-            .foregroundStyle(primaryText)
-            .lineLimit(1)
-            .minimumScaleFactor(0.82)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 6)
-            .background(
-                Capsule()
-                    .fill(tint.opacity(scheme == .dark ? 0.18 : 0.12))
-            )
-            .overlay(
-                Capsule()
-                    .strokeBorder(tint.opacity(scheme == .dark ? 0.36 : 0.22), lineWidth: 1)
-            )
-            .accessibilityElement(children: .combine)
-            .accessibilityLabel(title)
-    }
-
-    /// Internal navigation card (half-width)
-    private func internalQuickCard<Destination: View>(
-        title: String,
-        subtitle: String,
-        systemImage: String,
-        accentOverride: Color? = nil,
+    /// A row that opens a screen inside the app.
+    private func link<Destination: View>(
+        _ title: String,
+        _ detail: String,
+        icon: String,
+        topic: BudgetLiveTopic,
+        isFirst: Bool = false,
         @ViewBuilder destination: @escaping () -> Destination
     ) -> some View {
         NavigationLink {
             destination()
         } label: {
-            cardContents(
-                title: title,
-                subtitle: subtitle,
-                systemImage: systemImage,
-                prominent: false,
-                accentOverride: accentOverride
-            )
-        }
-        .buttonStyle(.plain)
-        .frame(maxWidth: .infinity)
-    }
-
-    /// External action card (half-width)
-    private func externalQuickCard(
-        title: String,
-        subtitle: String,
-        systemImage: String,
-        accentOverride: Color? = nil,
-        action: @escaping () -> Void
-    ) -> some View {
-        Button(action: action) {
-            cardContents(
-                title: title,
-                subtitle: subtitle,
-                systemImage: systemImage,
-                prominent: false,
-                accentOverride: accentOverride
-            )
-        }
-        .buttonStyle(.plain)
-        .frame(maxWidth: .infinity)
-    }
-
-    /// Internal navigation card (full-width)
-    private func internalFullWidthCard<Destination: View>(
-        title: String,
-        subtitle: String,
-        systemImage: String,
-        accentOverride: Color? = nil,
-        @ViewBuilder destination: @escaping () -> Destination
-    ) -> some View {
-        NavigationLink {
-            destination()
-        } label: {
-            cardContents(
-                title: title,
-                subtitle: subtitle,
-                systemImage: systemImage,
-                prominent: true,
-                accentOverride: accentOverride
-            )
+            HomeRow(title: title, detail: detail, icon: icon, topic: topic, isFirst: isFirst, opensOutside: false)
         }
         .buttonStyle(.plain)
     }
 
-    /// External action card (full-width)
-    private func externalFullWidthCard(
-        title: String,
-        subtitle: String,
-        systemImage: String,
-        accentOverride: Color? = nil,
-        action: @escaping () -> Void
+    /// A row that does something else: changes tab, or opens the Town's website.
+    private func action(
+        _ title: String,
+        _ detail: String,
+        icon: String,
+        topic: BudgetLiveTopic,
+        isFirst: Bool = false,
+        opensOutside: Bool = false,
+        perform: @escaping () -> Void
     ) -> some View {
-        Button(action: action) {
-            cardContents(
-                title: title,
-                subtitle: subtitle,
-                systemImage: systemImage,
-                prominent: true,
-                accentOverride: accentOverride
-            )
+        Button(action: perform) {
+            HomeRow(title: title, detail: detail, icon: icon, topic: topic, isFirst: isFirst, opensOutside: opensOutside)
         }
         .buttonStyle(.plain)
+        .accessibilityHint(opensOutside ? "Opens the Town’s website." : "")
     }
+}
 
-    /// Shared card layout
-    private func cardContents(
-        title: String,
-        subtitle: String,
-        systemImage: String,
-        prominent: Bool,
-        accentOverride: Color?
-    ) -> some View {
-        let accentColor = accentOverride ?? (prominent ? RiverheadTheme.accent : secondaryText)
-        let iconCircleFill = scheme == .dark ? iconCircleFillDark : iconCircleFillLight
+/// The website's colours for text on its navy: body copy, and the farmland's
+/// own green for the line that explains the map.
+private enum HeroInk {
+    static let text = Color(uiColor: UIColor(webHex: 0xD7E7F4))
+    static let farmland = Color(uiColor: UIColor(webHex: 0xA9DCB6))
+}
 
-        return HStack(alignment: .top, spacing: 12) {
-            RoundedRectangle(cornerRadius: 3, style: .continuous)
-                .fill(accentColor.opacity(prominent ? 0.95 : 0.55))
-                .frame(width: 4)
-                .padding(.vertical, 2)
+/// One line of a list on the home screen: the topic's icon, what the reader
+/// gets, and where it leads. A hairline separates it from the row above.
+private struct HomeRow: View {
+    let title: String
+    let detail: String
+    let icon: String
+    let topic: BudgetLiveTopic
+    let isFirst: Bool
+    let opensOutside: Bool
 
-            Image(systemName: systemImage)
-                .font(.title3)
-                .foregroundStyle(
-                    LinearGradient(
-                        colors: [accentColor, accentColor.opacity(0.72)],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                )
-                .frame(width: 32, height: 32)
-                .padding(8)
-                .background(
-                    Circle()
-                        .fill(iconCircleFill)
-                        .shadow(color: accentColor.opacity(scheme == .dark ? 0.18 : 0.12), radius: 8, x: 0, y: 4)
-                )
+    var body: some View {
+        HStack(alignment: .top, spacing: 12) {
+            BudgetLiveTopicIcon(systemImage: icon, topic: topic)
 
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: 3) {
                 Text(title)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(primaryText)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-
-                Text(subtitle)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(RiverheadTheme.textPrimary)
+                Text(detail)
                     .font(.footnote)
-                    .foregroundStyle(secondaryText)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
+                    .foregroundStyle(RiverheadTheme.textSecondary)
             }
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
 
-            Spacer()
+            Spacer(minLength: 0)
 
-            Image(systemName: "chevron.right")
+            Image(systemName: opensOutside ? "arrow.up.right" : "chevron.right")
                 .font(.caption.weight(.bold))
-                .foregroundStyle(accentColor.opacity(0.7))
-                .padding(.top, 8)
+                .foregroundStyle(RiverheadTheme.textSecondary)
+                .padding(.top, 12)
+                .accessibilityHidden(true)
         }
-        .padding(14)
-        .frame(minHeight: prominent ? (isPadLayout ? 84 : 88) : (isPadLayout ? 96 : 108), alignment: .topLeading)
-        .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .background(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .fill(cardGradient(accent: accentColor, prominent: prominent))
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .strokeBorder(cardBorder, lineWidth: 1)
-        )
-        .shadow(
-            color: RiverheadTheme.cardShadow(scheme, elevated: prominent),
-            radius: prominent ? 12 : 8,
-            x: 0,
-            y: prominent ? 6 : 4
-        )
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+        .contentShape(Rectangle())
+        .overlay(alignment: .top) {
+            if !isFirst {
+                Rectangle()
+                    .fill(RiverheadTheme.softBorder)
+                    .frame(height: 1)
+                    .padding(.leading, 66)
+                    .accessibilityHidden(true)
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// A list of tools that stays folded until the reader asks for it.
+private struct HomeToolGroup<Rows: View>: View {
+    let title: String
+    let icon: String
+    @ViewBuilder let rows: Rows
+
+    @State private var isOpen = false
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Button {
+                withMotionAnimation(.easeOut(duration: 0.2)) { isOpen.toggle() }
+            } label: {
+                HStack(spacing: 8) {
+                    Label(title, systemImage: icon)
+                    Spacer(minLength: 8)
+                    Image(systemName: "chevron.down")
+                        .font(.caption.weight(.bold))
+                        .rotationEffect(.degrees(isOpen ? 180 : 0))
+                        .accessibilityHidden(true)
+                }
+                .font(.body.weight(.semibold))
+                .foregroundStyle(RiverheadTheme.textPrimary)
+                .padding(16)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityValue(isOpen ? "Expanded" : "Collapsed")
+
+            if isOpen {
+                rows
+            }
+        }
+        .riverheadCard(padding: 0)
     }
 }
 
@@ -924,6 +673,6 @@ Always confirm with:
 #Preview {
     NavigationStack {
         HomeView()
-            .preferredColorScheme(.dark)
+            .environment(RBBudgetStore())
     }
 }

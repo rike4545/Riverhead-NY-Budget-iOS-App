@@ -327,6 +327,6 @@ private extension View {
     func officialsCard(edge: Color? = nil) -> some View {
         // Delegates to the shared card so every screen in the app matches
         // and Reduce Transparency is honoured in one place.
-        riverheadCard(accentEdge: edge)
+        riverheadCard(tint: edge)
     }
 }

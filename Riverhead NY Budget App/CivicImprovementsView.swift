@@ -341,9 +341,7 @@ struct CivicImprovementsHubView: View {
     @AppStorage(CivicPreferences.recentsKey)   private var recentRaw   = ""
 
     // MARK: - Environment
-    @Environment(\.colorScheme)                         private var scheme
     @Environment(\.dynamicTypeSize)                     private var dynamicTypeSize
-    @Environment(\.accessibilityReduceTransparency)     private var reduceTransparency
 
     // MARK: - Local state
     @State private var searchQuery = ""
@@ -452,13 +450,7 @@ struct CivicImprovementsHubView: View {
             }
             .padding(.bottom, 32)
         }
-        .background {
-            if reduceTransparency {
-                RiverheadTheme.Surface.page.ignoresSafeArea()
-            } else {
-                RiverheadTheme.backgroundGradient.ignoresSafeArea()
-            }
-        }
+        .background(RiverheadTheme.Surface.page.ignoresSafeArea())
         .navigationTitle("Civic Command Center")
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -507,18 +499,7 @@ struct CivicImprovementsHubView: View {
                     .strokeBorder(Color.white.opacity(0.25), lineWidth: 1)
             )
         }
-        .padding(18)
-        .background(
-            reduceTransparency
-            ? AnyShapeStyle(RiverheadTheme.Surface.card)
-            : AnyShapeStyle(RiverheadTheme.headerGradient),
-            in: RoundedRectangle(cornerRadius: 22, style: .continuous)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .strokeBorder(Color.white.opacity(0.18), lineWidth: 0.8)
-        )
-        .shadow(color: RiverheadTheme.cardShadow(scheme, elevated: true), radius: 18, x: 0, y: 10)
+        .townHeader()
     }
 
     // MARK: - Main content (when not searching)
@@ -651,7 +632,6 @@ struct CivicImprovementsHubView: View {
             RoundedRectangle(cornerRadius: 16, style: .continuous)
                 .strokeBorder(card.tint.opacity(0.18), lineWidth: 1)
         )
-        .shadow(color: RiverheadTheme.cardShadow(scheme), radius: 6, x: 0, y: 3)
         .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         .accessibilityElement(children: .combine)
         .accessibilityLabel(card.goal)
@@ -708,7 +688,6 @@ struct CivicImprovementsHubView: View {
             RoundedRectangle(cornerRadius: 16, style: .continuous)
                 .strokeBorder(item.tint.opacity(0.18), lineWidth: 1)
         )
-        .shadow(color: RiverheadTheme.cardShadow(scheme), radius: 6, x: 0, y: 3)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(item.title)
         .accessibilityValue(item.subtitle)
@@ -748,7 +727,6 @@ struct CivicImprovementsHubView: View {
                     RoundedRectangle(cornerRadius: 16, style: .continuous)
                         .strokeBorder(RiverheadTheme.softBorder, lineWidth: 0.8)
                 )
-                .shadow(color: RiverheadTheme.cardShadow(scheme), radius: 6, x: 0, y: 3)
             }
         }
     }

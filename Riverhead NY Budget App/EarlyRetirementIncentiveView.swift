@@ -350,14 +350,9 @@ struct EarlyRetirementIncentiveView: View {
         }
         .padding(14)
         .background(
-            LinearGradient(
-                colors: [RiverheadTheme.brandBlue, RiverheadTheme.brandSky],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            ),
+            RiverheadTheme.headerFill,
             in: RoundedRectangle(cornerRadius: 18, style: .continuous)
         )
-        .shadow(color: .black.opacity(scheme == .dark ? 0.5 : 0.16), radius: 12, x: 0, y: 8)
     }
 
     private var eligibilityChart: some View {

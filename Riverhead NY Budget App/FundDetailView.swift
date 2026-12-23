@@ -42,6 +42,7 @@ public struct FundDetailView: View {
             .padding(.vertical, 12)
             .padding(.horizontal)
         }
+        .background(RiverheadTheme.Surface.page.ignoresSafeArea())
         .navigationTitle(displayTitle)
         .navigationBarTitleDisplayMode(.inline)
         .task { await warmUpIfNeeded() }
@@ -165,12 +166,7 @@ public struct FundDetailView: View {
                     .minimumScaleFactor(0.85)
             }
         }
-        .padding(12)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .stroke(Color.white.opacity(0.08))
-        )
+        .riverheadCard(padding: 12, radius: 14)
     }
 
     // MARK: Trends
@@ -214,8 +210,6 @@ public struct FundDetailView: View {
                 }
             }
             .frame(height: 180)
-            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14))
-            .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.white.opacity(0.06)))
             .accessibilityHidden(true)
 
             HStack(spacing: 12) {
@@ -229,9 +223,7 @@ public struct FundDetailView: View {
             }
             .padding(.horizontal, 6)
         }
-        .padding(12)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 14))
-        .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.white.opacity(0.08)))
+        .riverheadCard(padding: 12, radius: 14)
     }
 
     private func legendDot(secondary: Bool = false) -> some View {
@@ -322,9 +314,7 @@ public struct FundDetailView: View {
                     .font(.footnote)
                 }
             }
-            .padding(12)
-            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 14))
-            .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.white.opacity(0.08)))
+            .riverheadCard(padding: 12, radius: 14)
         )
     }
 
@@ -354,11 +344,9 @@ public struct FundDetailView: View {
                 rowKV("Tax Levy", cur.map { fmtD($0.levy) } ?? fmt(sum?.taxLevy2026))
             }
             .padding(12)
-            .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .background(RiverheadTheme.Surface.page, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         }
-        .padding(12)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 14))
-        .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.white.opacity(0.08)))
+        .riverheadCard(padding: 12, radius: 14)
     }
 
     private var departmentsCard: some View {
@@ -400,9 +388,7 @@ public struct FundDetailView: View {
                 }
             }
         }
-        .padding(12)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 14))
-        .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.white.opacity(0.08)))
+        .riverheadCard(padding: 12, radius: 14)
     }
 
     private func rowKV(_ k: String, _ v: String) -> some View {
@@ -602,7 +588,7 @@ private struct DepartmentLinkRow: View {
             }
         }
         .padding(10)
-        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .background(RiverheadTheme.Surface.page, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 }

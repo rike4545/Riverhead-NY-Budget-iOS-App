@@ -1,161 +1,176 @@
 # Riverhead NY Budget App
 
-An independent public fiscal intelligence app for exploring Riverhead Town budgets, taxes, payroll, campaign finance, capital projects, and civic accountability tools — built for iOS using publicly available Town and New York State records.
+**The Town of Riverhead's budgets, taxes, payroll and Town Board decisions, on
+your iPhone or iPad, with links back to the records.**
 
-## Get the App
+An independent, unofficial app for residents of the Town of Riverhead, New York,
+built from the Town's own records and New York State's open data.
 
-### ▶ **[Riverhead NY Budget App on the App Store](https://apps.apple.com/us/app/riverhead-ny-budget-app/id6751372951)**
+**[Get it on the App Store](https://apps.apple.com/us/app/riverhead-ny-budget-app/id6751372951)**
 
-An Android release is in early development — see
-**[Riverhead-NY-Budget-Android-App](https://github.com/rike4545/Riverhead-NY-Budget-Android-App)**,
-split out from this repo's former `AndroidFork/` folder into its own repository.
+This page describes the code in this repository, which can be ahead of the
+version on the App Store.
 
-GitHub Repository:
-https://github.com/rike4545/Riverhead-NY-Budget-iOS-App
+- **On the web:** [Riverhead Budget Live](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/)
+  covers the same records in any browser. The app takes its shared data from
+  [that repository](https://github.com/rike4545/Riverhead-NY-Budget-Web-App).
+- **On Android:** a native app is being built in
+  [its own repository](https://github.com/rike4545/Riverhead-NY-Budget-Android-App)
+  and is not published yet.
 
-Also available on the web:
-**[Riverhead Budget Live](https://rike4545.github.io/Riverhead-NY-Budget-Web-App/)** — the browser-based companion platform, covering much of the same ground plus live campaign-finance data and peer-town benchmarking. Repo: https://github.com/rike4545/Riverhead-NY-Budget-Web-App
+## What it helps you do
 
-Every page on the website is also reachable in the app. The *All topics* list, on Home and in the Budget tab's menu, has all 102 entries in the website's menu (as of December 23, 2026), under the same nine topics: 16 open as native SwiftUI screens and the rest in an in-app web view. The newest are Paid Parking Downtown, on the draft plan to charge for three downtown lots, A 90-day Communications Plan and the Train Station Project; before them came Energy Bills and Albany, on the State Comptroller's utility-cost report; before it came Budget Reconciliation and 2003 and 2024 Plans Compared, and before them Downtown Arts District, on the 1997 arts overlay downtown, and EPCAL, on the Town's land at Calverton, and Downtown Pattern Book, on the 2021 downtown design guide; before them came IDA Tax Breaks, which adds up what the Industrial Development Agency's projects were spared in taxes and the jobs they reported; before it came the Resolution Builder, the Fiscal Impact Statement Helper, Department Efficiency, Supervisor's Office Pay Compared and How the Town's Books Work. Fiscal Impact (*Cost of Board decisions* on the website) opens in the web view, so it carries the website's newest section: the 37 of 992 statements adopted in 2026 that contradict themselves. A drift check compares the catalog with the website's menu on every pull request; see [PARITY.md](PARITY.md).
+- See where the Town's money comes from and where it goes
+- Estimate the Town's part of your property-tax bill
+- Follow savings, borrowing and what they mean for the next budget
+- Look up what Town employees are paid, and how pay and overtime have changed
+- See how each Town Board member voted, and what a vote costs
+- See who funds Town Board campaigns
+- Check contracts that skipped the usual bidding
+- Prepare questions, with their sources, before a public hearing
 
----
-
-# What's New
-
-This release reconciles the app's own 2027 budget models into one consistent set of
-numbers and makes the resulting savings package interactive.
-
-### ✂️ 2027 Spending Reduction
-A dedicated, toggleable view of every real, individually-sourced recurring
-spending-reduction candidate identified for the 2027 budget — not a wishlist:
-
-- Six personnel/policy categories (healthcare contribution policy, overtime
-  recovery, targeted retirement/refill control, civilian vacancy factor,
-  exempt/elected raise holds) plus real account-level operational growth
-  flagged in the 2026 Budget Supplement
-- Every item is tappable, with a live running total and a coverage bar against
-  the modeled 2027 payroll-pressure gap
-- The Police Uniform OT recovery target is benchmarked against a comparable
-  peer town's per-officer overtime rate rather than assuming the full
-  budget-vs-actual variance is recoverable
-- Explicitly excludes contractually-locked PBA/SOA/CSEA union wage growth,
-  with a note on why those figures are likely to remain placeholders through
-  the 2027 budget cycle (both contracts expire 12/31/2026; New York routes
-  police/fire bargaining impasses to binding arbitration, not legislative
-  resolution)
-
-### 🔧 Reconciliation fixes
-Three previously-inconsistent 2027 planning views (the Budget Hub, the 2027
-Simulator, and the Executive Whiteboard) used to disagree with each other on
-the same "recurring savings" and "payroll pressure" figures by as much as
-$12,000. All three now compute from one shared, canonical source of truth.
-
-### 🚫 No ads
-Removed Google AdMob entirely — no banner ads, no ad-network SDK, no App
-Tracking Transparency prompt.
+It does not replace any official Town channel, and it gives no legal, financial
+or emergency advice. See [Important disclaimer](#important-disclaimer).
 
 ---
 
-# What Is This App?
+## The five tabs
 
-Use this app to explore public budget, tax, campaign-finance, procurement,
-project, payroll, pension, contract, and civic-oversight information about
-the Town of Riverhead — organized into easier-to-read views that link back to
-the official source material.
+### Home
+- The Town's outline with its preserved farmland in green, and a search of the
+  Town's records.
+- Two cards: the Town tax on a typical home at the adopted 2027 rates and where
+  it goes, and the latest from Town Hall: the last votes on record and the next
+  Board meeting.
+- Nine topics, in the website's order and colours: Taxes, 2027 budget, Finances,
+  Spending, Pay and staff, Town Board, Land and projects, Elections, and Help.
+  **All topics** lists and searches every page.
+- **Start with your goal:** the 2027 budget, your tax bill, where the money goes,
+  what the budget words mean, and what to ask at a meeting.
+- Shortcuts to the oversight and budget tools below, Town services (Channel 22,
+  news and events, departments, Town Hall's contacts and code complaints), and
+  the Town's own website.
 
-The app helps residents, taxpayers, and civic-minded users better understand:
+### Budget
+The buttons along the top open its main sections. A switch in the toolbar changes
+between a plain **Resident** view and a more detailed **Expert** one.
 
-- where public money comes from and where it goes
-- what a resident's own property tax bill is built from
-- how reserves, fund balance, and debt affect future budgets
-- how departmental spending and payroll evolve year over year
-- who funds Town Board campaigns
-- procurement exceptions and sole-source contracts
-- what's actually in a Town Board meeting's fiscal-impact statement
-- how to prepare sourced questions before a public hearing
+- **Summary** leads with the 2027 budget the Town Board adopted on November 17,
+  2026. **My Taxes**, **By the Numbers**, **Reserves** and **Projects & Debt**
+  follow.
+- **All Tools** holds the rest, in three groups:
+  - *This app's 2027 model (made before adoption):* a budget message, an early
+    retirement model, a whiteboard of 2027 pressures, a lab and a simulator for
+    trying your own choices, and a list of possible spending cuts to switch on
+    and off. They are this app's own planning case, not Town figures.
+  - *Evidence and detail:* what changed line by line from 2026, every account in
+    the 2027 Budget Supplement, unusual lines, payroll, and a glossary.
+  - *Public review:* questions for a hearing, projects and debt, fund balance,
+    tax impact, the budget regrouped by the services the Town performs, and the
+    Community Preservation Fund.
 
-It does **not** replace any official Town communication channel, provide
-legal/financial/emergency advice, or modify any Town, State, or third-party
-data — see **Important Disclaimer** below.
+### Civic
+The **Civic Command Center** starts from what you want to do: hold officials
+accountable, understand the budget, review the Town Square project, prepare for a
+meeting, or check a public claim. It has its own search, favorites and recently
+viewed tools.
 
----
+### Tools
+- **Officials & Accountability:** Town Board Scorecard, Campaign Donation Ethics,
+  Candidate Watch, the candidates' proposals weighed for cost and benefit, how
+  the Board was elected, Town Board votes, Procurement Watch, Employee Pay Lookup
+  (Newsday's data for 2019 to 2021; pay through 2025 is in Payroll) and Workforce
+  by Title.
+- **Budget Watching:** Program Budget, Budget Explainers, Budget Policy Insights,
+  Contract Cost Increases, Contract Cost Estimator, Department Spending Forecast
+  and Snow Removal Overtime.
+- **Maps & Projects:** Capital Projects Map.
+- **Town Information:** Town Departments, Channel 22, Cost of Living Guide, Public
+  Speech & Legal Risk, and Efficiency Analysis.
+- **Broadband Tracker:** a list of broadband problems you keep on your own device.
 
-# Core Features
+The grades on the scorecard are the app's own, not an official rating. You can
+change the weights and keep your own grades and notes.
 
-The app is organized into five tabs: **Home**, **Budget**, **Civic**, **Tools**, and **More**.
+### More
+Search, Ask AI, news and events, the Town Code, and further views such as Overtime
+& Staffing, Separation Pay, Police Pay Steps, Credit Rating, Roads Dashboard,
+Officials & Pensions, Town Salary Comparison and Retirement Waivers. It also links
+to the Town's own pages for payments, records, departments and tax rates.
 
-## Home
-- A status line at the top while budget data loads, so a reader knows why a
-  chart is still empty before scrolling past it.
-- **Start with your goal** — one card per question. The first opens the Town's
-  official 2027 budget and names its current stage: the Preliminary until the
-  November 20, 2026 adoption deadline, then the budget itself
-  (`Budget2027Status.swift`, tested in `Budget2027StatusTests.swift`). *Where
-  is the money going?* switches to the Budget tab rather than opening a second
-  copy of it inside Home.
-- Town services (Channel 22, News & Events, Departments, Contact, Code
-  Enforcement), the official Town website, and the disclaimer.
-
-## Budget
-- The header names the sections; the row of buttons under it is the one way
-  in. (It used to repeat three of them as chips under different names.)
-- **Overview** — resident/expert audience toggle, headline budget summary.
-- **My Taxes** — personal property-tax impact view.
-- **2027 Plan** — the app's own unofficial planning case, clearly labelled.
-  Its *Official budget* corner links to the Town's 2027 budget and shows its
-  stage; it used to say the official budget "comes later".
-- **2027 Planning** — Budget Message (unofficial proposal), Early Retirement
-  Model, Executive Summary, Budget Lab (scenario controls), Budget Simulator,
-  and **Spending Reduction** (see What's New above).
-- **Evidence & Detail** — Supplement Explorer, Outlier detection, Employees
-  (payroll), Glossary.
-- **Public Review** — Hearing Toolkit, Capital & Debt, Fund Balance, Tax
-  Impact — each with sub-views for reserve trends, peer-town benchmarking,
-  and historical fund-balance detail.
-- **Program Budget** — the adopted budget regrouped out of funds and into the
-  seven services New York's Uniform System of Accounts says the Town performs,
-  with pension and health insurance pushed back onto the programs whose staff
-  earned them, the fees each service earns back, and what the tax levy carries.
-
-## Civic (Command Center)
-A searchable, task-oriented hub grouped by what you're trying to do:
-- **Accountability** — Town Board Scorecard, campaign donations, procurement
-  exceptions, Petrocelli/Town Square watch.
-- **Budget & Taxes** — where the money goes, tax-bill construction, reserve
-  levels, 2027 pressure.
-- **Town Projects** — the Petrocelli hotel deal: public land, costs, contract
-  terms, open questions.
-- **Resident Toolkit** — build sourced questions and testimony before a
-  hearing; source-trail lookup before repeating a number or claim.
-- **Find & Export** — search and saved scenarios.
-
-## Tools
-- Town Board Scorecard, Campaign Donation Ethics, Procurement Watch
-- Employee Pay Lookup (Newsday's gross-earnings data, 2019–2021; current pay
-  through 2025 is in Payroll)
-- Candidate Watch — the November 3, 2026 Supervisor race: the unofficial
-  Suffolk County Board of Elections count (Halpin 6,779, Rothwell 6,152, as of
-  November 4, 12:24 AM), each candidate's links and stated platform. Replace
-  it with the certified count when the County publishes it.
-- Budget Explainers, Budget Policy Insights
-- Contract Cost Increases / Contract Cost Estimator
-- Department Spending Forecast, Snow Removal Overtime
-- Capital Projects Map, Town Departments directory, Channel 22 (Town TV)
-- Cost of Living Guide, Public Speech & Legal Risk, Efficiency Analysis (Six Sigma)
-
-## More
-About, Ask AI, Settings, Search, Saved Scenarios, plus additional
-accountability and budget tools: Retirement Waivers (NY), Roads Dashboard,
-Snow Budget Overrun, Town Salary Comparison, Officials & Pensions, News &
-Events, PDF Search, Town Code (eCode360), Contract Raise View, Department
-Spend Forecast, Defamation Risk Analysis, Plurality & Oversight, Council
-Scorecard. *Savings & Offers* is labelled as what it is: referral and partner
-links chosen by the developer, who may earn a credit or commission, and not
-Town services.
+*Savings & Offers* is labelled for what it is: referral and partner links chosen by
+the developer, who may earn a credit or commission. They are not Town services.
 
 ---
 
-# Important Disclaimer
+## The website's pages, in the app
+
+**All topics** has all 102 entries in the website's menu (December 23, 2026),
+sorted the same way. Sixteen open as native screens. Most of those read the
+website's own published data, and show the web page if they can't:
+
+| Topic | Native screens |
+| --- | --- |
+| Taxes | Your property taxes, Property-tax cap |
+| Finances | Budget by fund, General Fund, Compare budgets |
+| Spending | Spending by service, Road spending, Unusual spending patterns |
+| Pay and staff | Employee pay and overtime, Elected officials and pensions, Town jobs and staffing |
+| Town Board | Board votes, Elected officials and their terms |
+| Elections | Board election results, 2026 candidates |
+| Outside the topics | Search all records |
+
+The rest open in the app's own web view. A check compares the list with the
+website's menu on every pull request; [PARITY.md](PARITY.md) explains how.
+
+---
+
+## What's new
+
+### December 2026
+- **The website's look and its nine topics.** Home now opens with the Town itself,
+  your Town tax and the latest from Town Hall. Cards are flat, and each topic has
+  its colour.
+- **Terms of office.** Town History, the scorecard, the pensions page and the
+  election screens all read each official's term from one shared file, with its
+  sources.
+- **The November 3 Supervisor result** is on the election screens, marked
+  unofficial until Suffolk County certifies the count.
+- **Search** says what you can type and, if it can't load, why, with a way to try
+  again.
+- **Easier to read and use.** More text grows with your iPhone's text size, and
+  animations stop when Reduce Motion is on.
+- **Ads and analytics.** The app now shows one Google banner and uses Google
+  Analytics for Firebase. See [below](#ads-analytics-and-your-data).
+
+### November 2026
+- **The adopted 2027 budget** leads the Budget tab. The app's own models from
+  before the vote are still there, labelled as such.
+- **Police contracts for 2027 to 2030,** approved on November 17, explained in
+  dollars.
+- **Purchasing Power** sets each Town salary against inflation, and another view
+  compares the same job in Southampton and Southold.
+- **The 2025 audit's figures** replace the Town's own unaudited report.
+
+---
+
+## Ads, analytics and your data
+
+- **One ad.** A Google banner, 320 by 50 points, sits at the bottom of each tab's
+  first screen. The screens you open from there, and web pages, carry none. There
+  are no full-screen ads and none inside lists or text.
+- **Consent first.** Before asking for an ad, the app runs Google's consent form
+  where the law requires one, then iOS's tracking prompt.
+- **Analytics.** Google Analytics for Firebase counts which screens are used, with
+  no account or name attached. Neither it nor the ads use your device's
+  advertising identifier unless you allow tracking.
+- **What stays on your device:** the property values you enter, your scorecard
+  grades and saved filings.
+- **Ask AI** answers from the app's own figures. If you add your own OpenAI key,
+  your questions go to OpenAI, and the key is kept in this device's Keychain.
+
+---
+
+## Important disclaimer
 
 This app is not produced by, affiliated with, or endorsed by the Town of
 Riverhead, its officials, or its departments. It does not replace any
@@ -176,55 +191,79 @@ direct contact with the responsible government office —
 
 ---
 
-# Data Sources
+## Data sources
 
-This project uses publicly available Town financial records and New York
-State open data, including:
+- **The Town of Riverhead's financial reports**
+  (https://www.townofriverheadny.gov/206/Financial-Reports): adopted budgets,
+  Budget Supplements, annual financial reports and audited statements, and its
+  payroll reports.
+- **Town Board minutes and agenda packets** from the Town's meeting portal, as the
+  website reads them.
+- **New York State Board of Elections** campaign-finance filings, read live from
+  data.ny.gov.
+- **Newsday's** gross-earnings data for 2019 to 2021, labelled as Newsday's.
 
-Town of Riverhead Financial Reports:
-https://www.townofriverheadny.gov/206/Financial-Reports
-
-Examples include Adopted Budgets, Budget Supplements, Annual Financial
-Reports, Audited Financial Statements, published payroll/gross-earnings
-data, and New York State Board of Elections campaign-finance disclosures.
-
----
-
-# Technology
-
-Built using:
-
-- SwiftUI, targeting iOS 26.0 (the project currently builds in Swift 5 language
-  mode; most source files are written to Swift 6 conventions)
-- `@Observable` / `ObservableObject` state stores injected via environment
-- Two Google SDKs: Google Mobile Ads, for one banner pinned to the bottom of
-  each tab after Google's consent form, and Google Analytics for Firebase, which
-  counts which screens are used. Neither uses the advertising identifier unless
-  you allow tracking.
-- Local CSV/PDF/JSON assets bundled for offline-first budget and payroll data
-- Canonical datasets (budget supplement, payroll, program budget, Town Board
-  meetings) are generated once by the web app's ETL and mirrored into this
-  bundle, so the iOS, web and Android editions cannot disagree about a figure —
-  see `shared-data/manifest.json` in the
-  [web repo](https://github.com/rike4545/Riverhead-NY-Budget-Web-App)
+The website's pipeline builds the shared files once, and a daily job copies them
+here (`.github/workflows/sync-web-data.yml`). The website is the source of truth:
+where a figure here disagrees with it, the website is right. Don't edit the synced
+files by hand; `shared-data/manifest.json` in the
+[website's repository](https://github.com/rike4545/Riverhead-NY-Budget-Web-App)
+lists them.
 
 ---
 
-# Repository Layout
+## Technology
 
-```text
-Riverhead NY Budget App/       Main SwiftUI app target (views, models, stores)
-Riverhead NY Budget AppTests/  Unit tests
-Riverhead NY Budget AppUITests/ UI tests
+- SwiftUI for iPhone and iPad, iOS 26.0 and later. The project builds in Swift 5
+  language mode; most source files are written to Swift 6 conventions.
+- `@Observable` and `ObservableObject` stores passed through the environment.
+- Two Google SDKs: Google Mobile Ads and Google Analytics for Firebase.
+- Budget, payroll and meeting data bundled with the app as JSON, CSV and PDF, so
+  much of it works without a connection.
+
+### Build and test it
+
+You need a Mac with Xcode 26 or later. Then:
+
+```bash
+make compile   # the app and both test bundles, no simulator: run before committing
+make check     # compile, then the unit tests on a simulator
+make ui        # the UI tests (slow)
+make drift     # the website's live data against the Swift decoders (needs only Node)
 ```
 
-The native Android port lives in its own repository:
-[Riverhead-NY-Budget-Android-App](https://github.com/rike4545/Riverhead-NY-Budget-Android-App).
+Analytics stays off unless you add your own `GoogleService-Info.plist`, which is
+not in this repository. Debug builds show Google's test banner.
+
+GitHub builds the app and runs the unit tests on every pull request that is ready
+for review and changes more than documents (`ios.yml`). It checks the website's
+live data against the app's decoders on every pull request and once a day
+(`parity-drift.yml`).
 
 ---
 
-# Status
+## Repository layout
 
-Under active development. Recent focus has been reconciling the 2027 budget
-planning models into one consistent source of truth and building interactive
-tools (Spending Reduction, Budget Simulator) on top of it.
+```text
+Riverhead NY Budget App/          The app: SwiftUI views, models, stores and bundled data
+Riverhead NY Budget AppTests/     Unit tests
+Riverhead NY Budget AppUITests/   UI tests
+.github/                          Workflows, and the scripts they share with the Makefile
+.claude/                          Agents and skills for Claude Code
+PARITY.md                         How the app keeps up with the website's pages
+CLAUDE.md                         Working rules for Claude Code in this repository
+CONTEXT.md                        Where the work stands, for whoever picks it up next
+docs/                             Notes on adopting iOS 27
+web/                              An early sketch of the website, not used
+output/, tmp/, *.csv, *.md        Working files from earlier analysis, not in the app
+```
+
+---
+
+## License
+
+This project is licensed under the [Creative Commons Attribution 4.0
+International license](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0).
+You may share and adapt it if you give credit, link to the license and say what
+you changed. [LICENSE](LICENSE) has the full text. Third-party files keep their
+own licenses.

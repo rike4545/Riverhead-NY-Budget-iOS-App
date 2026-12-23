@@ -1,32 +1,13 @@
-# Riverhead Budget Live
+# The website is not here
 
-Riverhead Budget Live is the web product companion to the Riverhead NY Budget App.
+This folder holds only an early sketch of the website: this page and a
+`package.json`, with no pages behind them. There is nothing to run, and the
+iPhone app doesn't use it.
 
-## Goal
+**Riverhead Budget Live**, the website, has a repository of its own:
 
-Turn the Town of Riverhead budget into a living, public-facing civic intelligence platform with KPIs, charts, budget comparisons, fiscal risk signals, debt modeling, capital project tracking, and BudgetGuard AI validation.
+- The site: https://rike4545.github.io/Riverhead-NY-Budget-Web-App/
+- Its code and data: https://github.com/rike4545/Riverhead-NY-Budget-Web-App
 
-## Phase 1 MVP
-
-- Executive fiscal dashboard
-- Historical budget comparison
-- Budget variance and change detection
-- Fiscal risk monitor
-- Debt and BAN simulator
-- Capital projects overview
-- BudgetGuard AI agent status console
-
-## Guardrails
-
-- Official adopted figures are immutable snapshots.
-- AI can flag, explain, reconcile, and recommend.
-- AI cannot silently alter official numbers.
-- Every AI-generated claim should eventually include source, timestamp, calculation, and confidence.
-
-## Local development
-
-```bash
-cd web
-npm install
-npm run dev
-```
+Every day the app copies its shared data files from that repository
+(`.github/workflows/sync-web-data.yml`).

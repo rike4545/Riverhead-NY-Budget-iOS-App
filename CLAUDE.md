@@ -15,8 +15,12 @@ here disagrees with the website, the website's data and `web/lib/` are right.
   (`@testable import Riverhead_NY_Budget_App`).
 - `Riverhead NY Budget AppUITests/`: UI tests. They tap the tab titles "Home",
   "Budget", "Civic", "Tools" and "More"; don't rename them.
-- `BudgetLiveParityView.swift`: the catalog of every website page (96 entries
-  as of December 10, 2026). `PARITY.md` records how it tracks the website.
+- `BudgetLiveParityView.swift`: the catalog of every website page (102 entries
+  as of December 23, 2026), in the website's nine topics. `BudgetLiveTopic.swift`
+  holds each topic's colour and icon. `PARITY.md` records how it tracks the
+  website.
+- `OfficeTerms.swift`: who holds each elected office, and until when, read from
+  the synced `office-terms.json`. Never type a term's dates into a screen.
 - `.github/workflows/`: `ios.yml` (build, unit and UI tests on macOS),
   `parity-drift.yml` (live website data against the Swift decoders) and
   `sync-web-data.yml` (daily copy of shared datasets from the website).
@@ -47,7 +51,9 @@ there: push to a draft PR and read the checks. `make drift` and
 - Swift 5 language mode, with no default actor isolation.
 - Animate with `withMotionAnimation` and `.motionAnimation(_:value:)` (`MotionAware.swift`), never bare `withAnimation` or `.animation(_:value:)`: they skip the motion when Reduce Motion is on.
 - Don't hand-edit `supplement-lines.json`, `supplement-outliers.json`,
-  `reductions.json`, `payroll-records.json` or `titles-by-year.json`. The daily
+  `reductions.json`, `payroll-records.json`, `titles-by-year.json`,
+  `office-terms.json`, `riverhead-outline.json` or
+  `riverhead-farmland-shape.json`. The daily
   sync overwrites them from the website, whose `shared-data/manifest.json`
   lists them.
 - Commit messages and pull requests say what changed and why, in prose.

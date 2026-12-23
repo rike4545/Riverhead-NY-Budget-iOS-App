@@ -4,7 +4,7 @@ import Testing
 
 struct BudgetLiveParityCatalogTests {
     @Test func routeCatalogMatchesCurrentWebNavigation() {
-        #expect(BudgetLiveParityCatalog.routeCount == 100)
+        #expect(BudgetLiveParityCatalog.routeCount == 102)
         #expect(BudgetLiveParityCatalog.orderedRoutes.map(\.path).contains("/fiscal-history/"))
         #expect(BudgetLiveParityCatalog.hasUniquePaths)
         #expect(BudgetLiveParityCatalog.orderedRoutes.map(\.path).contains("/programs/"))
@@ -49,6 +49,8 @@ struct BudgetLiveParityCatalogTests {
         #expect(BudgetLiveParityCatalog.orderedRoutes.map(\.path).contains("/fiscal-impact-helper/"))
         #expect(BudgetLiveParityCatalog.orderedRoutes.map(\.path).contains("/department-efficiency/"))
         #expect(BudgetLiveParityCatalog.orderedRoutes.map(\.path).contains("/supervisor-office-pay/"))
+        #expect(BudgetLiveParityCatalog.orderedRoutes.map(\.path).contains("/communications-plan/"))
+        #expect(BudgetLiveParityCatalog.orderedRoutes.map(\.path).contains("/downtown-parking/"))
     }
 
     @Test func coreBudgetRoutesAreRegisteredAsNative() {
@@ -78,26 +80,54 @@ struct BudgetLiveParityCatalogTests {
         #expect(BudgetLiveParityCatalog.nativePaths.count == 16)
     }
 
-    /// A path can be marked native, badged as native in the hub, and still
-    /// fall through parityDestination to the web view if the switch case was
-    /// missed — three places have to be edited to add a route. This catches
-    /// the half that is introspectable: a native path that is not a real
-    /// route at all. The switch side is checked when the route is wired.
+    /// A path can be marked native and still fall through parityDestination to
+    /// the web view if the switch case was missed: three places have to be
+    /// edited to add a route. This catches the half that is introspectable: a
+    /// native path that is not a real route at all. The switch side is checked
+    /// when the route is wired.
     @Test func everyNativePathIsADeclaredRoute() {
         let declared = Set(BudgetLiveParityCatalog.orderedRoutes.map(\.path))
         let orphans = BudgetLiveParityCatalog.nativePaths.subtracting(declared)
         #expect(orphans.isEmpty)
     }
 
-    /// Every route belongs to exactly one group, so the grouped count has to
-    /// account for the whole catalogue. Asserted against `routeCount` rather
-    /// than a second copy of the number: when the web nav grows, one tripwire
-    /// should fail and tell you to look, not two telling you the same thing.
-    @Test func everyRouteBelongsToAGroup() {
-        let groupedCount = BudgetLiveRouteGroup.allCases.reduce(into: 0) { total, group in
-            total += BudgetLiveParityCatalog.routes[group, default: []].count
+    /// Every page but search belongs to exactly one topic, as on the website.
+    /// Counted against `routeCount` rather than a second copy of the number:
+    /// when the web menu grows, one tripwire should fail and tell you to look,
+    /// not two telling you the same thing.
+    @Test func everyRouteBelongsToATopic() {
+        let inTopics = BudgetLiveTopic.allCases.map { BudgetLiveParityCatalog.routes(in: $0).count }.reduce(0, +)
+        #expect(inTopics + 1 == BudgetLiveParityCatalog.routeCount)
+        #expect(BudgetLiveTopic.allCases.map(\.title) == ["Taxes", "2027 budget", "Finances", "Spending", "Pay and staff", "Town Board", "Land and projects", "Elections", "Help"])
+    }
+
+    /// A list longer than five is the kind nobody reads to the end, so the menu
+    /// splits it into headed sections.
+    @Test func everySectionIsShortAndNamed() {
+        for topic in BudgetLiveTopic.allCases {
+            let sections = BudgetLiveParityCatalog.sections(in: topic)
+            #expect(!sections.isEmpty)
+            #expect(Set(sections.map(\.title)).count == sections.count)
+            for section in sections {
+                #expect((1...5).contains(section.routes.count), "\(topic.title), \(section.title)")
+            }
         }
-        #expect(groupedCount == BudgetLiveParityCatalog.routeCount)
+        #expect(BudgetLiveParityCatalog.orderedRoutes.allSatisfy { $0.detail.count > 20 && $0.detail.hasSuffix(".") })
+    }
+
+    @Test func searchFindsAPageByItsTitleDescriptionOrTopic() {
+        func paths(_ query: String) -> [String] {
+            BudgetLiveParityCatalog.pages(matching: query).flatMap(\.routes).map(\.path)
+        }
+        #expect(paths("paid parking") == ["/downtown-parking/"])
+        #expect(paths("tax bill").contains("/tax-bill/"))
+        // Every word counts, in any order, and a topic's name finds its pages.
+        #expect(paths("terms officials").contains("/town-history/"))
+        #expect(Set(paths("elections")).isSuperset(of: BudgetLiveParityCatalog.routes(in: .elections).map(\.path)))
+        // The labels use curly apostrophes; a keyboard may not.
+        #expect(paths("candidates' proposals") == paths("candidates’ proposals"))
+        #expect(paths("   ").isEmpty)
+        #expect(paths("zzzz").isEmpty)
     }
 
     @Test func programBudgetContractDecodes() throws {

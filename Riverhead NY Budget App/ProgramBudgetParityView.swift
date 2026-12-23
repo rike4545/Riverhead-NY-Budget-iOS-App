@@ -784,8 +784,7 @@ private struct ProgramBudgetDetailView: View {
 
 private extension View {
     func programParityCard() -> some View {
-        // Delegates to the shared card so every screen in the app matches
-        // and Reduce Transparency is honoured in one place.
+        // Delegates to the shared card so every screen in the app matches.
         riverheadCard()
     }
 }

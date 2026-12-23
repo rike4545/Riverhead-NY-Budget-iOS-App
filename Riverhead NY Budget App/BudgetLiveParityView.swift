@@ -220,21 +220,25 @@ enum BudgetLiveParityCatalog {
             .init(title: "Board votes", path: "/meetings/", systemImage: "checklist.checked", detail: "Each resolution’s outcome, each member’s vote, and the Town’s statement of its cost."),
             .init(title: "How each member votes", path: "/board-votes/", systemImage: "hand.raised.fill", detail: "How each Town Board member voted when the Board split, and who votes with whom."),
             .init(title: "Board attendance", path: "/board-attendance/", systemImage: "person.crop.circle.badge.xmark", detail: "How many meetings each Town Board member has missed, by term and by year since 2015, and what an absence changes."),
-            .init(title: "Cost of Board decisions", path: "/fiscal-impact/", systemImage: "doc.badge.gearshape.fill", detail: "The Town’s own statement of what each resolution costs, beside a realistic read of it."),
-            .init(title: "Open Meetings Law", path: "/open-meetings/", systemImage: "person.2.wave.2.fill", detail: "What the law requires of the Town’s boards, how the Board’s own rules compare, and what the records show.")
+            .init(title: "Cost of Board decisions", path: "/fiscal-impact/", systemImage: "doc.badge.gearshape.fill", detail: "The Town’s own statement of what each resolution costs, beside a realistic read of it.")
         ]),
         .init(title: "People in office", routes: [
+            .init(title: "Elected officials and their terms", path: "/town-history/", systemImage: "clock.arrow.circlepath", detail: "Every elected Town official in office now, when the term ends and when the seat is next on the ballot, and who has served since 2004."),
             .init(title: "Supervisor’s promises", path: "/supervisor-promises/", systemImage: "checkmark.bubble.fill", detail: "What Supervisor Jerry Halpin promised and says he has done, checked against votes, budgets and resolutions."),
             .init(title: "State of the Town addresses", path: "/state-of-the-town/", systemImage: "megaphone.fill", detail: "What each Supervisor since 2010 said in inaugural and State of the Town addresses, and what the law requires."),
-            .init(title: "Elected officials and their terms", path: "/town-history/", systemImage: "clock.arrow.circlepath", detail: "Every elected Town official in office now, when the term ends and when the seat is next on the ballot, and who has served since 2004."),
-            .init(title: "Officials on social media", path: "/official-social-media/", systemImage: "bubble.left.and.bubble.right.fill", detail: "When an official’s social media account counts as government speech, and what that means for blocking residents."),
             .init(title: "Following how the Town is governed", path: "/governance-accountability/", systemImage: "person.3.sequence.fill", detail: "The decisions, public costs, services and results residents can check.")
+        ]),
+        .init(title: "Keeping residents informed", routes: [
+            .init(title: "A 90-day communications plan", path: "/communications-plan/", systemImage: "megaphone.fill", detail: "A 90-day proposal to make Town news regular and easy to find, beside what the Town tells residents now."),
+            .init(title: "Open Meetings Law", path: "/open-meetings/", systemImage: "person.2.wave.2.fill", detail: "What the law requires of the Town’s boards, how the Board’s own rules compare, and what the records show."),
+            .init(title: "Officials on social media", path: "/official-social-media/", systemImage: "bubble.left.and.bubble.right.fill", detail: "When an official’s social media account counts as government speech, and what that means for blocking residents.")
         ])
     ]
 
     private static let land: [BudgetLiveSection] = [
         .init(title: "Downtown", routes: [
             .init(title: "Town Square project", path: "/town-square/", systemImage: "building.2.fill", detail: "What the Town is building downtown and what it is spending: the land, the lease and the schedule."),
+            .init(title: "Paid parking downtown", path: "/downtown-parking/", systemImage: "parkingsign.circle.fill", detail: "What a draft plan would charge in three downtown lots, the case for and against, and how the Town could handle it."),
             .init(title: "Train station project", path: "/train-station/", systemImage: "tram.fill", detail: "The Town’s parking lot across from the train station: what has been tried since 1997, where the 2026 request for developers stands, and what to ask before a deal is signed."),
             .init(title: "Downtown Pattern Book", path: "/pattern-book/", systemImage: "building.2", detail: "The 2021 downtown design guide, why it was never written into the zoning code, and why doing that now may be a hard sell."),
             .init(title: "Downtown Arts District", path: "/arts-district/", systemImage: "paintpalette", detail: "The 1997 arts overlay downtown, the 2003 plan to widen it, options for doing so, and why the arts matter for community life.")

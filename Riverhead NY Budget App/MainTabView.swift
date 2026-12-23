@@ -147,8 +147,8 @@ struct MainTabView: View {
         // iPhone Duo", Tech Talk 111461). .sidebarAdaptable keeps the tab bar in
         // compact width — the outer display, and every non-folding iPhone — and
         // promotes the same five tabs to a sidebar when the device is opened. The
-        // 87-entry parity catalog is reached from the Budget tab's toolbar, so the
-        // extra column is worth real navigation on the larger screen.
+        // website's whole menu is reached from Home and the Budget tab's toolbar,
+        // so the extra column is worth real navigation on the larger screen.
         //
         // These are the iOS 18 spellings, deliberately. iOS 27 renames the second
         // one to .defaultTabBarPlacement(_:), but no GitHub Actions runner image

@@ -98,8 +98,8 @@ update the Swift copy, and update the pinned phrases in the contract.
 **`nav-route-missing` — the web app's navigation offers a route the app's
 route table does not.** The page is unreachable from the app entirely, not even
 as a web fallback, so this is the most user-visible drift the check reports. Add
-the route to `BudgetLiveParityCatalog` with the label SiteNav uses, which makes
-it reachable through the web view immediately; porting it natively is a separate
+the route to `BudgetLiveParityCatalog` with the label, topic and section the
+website's menu gives it (`web/lib/site-menu.ts`), which makes it reachable through the web view immediately; porting it natively is a separate
 decision for `parity-route-porter`. Six routes had accumulated this way before
 the check existed, and `/contracts/` appeared within a day of the check landing.
 

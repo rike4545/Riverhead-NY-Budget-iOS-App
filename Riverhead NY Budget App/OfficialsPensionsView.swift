@@ -186,7 +186,9 @@ struct OfficialsPensionsView: View {
         return officials.sorted { rank($0.status) < rank($1.status) }
     }
 
-    private var pensionCount: Int { officials.filter { $0.status == .pension }.count }
+    /// The list also covers a former Supervisor, who is not counted as in office.
+    private var inOffice: [Official] { officials.filter { !$0.office.hasPrefix("Former") } }
+    private var pensionCount: Int { inOffice.filter { $0.status == .pension }.count }
 
     var body: some View {
         List {
@@ -215,8 +217,8 @@ struct OfficialsPensionsView: View {
 
             Section("At A Glance") {
                 HStack {
-                    statTile(value: "\(officials.count)", label: "Officials reviewed")
-                    statTile(value: "\(pensionCount)", label: "Collect a pension", color: RiverheadTheme.brandCoral)
+                    statTile(value: "\(inOffice.count)", label: "In office now")
+                    statTile(value: "\(pensionCount)", label: "Of them collect a pension", color: RiverheadTheme.brandCoral)
                     statTile(value: "2", label: "Still-active employees", color: RiverheadTheme.brandSky)
                 }
                 .padding(.vertical, 4)
@@ -228,11 +230,11 @@ struct OfficialsPensionsView: View {
                 }
             }
 
-            Section("Coming Up: The 2026 Supervisor Race") {
+            Section("The 2026 Supervisor Election") {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Riverhead's next Supervisor election is in November 2026: Republican councilman Kenneth Rothwell (nominated by the Riverhead GOP in February 2026) against incumbent Democrat Jerry Halpin, who won the seat by 37 votes in 2025. New York's shift toward even-year local elections is what puts this contest on the 2026 ballot so soon after the last one.")
+                    Text("Jerry Halpin was re-elected on November 3, 2026, over Council Member Kenneth Rothwell, 6,779 to 6,152 in the County's unofficial count. The new two-year term starts January 1, 2027. New York's move to even-year local elections put the office on the ballot just a year after the last race.")
                         .font(.subheadline)
-                    Text("Sources: Riverhead News-Review, “Riverhead GOP nominate Kenneth Rothwell for town supervisor” (Feb. 2026) · NYS Board of Elections, even-year local-elections guidance (2025).")
+                    Text("Sources: Suffolk County Board of Elections, unofficial results for November 3, 2026 · NYS Board of Elections, even-year local-elections guidance (2025).")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }

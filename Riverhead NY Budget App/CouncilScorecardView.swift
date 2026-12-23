@@ -27,10 +27,6 @@ struct CouncilScorecardView: View {
         var followUpFlags: [String] = []
         var candidateContext: CandidateContext? = nil
         let photoURL: URL?
-        let serviceStarted: Date?
-        let termStarts: Date?
-        let termEnds: Date?
-        let nextElection: Date?
         let annualPay: Double?
         var annualPayNote: String? = nil
         let committeeLiaisons: [String]
@@ -47,6 +43,23 @@ struct CouncilScorecardView: View {
         let campaignLastReported: Date?
         let campaignLoanAmount: Double?
         let campaignLoanLastReported: Date?
+
+        /// The current Board term, or the last one for a former member. These dates
+        /// come from the file the website uses (OfficeTerms.swift), never from here.
+        var term: OfficeTerm? { OfficeTerms.bundled.boardTerm(of: lastName) }
+        /// A term already won that starts when this one ends.
+        var nextTerm: OfficeTerm? { term.flatMap { OfficeTerms.bundled.next(after: $0) } }
+        var isInOffice: Bool { term.map { riverheadTodayKey() <= $0.ends } ?? false }
+
+        var serviceStarted: Date? {
+            isInOffice ? OfficeTerms.bundled.joinedBoard(lastName).flatMap(OfficeTerms.date) : nil
+        }
+        /// When this member's seat is next on the ballot.
+        var nextElection: Date? {
+            isInOffice ? (nextTerm ?? term).flatMap { OfficeTerms.date($0.ballotDay) } : nil
+        }
+
+        private var lastName: String { name.split(separator: " ").last.map(String.init) ?? name }
     }
 
     private enum ScoreCategory: String, CaseIterable, Identifiable {
@@ -410,12 +423,6 @@ struct CouncilScorecardView: View {
         return df
     }()
 
-    private let termYearFormatter: DateFormatter = {
-        let df = DateFormatter()
-        df.dateFormat = "yyyy"
-        return df
-    }()
-
     private let reportDateFormatter: DateFormatter = {
         let df = DateFormatter()
         df.dateFormat = "MMM d, yyyy"
@@ -456,7 +463,7 @@ struct CouncilScorecardView: View {
 
     private let townHallCommitteesURL = URL(string: "https://www.townofriverheadny.gov/240/Town-Hall-Committees")!
 
-    private let evenYearElectionStatusURL = URL(string: "https://riverheadlocal.com/2026/05/12/federal-judge-delays-conference-in-even-year-elections-lawsuit/")!
+    private let evenYearElectionStatusURL = URL(string: "https://riverheadlocal.com/2026/06/29/federal-judge-dismisses-new-york-even-year-election-law-challenge/")!
 
     private let evenYearTransitionGuidanceURL = URL(string: "https://elections.ny.gov/even-years-election-transition-guidance")!
 
@@ -601,10 +608,6 @@ struct CouncilScorecardView: View {
                     "Supports inventory growth without service strain"
                 ],
                 photoURL: URL(string: "https://www.townofriverheadny.gov/ImageRepository/Document?documentID=3086"),
-                serviceStarted: makeDate(year: 2026, month: 1, day: 1),
-                termStarts: makeDate(year: 2026, month: 1, day: 1),
-                termEnds: makeDate(year: 2026, month: 12, day: 31),
-                nextElection: makeDate(year: 2026, month: 11, day: 3),
                 annualPay: 110_000,
                 annualPayNote: "Voluntarily reduced from $118,919 at the Jan 6, 2026 Town Board meeting.",
                 committeeLiaisons: [
@@ -616,7 +619,7 @@ struct CouncilScorecardView: View {
                 campaignCommitteeName: "Friends of Jerry Halpin",
                 campaignFilerID: "506796",
                 additionalCampaignFilings: [],
-                campaignFilingNote: "COMMCAND fields: candidate ID 506792, Jerome Halpin, County, TERMINATED, Supervisor, Suffolk / Riverhead Town, 91 Rabbit Run, Riverhead. Committee/filer ID 506796, Friends of Jerry Halpin, County, ACTIVE, Authorized Single Candidate Committee, Suffolk / Riverhead Town, contact Kristen Halpin, 91 Rabbit Run, Riverhead. Because the contact shares the Halpin name and address, Kristen is included in the Halpin family-financing watch list.",
+                campaignFilingNote: "COMMCAND fields: candidate ID 506792, Jerome Halpin, County, TERMINATED, Supervisor, Suffolk / Riverhead Town. Committee/filer ID 506796, Friends of Jerry Halpin, County, ACTIVE, Authorized Single Candidate Committee, Suffolk / Riverhead Town, contact Kristen Halpin. Because the contact shares the Halpin name and address, Kristen is included in the Halpin family-financing watch list.",
                 campaignRaised: 18_440.74,
                 campaignDirectContributions: 18_440.74,
                 campaignTransfersIn: 0,
@@ -636,13 +639,6 @@ struct CouncilScorecardView: View {
                     "Housing actions tied to income targets"
                 ],
                 photoURL: URL(string: "https://www.townofriverheadny.gov/ImageRepository/Document?documentID=186"),
-                serviceStarted: makeDate(year: 2021, month: 1, day: 1),
-                termStarts: makeDate(year: 2026, month: 1, day: 1),
-                termEnds: makeDate(year: 2028, month: 12, day: 31),
-                // Rothwell ran for Supervisor on Nov 3, 2026 and trailed Halpin 6,779 to 6,152 in the
-                // County's unofficial count; he conceded at the Nov 5 Town Board meeting. His council
-                // seat runs through Dec 31, 2028, so its next election is Nov 7, 2028.
-                nextElection: makeDate(year: 2028, month: 11, day: 7),
                 annualPay: 50_558,
                 committeeLiaisons: [
                     "Business Advisory Committee",
@@ -661,10 +657,10 @@ struct CouncilScorecardView: View {
                     CampaignFilingRef(
                         committeeName: "Ken Rothwell Supervisor filing",
                         filerID: "154926",
-                        note: "COMMCAND candidate record: County, ACTIVE, Supervisor, Suffolk / Riverhead Town, 20 Dasiy Court, Wading River."
+                        note: "COMMCAND candidate record: County, ACTIVE, Supervisor, Suffolk / Riverhead Town."
                     )
                 ],
-                campaignFilingNote: "COMMCAND fields: candidate ID 154926, Kenneth T Rothwell, County, ACTIVE, Supervisor, Suffolk / Riverhead Town, 20 Dasiy Court, Wading River. Committee/filer ID 154927, Friends of Ken Rothwell, County, ACTIVE, Authorized Single Candidate Committee, Suffolk / Riverhead Town, contact Neil A. Manzella, PO Box 277, Selden. This card combines filer IDs 154927 and 154926 because Rothwell is running for Supervisor.",
+                campaignFilingNote: "COMMCAND fields: candidate ID 154926, Kenneth T Rothwell, County, ACTIVE, Supervisor, Suffolk / Riverhead Town. Committee/filer ID 154927, Friends of Ken Rothwell, County, ACTIVE, Authorized Single Candidate Committee, Suffolk / Riverhead Town, contact Neil A. Manzella. This card combines filer IDs 154927 and 154926 because Rothwell ran for Supervisor in 2026.",
                 campaignRaised: 163_624.61,
                 campaignDirectContributions: 163_624.61,
                 campaignTransfersIn: 0,
@@ -684,10 +680,6 @@ struct CouncilScorecardView: View {
                     "Housing inventory with affordability guardrails"
                 ],
                 photoURL: URL(string: "https://www.townofriverheadny.gov/ImageRepository/Document?documentID=195"),
-                serviceStarted: makeDate(year: 2024, month: 1, day: 1),
-                termStarts: makeDate(year: 2024, month: 1, day: 1),
-                termEnds: makeDate(year: 2027, month: 12, day: 31),
-                nextElection: makeDate(year: 2027, month: 11, day: 2),
                 annualPay: 50_558,
                 committeeLiaisons: [
                     "Code Revision Committee",
@@ -704,7 +696,7 @@ struct CouncilScorecardView: View {
                 campaignCommitteeName: "Friends of Joann Waski",
                 campaignFilerID: "320293",
                 additionalCampaignFilings: [],
-                campaignFilingNote: "COMMCAND fields: candidate ID 320292, Joann Waski, County, TERMINATED, Council Member, Suffolk / Riverhead Town, 66 Vista Ct., Riverhead. Committee/filer ID 320293, Friends of Joann Waski, County, ACTIVE, Authorized Single Candidate Committee, Suffolk / Riverhead Town, contact Danny Manzella, 17 Salem Street, Patchogue.",
+                campaignFilingNote: "COMMCAND fields: candidate ID 320292, Joann Waski, County, TERMINATED, Council Member, Suffolk / Riverhead Town. Committee/filer ID 320293, Friends of Joann Waski, County, ACTIVE, Authorized Single Candidate Committee, Suffolk / Riverhead Town, contact Danny Manzella.",
                 campaignRaised: 19_460.00,
                 campaignDirectContributions: 18_460.00,
                 campaignTransfersIn: 1_000.00,
@@ -724,10 +716,6 @@ struct CouncilScorecardView: View {
                     "Focuses on long-horizon capital decisions"
                 ],
                 photoURL: URL(string: "https://www.townofriverheadny.gov/ImageRepository/Document?documentID=3106"),
-                serviceStarted: makeDate(year: 2022, month: 1, day: 1),
-                termStarts: makeDate(year: 2026, month: 1, day: 1),
-                termEnds: makeDate(year: 2028, month: 12, day: 31),
-                nextElection: makeDate(year: 2028, month: 11, day: 7),
                 annualPay: 50_558,
                 committeeLiaisons: [
                     "Agricultural Advisory Committee",
@@ -747,10 +735,10 @@ struct CouncilScorecardView: View {
                     CampaignFilingRef(
                         committeeName: "Friends of Bob Kern",
                         filerID: "154941",
-                        note: "COMMCAND legacy committee: County, ACTIVE, Authorized Single Candidate Committee, Suffolk / Riverhead Town, contact Nancy Marks, 47 Flintlock Dr, Shirley."
+                        note: "COMMCAND legacy committee: County, ACTIVE, Authorized Single Candidate Committee, Suffolk / Riverhead Town, contact Nancy Marks."
                     )
                 ],
-                campaignFilingNote: "COMMCAND fields: current committee/filer ID 527501, Friends of Robert Kern, County, ACTIVE, Authorized Single Candidate Committee, Suffolk / Riverhead Town, contact Shawn Hyms, 34 Arlington Road, Lake Ronkonkoma. COMMCAND also shows legacy candidate ID 154940, Robert Kern, County, TERMINATED, Council Member, Suffolk / Riverhead Town, 49 Phillips Ave, Aquebogue, and legacy committee/filer ID 154941, Friends of Bob Kern. This card includes both committee filer IDs for the 2005–2026 review window.",
+                campaignFilingNote: "COMMCAND fields: current committee/filer ID 527501, Friends of Robert Kern, County, ACTIVE, Authorized Single Candidate Committee, Suffolk / Riverhead Town, contact Shawn Hyms. COMMCAND also shows legacy candidate ID 154940, Robert Kern, County, TERMINATED, Council Member, Suffolk / Riverhead Town, and legacy committee/filer ID 154941, Friends of Bob Kern. This card includes both committee filer IDs for the 2005–2026 review window.",
                 campaignRaised: 62_838.80,
                 campaignDirectContributions: 62_638.80,
                 campaignTransfersIn: 200.00,
@@ -770,10 +758,6 @@ struct CouncilScorecardView: View {
                     "Supports practical housing and service planning"
                 ],
                 photoURL: URL(string: "https://www.townofriverheadny.gov/ImageRepository/Document?documentID=193"),
-                serviceStarted: makeDate(year: 2024, month: 1, day: 1),
-                termStarts: makeDate(year: 2024, month: 1, day: 1),
-                termEnds: makeDate(year: 2027, month: 12, day: 31),
-                nextElection: makeDate(year: 2027, month: 11, day: 2),
                 annualPay: 50_558,
                 committeeLiaisons: [
                     "Climate Smart Community Task Force",
@@ -788,7 +772,7 @@ struct CouncilScorecardView: View {
                 campaignCommitteeName: "Committee to Elect Denise Merrifield",
                 campaignFilerID: "319756",
                 additionalCampaignFilings: [],
-                campaignFilingNote: "COMMCAND fields: candidate ID 319755, Denise M. Merrifield, County, TERMINATED, Council Member, Suffolk / Riverhead Town, 84 Farm Road E., Wading River. Committee/filer ID 319756, Committee to Elect Denise Merrifield, County, TERMINATED, Authorized Single Candidate Committee, Suffolk / Riverhead Town, contact Peter Timmons, 84 Farm Road E, Wading River. The shared address is useful context but does not by itself establish a family relationship.",
+                campaignFilingNote: "COMMCAND fields: candidate ID 319755, Denise M. Merrifield, County, TERMINATED, Council Member, Suffolk / Riverhead Town. Committee/filer ID 319756, Committee to Elect Denise Merrifield, County, TERMINATED, Authorized Single Candidate Committee, Suffolk / Riverhead Town, contact Peter Timmons. The two filings share an address, which does not by itself establish a family relationship.",
                 campaignRaised: 17_579.75,
                 campaignDirectContributions: 15_579.75,
                 campaignTransfersIn: 2_000.00,
@@ -811,10 +795,6 @@ struct CouncilScorecardView: View {
                     "Campaign filings tracked 2005–2026 for Petrocelli-related donor review"
                 ],
                 photoURL: nil,
-                serviceStarted: nil,
-                termStarts: nil,
-                termEnds: makeDate(year: 2025, month: 12, day: 31),
-                nextElection: nil,
                 annualPay: nil,
                 committeeLiaisons: [],
                 profileURL: nil,
@@ -841,10 +821,6 @@ struct CouncilScorecardView: View {
                     "Campaign filings tracked 2005–2026 for Petrocelli-related donor review"
                 ],
                 photoURL: nil,
-                serviceStarted: nil,
-                termStarts: nil,
-                termEnds: makeDate(year: 2020, month: 12, day: 31),
-                nextElection: nil,
                 annualPay: nil,
                 committeeLiaisons: [],
                 profileURL: nil,
@@ -871,10 +847,6 @@ struct CouncilScorecardView: View {
                     "Campaign filings tracked 2005–2026 for Petrocelli-related donor review"
                 ],
                 photoURL: nil,
-                serviceStarted: nil,
-                termStarts: nil,
-                termEnds: makeDate(year: 2017, month: 12, day: 31),
-                nextElection: nil,
                 annualPay: nil,
                 committeeLiaisons: [],
                 profileURL: nil,
@@ -1198,11 +1170,11 @@ struct CouncilScorecardView: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .top, spacing: 10) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Election Calendar Status")
+                    Text("Why terms are shorter")
                         .font(.headline)
                         .foregroundStyle(RiverheadTheme.textPrimary)
 
-                    Text("The even-year election lawsuit is still pending, but there is no court order changing Riverhead's calendar.")
+                    Text("New York moved most town elections to even-numbered years. To get there, terms that began in January 2026 run one year short.")
                         .font(.subheadline)
                         .foregroundStyle(RiverheadTheme.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -1215,14 +1187,12 @@ struct CouncilScorecardView: View {
                     .foregroundStyle(RiverheadTheme.brandGold)
             }
 
-            BulletRow("Supervisor race remains scheduled for Nov. 3, 2026 unless a court rules otherwise.")
-            BulletRow("If that election is held and certified, the winner takes the regular two-year Supervisor term from Jan. 1, 2027 through Dec. 31, 2028.")
-            BulletRow("The next federal conference was delayed to June 18, 2026 for briefing after Louisiana v. Callais.")
-            BulletRow("The scorecard keeps the shortened 2026 supervisor term and transition council terms as the working baseline.")
+            BulletRow("The Supervisor’s usual two years became one, and a Council member’s four became three.")
+            BulletRow("The federal challenge to the law, which Riverhead had joined, was dismissed on June 29, 2026. The law stands.")
 
             HStack(spacing: 12) {
                 Link(destination: evenYearElectionStatusURL) {
-                    Label("Local update", systemImage: "newspaper")
+                    Label("How the case ended", systemImage: "newspaper")
                         .font(.footnote.weight(.semibold))
                 }
 
@@ -1280,16 +1250,52 @@ struct CouncilScorecardView: View {
         )
     }
 
+    /// "2027-01-01" -> "Jan 1, 2027", for the calendar's narrow date column.
+    private func shortDay(_ day: String) -> String {
+        OfficeTerms.date(day).map(termFormatter.string(from:)) ?? day
+    }
+
+    private struct BoardCalendarEntry: Identifiable {
+        let date: String
+        let title: String
+        let detail: String
+
+        var id: String { date + title }
+    }
+
+    /// The Board's terms as a calendar, from the shared terms file: who takes
+    /// office next, then each day a seat is on the ballot.
+    private var boardCalendar: [BoardCalendarEntry] {
+        let terms = OfficeTerms.bundled
+        let board = terms.inOffice().filter(\.isOnBoard)
+        let starting = board.compactMap { terms.next(after: $0) }.map { term in
+            BoardCalendarEntry(
+                date: shortDay(term.starts),
+                title: "\(term.name) starts a new term",
+                detail: "\(terms.title(term)), through \(homeLongDate(term.ends))."
+                    + (term.unofficial == true ? " The County’s count is still unofficial." : "")
+            )
+        }
+        let seats = Dictionary(grouping: board.map { terms.next(after: $0) ?? $0 }, by: \.ballotDay)
+        let ballots = seats.keys.sorted().map { day in
+            BoardCalendarEntry(
+                date: shortDay(day),
+                title: seats[day, default: []].count == 1 ? "One Board seat on the ballot" : "\(seats[day, default: []].count) Board seats on the ballot",
+                detail: seats[day, default: []].map { "\($0.name), \(terms.title($0))" }.joined(separator: "; ") + "."
+            )
+        }
+        return starting + ballots
+    }
+
     private var electionTimelineCard: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Election / Term Timeline")
+            Text("New terms and next elections")
                 .font(.headline)
                 .foregroundStyle(RiverheadTheme.textPrimary)
 
-            timelineRow(date: "Jan. 1, 2026", title: "Transition term begins", detail: "Current Supervisor term runs for one year under the even-year transition baseline.")
-            timelineRow(date: "June 18, 2026", title: "Federal conference", detail: "Court conference scheduled for the pending even-year elections challenge.")
-            timelineRow(date: "Nov. 3, 2026", title: "Scheduled Supervisor election", detail: "Election remains on the calendar unless a court changes it.")
-            timelineRow(date: "Jan. 1, 2027", title: "Regular term begins", detail: "If the election is held and certified, the winner starts a two-year Supervisor term through Dec. 31, 2028.")
+            ForEach(boardCalendar) { entry in
+                timelineRow(date: entry.date, title: entry.title, detail: entry.detail)
+            }
         }
         .padding(14)
         .background(
@@ -2166,13 +2172,8 @@ struct CouncilScorecardView: View {
             }
 
             HStack(spacing: 12) {
-                if let termStarts = member.termStarts,
-                   let termEnds = member.termEnds {
-                    Label("Term \(termFormatter.string(from: termStarts)) - \(termFormatter.string(from: termEnds))", systemImage: "calendar")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                } else if let termEnds = member.termEnds {
-                    Label("Term ends \(termFormatter.string(from: termEnds))", systemImage: "calendar")
+                if let term = member.term {
+                    Label("Term: \(homeLongDate(term.starts)) to \(homeLongDate(term.ends))" + (member.nextTerm.map { ", then to \(homeLongDate($0.ends))" } ?? ""), systemImage: "calendar")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 } else {
@@ -2528,14 +2529,10 @@ struct CouncilScorecardView: View {
     }
 
     private func termRangeText(for member: CouncilMember) -> String {
-        if let starts = member.termStarts,
-           let ends = member.termEnds {
-            return "\(termYearFormatter.string(from: starts))-\(termYearFormatter.string(from: ends))"
-        }
-        if let ends = member.termEnds {
-            return "Ends \(termYearFormatter.string(from: ends))"
-        }
-        return "Not listed"
+        guard let term = member.term else { return "Not listed" }
+        guard member.isInOffice else { return "Ended \(term.ends.prefix(4))" }
+        guard let next = member.nextTerm else { return term.years }
+        return "\(term.years), then \(next.years)"
     }
 
     private func nextElectionText(for member: CouncilMember) -> String {
@@ -3662,7 +3659,7 @@ struct CouncilScorecardView: View {
                 .font(.headline)
                 .foregroundStyle(RiverheadTheme.textPrimary)
 
-            Text("Grades are informal and meant to spark civic discussion. Term dates follow the even-year election transition baseline while the federal challenge remains pending; verify final election calendars with the Suffolk County Board of Elections. NYS Filings links open the state disclosure search page for candidate/committee records. Filing totals use the \(campaignFilingYearRangeLabel) window; use Update Filings to pull current totals and reporting dates from NY Open Data.")
+            Text("Grades are informal and meant to spark civic discussion. Term dates come from the same file as the website, checked against the Town’s and the County’s records. NYS Filings links open the state disclosure search page for candidate/committee records. Filing totals use the \(campaignFilingYearRangeLabel) window; use Update Filings to pull current totals and reporting dates from NY Open Data.")
                 .font(.subheadline)
                 .foregroundStyle(RiverheadTheme.textSecondary)
         }

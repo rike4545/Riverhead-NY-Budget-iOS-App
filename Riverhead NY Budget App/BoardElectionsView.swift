@@ -103,7 +103,7 @@ enum BoardElectionsData {
                 .init(name: "Yvette Aguiar", party: "R/C", votes: 4_647, won: true),
                 .init(name: "Laura M. Jens-Smith", party: "D/WF/I", votes: 3_940, won: false),
             ]),
-            .init(office: "Councilman", seats: 2, note: "Timothy Hubbard — later supervisor, defeated in 2025 — first won a council seat here.", candidates: [
+            .init(office: "Councilman", seats: 2, note: "Timothy Hubbard, first elected in 2015, was re-elected here, and was later Supervisor from 2024 to 2025.", candidates: [
                 .init(name: "Timothy C. Hubbard", party: "R/C", votes: 4_924, won: true),
                 .init(name: "Frank R. Beyrodt Jr.", party: "R/C", votes: 4_564, won: true),
                 .init(name: "Diane E. Tucci", party: "D", votes: 3_634, won: false),

@@ -209,6 +209,13 @@ func homeLongDate(_ iso: String) -> String {
     return "\(homeMonthNames[month - 1]) \(day), \(year)"
 }
 
+/// "2026-12-15" -> "December 2026".
+func homeMonthYear(_ iso: String) -> String {
+    let parts = iso.split(separator: "-").compactMap { Int($0) }
+    guard parts.count >= 2, (1...12).contains(parts[1]) else { return iso }
+    return "\(homeMonthNames[parts[1] - 1]) \(parts[0])"
+}
+
 /// Today's date in Riverhead, "yyyy-MM-dd", so a meeting is not treated as past
 /// because it is already tomorrow in UTC.
 func riverheadTodayKey(_ now: Date = Date()) -> String {

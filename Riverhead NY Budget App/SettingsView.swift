@@ -290,13 +290,14 @@ struct SettingsView: View {
             settingsTip(
                 icon: "speaker.wave.2.fill",
                 title: "VoiceOver",
-                detail: "All screens are labelled for VoiceOver. Enable it in Settings → Accessibility → VoiceOver."
+                detail: "Buttons, sliders and section titles have names it can read. Enable it in Settings → Accessibility → VoiceOver. No one has tried every screen with it yet."
             )
             settingsTip(
                 icon: "hand.raised.fill",
                 title: "Reduce Motion",
                 detail: "Enable Settings → Accessibility → Motion → Reduce Motion to minimize animations."
             )
+            AccessibilityHelpLink()
         } header: {
             Text("Accessibility")
         } footer: {

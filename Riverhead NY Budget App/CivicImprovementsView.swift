@@ -1785,6 +1785,10 @@ struct AccessibilityChecklistView: View {
                 Label("Screens should remain usable at accessibility text sizes.", systemImage: "textformat.size")
                 Label("Decorative backgrounds should be hidden from VoiceOver.", systemImage: "eye.slash")
             }
+
+            Section("Something doesn’t work?") {
+                AccessibilityHelpLink()
+            }
         }
         .navigationTitle("Accessibility")
     }

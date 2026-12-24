@@ -927,7 +927,7 @@ struct EmployeeQuickLookView: View {
                         Text(other > 0 ? other.formatted(.currency(code: "USD").precision(.fractionLength(0))) : "—")
                             .font(.caption)
                             .fontDesign(.monospaced)
-                            .foregroundStyle(.inkOrange.opacity(0.85))
+                            .foregroundStyle(.inkOrange)
                             .frame(maxWidth: .infinity, alignment: .trailing)
 
                         Text(item.data.gross, format: .currency(code: "USD").precision(.fractionLength(0)))

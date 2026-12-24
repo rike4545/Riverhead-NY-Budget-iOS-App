@@ -726,6 +726,12 @@ struct MoreView: View {
                 icon: "square.and.pencil",
                 destination: WebContentView(url: appFeedbackURL, title: "App Feedback")
             )
+            navCard(
+                title: "Accessibility help",
+                subtitle: "Tell us if something in the app doesn’t work for you",
+                icon: "accessibility",
+                destination: WebContentView(url: accessibilityHelpURL, title: "Accessibility help")
+            )
         }
     }
 

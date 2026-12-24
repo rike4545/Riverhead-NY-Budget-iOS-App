@@ -210,20 +210,21 @@ extension RiverheadTheme {
     }
 }
 
+// Public because a public view's default colour can only name something public.
 extension ShapeStyle where Self == Color {
     /// Captions, notes and units, in place of `.secondary`.
-    static var muted: Color { RiverheadTheme.textSecondary }
-    static var inkGreen: Color { RiverheadTheme.Ink.green }
-    static var inkOrange: Color { RiverheadTheme.Ink.orange }
-    static var inkRed: Color { RiverheadTheme.Ink.red }
-    static var inkYellow: Color { RiverheadTheme.Ink.yellow }
-    static var inkBlue: Color { RiverheadTheme.Ink.blue }
-    static var inkTeal: Color { RiverheadTheme.Ink.teal }
-    static var inkMint: Color { RiverheadTheme.Ink.mint }
-    static var inkCyan: Color { RiverheadTheme.Ink.cyan }
-    static var inkPurple: Color { RiverheadTheme.Ink.purple }
-    static var inkIndigo: Color { RiverheadTheme.Ink.indigo }
-    static var inkPink: Color { RiverheadTheme.Ink.pink }
+    public static var muted: Color { RiverheadTheme.textSecondary }
+    public static var inkGreen: Color { RiverheadTheme.Ink.green }
+    public static var inkOrange: Color { RiverheadTheme.Ink.orange }
+    public static var inkRed: Color { RiverheadTheme.Ink.red }
+    public static var inkYellow: Color { RiverheadTheme.Ink.yellow }
+    public static var inkBlue: Color { RiverheadTheme.Ink.blue }
+    public static var inkTeal: Color { RiverheadTheme.Ink.teal }
+    public static var inkMint: Color { RiverheadTheme.Ink.mint }
+    public static var inkCyan: Color { RiverheadTheme.Ink.cyan }
+    public static var inkPurple: Color { RiverheadTheme.Ink.purple }
+    public static var inkIndigo: Color { RiverheadTheme.Ink.indigo }
+    public static var inkPink: Color { RiverheadTheme.Ink.pink }
 }
 
 // MARK: - Legacy Color helpers used by older views

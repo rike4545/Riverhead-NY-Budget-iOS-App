@@ -90,4 +90,23 @@ struct OfficeTermsTests {
         #expect(riverheadTodayKey(try #require(OfficeTerms.date("2010-01"))) == "2010-01-01")
         #expect(OfficeTerms.date("soon") == nil)
     }
+
+    @Test func theCountToAnElectionChangesAtMidnightInRiverhead() throws {
+        let election = try #require(OfficeTerms.date("2028-11-07"))
+        func count(_ moment: String) throws -> Int {
+            OfficeTerms.daysUntil(election, from: try #require(ISO8601DateFormatter().date(from: moment)))
+        }
+        // The same all day long: just after midnight, at noon, in the afternoon and just before midnight.
+        for time in ["05:01", "17:00", "20:30"] { #expect(try count("2026-12-24T\(time):00Z") == 684) }
+        #expect(try count("2026-12-25T04:59:00Z") == 684)
+        #expect(try count("2026-12-25T05:01:00Z") == 683)
+        // The evening before is still the day before, and the morning after is not election day.
+        #expect(try count("2028-11-07T04:30:00Z") == 1)
+        #expect(try count("2028-11-07T13:00:00Z") == 0)
+        #expect(try count("2028-11-07T23:30:00Z") == 0)
+        #expect(try count("2028-11-08T13:00:00Z") == -1)
+        // March 14, 2027, when the clocks go forward, is only 23 hours long, and still a whole day.
+        let saturday = try count("2027-03-14T04:30:00Z"), sunday = try count("2027-03-15T03:30:00Z")
+        #expect(saturday - sunday == 1)
+    }
 }

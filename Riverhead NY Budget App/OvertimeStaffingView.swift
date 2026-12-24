@@ -22,7 +22,7 @@ struct OvertimeStaffingView: View {
             framingSection
             noIndividualProblemSection
             if flagged.isEmpty {
-                Section { Text("No rank currently meets both conditions.").font(.footnote).foregroundStyle(.secondary) }
+                Section { Text("No rank currently meets both conditions.").font(.footnote).foregroundStyle(.muted) }
             } else {
                 ForEach(flagged) { rankSection($0) }
             }
@@ -38,7 +38,7 @@ struct OvertimeStaffingView: View {
         Section {
             Text("Overtime is paid at **1.5×** the normal rate. So \(money(150_000)) of overtime buys about \(money(100_000)) worth of actual labour hours — roughly one more officer's worth of coverage. When one rank runs a full position or more of overtime year after year, the Town is staffing that rank by premium instead of by headcount.")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         } header: {
             Label("The question this answers", systemImage: "questionmark.circle")
         }
@@ -51,7 +51,7 @@ struct OvertimeStaffingView: View {
                 .font(.footnote)
             Text("Whatever is happening in Riverhead's overtime line, it is not a handful of people running up enormous individual totals. The pattern is structural, and it shows up by rank.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         } header: {
             Label("First, what this is not", systemImage: "checkmark.shield")
         }
@@ -63,7 +63,7 @@ struct OvertimeStaffingView: View {
                 Text(trend.title).font(.headline)
                 Spacer()
                 Text("\(trend.latest.headcount) on payroll")
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(.caption).foregroundStyle(.muted)
             }
 
             HStack(spacing: 14) {
@@ -76,7 +76,7 @@ struct OvertimeStaffingView: View {
             let maxFte = max(trend.years.map(\.fteCovered).max() ?? 1, 1)
             ForEach(trend.years) { y in
                 HStack(spacing: 8) {
-                    Text(String(y.year)).font(.caption2).foregroundStyle(.secondary).frame(width: 34, alignment: .leading)
+                    Text(String(y.year)).font(.caption2).foregroundStyle(.muted).frame(width: 34, alignment: .leading)
                     GeometryReader { geo in
                         RoundedRectangle(cornerRadius: 3)
                             .fill(RiverheadTheme.accent)
@@ -104,7 +104,7 @@ struct OvertimeStaffingView: View {
                     Spacer()
                     Text(String(format: "%.1f FTE", t.latest.fteCovered))
                         .font(.footnote.weight(t.latest.fteCovered >= 1 ? .bold : .regular))
-                        .foregroundStyle(t.latest.fteCovered >= 1 ? RiverheadTheme.accent : .secondary)
+                        .foregroundStyle(t.latest.fteCovered >= 1 ? RiverheadTheme.accent : .muted)
                         .monospacedDigit()
                 }
             }
@@ -116,9 +116,9 @@ struct OvertimeStaffingView: View {
     private var caveatsSection: some View {
         Section {
             ForEach(OvertimeStaffing.caveats, id: \.self) { c in
-                Label(c, systemImage: "info.circle").font(.caption).foregroundStyle(.secondary)
+                Label(c, systemImage: "info.circle").font(.caption).foregroundStyle(.muted)
             }
-            Text(OvertimeStaffing.sourceNote).font(.caption2).foregroundStyle(.tertiary)
+            Text(OvertimeStaffing.sourceNote).font(.caption2).foregroundStyle(.muted)
         } header: {
             Label("A question to cost out, not a conclusion", systemImage: "questionmark.folder")
         }
@@ -126,7 +126,7 @@ struct OvertimeStaffingView: View {
 
     private func stat(_ label: String, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 1) {
-            Text(label.uppercased()).font(.caption2.weight(.bold)).foregroundStyle(.tertiary)
+            Text(label.uppercased()).font(.caption2.weight(.bold)).foregroundStyle(.muted)
             Text(value).font(.subheadline.weight(.semibold)).monospacedDigit()
         }
         .frame(maxWidth: .infinity, alignment: .leading)

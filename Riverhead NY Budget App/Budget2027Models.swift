@@ -104,9 +104,9 @@ enum BudgetSimulationStatus {
 
     var color: Color {
         switch self {
-        case .balanced: return .green
-        case .tight: return .orange
-        case .gap: return .red
+        case .balanced: return .inkGreen
+        case .tight: return .inkOrange
+        case .gap: return .inkRed
         }
     }
 }
@@ -145,9 +145,9 @@ enum FiscalConditionStatus {
 
     var color: Color {
         switch self {
-        case .stable: return .green
-        case .watch: return .orange
-        case .warning: return .red
+        case .stable: return .inkGreen
+        case .watch: return .inkOrange
+        case .warning: return .inkRed
         }
     }
 }
@@ -167,9 +167,9 @@ enum DistrictSnapshotStatus {
 
     var color: Color {
         switch self {
-        case .stable: return .green
-        case .watch: return .orange
-        case .warning: return .red
+        case .stable: return .inkGreen
+        case .watch: return .inkOrange
+        case .warning: return .inkRed
         }
     }
 }
@@ -253,9 +253,9 @@ enum BudgetShowcaseDirection {
     var color: Color {
         switch self {
         case .cost:
-            return .orange
+            return .inkOrange
         case .offset:
-            return .green
+            return .inkGreen
         case .investment:
             return RiverheadTheme.brandSky
         case .guardrail:

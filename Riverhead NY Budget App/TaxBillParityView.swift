@@ -144,7 +144,7 @@ struct NativeTaxBillParityView: View {
                         .foregroundStyle(RiverheadTheme.textPrimary)
                     Text(data.intro)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 .parityCard()
 
@@ -157,7 +157,7 @@ struct NativeTaxBillParityView: View {
                         .font(.headline)
                     Text("That is \(rateChange >= 0 ? "an increase" : "a decrease") of \(abs(rateChange), specifier: "%.3f") per $1,000, or about \(abs(rateChangePercent), specifier: "%.1f")%. The calculator translates that change into dollars for your property.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 .parityCard()
 
@@ -207,6 +207,7 @@ struct NativeTaxBillParityView: View {
                     HStack(alignment: .firstTextBaseline) {
                         Text("\(String(newYear)) Town portion (estimated)")
                             .font(.headline)
+                            .accessibilityAddTraits(.isHeader)
                         Spacer()
                         Text(currency(estimateNew.total))
                             .font(.title2.weight(.bold))
@@ -219,7 +220,7 @@ struct NativeTaxBillParityView: View {
                         Text(currency(estimateOld.total))
                     }
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
 
                     HStack {
                         Text("Change vs. \(String(oldYear))")
@@ -238,7 +239,7 @@ struct NativeTaxBillParityView: View {
 
                     Text("This estimates only the Town portion. County, school, fire, and library taxes are separate line items on the actual bill.")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 .parityCard()
 
@@ -246,9 +247,10 @@ struct NativeTaxBillParityView: View {
                     VStack(alignment: .leading, spacing: 10) {
                         Text("How the 2026 Town-wide property-tax levy is allocated")
                             .font(.headline)
+                            .accessibilityAddTraits(.isHeader)
                         Text("This is a levy-by-fund view, not a claim that the Town spends the same percentage on a particular service. Funds can also receive fees, grants, other revenues, or fund balance.")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
 
                         ForEach(levyFunds) { fund in
                             let share = levyTotal > 0 ? fund.taxLevy2026 / levyTotal : 0
@@ -259,7 +261,7 @@ struct NativeTaxBillParityView: View {
                                             .font(.subheadline.weight(.semibold))
                                         Text("\(fund.code) · \(fund.description)")
                                             .font(.caption2)
-                                            .foregroundStyle(.secondary)
+                                            .foregroundStyle(.muted)
                                     }
                                     Spacer(minLength: 10)
                                     Text(currency(fund.taxLevy2026))
@@ -269,7 +271,7 @@ struct NativeTaxBillParityView: View {
                                 ProgressView(value: share)
                                 Text("\(share * 100, specifier: "%.1f")% of levy")
                                     .font(.caption2)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                             }
                             .padding(.vertical, 4)
                         }
@@ -278,7 +280,7 @@ struct NativeTaxBillParityView: View {
                         HStack {
                             Text("Total tax levy represented above")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                             Spacer()
                             Text(currency(levyTotal))
                                 .font(.subheadline.weight(.bold))
@@ -292,17 +294,17 @@ struct NativeTaxBillParityView: View {
                         .font(.headline)
                     Text("Riverhead's residential assessment ratio was \(data.equalization.residentialAssessmentRatio, specifier: "%.2f")% for the referenced roll. Market-value conversion is only an approximation; the assessed value printed on a current bill or assessment notice is the better input.")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                     Text(data.equalization.note)
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                     if let url = URL(string: data.rateSource.url) {
                         Link("\(data.rateSource.title) ↗", destination: url)
                             .font(.caption.weight(.bold))
                     }
                     Text(data.rateSource.note)
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 .parityCard()
             }
@@ -345,9 +347,11 @@ struct NativeTaxBillParityView: View {
                     .monospacedDigit()
             }
             Slider(value: value, in: range, step: step)
+                .accessibilityLabel(title)
+                .accessibilityValue(displayValue)
             Text(hint)
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
     }
 
@@ -356,7 +360,7 @@ struct NativeTaxBillParityView: View {
         HStack {
             Text(label)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Spacer()
             Text(currency(value))
                 .font(.subheadline.weight(.semibold))

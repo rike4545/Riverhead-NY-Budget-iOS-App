@@ -155,7 +155,7 @@ struct DepartmentsView: View {
                         Text("For the most current and official information, please use the Town of Riverhead directory.")
                     }
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .padding(.top, 4)
                 }
             }
@@ -197,7 +197,7 @@ struct DepartmentsView: View {
 
                     Text(dept.summary)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -220,6 +220,7 @@ struct DepartmentsView: View {
                             .lineLimit(1)
                     }
                     .buttonStyle(.borderedProminent)
+                    .tint(RiverheadTheme.buttonFill)
                 }
 
                 if let email = dept.email,

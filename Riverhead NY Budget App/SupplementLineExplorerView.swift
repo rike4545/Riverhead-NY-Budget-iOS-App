@@ -127,7 +127,7 @@ struct SupplementLineExplorerView: View {
                 if filtered.count > 300 {
                     Text("Showing the first 300. Narrow with search or filters.")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
             }
         }
@@ -147,7 +147,7 @@ struct SupplementLineExplorerView: View {
             }
             Text("\(line.fund) · \(line.account)")
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             HStack(spacing: 0) {
                 ForEach(line.columns.indices, id: \.self) { i in
@@ -171,7 +171,7 @@ struct SupplementLineExplorerView: View {
 
     private func col(_ label: String, _ value: Double?, tint: Color = .primary) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(label).font(.caption2).foregroundStyle(.secondary)
+            Text(label).font(.caption2).foregroundStyle(.muted)
             Text(value.map { $0.formatted(.currency(code: "USD").notation(.compactName).precision(.fractionLength(0...1))) } ?? "—")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(tint)
@@ -186,8 +186,8 @@ struct SupplementLineExplorerView: View {
             switch c {
             case "controllable": return ("CONTROLLABLE", RiverheadTheme.brandSky)
             case "personnel": return ("PERSONNEL", RiverheadTheme.brandNavy)
-            case "mandated": return ("MANDATED", .secondary)
-            default: return (c.uppercased(), .secondary)
+            case "mandated": return ("MANDATED", .muted)
+            default: return (c.uppercased(), .muted)
             }
         }()
         return Text(label)

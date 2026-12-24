@@ -98,6 +98,7 @@ struct FundBalanceTrendView: View {
                     Toggle(showDollars ? "$" : "%", isOn: $showDollars)
                         .toggleStyle(.button)
                         .font(.caption.weight(.semibold))
+                        .accessibilityLabel("Show dollars instead of percent")
                 }
             }
         }
@@ -112,7 +113,7 @@ struct FundBalanceTrendView: View {
         ) {
             HStack(spacing: 8) {
                 badge("Audited", color: RiverheadTheme.accent)
-                badge("GFOA 16.7%", color: .green)
+                badge("GFOA 16.7%", color: .inkGreen)
             }
         }
     }
@@ -132,22 +133,22 @@ struct FundBalanceTrendView: View {
                             yStart: .value("Min", policyMin * 100),
                             yEnd:   .value("Upper", policyUpper * 100)
                         )
-                        .foregroundStyle(Color.green.opacity(0.08))
+                        .foregroundStyle(Color.inkGreen.opacity(0.08))
 
                         // GFOA line
                         RuleMark(y: .value("GFOA", gfoaBenchmark * 100))
                             .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
-                            .foregroundStyle(Color.green.opacity(0.7))
+                            .foregroundStyle(Color.inkGreen.opacity(0.7))
                             .annotation(position: .topLeading) {
-                                Text("GFOA 16.7%").font(.system(.caption2)).foregroundStyle(.green)
+                                Text("GFOA 16.7%").font(.system(.caption2)).foregroundStyle(.inkGreen)
                             }
 
                         // Policy min line
                         RuleMark(y: .value("Policy min", policyMin * 100))
                             .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
-                            .foregroundStyle(Color.orange.opacity(0.7))
+                            .foregroundStyle(Color.inkOrange.opacity(0.7))
                             .annotation(position: .topLeading) {
-                                Text("15% min").font(.system(.caption2)).foregroundStyle(.orange)
+                                Text("15% min").font(.system(.caption2)).foregroundStyle(.inkOrange)
                             }
                     }
 
@@ -245,6 +246,7 @@ struct FundBalanceTrendView: View {
                                     .foregroundStyle(selectedYear == pt.year ? RiverheadTheme.accent : RiverheadTheme.textSecondary)
                                     .clipShape(Capsule())
                             }
+                            .accessibilityAddTraits(selectedYear == pt.year ? .isSelected : [])
                         }
                     }
                 }
@@ -299,12 +301,12 @@ struct FundBalanceTrendView: View {
         ) {
             VStack(alignment: .leading, spacing: 10) {
                 narrativeParagraph(
-                    icon: "arrow.up.right.circle.fill", color: .green,
+                    icon: "arrow.up.right.circle.fill", color: .inkGreen,
                     text: "The balance grew each year: $21.8 million at the end of 2023, $23.9 million at the end of 2024 and $28.8 million at the end of 2025. Measured against the next year's budget, that is 35.9%, 36.8% and 41.7%, all well above the Town's 15% floor."
                 )
                 Divider().opacity(0.2)
                 narrativeParagraph(
-                    icon: "doc.text.fill", color: .blue,
+                    icon: "doc.text.fill", color: .inkBlue,
                     text: "The Town's policy is Resolution 918 of 2011. It sets a 15% floor and no ceiling. The shaded band up to 20% on the chart is a reference line this app draws, not a Town target."
                 )
                 Divider().opacity(0.2)
@@ -323,7 +325,7 @@ struct FundBalanceTrendView: View {
         ) {
             VStack(alignment: .leading, spacing: 8) {
                 sourceRow(color: RiverheadTheme.accent, label: "Audits (2023–2025)", detail: "Unassigned balances from the Town's audited financial statements: $21,848,178 (2023), $23,887,952 (2024) and $28,829,513 (2025, accepted September 1, 2026). Budgets from the Town's 2024, 2025 and 2026 Adopted Budgets. The Town's unaudited 2025 Annual Financial Report put the 2025 balance at $29,671,084.")
-                sourceRow(color: .orange, label: "Earlier years", detail: "Not shown. The app's earlier estimates for 2014–2024 did not match the audits where they could be checked, so they were removed rather than kept as guesses.")
+                sourceRow(color: .inkOrange, label: "Earlier years", detail: "Not shown. The app's earlier estimates for 2014–2024 did not match the audits where they could be checked, so they were removed rather than kept as guesses.")
 
                 Divider().opacity(0.2)
 
@@ -384,9 +386,9 @@ struct FundBalanceTrendView: View {
     }
 
     private func colorForPercent(_ p: Double) -> Color {
-        if p < policyMin { return .red }
-        if p <= policyUpper { return .green }
-        return .blue
+        if p < policyMin { return .inkRed }
+        if p <= policyUpper { return .inkGreen }
+        return .inkBlue
     }
 
     private func trendLabel(for pt: FBPoint) -> String? {

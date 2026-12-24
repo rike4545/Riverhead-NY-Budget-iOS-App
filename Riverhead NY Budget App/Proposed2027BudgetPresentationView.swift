@@ -48,8 +48,8 @@ private enum Proposed2027BudgetData {
     ]
 
     static let headlineMetrics: [ProposedBudgetMetric] = [
-        .init(title: "2027 General Fund levy", value: "$51.3M", note: "Modeled 3% below the planning baseline.", tint: .green),
-        .init(title: "Levy reduction", value: "$1.59M", note: "Amount needed to hold the 3% tax-cut target.", tint: .green),
+        .init(title: "2027 General Fund levy", value: "$51.3M", note: "Modeled 3% below the planning baseline.", tint: .inkGreen),
+        .init(title: "Levy reduction", value: "$1.59M", note: "Amount needed to hold the 3% tax-cut target.", tint: .inkGreen),
         .init(title: "One-time surplus plan", value: "$4.95M", note: "$50K remains unallocated from $5.0M.", tint: RiverheadTheme.brandSky),
         .init(title: "Recurring offsets", value: "$1.91M", note: "$325K cushion above the levy cut target.", tint: RiverheadTheme.brandMint)
     ]
@@ -140,7 +140,7 @@ struct Proposed2027BudgetPresentationView: View {
                     .font(.title2.weight(.semibold))
                     .foregroundStyle(.white)
                     .frame(width: 46, height: 46)
-                    .background(Circle().fill(RiverheadTheme.brandNavy))
+                    .background(Circle().fill(RiverheadTheme.navyFill))
 
                 VStack(alignment: .leading, spacing: 7) {
                     HStack(spacing: 8) {
@@ -154,17 +154,18 @@ struct Proposed2027BudgetPresentationView: View {
 
                         Text("Planning view")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
 
                     Text("2027 Town of Riverhead Budget Proposal")
                         .font(.system(.title2, design: .rounded).weight(.bold))
                         .foregroundStyle(RiverheadTheme.brandNavy)
                         .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
 
                     Text("A taxpayer-first planning case this app made before adoption, separating one-time surplus uses from recurring savings needed to reduce the 2027 tax levy. The Board adopted a different budget on November 17, 2026: a General Fund levy of $53,784,658, up 1.74% from 2026 rather than down 3%.")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
@@ -177,11 +178,12 @@ struct Proposed2027BudgetPresentationView: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Modeled tax direction")
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                     Text("Reduce the General Fund levy by 3%")
                         .font(.title3.weight(.bold))
-                        .foregroundStyle(.green)
+                        .foregroundStyle(.inkGreen)
                         .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
                 }
 
                 Spacer(minLength: 12)
@@ -194,7 +196,7 @@ struct Proposed2027BudgetPresentationView: View {
                     VStack(alignment: .trailing, spacing: 3) {
                         Text("Official budget")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                         Text(Budget2027Status.shortStatus())
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(RiverheadTheme.brandNavy)
@@ -237,7 +239,7 @@ struct Proposed2027BudgetPresentationView: View {
                             .font(.caption.weight(.bold))
                             .foregroundStyle(.white)
                             .frame(width: 23, height: 23)
-                            .background(Circle().fill(index == 0 ? .orange : RiverheadTheme.brandNavy))
+                            .background(Circle().fill(index == 0 ? RiverheadTheme.brandCoral : RiverheadTheme.navyFill))
 
                         Text(paragraph)
                             .font(.subheadline)
@@ -253,19 +255,19 @@ struct Proposed2027BudgetPresentationView: View {
         briefingPanel(title: "Taxpayer Plan", subtitle: "The levy math behind the 3% reduction target.", systemImage: "house.and.flag.fill") {
             LazyVGrid(columns: twoColumns, spacing: 14) {
                 VStack(alignment: .leading, spacing: 10) {
-                    levyStep(title: "2026 planning levy", amount: Proposed2027BudgetData.generalFundLevy2026, tint: .secondary)
-                    levyStep(title: "2027 proposed levy", amount: Proposed2027BudgetData.generalFundLevy2027, tint: .green)
-                    levyStep(title: "Modeled reduction", amount: Proposed2027BudgetData.levyCut, tint: .green)
+                    levyStep(title: "2026 planning levy", amount: Proposed2027BudgetData.generalFundLevy2026, tint: .muted)
+                    levyStep(title: "2027 proposed levy", amount: Proposed2027BudgetData.generalFundLevy2027, tint: .inkGreen)
+                    levyStep(title: "Modeled reduction", amount: Proposed2027BudgetData.levyCut, tint: .inkGreen)
                 }
 
                 VStack(alignment: .leading, spacing: 10) {
                     statusLine(title: "Recurring offsets", value: currency(Proposed2027BudgetData.recurringOffsets), tint: RiverheadTheme.brandMint)
-                    statusLine(title: "Needed for 3% cut", value: currency(Proposed2027BudgetData.levyCut), tint: .green)
-                    statusLine(title: "Planning cushion", value: currency(Proposed2027BudgetData.offsetCushion), tint: .orange)
+                    statusLine(title: "Needed for 3% cut", value: currency(Proposed2027BudgetData.levyCut), tint: .inkGreen)
+                    statusLine(title: "Planning cushion", value: currency(Proposed2027BudgetData.offsetCushion), tint: .inkOrange)
 
                     Text("A tax rate still depends on assessed value, exemptions, special district rolls, and the final taxable base.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.top, 2)
                 }
@@ -299,14 +301,14 @@ struct Proposed2027BudgetPresentationView: View {
                         x: .value("Amount", row.amount),
                         y: .value("Offset", row.title)
                     )
-                    .foregroundStyle(.green)
+                    .foregroundStyle(.inkGreen)
                 }
                 .frame(height: isCompact ? 250 : 290)
                 .chartXAxisLabel("Recurring impact")
 
                 VStack(spacing: 7) {
                     ForEach(Proposed2027BudgetData.recurringOffsetsRows) { row in
-                        moneyRow(row, tint: .green)
+                        moneyRow(row, tint: .inkGreen)
                     }
                 }
             }
@@ -339,7 +341,7 @@ struct Proposed2027BudgetPresentationView: View {
                 ForEach(Proposed2027BudgetData.adoptionDecisions, id: \.self) { decision in
                     HStack(alignment: .top, spacing: 9) {
                         Image(systemName: "checkmark.seal.fill")
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(.inkOrange)
                             .frame(width: 22)
 
                         Text(decision)
@@ -371,9 +373,10 @@ struct Proposed2027BudgetPresentationView: View {
                     Text(title)
                         .font(.headline.weight(.bold))
                         .foregroundStyle(RiverheadTheme.brandNavy)
+                        .accessibilityAddTraits(.isHeader)
                     Text(subtitle)
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
@@ -396,7 +399,7 @@ struct Proposed2027BudgetPresentationView: View {
         VStack(alignment: .leading, spacing: 7) {
             Text(metric.title)
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .lineLimit(2)
 
             Text(metric.value)
@@ -407,7 +410,7 @@ struct Proposed2027BudgetPresentationView: View {
 
             Text(metric.note)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(13)
@@ -439,7 +442,7 @@ struct Proposed2027BudgetPresentationView: View {
         HStack(alignment: .firstTextBaseline) {
             Text(title)
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Spacer(minLength: 12)
             Text(value)
                 .font(.subheadline.weight(.bold))
@@ -464,7 +467,7 @@ struct Proposed2027BudgetPresentationView: View {
             }
             Text(row.note)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.vertical, 4)
@@ -491,7 +494,7 @@ struct Proposed2027BudgetPresentationView: View {
 
             Text("\(currency(row.change)) change from 2026 baseline. \(row.note)")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.vertical, 5)

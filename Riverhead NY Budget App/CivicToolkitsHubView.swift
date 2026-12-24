@@ -107,7 +107,7 @@ struct CivicToolkitsHubView: View {
                         .foregroundStyle(RiverheadTheme.textPrimary)
                     Text("Track who donated to officials, watch contracts, look up employee pay, and follow local issues — all in one place.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(.vertical, 4)
@@ -283,7 +283,7 @@ struct CivicToolkitsHubView: View {
                     title: "Efficiency Analysis",
                     subtitle: "Apply process-improvement thinking to Town operations and service delivery.",
                     symbol: "arrow.triangle.2.circlepath.circle.fill",
-                    tint: .purple
+                    tint: .inkPurple
                 ) { SixSigmaProcessImprovementShiftView() }
             } header: {
                 Label("Town Information", systemImage: "building.columns.fill")
@@ -390,7 +390,7 @@ struct CivicToolkitsHubView: View {
                         .foregroundStyle(RiverheadTheme.textPrimary)
                     Text(subtitle)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -552,23 +552,23 @@ private struct BroadbandRow: View {
                     .padding(.vertical, 4)
                     .background(
                         Capsule()
-                            .fill(resolved ? Color.green.opacity(0.18) : Color.orange.opacity(0.18))
+                            .fill(resolved ? Color.inkGreen.opacity(0.18) : Color.inkOrange.opacity(0.18))
                     )
-                    .foregroundStyle(resolved ? Color.green : Color.orange)
+                    .foregroundStyle(resolved ? Color.inkGreen : Color.inkOrange)
             }
 
             let type = RBBroadbandIntrospector.typeString(from: issue)
             if !type.isEmpty {
                 Text(type)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             let detail = RBBroadbandIntrospector.detail(from: issue)
             if !detail.isEmpty {
                 Text(detail)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .lineLimit(2)
             }
         }
@@ -609,13 +609,13 @@ private struct BroadbandDetailSheet: View {
                             if !type.isEmpty {
                                 Text(type)
                                     .font(.subheadline)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                             }
 
                             let status = RBBroadbandIntrospector.isResolved(from: issue) ? "Resolved" : "Open"
                             Text("Status: \(status)")
                                 .font(.footnote)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                     }
 

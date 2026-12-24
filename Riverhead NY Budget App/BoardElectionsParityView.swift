@@ -121,7 +121,7 @@ struct NativeBoardElectionsParityView: View {
                                 .font(.title3.weight(.bold))
                             Text(document.intro)
                                 .font(.subheadline)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                         .padding(.vertical, 4)
                     }
@@ -131,7 +131,7 @@ struct NativeBoardElectionsParityView: View {
                         LabeledContent("Registered voters (Nov. 2025)", value: document.denominators.registeredVoters.formatted())
                         Text("Each winning vote count is compared with registered voters and total population. Neither percentage is a turnout rate; the population denominator also includes people who cannot vote.")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
 
                     Section("Current Town Board") {
@@ -143,18 +143,18 @@ struct NativeBoardElectionsParityView: View {
                                             .font(.subheadline.weight(.bold))
                                         Text("\(member.office) · \(member.party)")
                                             .font(.caption)
-                                            .foregroundStyle(.secondary)
+                                            .foregroundStyle(.muted)
                                         if let line = OfficeTerms.bundled.endsLine(member.name) {
                                             Text(line)
                                                 .font(.caption)
-                                                .foregroundStyle(.secondary)
+                                                .foregroundStyle(.muted)
                                                 .fixedSize(horizontal: false, vertical: true)
                                         }
                                     }
                                     Spacer(minLength: 8)
                                     Text(member.electionLabel)
                                         .font(.caption2)
-                                        .foregroundStyle(.secondary)
+                                        .foregroundStyle(.muted)
                                 }
 
                                 HStack(alignment: .firstTextBaseline, spacing: 6) {
@@ -162,7 +162,7 @@ struct NativeBoardElectionsParityView: View {
                                         .font(.title2.weight(.heavy))
                                     Text("votes won the seat")
                                         .font(.caption)
-                                        .foregroundStyle(.secondary)
+                                        .foregroundStyle(.muted)
                                 }
 
                                 Text("\(voteShare(member.votes, denominator: document.denominators.registeredVoters)) of registered voters · \(voteShare(member.votes, denominator: document.denominators.population)) of residents")
@@ -173,7 +173,7 @@ struct NativeBoardElectionsParityView: View {
 
                                 Text(member.result)
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                             }
                             .padding(.vertical, 4)
                         }
@@ -182,7 +182,7 @@ struct NativeBoardElectionsParityView: View {
                     Section {
                         Text(document.priorElectionsNote)
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     } header: {
                         Text("Recent general elections")
                     }
@@ -205,7 +205,7 @@ struct NativeBoardElectionsParityView: View {
 
                             Text(verbatim: election.turnoutNote)
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
 
                             ForEach(election.races) { race in
                                 VStack(alignment: .leading, spacing: 7) {
@@ -215,7 +215,7 @@ struct NativeBoardElectionsParityView: View {
                                         Spacer()
                                         Text(race.seats == 1 ? "1 seat" : "\(race.seats) seats")
                                             .font(.caption)
-                                            .foregroundStyle(.secondary)
+                                            .foregroundStyle(.muted)
                                     }
                                     if let note = race.note {
                                         Text(note)
@@ -256,7 +256,7 @@ struct NativeBoardElectionsParityView: View {
                                         .font(.body.weight(.semibold))
                                     Text("State law, Riverhead Town Code, elected offices, and the odd-year/even-year conflict.")
                                         .font(.caption)
-                                        .foregroundStyle(.secondary)
+                                        .foregroundStyle(.muted)
                                 }
                             } icon: {
                                 Image(systemName: "scroll.fill")
@@ -268,17 +268,17 @@ struct NativeBoardElectionsParityView: View {
                     Section("Source & limitations") {
                         Text(document.note)
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                         Text(document.denominators.populationSource)
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                         Text(document.denominators.registeredVotersSource)
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                         ForEach(document.sources, id: \.self) { source in
                             Text("• \(source)")
                                 .font(.caption2)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                     }
                 }
@@ -305,13 +305,13 @@ struct NativeBoardElectionsParityView: View {
             HStack {
                 Text("\(won ? "✓ " : "")\(candidate.name) (\(candidate.party))")
                     .font(.caption.weight(won ? .bold : .regular))
-                    .foregroundStyle(won ? RiverheadTheme.textPrimary : .secondary)
+                    .foregroundStyle(won ? RiverheadTheme.textPrimary : .muted)
                 Spacer()
                 Text(candidate.votes.formatted())
                     .font(.caption.monospacedDigit().weight(.bold))
             }
             ProgressView(value: Double(candidate.votes), total: Double(maxVotes))
-                .tint(won ? RiverheadTheme.accent : .secondary)
+                .tint(won ? RiverheadTheme.accent : .muted)
         }
     }
 
@@ -345,7 +345,7 @@ private struct OfficeQualificationsParityView: View {
             Section {
                 Text("The qualifications are the same for Supervisor and Council members. The statutory floor is intentionally modest; the electorate is effectively the qualification test beyond it.")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             Section("Elected-office requirements") {
@@ -357,16 +357,16 @@ private struct OfficeQualificationsParityView: View {
             Section(OfficeQualifications.electorTitle) {
                 Text(OfficeQualifications.electorLede)
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 ForEach(OfficeQualifications.electorTests) { test in
                     VStack(alignment: .leading, spacing: 2) {
                         Text(test.label).font(.footnote.weight(.semibold))
-                        Text(test.detail).font(.caption).foregroundStyle(.secondary)
+                        Text(test.detail).font(.caption).foregroundStyle(.muted)
                     }
                 }
-                Text(OfficeQualifications.electorDisqualified).font(.caption).foregroundStyle(.secondary)
-                Text(OfficeQualifications.electorNote).font(.caption).foregroundStyle(.secondary)
-                Text(OfficeQualifications.electorSources).font(.caption2).foregroundStyle(.secondary)
+                Text(OfficeQualifications.electorDisqualified).font(.caption).foregroundStyle(.muted)
+                Text(OfficeQualifications.electorNote).font(.caption).foregroundStyle(.muted)
+                Text(OfficeQualifications.electorSources).font(.caption2).foregroundStyle(.muted)
             }
 
             Section(OfficeQualifications.notRequiredTitle) {
@@ -376,25 +376,25 @@ private struct OfficeQualificationsParityView: View {
                 }
                 Text(OfficeQualifications.notRequiredClosing)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             Section(OfficeQualifications.termLimitTitle) {
-                Text(OfficeQualifications.termLimitAdopted).font(.caption2).foregroundStyle(.secondary)
+                Text(OfficeQualifications.termLimitAdopted).font(.caption2).foregroundStyle(.muted)
                 Text(OfficeQualifications.termLimitIntent).font(.footnote)
-                Text(OfficeQualifications.termLimitMechanics).font(.footnote).foregroundStyle(.secondary)
-                Text(OfficeQualifications.termLimitAuthority).font(.caption).foregroundStyle(.secondary)
+                Text(OfficeQualifications.termLimitMechanics).font(.footnote).foregroundStyle(.muted)
+                Text(OfficeQualifications.termLimitAuthority).font(.caption).foregroundStyle(.muted)
             }
 
             Section(OfficeQualifications.electedOfficesTitle) {
-                Text(OfficeQualifications.electedOfficesLede).font(.footnote).foregroundStyle(.secondary)
+                Text(OfficeQualifications.electedOfficesLede).font(.footnote).foregroundStyle(.muted)
                 Text(OfficeQualifications.electedOffices.joined(separator: " · "))
                     .font(.footnote.weight(.semibold))
                 ForEach(OfficeQualifications.codeDecisions) { decision in
                     VStack(alignment: .leading, spacing: 2) {
                         Text(decision.what).font(.footnote.weight(.semibold))
-                        Text(decision.detail).font(.caption).foregroundStyle(.secondary)
-                        Text(decision.source).font(.caption2).foregroundStyle(.secondary)
+                        Text(decision.detail).font(.caption).foregroundStyle(.muted)
+                        Text(decision.source).font(.caption2).foregroundStyle(.muted)
                     }
                 }
             }
@@ -403,22 +403,22 @@ private struct OfficeQualificationsParityView: View {
                 ForEach(OfficeQualifications.oddYearBody, id: \.self) { paragraph in
                     Text(paragraph)
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
             }
 
             Section(OfficeQualifications.staffTitle) {
-                Text(OfficeQualifications.staffLede).font(.footnote).foregroundStyle(.secondary)
+                Text(OfficeQualifications.staffLede).font(.footnote).foregroundStyle(.muted)
                 ForEach(OfficeQualifications.staffRequirements) { requirement in
                     requirementRow(requirement)
                 }
-                Text(OfficeQualifications.officerVsEmployee).font(.caption).foregroundStyle(.secondary)
+                Text(OfficeQualifications.officerVsEmployee).font(.caption).foregroundStyle(.muted)
             }
 
             Section("Legal note") {
                 Text(OfficeQualifications.disclaimer)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .listStyle(.insetGrouped)
@@ -433,8 +433,8 @@ private struct OfficeQualificationsParityView: View {
                 Spacer()
                 Text(requirement.value).font(.caption.weight(.bold)).foregroundStyle(RiverheadTheme.accent)
             }
-            Text(requirement.detail).font(.caption).foregroundStyle(.secondary)
-            Text(requirement.source).font(.caption2).foregroundStyle(.secondary)
+            Text(requirement.detail).font(.caption).foregroundStyle(.muted)
+            Text(requirement.source).font(.caption2).foregroundStyle(.muted)
         }
         .padding(.vertical, 2)
     }

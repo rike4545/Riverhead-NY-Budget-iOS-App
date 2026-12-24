@@ -187,12 +187,13 @@ struct NativeOutlierWatchView: View {
                         VStack(alignment: .leading, spacing: 7) {
                             Text("Outlier Watch")
                                 .font(.title3.weight(.bold))
+                                .accessibilityAddTraits(.isHeader)
                             Text("Riverhead's \(document.funds.count) town funds, checked year over year against their own adopted-budget history. A flag is a place to ask a question—not proof of a problem.")
                                 .font(.subheadline)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                             Text("A fund is flagged only when appropriations move at least \(Int(OutlierWatchParityLogic.percentThreshold))% and at least \(outlierMoney(OutlierWatchParityLogic.dollarThreshold)) from one adopted budget to the next.")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                         .padding(.vertical, 4)
                     }
@@ -205,7 +206,7 @@ struct NativeOutlierWatchView: View {
                                 LabeledContent("Largest flagged swing", value: outlierMoney(abs(biggest.dollarChange)))
                                 Text("\(biggest.name) · \(biggest.transition)")
                                     .font(.caption2)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                             }
                         }
                         if let span = townSpan {
@@ -219,7 +220,7 @@ struct NativeOutlierWatchView: View {
                                 )
                                 Text(verbatim: "Every fund together, \(String(span.first)) to \(String(span.last)) — the baseline a single fund's swing sits against.")
                                     .font(.caption2)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                             }
                         }
                     }
@@ -238,7 +239,7 @@ struct NativeOutlierWatchView: View {
                         if visibleOutliers.isEmpty {
                             Text("No flagged changes for this range.")
                                 .font(.footnote)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         } else {
                             ForEach(visibleOutliers) { outlier in
                                 VStack(alignment: .leading, spacing: 6) {
@@ -248,22 +249,22 @@ struct NativeOutlierWatchView: View {
                                                 .font(.subheadline.weight(.bold))
                                             Text(outlier.code)
                                                 .font(.caption2)
-                                                .foregroundStyle(.secondary)
+                                                .foregroundStyle(.muted)
                                         }
                                         Spacer()
                                         Text(outlier.transition)
                                             .font(.caption.weight(.semibold))
-                                            .foregroundStyle(.secondary)
+                                            .foregroundStyle(.muted)
                                     }
 
                                     HStack {
                                         VStack(alignment: .leading, spacing: 1) {
-                                            Text("Prior").font(.caption2).foregroundStyle(.secondary)
+                                            Text("Prior").font(.caption2).foregroundStyle(.muted)
                                             Text(outlierMoney(outlier.prior)).font(.caption.monospacedDigit())
                                         }
                                         Spacer()
                                         VStack(alignment: .trailing, spacing: 1) {
-                                            Text("Current").font(.caption2).foregroundStyle(.secondary)
+                                            Text("Current").font(.caption2).foregroundStyle(.muted)
                                             Text(outlierMoney(outlier.current)).font(.caption.monospacedDigit())
                                         }
                                     }
@@ -278,7 +279,7 @@ struct NativeOutlierWatchView: View {
                                                 .font(.subheadline.monospacedDigit().weight(.bold))
                                                 .foregroundStyle(percentChange >= 0 ? RiverheadTheme.brandCoral : RiverheadTheme.brandTeal)
                                         } else {
-                                            Text("—").foregroundStyle(.secondary)
+                                            Text("—").foregroundStyle(.muted)
                                         }
                                     }
 
@@ -288,7 +289,7 @@ struct NativeOutlierWatchView: View {
                                         } ?? ""
                                         Text(verbatim: "Whole range " + spanLabel + ": " + outlierSignedMoney(spanChange) + percent)
                                             .font(.caption2)
-                                            .foregroundStyle(.secondary)
+                                            .foregroundStyle(.muted)
                                     }
                                 }
                                 .padding(.vertical, 3)
@@ -299,20 +300,20 @@ struct NativeOutlierWatchView: View {
                     Section("How to read this") {
                         Text("The dual threshold avoids two common false alarms: percentage-only rules overreact to tiny funds, while dollar-only rules would flag the General Fund repeatedly simply because it is much larger. Large changes can have ordinary explanations such as debt payoff, contracts, grants, or one-time capital activity.")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
 
                     Section("Source") {
                         Text(document.note)
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                         if let url = URL(string: document.source.url) {
                             Link("\(document.source.title) ↗", destination: url)
                                 .font(.caption.weight(.semibold))
                         }
                         Text("This is the same normalized fund-appropriations history used by native Budget Compare and the web Outlier Watch calculation.")
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                 }
                 .listStyle(.insetGrouped)

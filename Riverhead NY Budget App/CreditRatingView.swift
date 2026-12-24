@@ -45,9 +45,10 @@ struct CreditRatingView: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text("Aa2 vs. Brookhaven's AAA")
                     .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
                 Text("Riverhead borrows at Moody's Aa2. Brookhaven borrows at Moody's Aaa and S&P's AAA — the top of both scales. Here's what the rating agencies actually said about each town, how Riverhead stacks up against its other Suffolk neighbors, and concrete steps that map to the agencies' own published criteria.")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.vertical, 4)
@@ -60,7 +61,7 @@ struct CreditRatingView: View {
         Section {
             Text("A credit rating is not a report card on how a town feels about its finances — it's a specific, published opinion an independent agency sells to bond buyers. Riverhead and Brookhaven are both rated by Moody's, which makes them directly comparable on the same scale. Brookhaven adds a second rating from S&P, at the top of that scale too.")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
 
             definitionRow(
@@ -137,7 +138,7 @@ struct CreditRatingView: View {
                     }
                     Text(event.date)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                     Text(event.rating)
                         .font(.title3.weight(.heavy))
                         .foregroundStyle(RiverheadTheme.accent)
@@ -156,7 +157,7 @@ struct CreditRatingView: View {
                         if let attribution = event.quoteAttribution {
                             Text("— \(attribution)")
                                 .font(.caption2)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                     }
                 }
@@ -168,7 +169,7 @@ struct CreditRatingView: View {
                     .font(.footnote.weight(.semibold))
                 Text(CreditRating.ratingGap)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.vertical, 2)
@@ -178,13 +179,13 @@ struct CreditRatingView: View {
                     .font(.caption.weight(.semibold))
                 Text(CreditRating.Current.shortTermContext)
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 Text(CreditRating.Current.sourceTitle)
                     .font(.caption2)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(.muted)
                 Text(CreditRating.Current.sourceDetail)
                     .font(.caption2)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.vertical, 2)
@@ -219,7 +220,7 @@ struct CreditRatingView: View {
 
             Text(CreditRating.Brookhaven.history)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
 
             // The unverified-quote disclosure. Kept visible on purpose: this app
@@ -231,11 +232,11 @@ struct CreditRatingView: View {
                     .foregroundStyle(RiverheadTheme.brandGold)
                 Text(CreditRating.BrookhavenQuoteNote.status)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
                 Text("Closest confirmed statement: \(CreditRating.BrookhavenQuoteNote.closestConfirmedAdjacent)")
                     .font(.caption2)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.vertical, 2)
@@ -243,7 +244,7 @@ struct CreditRatingView: View {
             ForEach(CreditRating.Brookhaven.sources, id: \.self) { source in
                 Text(source)
                     .font(.caption2)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         } header: {
@@ -257,7 +258,7 @@ struct CreditRatingView: View {
         Section {
             Text("Same-agency comparison only. Mixing S&P and Fitch notches onto one bar would need an equivalence table this app can't source, so those ratings appear as a label instead of a bar position.")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
 
             ForEach(CreditRating.peerRatings) { peer in
@@ -302,7 +303,7 @@ struct CreditRatingView: View {
                     HStack {
                         Text(peer.asOf)
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                         Spacer()
                         confidenceBadge(peer.confidence)
                     }
@@ -320,7 +321,7 @@ struct CreditRatingView: View {
         Section {
             Text("Weights are approximate — synthesized from secondary summaries of Moody's and S&P criteria, not a read of the primary methodology documents. Treat them as illustrative.")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
 
             ForEach(CreditRating.ratingCriteria) { factor in
@@ -336,7 +337,7 @@ struct CreditRatingView: View {
                     }
                     Text(factor.whatItMeans)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                     Text(factor.riverheadRead)
                         .font(.footnote)
@@ -369,7 +370,7 @@ struct CreditRatingView: View {
         Section {
             Text("Riverhead's retiree-health liability is the factor Moody's named explicitly. Spread across residents it ranks 4th-highest of the ten Suffolk towns — behind only the smaller East End towns that divide a similar total among far fewer people. This ranking is built on the 2023 all-activities figure of $152.6M, which is what the comparison tool held; the Town's newest reported figure is $129,479,192 for governmental activities at the end of 2025.")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
 
             let maxPerResident = CreditRating.opebPerResident.map(\.perResident).max() ?? 1
@@ -404,7 +405,7 @@ struct CreditRatingView: View {
 
             Text("Net OPEB liability per resident, 2023 audited filings (Empire Center OPEB tool).")
                 .font(.caption2)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(.muted)
         } header: {
             Label("OPEB in context: where Riverhead ranks", systemImage: "cross.case")
         }
@@ -416,7 +417,7 @@ struct CreditRatingView: View {
         Section {
             Text(CreditRating.opebWhyItMoves)
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
 
             ForEach(CreditRating.opebSeries) { year in
@@ -429,7 +430,7 @@ struct CreditRatingView: View {
                         .monospacedDigit()
                     Text(basisLine(for: year))
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(.vertical, 2)
@@ -437,7 +438,7 @@ struct CreditRatingView: View {
 
             Text("Governmental activities come from the Annual Financial Report's Schedule W. The all-activities total adds water and sewer and comes from the audited statements, which run a year behind — so the two are never the same number, and mixing them across years invents a trend.")
                 .font(.caption2)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         } header: {
             Label("Why the number keeps moving", systemImage: "arrow.up.arrow.down")
@@ -466,7 +467,7 @@ struct CreditRatingView: View {
         Section {
             Text("Two different things: FUNDING the liability (how it gets paid for) and SHRINKING it (how big it gets in the first place). Current retirees' and current employees' accrued benefits are generally vested and can't be clawed back — the plan-design levers below apply to future hires and to funding mechanics, not to cutting what's already been promised.")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
 
             ForEach(Array(CreditRating.opebLevers.enumerated()), id: \.element.id) { index, lever in
@@ -485,12 +486,12 @@ struct CreditRatingView: View {
                 Label {
                     Text(caveat)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 } icon: {
                     Image(systemName: "info.circle")
                         .font(.caption)
-                        .foregroundStyle(.tertiary)
+                        .foregroundStyle(.muted)
                 }
                 .padding(.vertical, 2)
             }
@@ -506,7 +507,7 @@ struct CreditRatingView: View {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text("\(index)")
                     .font(.caption.weight(.heavy))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(RiverheadTheme.onFill)
                     .frame(width: 20, height: 20)
                     .background(Circle().fill(RiverheadTheme.accent))
                 Text(lever.title)
@@ -520,7 +521,7 @@ struct CreditRatingView: View {
                 .fixedSize(horizontal: false, vertical: true)
             Text(lever.evidence)
                 .font(.caption2)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 1)
         }
@@ -533,7 +534,7 @@ struct CreditRatingView: View {
                 .font(.footnote.weight(.semibold))
             Text(text)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.vertical, 2)
@@ -543,13 +544,13 @@ struct CreditRatingView: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(label)
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Text(value)
                 .font(.title3.weight(.bold))
                 .foregroundStyle(RiverheadTheme.brandNavy)
             Text(sub)
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

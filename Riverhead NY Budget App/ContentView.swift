@@ -28,6 +28,7 @@ struct ContentView: View {
                             Text("What would you like to do?")
                                 .font(.headline)
                                 .foregroundStyle(RiverheadTheme.textPrimary)
+                                .accessibilityAddTraits(.isHeader)
 
                             NavigationLink {
                                 ExploreView()
@@ -75,6 +76,7 @@ struct ContentView: View {
                             Text("Tools")
                                 .font(.headline)
                                 .foregroundStyle(RiverheadTheme.textPrimary)
+                                .accessibilityAddTraits(.isHeader)
 
                             NavigationLink {
                                 MyTaxesView()
@@ -113,6 +115,7 @@ struct ContentView: View {
                             .foregroundStyle(RiverheadTheme.textPrimary)
                             .minimumScaleFactor(0.8)
                             .lineLimit(2)
+                            .accessibilityAddTraits(.isHeader)
 
                         Text("A community-built guide to understanding the Town of Riverhead’s adopted budget — in plain language.")
                             .font(.footnote)

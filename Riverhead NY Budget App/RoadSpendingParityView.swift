@@ -121,10 +121,10 @@ struct NativeRoadSpendingParityView: View {
                 .font(.headline)
             Text(data.asOf)
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Text(data.intro)
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
 
             if let rank = RoadSpendingRanking.rank(of: "Riverhead", in: data.towns) {
@@ -143,6 +143,7 @@ struct NativeRoadSpendingParityView: View {
         return VStack(alignment: .leading, spacing: 10) {
             Text("Spending per maintained mile")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             // Keyed by position: the Sewer Rents collision showed what keying a
             // ForEach on a data field costs when that field repeats.
@@ -160,7 +161,7 @@ struct NativeRoadSpendingParityView: View {
                     ProgressView(value: highest > 0 ? town.perMile / highest : 0)
                     Text("\(currency(town.highways)) over \(town.miles, specifier: "%.1f") maintained miles")
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 .padding(.vertical, 3)
                 .accessibilityElement(children: .combine)
@@ -176,6 +177,7 @@ struct NativeRoadSpendingParityView: View {
         return VStack(alignment: .leading, spacing: 8) {
             Text("What Riverhead's highway spending is made of")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             ForEach(Array(data.riverheadMix.enumerated()), id: \.offset) { _, line in
                 HStack(alignment: .firstTextBaseline) {
@@ -193,7 +195,7 @@ struct NativeRoadSpendingParityView: View {
             HStack {
                 Text("Total")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 Spacer()
                 Text(currency(total))
                     .font(.subheadline.weight(.bold))
@@ -207,6 +209,7 @@ struct NativeRoadSpendingParityView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Where these numbers come from")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
             sourceBlock("Spending", data.spending)
             Divider()
             sourceBlock("Mileage", data.mileage)
@@ -218,12 +221,12 @@ struct NativeRoadSpendingParityView: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(label)
                 .font(.caption.weight(.bold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Text(note.source)
                 .font(.subheadline.weight(.semibold))
             Text(note.detail)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
             if let url = URL(string: note.url) {
                 Link("Open the source", destination: url)
@@ -236,15 +239,16 @@ struct NativeRoadSpendingParityView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("What this comparison cannot tell you")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
             ForEach(Array(data.caveats.enumerated()), id: \.offset) { _, caveat in
                 HStack(alignment: .top, spacing: 8) {
                     Text("•")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .accessibilityHidden(true)
                     Text(caveat)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }

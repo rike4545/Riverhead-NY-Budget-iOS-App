@@ -335,11 +335,11 @@ struct CouncilScorecardView: View {
     private enum GradeStyle {
         static func color(for grade: String) -> Color {
             switch grade.uppercased() {
-            case "A+", "A", "A-": return .green
-            case "B+", "B", "B-": return .blue
-            case "C+", "C", "C-": return .orange
-            case "D+", "D", "D-", "F": return .red
-            default: return .gray
+            case "A+", "A", "A-": return .inkGreen
+            case "B+", "B", "B-": return .inkBlue
+            case "C+", "C", "C-": return .inkOrange
+            case "D+", "D", "D-", "F": return .inkRed
+            default: return .muted
             }
         }
     }
@@ -900,7 +900,7 @@ struct CouncilScorecardView: View {
                 scorecardSectionTitle("Former Officials — Campaign Watch", icon: "clock.arrow.circlepath")
                 Text("No longer serving but included for Petrocelli-related campaign finance review across the 2005–2026 filing window. Filer IDs are pulled from NY Open Data alongside current board members.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .padding(.horizontal, 4)
                 ForEach(formerMembers) { member in
                     memberCard(member)
@@ -934,6 +934,7 @@ struct CouncilScorecardView: View {
             Text(title)
                 .font(.headline)
                 .foregroundStyle(RiverheadTheme.textPrimary)
+                .accessibilityAddTraits(.isHeader)
             Spacer()
         }
         .padding(.top, 4)
@@ -944,6 +945,7 @@ struct CouncilScorecardView: View {
             Text("Scorecard Tools")
                 .font(.headline)
                 .foregroundStyle(RiverheadTheme.textPrimary)
+                .accessibilityAddTraits(.isHeader)
 
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 240), spacing: 10)], spacing: 10) {
                 scorecardToolLink(
@@ -999,7 +1001,7 @@ struct CouncilScorecardView: View {
                         .foregroundStyle(RiverheadTheme.textPrimary)
                     Text(subtitle)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
@@ -1026,6 +1028,7 @@ struct CouncilScorecardView: View {
                     Text("Town Council Report Cards")
                         .font(.title3.weight(.bold))
                         .foregroundStyle(RiverheadTheme.textPrimary)
+                        .accessibilityAddTraits(.isHeader)
 
                     Spacer(minLength: 8)
 
@@ -1036,6 +1039,7 @@ struct CouncilScorecardView: View {
                     Text("Town Council Report Cards")
                         .font(.title3.weight(.bold))
                         .foregroundStyle(RiverheadTheme.textPrimary)
+                        .accessibilityAddTraits(.isHeader)
 
                     updateFilingsButton
                 }
@@ -1116,6 +1120,7 @@ struct CouncilScorecardView: View {
                     Text("Personal Grading Notebook")
                         .font(.title3.weight(.bold))
                         .foregroundStyle(RiverheadTheme.textPrimary)
+                        .accessibilityAddTraits(.isHeader)
 
                     Text("This view is for your own weights, grades, and notes. It is separate from the public-facing scorecard so the main view stays focused on evidence and disclosure context.")
                         .font(.subheadline)
@@ -1161,7 +1166,7 @@ struct CouncilScorecardView: View {
         }
         .buttonStyle(.borderedProminent)
         .controlSize(.regular)
-        .tint(RiverheadTheme.accent)
+        .tint(RiverheadTheme.buttonFill)
         .disabled(isUpdatingFilings)
     }
 
@@ -1170,6 +1175,7 @@ struct CouncilScorecardView: View {
             Text("How the grades work (fun + simple)")
                 .font(.headline)
                 .foregroundStyle(RiverheadTheme.textPrimary)
+                .accessibilityAddTraits(.isHeader)
 
             BulletRow("Budget discipline")
             BulletRow("Transparency and meeting clarity")
@@ -1194,6 +1200,7 @@ struct CouncilScorecardView: View {
                     Text("Why terms are shorter")
                         .font(.headline)
                         .foregroundStyle(RiverheadTheme.textPrimary)
+                        .accessibilityAddTraits(.isHeader)
 
                     Text("New York moved most town elections to even-numbered years. To get there, terms that began in January 2026 run one year short.")
                         .font(.subheadline)
@@ -1242,6 +1249,7 @@ struct CouncilScorecardView: View {
                     Text("Supervisor Administration Lens")
                         .font(.headline)
                         .foregroundStyle(RiverheadTheme.textPrimary)
+                        .accessibilityAddTraits(.isHeader)
 
                     Text("The Supervisor's effectiveness depends heavily on senior staff selection, because department heads and top deputies turn campaign promises into budgets, labor decisions, procurement discipline, project delivery, and resident service.")
                         .font(.subheadline)
@@ -1313,6 +1321,7 @@ struct CouncilScorecardView: View {
             Text("New terms and next elections")
                 .font(.headline)
                 .foregroundStyle(RiverheadTheme.textPrimary)
+                .accessibilityAddTraits(.isHeader)
 
             ForEach(boardCalendar) { entry in
                 timelineRow(date: entry.date, title: entry.title, detail: entry.detail)
@@ -1334,6 +1343,7 @@ struct CouncilScorecardView: View {
             Text("Your Scorecard Weights")
                 .font(.headline)
                 .foregroundStyle(RiverheadTheme.textPrimary)
+                .accessibilityAddTraits(.isHeader)
 
             Text("Adjust what matters most to you. The personalized score on each card updates from these weights.")
                 .font(.subheadline)
@@ -1346,7 +1356,7 @@ struct CouncilScorecardView: View {
 
             Text("Current weighting: \(weightSummary)")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(14)
@@ -1367,6 +1377,7 @@ struct CouncilScorecardView: View {
                     Text("Campaign Finance Check")
                         .font(.headline)
                         .foregroundStyle(RiverheadTheme.textPrimary)
+                        .accessibilityAddTraits(.isHeader)
 
                     Text("Direct fundraising is separated from transfers-in so the scorecard does not overstate donor fundraising.")
                         .font(.subheadline)
@@ -1378,7 +1389,7 @@ struct CouncilScorecardView: View {
 
                 Image(systemName: "checkmark.seal.fill")
                     .font(.title3)
-                    .foregroundStyle(.green)
+                    .foregroundStyle(.inkGreen)
             }
 
             HStack(spacing: 10) {
@@ -1391,7 +1402,7 @@ struct CouncilScorecardView: View {
                 financeMetricTile(
                     title: "Transfers in",
                     value: currencyFormatter.string(from: NSNumber(value: totalTransfersIn)) ?? "$0",
-                    tint: totalTransfersIn > 0 ? .orange : .green
+                    tint: totalTransfersIn > 0 ? .inkOrange : .inkGreen
                 )
             }
 
@@ -1407,7 +1418,7 @@ struct CouncilScorecardView: View {
                 HStack(spacing: 6) {
                     Image(systemName: "exclamationmark.triangle.fill")
                         .font(.caption)
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(.inkOrange)
                     Text("Petrocelli-related donations — all current and former officials (2005–2026)")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(RiverheadTheme.textPrimary)
@@ -1416,7 +1427,7 @@ struct CouncilScorecardView: View {
                 financeMetricTile(
                     title: "Petrocelli-related total",
                     value: currencyFormatter.string(from: NSNumber(value: totalPetroCelliDonations)) ?? "$0",
-                    tint: .orange
+                    tint: .inkOrange
                 )
                 .accessibilityElement(children: .combine)
                 .accessibilityLabel("Petrocelli-related donations total: \(currencyFormatter.string(from: NSNumber(value: totalPetroCelliDonations)) ?? "$0") across all current and former officials from 2005 to 2026.")
@@ -1424,7 +1435,7 @@ struct CouncilScorecardView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Breakdown by recipient:")
                         .font(.caption2.weight(.semibold))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                     ForEach(petrocelliDonationBreakdown, id: \.name) { entry in
                         HStack {
                             Text(entry.name)
@@ -1432,7 +1443,7 @@ struct CouncilScorecardView: View {
                             Spacer()
                             Text(currencyFormatter.string(from: NSNumber(value: entry.amount)) ?? "$0")
                                 .font(.caption.weight(.semibold))
-                                .foregroundStyle(.orange)
+                                .foregroundStyle(.inkOrange)
                         }
                         .accessibilityElement(children: .combine)
                         .accessibilityLabel("\(entry.name): \(currencyFormatter.string(from: NSNumber(value: entry.amount)) ?? "$0")")
@@ -1441,7 +1452,7 @@ struct CouncilScorecardView: View {
 
                 Text("Totals reflect matched contributions fetched from NY Open Data or pre-loaded baseline data. Tap Refresh to update. These amounts are transparency context, not proof of coordination or quid pro quo.")
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
@@ -1451,7 +1462,7 @@ struct CouncilScorecardView: View {
                         .font(.subheadline.weight(.bold))
                     Text("Town payroll employees whose name matches an individual campaign donor to a tracked committee. Disclosure context, not an accusation — modest personal donations from Town employees to sitting or former officials are common and legal. Matched by name only.")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
 
                     financeMetricTile(
@@ -1473,16 +1484,16 @@ struct CouncilScorecardView: View {
                                             if let title = match.title {
                                                 Text([title, match.department].compactMap { $0 }.joined(separator: ", "))
                                                     .font(.caption2)
-                                                    .foregroundStyle(.secondary)
+                                                    .foregroundStyle(.muted)
                                             }
                                             HStack {
                                                 Text(currencyFormatter.string(from: NSNumber(value: match.amount)) ?? "$0")
                                                     .font(.caption.weight(.semibold))
                                                 Text("· \(match.electionYear) \(match.filingDesc)")
-                                                    .foregroundStyle(.secondary)
+                                                    .foregroundStyle(.muted)
                                                 if let date = match.date {
                                                     Text("· \(reportDateFormatter.string(from: date))")
-                                                        .foregroundStyle(.secondary)
+                                                        .foregroundStyle(.muted)
                                                 }
                                             }
                                             .font(.caption2)
@@ -1506,19 +1517,19 @@ struct CouncilScorecardView: View {
                         .foregroundStyle(RiverheadTheme.brandGold)
                     Text("\(deadline.periodNote). Every committee tracked in this scorecard is required to file by this date. Source: NY BOE 2026 filing calendar.")
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
 
             Text("Source: New York State Board of Elections / NY Open Data. Candidate filing totals in this scorecard use the \(campaignFilingYearRangeLabel) window; use Update Filings for the newest daily Open Data values.")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
 
             Text("Note: individual council cards use each candidate committee's filer ID. Party committee activity, such as town Democratic or Republican committee receipts, can appear under separate filer IDs and is not rolled into a candidate's fundraising total.")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(14)
@@ -1579,6 +1590,7 @@ struct CouncilScorecardView: View {
             Text("Suggested Public Comment Question")
                 .font(.headline)
                 .foregroundStyle(RiverheadTheme.textPrimary)
+                .accessibilityAddTraits(.isHeader)
 
             Text("Would the Town Board consider creating a Riverhead Public Safety Task Force, similar to Southold's model, to set clear local protocols for communication, legal support, and resident safety when federal ICE operations occur?")
                 .font(.subheadline)
@@ -1616,9 +1628,10 @@ struct CouncilScorecardView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Campaign Filing Summary")
                         .font(.title3.weight(.bold))
+                        .accessibilityAddTraits(.isHeader)
                     Text("A compact comparison of all mapped candidate committees. Tap Update Filings on the scorecard first for the newest NY Open Data values.")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 .padding(.vertical, 4)
             }
@@ -1725,35 +1738,35 @@ struct CouncilScorecardView: View {
                         .font(.subheadline.weight(.semibold))
                     Text(member.role)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 Spacer(minLength: 8)
                 Text(latest.map { reportDateFormatter.string(from: $0) } ?? "Not updated")
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             HStack(spacing: 8) {
                 summaryPill("Direct", direct, tint: RiverheadTheme.accent)
-                summaryPill("Transfers", transfers, tint: transfers > 0 ? .orange : .green)
-                summaryPill("Loans", loans, tint: loans > 0 ? .red : .green)
+                summaryPill("Transfers", transfers, tint: transfers > 0 ? .inkOrange : .inkGreen)
+                summaryPill("Loans", loans, tint: loans > 0 ? .inkRed : .inkGreen)
             }
 
             if let topDonor = snapshot?.largestIndividualContribution ?? snapshot?.largestBusinessContribution {
                 Text("Top donor: \(topDonor.donorName) \(currencyFormatter.string(from: NSNumber(value: topDonor.amount)) ?? "$0")")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .lineLimit(2)
             }
 
             if flags.isEmpty {
                 Text("Flags: none from configured candidate-family or project-interest matchers")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             } else {
                 Text("Flags: \(flags.joined(separator: ", "))")
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(.inkOrange)
             }
         }
         .padding(.vertical, 4)
@@ -1770,7 +1783,7 @@ struct CouncilScorecardView: View {
                         .font(.title3.weight(.bold))
                     Text(member.role)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 .padding(.vertical, 4)
             }
@@ -1795,14 +1808,14 @@ struct CouncilScorecardView: View {
                     filingMetricRow("Raised per resident", perResident)
                     Text("of \(riverheadPopulationEstimate2024.formatted()) residents (2024 Census estimate)")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 if let donorCount = snapshot?.donorCount, let avg = snapshot?.avgDonationPerDonor {
                     // These are itemized contributions, not people: one donor who gives twice is two.
                     filingMetricRow("Average contribution (this cycle)", avg)
                     Text("\(donorCount) itemized contribution\(donorCount == 1 ? "" : "s") this cycle")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 if let breakdown = snapshot?.contributorTypeBreakdown, !breakdown.isEmpty {
                     ForEach(breakdown, id: \.type) { bucket in
@@ -1810,7 +1823,7 @@ struct CouncilScorecardView: View {
                             Text("\(bucket.type) (\(bucket.donorCount))")
                             Spacer()
                             Text(bucket.amount, format: .currency(code: "USD"))
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                     }
                 }
@@ -1852,7 +1865,7 @@ struct CouncilScorecardView: View {
                     }
                     Text("Local candidate committees are almost always self-funded through loans like these.")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
             }
 
@@ -1862,7 +1875,7 @@ struct CouncilScorecardView: View {
                 } else {
                     Label("No direct contribution rows found for \(campaignFilingEndYear) yet.", systemImage: "tray")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 filingMetricRow("Transfers in", snapshot?.latestYearTransfers)
                 filingMetricRow("All schedule activity", snapshot?.latestYearFilingAmount)
@@ -1878,7 +1891,7 @@ struct CouncilScorecardView: View {
                 } else {
                     Label("No \(campaignFilingEndYear) filings found — tap Refresh on the scorecard to pull latest data.", systemImage: "calendar.badge.exclamationmark")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
             } header: {
                 Label("\(campaignFilingEndYear) Filing Activity", systemImage: "doc.badge.clock")
@@ -1902,11 +1915,11 @@ struct CouncilScorecardView: View {
                             .font(.subheadline.weight(.semibold))
                         Text("Filer ID: \(filing.filerID)")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                         if let note = filing.note {
                             Text(note)
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                     }
                 }
@@ -1921,14 +1934,14 @@ struct CouncilScorecardView: View {
                                 .font(.subheadline.weight(.semibold))
                             Text("Filer ID: \(detail.filerID)")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                             filingMetricText("Raised", detail.raised)
                             filingMetricText("Direct", detail.directContributions)
                             filingMetricText("Transfers", detail.transfersIn)
                             if let lastReported = detail.lastReported {
                                 Text("Latest: \(reportDateFormatter.string(from: lastReported))")
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                             }
                         }
                         .padding(.vertical, 3)
@@ -1948,7 +1961,7 @@ struct CouncilScorecardView: View {
                     }
                     Text("\"Latest activity\" is the newest transaction date reported inside that filing, not the date the filing was submitted — the bulk Open Data feed doesn't carry a submission timestamp, only per-transaction dates (which can be old for a recurring loan balance re-reported each period). This list also only shows filings that reported at least one itemized transaction — a filing with no reportable activity for that period won't appear here at all, since the bulk data has no row for it.")
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -1958,14 +1971,14 @@ struct CouncilScorecardView: View {
                     topContributionRow(title: "Largest individual", contribution: topIndividual, tint: RiverheadTheme.brandSky)
                 } else {
                     Text("Largest individual donor not loaded.")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 if let topBusiness = snapshot?.largestBusinessContribution {
                     topContributionRow(title: "Largest business/entity", contribution: topBusiness, tint: RiverheadTheme.brandGold)
                 } else {
                     Text("Largest business/entity donor not loaded.")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
             }
 
@@ -1973,15 +1986,15 @@ struct CouncilScorecardView: View {
                 if let loans = snapshot?.candidateFamilyLoans,
                    !loans.isEmpty {
                     ForEach(Array(loans.enumerated()), id: \.offset) { _, loan in
-                        topContributionRow(title: "Matched self/family row", contribution: loan, tint: .red)
+                        topContributionRow(title: "Matched self/family row", contribution: loan, tint: .inkRed)
                     }
                     Text("Matches rows the filing marks Candidate/Candidate Spouse or Candidate Family Member, gifts from other candidates' committees, and the candidate's own name. Someone is counted as family only when the filing says so; a shared surname or address is not enough.")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 } else {
                     Text("No candidate, spouse or family financing rows found in the \(campaignFilingYearRangeLabel) filing window.")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
             }
 
@@ -1989,7 +2002,7 @@ struct CouncilScorecardView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("This is the general shape of the law (NY Election Law § 14-114) — those formulas produce an actual dollar cap once you know the district's registered-voter count. For a Riverhead Town race, the Suffolk County Board of Elections' \(String(RiverheadContributionLimits.asOfYear)) index gives:")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
 
                     riverheadLimitRow(label: "General election", limit: RiverheadContributionLimits.general)
@@ -2010,7 +2023,7 @@ struct CouncilScorecardView: View {
                     )
                     Text("The County sets these every year from its voter counts, so check the index for the year of the race before treating any donor or committee as over or under the line. Source: \(RiverheadContributionLimits.source).")
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(.vertical, 4)
@@ -2024,7 +2037,7 @@ struct CouncilScorecardView: View {
                     scottPointeDisclosureNote(for: snapshot)
                 } else {
                     Text("No campaign snapshot available. Run Update Filings from the scorecard.")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
             }
 
@@ -2060,13 +2073,13 @@ struct CouncilScorecardView: View {
                     if let responsibilitySummary = member.responsibilitySummary {
                         Text(responsibilitySummary)
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                             .fixedSize(horizontal: false, vertical: true)
                     }
 
                     Text(member.superlative)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 Spacer(minLength: 8)
@@ -2077,7 +2090,7 @@ struct CouncilScorecardView: View {
                         .foregroundStyle(GradeStyle.color(for: member.grade))
                     Text("App Grade")
                         .font(.caption2.weight(.semibold))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 .padding(.vertical, 6)
                 .padding(.horizontal, 8)
@@ -2108,7 +2121,7 @@ struct CouncilScorecardView: View {
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
-            .tint(RiverheadTheme.accent)
+            .tint(RiverheadTheme.buttonFill)
         }
         .padding(14)
         .background(
@@ -2133,11 +2146,11 @@ struct CouncilScorecardView: View {
                         .foregroundStyle(RiverheadTheme.textPrimary)
                     Text(member.role)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                     if let responsibilitySummary = member.responsibilitySummary {
                         Text(responsibilitySummary)
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -2191,7 +2204,7 @@ struct CouncilScorecardView: View {
                 if let note = member.annualPayNote {
                     Text("Pay note: \(note)")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.top, 4)
                 }
@@ -2201,11 +2214,11 @@ struct CouncilScorecardView: View {
                 if let term = member.term {
                     Label("Term: \(homeLongDate(term.starts)) to \(homeLongDate(term.ends))" + (member.nextTerm.map { ", then to \(homeLongDate($0.ends))" } ?? ""), systemImage: "calendar")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 } else {
                     Label("Term end: Not listed", systemImage: "calendar")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 Spacer(minLength: 0)
@@ -2262,9 +2275,9 @@ struct CouncilScorecardView: View {
             HStack(spacing: 10) {
                 Image(systemName: hasLatestYear ? "doc.text.fill" : "doc.text")
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(hasLatestYear ? RiverheadTheme.accent : .secondary)
+                    .foregroundStyle(hasLatestYear ? RiverheadTheme.accent : .muted)
                     .frame(width: 26, height: 26)
-                    .background((hasLatestYear ? RiverheadTheme.accent : Color.secondary).opacity(0.10), in: Circle())
+                    .background((hasLatestYear ? RiverheadTheme.accent : Color.muted).opacity(0.10), in: Circle())
 
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: 6) {
@@ -2275,14 +2288,14 @@ struct CouncilScorecardView: View {
                         if hasLatestYear {
                             Text("ACTIVE")
                                 .font(.caption2.weight(.heavy))
-                                .foregroundStyle(.white)
+                                .foregroundStyle(RiverheadTheme.onFill)
                                 .padding(.horizontal, 5)
                                 .padding(.vertical, 2)
                                 .background(RiverheadTheme.accent, in: Capsule())
                         } else {
                             Text("NO 2026 DATA YET")
                                 .font(.caption2.weight(.semibold))
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                     }
 
@@ -2296,23 +2309,23 @@ struct CouncilScorecardView: View {
                             if latestTransfers > 0 {
                                 Text("Transfers: \(currencyFormatter.string(from: NSNumber(value: latestTransfers)) ?? "$0")")
                                     .font(.caption)
-                                    .foregroundStyle(.orange)
+                                    .foregroundStyle(.inkOrange)
                             }
                         }
                         if !schedules.isEmpty {
                             Text("Schedules: \(schedules)")
                                 .font(.caption2)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                         if let date = latestDate {
                             Text("Latest: \(reportDateFormatter.string(from: date))")
                                 .font(.caption2)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                     } else {
                         Text("Tap to view full filing history or use Update Filings to fetch 2026 data.")
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                 }
 
@@ -2320,7 +2333,7 @@ struct CouncilScorecardView: View {
 
                 Image(systemName: "chevron.right")
                     .font(.caption2.weight(.bold))
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(.muted)
             }
             .padding(10)
             .background(
@@ -2350,9 +2363,9 @@ struct CouncilScorecardView: View {
             HStack(alignment: .top, spacing: 10) {
                 Image(systemName: flags.isEmpty ? "checkmark.seal" : "exclamationmark.triangle.fill")
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(flags.isEmpty ? .green : .orange)
+                    .foregroundStyle(flags.isEmpty ? .inkGreen : .inkOrange)
                     .frame(width: 30, height: 30)
-                    .background((flags.isEmpty ? Color.green : Color.orange).opacity(0.12), in: Circle())
+                    .background((flags.isEmpty ? Color.inkGreen : Color.inkOrange).opacity(0.12), in: Circle())
 
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Campaign filings")
@@ -2361,11 +2374,11 @@ struct CouncilScorecardView: View {
 
                     Text("Direct: \(currencyFormatter.string(from: NSNumber(value: direct)) ?? "$0")")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
 
                     Text(flags.isEmpty ? "No candidate-family financing or project-interest flags" : "Flags: \(flags.joined(separator: ", "))")
                         .font(.caption.weight(flags.isEmpty ? .regular : .semibold))
-                        .foregroundStyle(flags.isEmpty ? Color.secondary : Color.orange)
+                        .foregroundStyle(flags.isEmpty ? Color.muted : Color.inkOrange)
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
@@ -2424,17 +2437,17 @@ struct CouncilScorecardView: View {
 
             Text("This matters because Town of Riverhead service is paid public employment with a participating OSC/NYSLRS employer. For elected officials who participate in ERS/NYSLRS, Regulation 315.4 can require actual-hours documentation through a standard-work-day process and, when no eligible daily timekeeping system is used, a three-month Record of Activities. ROA work can include meetings, constituent calls, preparation, and official municipal duties; campaign events, political rallies, private organization meetings, and social time after meetings are not work-related examples.")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
 
             Text("OSC's service-credit guide says members earn service credit for paid public employment with a participating employer, and that reported earnings and service information affect service credit, eligibility, and pension calculations. OSC's retiree guidance says earnings are generally not limited when a retiree is elected or appointed to an elected position they did not hold before retirement, but if they continue in the same elected office held before retiring, Section 212 limits may apply; for most other retirees under age 65, the $35,000 limit remains in effect for calendar year 2026.")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
 
             Text("SeeThroughNY is included as a public transparency cross-check for payroll, pensions, contracts, spending, and benchmarking. It helps residents compare reported public compensation and spending patterns, while OSC/NYSLRS remains the official source for retirement rules and service-credit requirements.")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
 
             HStack(spacing: 12) {
@@ -2488,7 +2501,7 @@ struct CouncilScorecardView: View {
                     .accessibilityHidden(true)
                 Text(title)
                     .font(.caption2.weight(.bold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             Text(value)
@@ -2516,7 +2529,7 @@ struct CouncilScorecardView: View {
 
             Text(liaisonSummaryText(for: member))
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .lineLimit(4)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -2604,7 +2617,7 @@ struct CouncilScorecardView: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title)
                 .font(.caption2.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Text(value)
                 .font(.title3.weight(.heavy))
                 .foregroundStyle(color)
@@ -2627,7 +2640,7 @@ struct CouncilScorecardView: View {
         VStack(alignment: .leading, spacing: 3) {
             Text(title)
                 .font(.caption2.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Text(value)
                 .font(.subheadline.weight(.bold))
                 .monospacedDigit()
@@ -2652,7 +2665,7 @@ struct CouncilScorecardView: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title)
                 .font(.caption2.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Text(currencyFormatter.string(from: NSNumber(value: amount)) ?? "$0")
                 .font(.caption.weight(.bold))
                 .monospacedDigit()
@@ -2679,7 +2692,7 @@ struct CouncilScorecardView: View {
     private func filingMetricText(_ title: String, _ amount: Double?) -> some View {
         Text("\(title): \(currencyFormatter.string(from: NSNumber(value: amount ?? 0)) ?? "$0")")
             .font(.caption)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.muted)
     }
 
     private func currencyText(_ amount: Double) -> String {
@@ -2693,7 +2706,7 @@ struct CouncilScorecardView: View {
             Spacer()
             Text("\(count) \(count == 1 ? "contribution" : "contributions") · \(employeeCount) \(employeeCount == 1 ? "employee" : "employees") · \(currencyText(total))")
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
     }
 
@@ -2705,13 +2718,13 @@ struct CouncilScorecardView: View {
             let avgLabel = year.avgDonationPerDonor.map { ", averaging " + currencyText($0) } ?? ""
             Text(countLabel + avgLabel)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             ForEach(year.typeBreakdown, id: \.type) { bucket in
                 HStack {
                     Text("\(bucket.type) (\(bucket.donorCount))")
                     Spacer()
                     Text(currencyText(bucket.amount))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 .font(.caption)
             }
@@ -2724,7 +2737,7 @@ struct CouncilScorecardView: View {
                 .font(.subheadline.weight(.semibold))
             Text(detail)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -2739,7 +2752,7 @@ struct CouncilScorecardView: View {
                 Text("Family: \(currencyText(limit.family))")
             }
             .font(.caption2)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.muted)
         }
     }
 
@@ -2768,16 +2781,16 @@ struct CouncilScorecardView: View {
             Text("\(event.category), \(event.isAmendment ? "Amendment" : "Original"), \(event.electionType)"
                  + (showCommitteeName ? " · \(event.committeeName)" : ""))
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             HStack {
                 Text(currencyFormatter.string(from: NSNumber(value: event.amount)) ?? "$0")
                     .fontWeight(.semibold)
                     .monospacedDigit()
                 Text("· \(event.transactionCount) row\(event.transactionCount == 1 ? "" : "s")")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 if let lastActivity = event.lastActivity {
                     Text("· through \(reportDateFormatter.string(from: lastActivity))")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
             }
             .font(.caption)
@@ -2810,7 +2823,7 @@ struct CouncilScorecardView: View {
 
                     Text(member.role)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 Spacer(minLength: 8)
@@ -2835,7 +2848,7 @@ struct CouncilScorecardView: View {
 
             Text("Notes")
                 .font(.footnote.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             TextEditor(text: userNotesBinding(for: member))
                 .frame(minHeight: 110)
@@ -2851,7 +2864,7 @@ struct CouncilScorecardView: View {
                     clearUserRating(for: member)
                 }
                 .font(.footnote.weight(.semibold))
-                .foregroundStyle(.red)
+                .foregroundStyle(.inkRed)
             }
         }
         .padding(14)
@@ -2881,6 +2894,8 @@ struct CouncilScorecardView: View {
             }
 
             Slider(value: weightBinding(for: category), in: 0...2, step: 0.25)
+                .accessibilityLabel("Weight for \(category.title)")
+                .accessibilityValue("\(weight(for: category).formatted(.number.precision(.fractionLength(1)))) times")
                 .tint(RiverheadTheme.accent)
         }
     }
@@ -2915,7 +2930,7 @@ struct CouncilScorecardView: View {
                     .foregroundStyle(RiverheadTheme.textPrimary)
                 Text(detail)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -2947,7 +2962,7 @@ struct CouncilScorecardView: View {
                         .tint(GradeStyle.color(for: grade(for: score.value)))
                     Text(memberNotes[score.category] ?? score.note)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -3067,7 +3082,7 @@ struct CouncilScorecardView: View {
                         .foregroundStyle(RiverheadTheme.textPrimary)
                     Text(item.detail)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
 
                     if let sourceLabel = item.sourceLabel,
@@ -3094,7 +3109,7 @@ struct CouncilScorecardView: View {
 
             Text(context.summary)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
 
             ForEach(context.bullets, id: \.self) { bullet in
@@ -3125,11 +3140,11 @@ struct CouncilScorecardView: View {
         .padding(10)
         .background(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .fill(Color.orange.opacity(0.08))
+                .fill(Color.inkOrange.opacity(0.08))
         )
         .overlay(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .strokeBorder(Color.orange.opacity(0.18), lineWidth: 0.8)
+                .strokeBorder(Color.inkOrange.opacity(0.18), lineWidth: 0.8)
         )
     }
 
@@ -3280,6 +3295,7 @@ struct CouncilScorecardView: View {
                 Text("Board Comparison")
                     .font(.headline)
                     .foregroundStyle(RiverheadTheme.textPrimary)
+                    .accessibilityAddTraits(.isHeader)
                 Spacer()
                 Text("All six dimensions")
                     .font(.caption)
@@ -3431,7 +3447,7 @@ struct CouncilScorecardView: View {
                 .foregroundStyle(.primary)
             Text("Evidence-backed, open-ended questions any resident can raise during public comment.")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
 
             ForEach(Array(keyQuestions(for: member).enumerated()), id: \.offset) { i, q in
@@ -3467,7 +3483,7 @@ struct CouncilScorecardView: View {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text(title)
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 Spacer(minLength: 8)
                 Text(currencyFormatter.string(from: NSNumber(value: contribution.amount)) ?? "$0")
                     .font(.caption.weight(.bold))
@@ -3499,7 +3515,7 @@ struct CouncilScorecardView: View {
                 }
             }
             .font(.caption2)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.muted)
             .lineLimit(2)
         }
         .padding(8)
@@ -3516,7 +3532,7 @@ struct CouncilScorecardView: View {
         return VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 6) {
                 Image(systemName: contributions.isEmpty ? "checkmark.shield" : "exclamationmark.triangle.fill")
-                    .foregroundStyle(contributions.isEmpty ? .green : .orange)
+                    .foregroundStyle(contributions.isEmpty ? .inkGreen : .inkOrange)
                 Text("Petrocelli Project-Interest Watch")
                     .font(.caption.weight(.bold))
                     .foregroundStyle(RiverheadTheme.textPrimary)
@@ -3525,37 +3541,37 @@ struct CouncilScorecardView: View {
             if contributions.isEmpty {
                 Text("No Petrocelli-named individual, related business, Hp East End Riverhead LLC, or known venue/entity donor rows were found in NY Open Data for this mapped candidate committee across the 2005–2026 filing window.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
                 Text("Petrocelli project-interest donations found: \(currencyFormatter.string(from: NSNumber(value: total)) ?? "$0") across \(contributions.count) contribution\(contributions.count == 1 ? "" : "s").")
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(.inkOrange)
                     .fixedSize(horizontal: false, vertical: true)
 
                 Text("Scope (2005–2026): this is a corporate/project-interest watch, not candidate immediate-family support. It matches any donor field containing \"Petrocelli\" — covering J. Petrocelli Development Associates, J. Petrocelli Contracting, J. Petrocelli Construction, J. Petrocelli Development Inc, J. Petrocelli Cellars LLC, J. Petrocelli Wine Cellars LLC, J. Petrocelli Riverhead Town Square LLC, M. Petrocelli, Marie Petrocelli, Michael Petrocelli, Jennifer Petrocelli, and other variants. Also matches HP East End Riverhead LLC / H.P. East End Riverhead LLC — the operating entity for the Hyatt Place Long Island / East End hotel at 451 East Main Street, Riverhead, developed by J. Petrocelli. Additional venue/entity watch terms from public profiles: Jacqueline Phillips, Alexandra Bussi, The Preston House, Atlantis Banquets, Sea Star Ballroom, Taste the East End, Raphael Vineyard, Long Island Aquarium (also constructed by J. Petrocelli Contracting), Hyatt Place Long Island / East End, Hyatt Place East End. Source basis: Schneps / QNS and Dan's Papers profiles. These matches are transparency context, not proof of coordination or quid pro quo.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
 
                 ForEach(Array(contributions.enumerated()), id: \.offset) { _, contribution in
-                    topContributionRow(title: "Matched related donor", contribution: contribution, tint: .orange)
+                    topContributionRow(title: "Matched related donor", contribution: contribution, tint: .inkOrange)
                 }
 
                 Text(total > 1_000 ? "Ethics implication: because the matched donor total is above the $1,000 aggregation threshold discussed in the Town ethics summary, any related Town matter should be publicly disclosed and reviewed for conflict handling. For elected officials, disclosure is the minimum guardrail; recusal may still be appropriate depending on the matter and legal advice." : "Ethics implication: the matched total is below the $1,000 aggregation threshold discussed in the Town ethics summary, so it does not by itself establish a code violation or automatic recusal requirement. It still warrants transparency if Petrocelli-related business comes before the Town, because the public concern is appearance, access, and whether any official action could look tied to campaign support.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
         .padding(8)
         .background(
             RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .fill(Color.orange.opacity(contributions.isEmpty ? 0.06 : 0.10))
+                .fill(Color.inkOrange.opacity(contributions.isEmpty ? 0.06 : 0.10))
         )
         .overlay(
             RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .strokeBorder(Color.orange.opacity(contributions.isEmpty ? 0.12 : 0.24), lineWidth: 1)
+                .strokeBorder(Color.inkOrange.opacity(contributions.isEmpty ? 0.12 : 0.24), lineWidth: 1)
         )
     }
 
@@ -3566,7 +3582,7 @@ struct CouncilScorecardView: View {
         return VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 6) {
                 Image(systemName: contributions.isEmpty ? "checkmark.shield" : "water.waves")
-                    .foregroundStyle(contributions.isEmpty ? .green : RiverheadTheme.brandSky)
+                    .foregroundStyle(contributions.isEmpty ? .inkGreen : RiverheadTheme.brandSky)
                 Text("Scott's Pointe Project-Interest Watch")
                     .font(.caption.weight(.bold))
                     .foregroundStyle(RiverheadTheme.textPrimary)
@@ -3575,7 +3591,7 @@ struct CouncilScorecardView: View {
             if contributions.isEmpty {
                 Text("No donor rows matching Scott's Pointe, Island Water Park Corp, Island Waterpark, Island Water Sports, Lake View Grill, Eric Scott, Claudia Scott, Cody Scott, Jake Scott, Ken Myers, or Grant Anderson were found in NY Open Data for this mapped candidate committee.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
                 Text("Scott's Pointe / Island Water Park-related donations found: \(currencyFormatter.string(from: NSNumber(value: total)) ?? "$0") across \(contributions.count) contribution\(contributions.count == 1 ? "" : "s").")
@@ -3585,32 +3601,32 @@ struct CouncilScorecardView: View {
 
                 Text("Scope: this is a corporate/project-interest watch, not candidate immediate-family support. It matches the family-owned and operated Calverton adventure park interest tied to Island Water Park Corp., Island Water Sports, and Lake View Grill. Northforker reported that Eric, Cody, and Jake Scott run daily operations, that Ken Myers is Cody Scott's cousin and oversees Lake View Grill, and that the Scotts own Calverton's Island Water Sports boat dealership. RiverheadLOCAL's 2026 drifting-track opinion also identifies project manager Ken Myers and drift racer Grant Anderson in the track-use record. These rows are transparency context, not proof of improper conduct.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
 
                 Text("Enforcement context: RiverheadLOCAL reported on July 18, 2025 that Riverhead Police seized suspected illegal fireworks at Scott's Pointe after a fire marshal alert. The article reported the matter was under investigation and that no charges had been filed at publication, so this should be shown as a compliance/watch item rather than a finding of guilt.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
 
                 Text("Economic-development context: early 2021 coverage presented Island Water Park/Scott's Pointe as a 42-acre destination attraction with a manmade lake, indoor surf, aquapark, bumper boats, and other activities, with officials and media framing it as a tourism/jobs generator. Use this alongside the later permitting, enforcement, IDA-benefit, and compliance record when weighing public-value claims.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
 
                 Text("Attraction and tax-benefit context: Northforker described Scott's Pointe as a 43-acre indoor-outdoor park with a 75,000-square-foot building, indoor surf wave, aquapark, laser tag, golf simulators, ax throwing, restaurant uses, a 13-acre lake, and pricing that included general admission plus separate surf and simulator fees. The same feature reported more than $70 million spent developing the park, a 10-year property tax abatement from Riverhead, and an estimate of 900,000 annual guests.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
 
                 Text("Lawsuit and public-hearing context: Newsday covered the Scott's Pointe/Calverton lawsuit, and Riverhead News-Review reported that the Jan. 22, 2025 public hearing on Scott's Pointe's amended application was packed with supporters who emphasized recreation, youth/family benefits, jobs, and the local economy. The same public record also includes allegations and settlement terms around unauthorized construction, code violations, environmental impacts, a $50,000 town settlement, $5,700 in Town Code fines, lower revised job projections, possible restoration obligations if approvals fail, and pending DEC reclamation review.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
 
                 Text("Track-use context: RiverheadLOCAL argued on Apr. 20, 2026 that removing the go-karts-only covenant for auto drifting would change the environmental basis of the Town's prior SEQRA review. The opinion cites the track's location near a manmade lake in the aquifer, Town and DEC spill/runoff concerns, and online drifting videos involving Cody Scott, Eric Scott, Claudia Scott, and Grant Anderson.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
 
                 ForEach(Array(contributions.enumerated()), id: \.offset) { _, contribution in
@@ -3619,7 +3635,7 @@ struct CouncilScorecardView: View {
 
                 Text(total > 1_000 ? "Ethics implication: this disclosure group exceeds the $1,000 aggregation threshold discussed in the Town ethics summary, so any Scott's Pointe, Island Water Park, or related Town matter should be publicly disclosed and reviewed for conflict handling before the official participates." : "Ethics implication: this disclosure group is at or below the $1,000 aggregation threshold discussed in the Town ethics summary, so it does not by itself establish an automatic violation. It still deserves disclosure discipline if Scott's Pointe, Island Water Park, or related applications, contracts, approvals, or enforcement matters come before the Town.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -3641,7 +3657,7 @@ struct CouncilScorecardView: View {
         return VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 6) {
                 Image(systemName: contributions.isEmpty ? "checkmark.shield" : "person.2.fill")
-                    .foregroundStyle(contributions.isEmpty ? .green : RiverheadTheme.accent)
+                    .foregroundStyle(contributions.isEmpty ? .inkGreen : RiverheadTheme.accent)
                 Text("Candidate Household Support")
                     .font(.caption.weight(.bold))
                     .foregroundStyle(RiverheadTheme.textPrimary)
@@ -3650,7 +3666,7 @@ struct CouncilScorecardView: View {
             if contributions.isEmpty {
                 Text("No candidate household donor rows were found. This bucket holds only donors the filing itself marks as the candidate, a spouse or a family member; corporate and project-related donor groups appear in their own project-interest watch sections.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
                 Text("Candidate household donations found: \(currencyFormatter.string(from: NSNumber(value: total)) ?? "$0") across \(contributions.count) contribution\(contributions.count == 1 ? "" : "s").")
@@ -3664,7 +3680,7 @@ struct CouncilScorecardView: View {
 
                 Text("Treatment: these rows remain in legally reported fundraising totals, but the scorecard separates immediate-family/household support from outside donor strength and from corporate/project-interest donors. They are disclosure context, not an ethics-conflict finding, unless a town contract, land-use matter, employment interest, reimbursement pattern, or other official-action link is verified.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -3684,6 +3700,7 @@ struct CouncilScorecardView: View {
             Text("Notes")
                 .font(.headline)
                 .foregroundStyle(RiverheadTheme.textPrimary)
+                .accessibilityAddTraits(.isHeader)
 
             Text("Grades are informal and meant to spark civic discussion. Term dates come from the same file as the website, checked against the Town’s and the County’s records. NYS Filings links open the state disclosure search page for candidate/committee records. Filing totals use the \(campaignFilingYearRangeLabel) window; use Update Filings to pull current totals and reporting dates from NY Open Data.")
                 .font(.subheadline)
@@ -4838,7 +4855,7 @@ private struct BulletRow: View {
                 .padding(.top, 7)
             Text(text)
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
     }
 }
@@ -4863,7 +4880,7 @@ private struct BulletSection: View {
 
                         Text(bullet)
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }

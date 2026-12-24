@@ -103,10 +103,10 @@ enum CandidateParty {
 
     static func tint(_ code: String) -> Color {
         switch code {
-        case "D": return .blue
-        case "R", "R/C": return .red
-        case "C": return .orange
-        default: return .secondary
+        case "D": return .inkBlue
+        case "R", "R/C": return .inkRed
+        case "C": return .inkOrange
+        default: return .muted
         }
     }
 }
@@ -166,10 +166,10 @@ struct NativeCandidateWatchParityView: View {
                     Text(data.title).font(.headline)
                     Text(data.asOf)
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                     Text(data.intro)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .riverheadCard()
@@ -189,7 +189,7 @@ struct NativeCandidateWatchParityView: View {
                             .font(.subheadline.weight(.semibold))
                         Text("This page is each candidate in their own words. Candidate Proposals weighs every plank for cost and benefit.")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -215,10 +215,10 @@ struct NativeCandidateWatchParityView: View {
                     }
                     Text(verbatim: data.noRaceNote)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                .riverheadCard(tint: .orange)
+                .riverheadCard(tint: .inkOrange)
             }
             .padding(16)
         }
@@ -239,7 +239,7 @@ struct NativeCandidateWatchParityView: View {
                 Text(verbatim: (race.candidates.count == 1 ? "1 candidate" : "\(race.candidates.count) candidates")
                      + " · Election " + calendar.generalElection)
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             // Document order is meaningful: the legend records that the
@@ -292,7 +292,7 @@ struct NativeCandidateWatchParityView: View {
 
             ForEach(Array(candidate.platform.enumerated()), id: \.offset) { _, plank in
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Text("•").foregroundStyle(.secondary)
+                    Text("•").foregroundStyle(.muted)
                     Text(plank)
                         .font(.caption)
                         .fixedSize(horizontal: false, vertical: true)
@@ -302,7 +302,7 @@ struct NativeCandidateWatchParityView: View {
             if !candidate.sources.isEmpty {
                 Text("Sources: " + candidate.sources.joined(separator: " · "))
                     .font(.caption2)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, 2)
             }
@@ -317,7 +317,7 @@ struct NativeCandidateWatchParityView: View {
     private func badge(_ text: String, tint: Color, filled: Bool) -> some View {
         Text(text)
             .font(.caption2.weight(.bold))
-            .foregroundStyle(filled ? Color.white : tint)
+            .foregroundStyle(filled ? RiverheadTheme.onFill : tint)
             .padding(.horizontal, 9)
             .padding(.vertical, 3)
             .background(filled ? AnyShapeStyle(tint) : AnyShapeStyle(tint.opacity(0.14)), in: Capsule())
@@ -326,7 +326,7 @@ struct NativeCandidateWatchParityView: View {
 
     private func keyDates(_ calendar: CandidateWatchParityDocument.ElectionCalendar) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Key dates").font(.headline)
+            Text("Key dates").font(.headline).accessibilityAddTraits(.isHeader)
             dateRow("General election", calendar.generalElection, highlight: true)
             dateRow("Primary (held)", calendar.primary)
             dateRow("Filing — major parties", calendar.filingDeadlineMajorParties)
@@ -340,7 +340,7 @@ struct NativeCandidateWatchParityView: View {
         HStack(alignment: .firstTextBaseline) {
             Text(label.uppercased())
                 .font(.caption2.weight(.bold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Spacer(minLength: 8)
             Text(value)
                 .font(.caption.weight(highlight ? .bold : .semibold))

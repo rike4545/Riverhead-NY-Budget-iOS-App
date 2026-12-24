@@ -153,12 +153,13 @@ struct CandidateCostBenefitView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Candidate proposals: cost & benefit")
                         .font(.headline)
+                        .accessibilityAddTraits(.isHeader)
                     Text(CandidateCBData.electionLine)
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(RiverheadTheme.brandNavy)
                     Text(CandidateCBData.disclaimer)
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(.vertical, 4)
@@ -181,11 +182,11 @@ struct CandidateCostBenefitView: View {
             ForEach(Array(c.planks.enumerated()), id: \.element.id) { idx, p in
                 VStack(alignment: .leading, spacing: 8) {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
-                        Text("\(idx + 1)").font(.caption.weight(.black)).foregroundStyle(.secondary)
+                        Text("\(idx + 1)").font(.caption.weight(.black)).foregroundStyle(.muted)
                         Text(p.proposal).font(.subheadline.weight(.bold))
                     }
-                    cbLine("Benefit", p.benefit, .green)
-                    cbLine("Cost", p.cost, .red)
+                    cbLine("Benefit", p.benefit, .inkGreen)
+                    cbLine("Cost", p.cost, .inkRed)
                     cbLine("Tradeoff", p.tradeoff, RiverheadTheme.brandGold)
                 }
                 .padding(.vertical, 4)
@@ -196,8 +197,8 @@ struct CandidateCostBenefitView: View {
                 Text(c.incumbent ? "Incumbent" : "Challenger")
                     .font(.caption2.weight(.bold))
                     .padding(.horizontal, 7).padding(.vertical, 2)
-                    .background((c.isDem ? Color.blue : Color.red).opacity(0.14), in: Capsule())
-                    .foregroundStyle(c.isDem ? Color.blue : Color.red)
+                    .background((c.isDem ? Color.inkBlue : Color.inkRed).opacity(0.14), in: Capsule())
+                    .foregroundStyle(c.isDem ? Color.inkBlue : Color.inkRed)
             }
         } footer: {
             Text("\(c.background)  Platform sources: \(c.sources)")
@@ -222,7 +223,7 @@ struct CandidateCostBenefitView: View {
     @ViewBuilder
     private var synthesisSection: some View {
         Section {
-            Text("What they share").font(.caption.weight(.bold)).foregroundStyle(.green)
+            Text("What they share").font(.caption.weight(.bold)).foregroundStyle(.inkGreen)
             ForEach(CandidateCBData.common, id: \.self) { Text("• \($0)").font(.caption).foregroundStyle(RiverheadTheme.textSecondary) }
             Text("Where they differ").font(.caption.weight(.bold)).foregroundStyle(RiverheadTheme.brandGold).padding(.top, 4)
             ForEach(CandidateCBData.divergence, id: \.self) { Text("• \($0)").font(.caption).foregroundStyle(RiverheadTheme.textSecondary) }
@@ -239,7 +240,7 @@ struct CandidateCostBenefitView: View {
     private var neutralSection: some View {
         Section {
             Text(CandidateCBData.neutralIntro)
-                .font(.footnote).foregroundStyle(.secondary)
+                .font(.footnote).foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
             ForEach(CandidateCBData.history, id: \.self) { h in
                 Text(h).font(.caption2.weight(.semibold))
@@ -258,7 +259,7 @@ struct CandidateCostBenefitView: View {
                 .font(.footnote)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 2)
-            Text(CandidateCBData.sources).font(.caption2).foregroundStyle(.secondary)
+            Text(CandidateCBData.sources).font(.caption2).foregroundStyle(.muted)
         } header: {
             Text("Beyond the campaigns: a neutral fiscal view")
         }

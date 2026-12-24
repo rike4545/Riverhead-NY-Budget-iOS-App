@@ -203,10 +203,11 @@ struct NativeBudgetCompareView: View {
             Text("What changed in Riverhead's budget?")
                 .font(.title2.bold())
                 .foregroundStyle(RiverheadTheme.textPrimary)
+                .accessibilityAddTraits(.isHeader)
 
             Text("Compare adopted appropriations across every Town fund using the same \(String(document.years.min() ?? 2020))–\(String(document.years.max() ?? 2027)) history dataset as Riverhead Budget Live.")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             if let delta {
                 Text("Town-wide planned spending \(delta >= 0 ? "increased" : "decreased") \(money(delta)) from \(fromYear) to \(toYear).")
@@ -216,7 +217,7 @@ struct NativeBudgetCompareView: View {
                 if let pct {
                     Text("\(signedPercent(pct)) overall. Appropriations are planned spending; this is not the same thing as a property-tax increase.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
             }
         }
@@ -227,11 +228,12 @@ struct NativeBudgetCompareView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Comparison")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             HStack(spacing: 12) {
                 yearPicker("From", selection: $fromYear, years: document.years)
                 Image(systemName: "arrow.right")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .accessibilityHidden(true)
                 yearPicker("To", selection: $toYear, years: document.years)
             }
@@ -250,7 +252,7 @@ struct NativeBudgetCompareView: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(label)
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Picker(label, selection: selection) {
                 ForEach(years, id: \.self) { year in
                     Text(String(year)).tag(year)
@@ -269,10 +271,11 @@ struct NativeBudgetCompareView: View {
             HStack {
                 Text("Funds")
                     .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
                 Spacer()
                 Text("\(rows.count) shown")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             if rows.isEmpty {
@@ -309,7 +312,7 @@ struct NativeBudgetCompareView: View {
 
                 Image(systemName: "chevron.right")
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(.muted)
             }
 
             HStack(spacing: 12) {
@@ -322,7 +325,7 @@ struct NativeBudgetCompareView: View {
                         .foregroundStyle(deltaColor(row.delta))
                     Text(row.percent.map(signedPercent) ?? "—")
                         .font(.caption2.monospacedDigit())
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
             }
         }
@@ -334,7 +337,7 @@ struct NativeBudgetCompareView: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(label)
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Text(value.map(moneyShort) ?? "—")
                 .font(.caption.monospacedDigit().weight(.semibold))
                 .foregroundStyle(RiverheadTheme.textPrimary)
@@ -350,10 +353,10 @@ struct NativeBudgetCompareView: View {
                 .font(.caption.weight(.semibold))
             Text(document.note)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Text("The native view reads the same normalized JSON consumed by the web app. Pull to refresh for the newest published version.")
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
         .parityCard()
     }
@@ -546,10 +549,11 @@ struct NativeGeneralFundHistoryView: View {
             Text("General Fund — 20-Year History")
                 .font(.title2.bold())
                 .foregroundStyle(RiverheadTheme.textPrimary)
+                .accessibilityAddTraits(.isHeader)
 
             Text("Adopted spending, tax levy, estimated revenues, and reserve use from the Town's principal operating fund.")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 145), spacing: 10)], spacing: 10) {
                 parityStat("Appropriations \(document.growth.firstYear)", first?.appropriations.map(money) ?? "—")
@@ -565,10 +569,11 @@ struct NativeGeneralFundHistoryView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("General Fund, \(document.growth.firstYear)–\(document.growth.lastYear)")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             Text("Where the tax-levy line climbs faster than appropriations, a larger share of the budget is being carried by property taxes rather than fees, aid, and other revenue.")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             Chart {
                 ForEach(document.rows) { row in
@@ -615,6 +620,7 @@ struct NativeGeneralFundHistoryView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Year-by-year detail")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             ForEach(Array(document.rows.enumerated()), id: \.element.id) { index, row in
                 DisclosureGroup {
@@ -636,7 +642,7 @@ struct NativeGeneralFundHistoryView: View {
                                 .font(.caption.weight(.semibold))
                             Text("Tax levy \(row.taxLevy.map(moneyShort) ?? "—")")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
 
                         Spacer()
@@ -664,10 +670,10 @@ struct NativeGeneralFundHistoryView: View {
                 .font(.caption.weight(.semibold))
             Text(document.note)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Text("These are adopted budget figures, not year-end actuals. Gap years reflect years not exposed in the current parsed web dataset.")
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
         .parityCard()
     }
@@ -676,7 +682,7 @@ struct NativeGeneralFundHistoryView: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(label.uppercased())
                 .font(.caption2.weight(.bold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Text(value)
                 .font(.headline.monospacedDigit())
                 .foregroundStyle(RiverheadTheme.textPrimary)
@@ -693,13 +699,13 @@ struct NativeGeneralFundHistoryView: View {
             Circle().fill(color).frame(width: 8, height: 8)
             Text(label).font(.caption2)
         }
-        .foregroundStyle(.secondary)
+        .foregroundStyle(.muted)
     }
 
     private func parityKeyValue(_ key: String, _ value: String) -> some View {
         HStack(alignment: .top) {
             Text(key)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Spacer(minLength: 12)
             Text(value)
                 .multilineTextAlignment(.trailing)
@@ -719,8 +725,8 @@ struct NativeGeneralFundHistoryView: View {
     private func levyYoYColor(rows: [GeneralFundParityDocument.Row], index: Int) -> Color {
         guard index > 0,
               let current = rows[index].taxLevy,
-              let previous = rows[index - 1].taxLevy else { return .secondary }
-        return current > previous ? .orange : (current < previous ? .green : .secondary)
+              let previous = rows[index - 1].taxLevy else { return .muted }
+        return current > previous ? .inkOrange : (current < previous ? .inkGreen : .muted)
     }
 
     private func loadIfNeeded() async {
@@ -785,8 +791,8 @@ private func signedPercent(_ value: Double) -> String {
 }
 
 private func deltaColor(_ value: Double?) -> Color {
-    guard let value else { return .secondary }
-    if value > 0 { return .orange }
-    if value < 0 { return .green }
-    return .secondary
+    guard let value else { return .muted }
+    if value > 0 { return .inkOrange }
+    if value < 0 { return .inkGreen }
+    return .muted
 }

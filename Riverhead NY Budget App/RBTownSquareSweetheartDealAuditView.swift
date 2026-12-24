@@ -67,9 +67,10 @@ struct RBTownSquareSweetheartDealAuditView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Town Square Lease/BAN Audit")
                 .font(.title2.weight(.semibold))
+                .accessibilityAddTraits(.isHeader)
             Text("Risk indicators + math validation (no accusations)")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             HStack(spacing: 10) {
                 Label("Evidence", systemImage: "doc.text")
@@ -77,7 +78,7 @@ struct RBTownSquareSweetheartDealAuditView: View {
                 Label("Transparency", systemImage: "doc.text.magnifyingglass")
             }
             .font(.caption)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.muted)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -88,9 +89,10 @@ struct RBTownSquareSweetheartDealAuditView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Q&E evidence inputs")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             Text("These toggles help the audit distinguish between **confirmed** documents and **partial signals**.")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             Divider().padding(.vertical, 2)
 
@@ -105,7 +107,7 @@ struct RBTownSquareSweetheartDealAuditView: View {
 
             Text("“Appraisal line item” means the budget anticipates appraisal work; it does **not** prove an independent appraisal exists or was disclosed.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             Divider().padding(.vertical, 2)
 
@@ -142,6 +144,7 @@ struct RBTownSquareSweetheartDealAuditView: View {
             HStack {
                 Text("Sweetheart-risk scan")
                     .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
                 Spacer()
                 Text("\(score)/100")
                     .font(.title3.weight(.semibold))
@@ -153,7 +156,7 @@ struct RBTownSquareSweetheartDealAuditView: View {
                 .foregroundStyle(level.tint)
 
             Text(level.explainer)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             Divider().padding(.vertical, 2)
 
@@ -166,7 +169,7 @@ struct RBTownSquareSweetheartDealAuditView: View {
             if findings.count > 5 {
                 Text("Showing top \(min(5, findings.count)) findings.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             #if canImport(Charts)
@@ -197,18 +200,19 @@ struct RBTownSquareSweetheartDealAuditView: View {
         return VStack(alignment: .leading, spacing: 12) {
             Text("Math validation")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             ForEach(checks) { c in
                 HStack(alignment: .top, spacing: 10) {
                     Image(systemName: c.passed ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
-                        .foregroundStyle(c.passed ? .green : .orange)
+                        .foregroundStyle(c.passed ? .inkGreen : .inkOrange)
 
                     VStack(alignment: .leading, spacing: 3) {
                         Text(c.title)
                             .font(.subheadline.weight(.semibold))
                         Text(c.detail)
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                 }
                 .padding(.vertical, 2)
@@ -259,9 +263,10 @@ struct RBTownSquareSweetheartDealAuditView: View {
         return VStack(alignment: .leading, spacing: 12) {
             Text("Cost coverage vs payments")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             Text("Two views: **annualized** (monthly × 12) and **schedule-matched** (months actually specified).")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             Divider().padding(.vertical, 4)
 
@@ -336,9 +341,10 @@ struct RBTownSquareSweetheartDealAuditView: View {
         return VStack(alignment: .leading, spacing: 12) {
             Text("Potential sweetheart-risk indicators")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             Text("These are **signals** that terms may be unusually favorable or opaque. They’re not proof of collusion or illegality.")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             Divider().padding(.vertical, 4)
 
@@ -356,6 +362,7 @@ struct RBTownSquareSweetheartDealAuditView: View {
             HStack {
                 Text("Transparency & process checks")
                     .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
                 Spacer()
                 Toggle("Show", isOn: $showQuestionnaire)
                     .labelsHidden()
@@ -363,7 +370,7 @@ struct RBTownSquareSweetheartDealAuditView: View {
 
             if showQuestionnaire {
                 Text("Answering these makes the score more meaningful.")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
 
                 Divider().padding(.vertical, 4)
 
@@ -378,7 +385,7 @@ struct RBTownSquareSweetheartDealAuditView: View {
 
                 Text("If you only know the Q&E packet includes an appraisal line item, use the **partial evidence** toggle above (it reduces the penalty but does not count as confirmed).")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -390,6 +397,7 @@ struct RBTownSquareSweetheartDealAuditView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Disclaimers")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             bullet("This tool is a **public-interest audit helper** and does not allege wrongdoing.")
             bullet("It validates arithmetic and highlights **ambiguities** (date ranges, “six months” phrasing, interest estimates).")
@@ -410,7 +418,7 @@ struct RBTownSquareSweetheartDealAuditView: View {
                     .font(.subheadline.weight(.semibold))
                 Text(f.detail)
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .padding(.vertical, 2)
@@ -436,7 +444,7 @@ struct RBTownSquareSweetheartDealAuditView: View {
 
             Text(detail)
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
         .padding(10)
         .background(.thinMaterial)
@@ -447,13 +455,13 @@ struct RBTownSquareSweetheartDealAuditView: View {
         HStack(alignment: .top, spacing: 8) {
             Text("•").font(.headline)
             Text(.init(text))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
     }
 
     private func currencyField(_ title: String, _ value: Binding<Double>) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title).font(.caption).foregroundStyle(.secondary)
+            Text(title).font(.caption).foregroundStyle(.muted)
             TextField(title, text: Binding(
                 get: { value.wrappedValue.currency0 },
                 set: { value.wrappedValue = Double.parseCurrencyLoose($0) ?? 0 }
@@ -465,7 +473,7 @@ struct RBTownSquareSweetheartDealAuditView: View {
 
     private func percentField(_ title: String, _ value: Binding<Double>) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title).font(.caption).foregroundStyle(.secondary)
+            Text(title).font(.caption).foregroundStyle(.muted)
             TextField(title, text: Binding(
                 get: { value.wrappedValue.percent2 },
                 set: { value.wrappedValue = Double.parsePercentLoose($0) ?? 0 }
@@ -477,7 +485,7 @@ struct RBTownSquareSweetheartDealAuditView: View {
 
     private func dateField(_ title: String, _ value: Binding<Date>) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title).font(.caption).foregroundStyle(.secondary)
+            Text(title).font(.caption).foregroundStyle(.muted)
             DatePicker(title, selection: value, displayedComponents: [.date])
                 .datePickerStyle(.compact)
         }
@@ -489,7 +497,7 @@ struct RBTownSquareSweetheartDealAuditView: View {
                 Text(title)
                 Spacer()
                 Text("\(value.wrappedValue)")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
     }
@@ -939,9 +947,9 @@ private enum AuditEngine {
 
         var tint: Color {
             switch self {
-            case .low: return .green
-            case .moderate: return .orange
-            case .high: return .red
+            case .low: return .inkGreen
+            case .moderate: return .inkOrange
+            case .high: return .inkRed
             }
         }
     }
@@ -1021,9 +1029,9 @@ private enum AuditSeverity: Int {
 
     var tint: Color {
         switch self {
-        case .info: return .blue
-        case .warn: return .orange
-        case .flag: return .red
+        case .info: return .inkBlue
+        case .warn: return .inkOrange
+        case .flag: return .inkRed
         }
     }
 }

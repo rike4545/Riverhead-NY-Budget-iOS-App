@@ -72,12 +72,12 @@ public struct RiverheadCommitteesView: View {
             ProgressView()
             Text(store.state == .loading ? store.progressLabel : "Loading…")
                 .font(.callout)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             if let last = store.lastUpdated {
                 Text("Last updated: \(last.formatted(date: .abbreviated, time: .shortened))")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .padding()
@@ -121,15 +121,15 @@ public struct RiverheadCommitteesView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Data source: Town of Riverhead website.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                     Text("Vacancies/terms appear only when published on the source page (best-effort scrape).")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
 
                     if let last = store.lastUpdated {
                         Text("Fetched: \(last.formatted(date: .abbreviated, time: .shortened))")
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                 }
                 .padding(.vertical, 4)
@@ -154,7 +154,7 @@ public struct RiverheadCommitteesView: View {
 
             Text("Showing \(shown) of \(total)")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
         .padding(.vertical, 6)
     }
@@ -199,29 +199,29 @@ private struct RiverheadCommitteeRow: View {
             HStack(spacing: 10) {
                 Label("\(committee.primaryMembers.count) members", systemImage: "person.3")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
 
                 if let seats = committee.authorizedSeats {
                     Text("• \(seats) seats")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 if let vac = committee.vacancies {
                     Text("• \(vac) vacant")
                         .font(.subheadline)
-                        .foregroundStyle(vac > 0 ? .orange : .secondary)
+                        .foregroundStyle(vac > 0 ? .inkOrange : .muted)
                 }
             }
 
             if let term = committee.termSummary, !term.isEmpty {
                 Text("Term: \(term)")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             } else {
                 Text("Term: Not listed")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .padding(.vertical, 4)
@@ -241,21 +241,21 @@ private struct RiverheadCommitteeDetailView: View {
                     Text("Members")
                     Spacer()
                     Text("\(committee.primaryMembers.count)")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 HStack {
                     Text("Vacancies")
                     Spacer()
                     Text(committee.vacancies.map(String.init) ?? "—")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 HStack {
                     Text("Term length")
                     Spacer()
                     Text(committee.termSummary ?? "Not listed")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 if let notes = committee.termNotes, !notes.isEmpty {
@@ -264,7 +264,7 @@ private struct RiverheadCommitteeDetailView: View {
                             .font(.subheadline)
                         Text(notes)
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                 }
 
@@ -305,7 +305,7 @@ private struct RiverheadCommitteeDetailView: View {
             if let role = m.role, !role.isEmpty {
                 Text(role)
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .padding(.vertical, 2)

@@ -210,7 +210,7 @@ struct NativePayrollParityView: View {
                         .foregroundStyle(RiverheadTheme.brandTeal)
                     Text("Actual pay is what appeared in the Town payroll record. Authorized salary is the Board-set base rate. Overtime, longevity, retroactive pay, stipends, and separation payouts can make actual gross pay higher.")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 .padding(.vertical, 4)
             }
@@ -264,7 +264,7 @@ struct NativePayrollParityView: View {
             Section("Source") {
                 Text("Actual earnings come from the Town of Riverhead Gross Earnings reports. Authorized salaries and the 2025→2026 comparison come from the same web ETL contracts used by Riverhead Budget Live. The native overtime and separation analyses use the shared 2018–2025 payroll bundle generated from that pipeline.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .listStyle(.insetGrouped)
@@ -276,7 +276,7 @@ struct NativePayrollParityView: View {
         Label {
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.body.weight(.semibold))
-                Text(detail).font(.caption).foregroundStyle(.secondary)
+                Text(detail).font(.caption).foregroundStyle(.muted)
             }
         } icon: {
             Image(systemName: symbol).foregroundStyle(RiverheadTheme.accent)
@@ -395,7 +395,7 @@ private struct NativePayrollExplorerView: View {
                 Section { ProgressView("Loading canonical payroll records…") }
             }
             if let errorMessage {
-                Section { Text(errorMessage).foregroundStyle(.red).font(.footnote) }
+                Section { Text(errorMessage).foregroundStyle(.inkRed).font(.footnote) }
             }
 
             if !records.isEmpty {
@@ -443,12 +443,12 @@ private struct NativePayrollExplorerView: View {
                                     Text(row.n).font(.subheadline.weight(.semibold))
                                     Spacer(minLength: 8)
                                     if selectedYear == nil {
-                                        Text(String(row.y)).font(.caption2).foregroundStyle(.secondary)
+                                        Text(String(row.y)).font(.caption2).foregroundStyle(.muted)
                                     }
                                 }
                                 if !row.t.isEmpty {
                                     Text("\(row.t)\(row.inferredTitle ? " · carried" : "")")
-                                        .font(.caption).foregroundStyle(.secondary)
+                                        .font(.caption).foregroundStyle(.muted)
                                 }
                                 HStack {
                                     Text("Gross \(money(row.g))")
@@ -456,7 +456,7 @@ private struct NativePayrollExplorerView: View {
                                     if row.o != 0 { Text("OT \(money(row.o))") }
                                 }
                                 .font(.caption2.monospacedDigit())
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                             }
                             .padding(.vertical, 2)
                         }
@@ -468,7 +468,7 @@ private struct NativePayrollExplorerView: View {
                         if let exportNote {
                             Text(verbatim: exportNote)
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                         if let exportSource {
                             if let url = URL(string: exportSource.url) {
@@ -479,7 +479,7 @@ private struct NativePayrollExplorerView: View {
                             } else {
                                 Text(verbatim: exportSource.title)
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                             }
                         }
                     }
@@ -488,7 +488,7 @@ private struct NativePayrollExplorerView: View {
                 Section("Record notes") {
                     Text("Regular is base salary or wages. Overtime is premium pay for extra hours. Other pay is gross minus regular minus overtime and can include longevity, holiday or shift differential, stipends, retroactive pay, and leave or termination buy-outs. Fields marked ‘carried’ are inferred from a stable value reported in another year and are not represented as contemporaneous Town fields.")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
 
                     if let otherPayLegend {
                         VStack(alignment: .leading, spacing: 2) {
@@ -496,7 +496,7 @@ private struct NativePayrollExplorerView: View {
                                 .font(.caption2.weight(.semibold))
                             Text(verbatim: otherPayLegend)
                                 .font(.caption2)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                     }
                 }
@@ -611,7 +611,7 @@ private struct NativePayrollRecordDetailView: View {
                 Section("Provenance") {
                     Text("The Town payroll export reports title and department from 2022 onward. A field marked ‘carried’ was carried back only where the ETL found a stable value across the employee's reported years; it is an inference, not a contemporaneous field in that older payroll record.")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
             }
         }
@@ -673,7 +673,7 @@ private struct NativeAuthorizedSalaryView: View {
             }
 
             if isLoading { Section { ProgressView("Loading authorized salary schedule…") } }
-            if let errorMessage { Section { Text(errorMessage).foregroundStyle(.red).font(.footnote) } }
+            if let errorMessage { Section { Text(errorMessage).foregroundStyle(.inkRed).font(.footnote) } }
 
             if let document {
                 Section("Summary") {
@@ -695,7 +695,7 @@ private struct NativeAuthorizedSalaryView: View {
                             }
                             Text("\(group.headcount) positions")
                                 .font(.caption2)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                     }
                 }
@@ -716,14 +716,14 @@ private struct NativeAuthorizedSalaryView: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(row.name).font(.subheadline.weight(.semibold))
                             Text("\(row.title)\(row.isStipend ? " (stipend)" : "") · \(row.group)")
-                                .font(.caption).foregroundStyle(.secondary)
+                                .font(.caption).foregroundStyle(.muted)
                             HStack {
                                 Text("Authorized \(money(row.annual))")
                                 Spacer()
                                 if let actual = row.actualGross { Text("Actual \(money(actual))") }
                             }
                             .font(.caption2.monospacedDigit())
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
 
                             if let actual = row.actualGross {
                                 let gap = actual - row.annual
@@ -742,10 +742,10 @@ private struct NativeAuthorizedSalaryView: View {
                 }
 
                 Section("Source") {
-                    Text(document.note).font(.caption).foregroundStyle(.secondary)
+                    Text(document.note).font(.caption).foregroundStyle(.muted)
                     Text("Authorized salary is Board-set base pay. Actual gross can include overtime, longevity, stipends, retroactive pay, and buy-outs. A position with no match could be a new hire or a name that could not be linked to the payroll record.")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                     if let url = URL(string: document.source.url) {
                         Link(document.source.title, destination: url).font(.caption.weight(.semibold))
                     }
@@ -835,7 +835,7 @@ private struct NativeSalaryRaisesView: View {
     var body: some View {
         List {
             if isLoading { Section { ProgressView("Loading 2025 → 2026 salary comparison…") } }
-            if let errorMessage { Section { Text(errorMessage).foregroundStyle(.red).font(.footnote) } }
+            if let errorMessage { Section { Text(errorMessage).foregroundStyle(.inkRed).font(.footnote) } }
 
             if let document {
                 Section("Summary") {
@@ -878,7 +878,7 @@ private struct NativeSalaryRaisesView: View {
                                  ? "\(row.title2026) · was \(row.title2025!) · \(row.group)"
                                  : "\(row.title2026) · \(row.group)")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
 
                             HStack {
                                 if row.comparable, let prior = row.annual2025 {
@@ -890,7 +890,7 @@ private struct NativeSalaryRaisesView: View {
                                 Spacer()
                                 if row.comparable, let raise = row.raise {
                                     Text(signedMoney(raise))
-                                        .foregroundStyle(raise > 0 ? RiverheadTheme.brandCoral : raise < 0 ? RiverheadTheme.brandTeal : .secondary)
+                                        .foregroundStyle(raise > 0 ? RiverheadTheme.brandCoral : raise < 0 ? RiverheadTheme.brandTeal : .muted)
                                 }
                             }
                             .font(.caption2.monospacedDigit())
@@ -898,7 +898,7 @@ private struct NativeSalaryRaisesView: View {
                             if row.comparable, let percent = row.raisePct {
                                 Text("\(percent > 0 ? "+" : "")\(percent, specifier: "%.1f")%")
                                     .font(.caption2.monospacedDigit().weight(.semibold))
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                             }
                         }
                         .padding(.vertical, 2)
@@ -906,10 +906,10 @@ private struct NativeSalaryRaisesView: View {
                 }
 
                 Section("Source") {
-                    Text(document.note).font(.caption).foregroundStyle(.secondary)
+                    Text(document.note).font(.caption).foregroundStyle(.muted)
                     Text("A raise here is the change in Board-authorized base salary. It excludes overtime and stipends. People without a comparable full-time 2025 salary show n/a rather than an invented percentage.")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                     if let url = URL(string: document.source.url) {
                         Link(document.source.title, destination: url).font(.caption.weight(.semibold))
                     }

@@ -50,19 +50,19 @@ struct PluralityGovernanceView: View {
             title: "Groupthink risk",
             detail: "Good people can still normalize weak assumptions when no organized counter-view is present to stress-test them.",
             icon: "brain.head.profile",
-            tint: .orange
+            tint: .inkOrange
         ),
         .init(
             title: "Thin public record",
             detail: "If debate happens privately before the vote, residents may see the final result without seeing the real tradeoffs.",
             icon: "doc.text.magnifyingglass",
-            tint: .red
+            tint: .inkRed
         ),
         .init(
             title: "Easier capture",
             detail: "Developers, vendors, unions, large donors, or organized interest groups need fewer access points when the governing coalition is narrow and predictable.",
             icon: "person.2.badge.key.fill",
-            tint: .purple
+            tint: .inkPurple
         )
     ]
 
@@ -147,7 +147,7 @@ struct PluralityGovernanceView: View {
                         ForEach(group.prompts, id: \.self) { prompt in
                             Label(prompt, systemImage: "questionmark.circle")
                                 .font(.footnote)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                     }
@@ -181,11 +181,11 @@ struct PluralityGovernanceView: View {
 
             Text("This view is not an argument for any single party. It is an argument for competitive representation: a governing table with enough independent voices to make budgets, contracts, appointments, and development deals survive public scrutiny.")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             Text("One-party rule can be efficient. Its limitation is that efficiency can become insulation. Plurality is preferred because it gives residents more questions, more document requests, and more visible debate before decisions harden.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
         .padding(.vertical, 4)
     }
@@ -202,7 +202,7 @@ struct PluralityGovernanceView: View {
                     .font(.headline)
                 Text(item.detail)
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }

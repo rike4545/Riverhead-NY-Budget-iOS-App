@@ -9,9 +9,9 @@ struct BudgetAccuracyWatchlistView: View {
 
         var color: Color {
             switch self {
-            case .critical: return .red
-            case .high: return .orange
-            case .explain: return .blue
+            case .critical: return .inkRed
+            case .high: return .inkOrange
+            case .explain: return .inkBlue
             }
         }
     }
@@ -203,11 +203,11 @@ struct BudgetAccuracyWatchlistView: View {
                 VStack(alignment: .leading, spacing: 10) {
                     Label("Budget accuracy watch list", systemImage: "exclamationmark.triangle.fill")
                         .font(.headline)
-                        .foregroundStyle(.red)
+                        .foregroundStyle(.inkRed)
 
                     Text("These flags were first drawn from the 2026 Budget Supplement, which compared 2024 actuals to the 2025 adopted baseline. Each now also shows its 2025 actual, 2026 adopted and 2027 Adopted figures from the 2027 Supplement (the 2027 Preliminary, adopted unchanged on November 17, 2026), so you can see whether the new budget fixed the gap.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 .padding(.vertical, 4)
             }
@@ -215,25 +215,25 @@ struct BudgetAccuracyWatchlistView: View {
             Section("Important Caveat") {
                 Text("This PDF does not show the 2024 adopted or amended budget. A variance here is not, by itself, proof of unauthorized spending. It is evidence that the recurring budget baseline, accounting classification, amendment trail, or public explanation needs review.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             Section("Through-Line") {
                 Text("The pattern is bigger than one account: multiple recurring expense baselines sit below recent actuals, while several revenue lines, especially interest earnings, are budgeted far below actual collections. That combination can make the adopted budget look tighter and less volatile than the operating reality.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             Section("Quick Read") {
-                metricRow("Flagged accounts", value: "\(flags.count)", tint: .red)
-                metricRow("Zero-baseline activity flags", value: "4", tint: .orange)
-                metricRow("Worst expense miss", value: "+867%", tint: .red)
+                metricRow("Flagged accounts", value: "\(flags.count)", tint: .inkRed)
+                metricRow("Zero-baseline activity flags", value: "4", tint: .inkOrange)
+                metricRow("Worst expense miss", value: "+867%", tint: .inkRed)
             }
 
             Section("Revenue Baseline Warning") {
                 Text("Interest earnings were budgeted far below actual receipts. General Fund interest came in at $1.936M in 2024 and $1.491M in 2025 against a $50K budget; the 2027 Adopted Budget raises it to $1.0M. DA1 took in $251K in 2025 against $5K, now $155K. EW1 took in $423K in 2025 against $400, now $11,371. Understated revenue can create a hidden year-end cushion while recurring expenses are also underbudgeted.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             Section("Accounts To Explain") {
@@ -242,7 +242,7 @@ struct BudgetAccuracyWatchlistView: View {
                         HStack(alignment: .top, spacing: 10) {
                             Text("\(flag.rank)")
                                 .font(.caption.weight(.black))
-                                .foregroundStyle(.white)
+                                .foregroundStyle(RiverheadTheme.onFill)
                                 .frame(width: 24, height: 24)
                                 .background(flag.severity.color)
                                 .clipShape(Circle())
@@ -261,25 +261,25 @@ struct BudgetAccuracyWatchlistView: View {
                         newerFigures(for: flag)
 
                         HStack {
-                            moneyBlock("2024 actual", flag.actual2024, tint: .red)
+                            moneyBlock("2024 actual", flag.actual2024, tint: .inkRed)
                             Spacer()
-                            moneyBlock("2025 adopted", flag.budget2024, tint: .secondary)
+                            moneyBlock("2025 adopted", flag.budget2024, tint: .muted)
                             Spacer()
                             moneyBlock("Variance", flag.variance, tint: flag.severity.color)
                             Spacer()
-                            moneyBlock("2026", flag.adopted2026, tint: .blue)
+                            moneyBlock("2026", flag.adopted2026, tint: .inkBlue)
                         }
 
                         if let plainEnglish = flag.plainEnglish {
                             Label(plainEnglish, systemImage: "text.bubble")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
 
                         Text(flag.issue)
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
 
                         Label(flag.action, systemImage: "checklist")
                             .font(.caption)
@@ -305,7 +305,7 @@ struct BudgetAccuracyWatchlistView: View {
             Section {
                 Text(h.note)
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             } header: {
                 Text("\(String(h.supplementYears?.count ?? 7))-Year View \u{00B7} \(String(h.supplementYears?.first ?? 2020))\u{2013}\(String(h.supplementYears?.last ?? 2026)) Supplements")
             }
@@ -314,7 +314,7 @@ struct BudgetAccuracyWatchlistView: View {
                 Section {
                     Text("These sit at or near zero for years, so any single-year comparison reads them as dead lines. Then the bill arrives. Together the \(String(h.proposalYear)) budget is \(h.underBudgeted.reduce(0) { $0 + $1.shortfall }.formatted(.currency(code: "USD").precision(.fractionLength(0)))) short of what they cost in the years they actually happened.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                     ForEach(h.underBudgeted) { line in
                         VStack(alignment: .leading, spacing: 4) {
                             Text(line.name)
@@ -341,7 +341,7 @@ struct BudgetAccuracyWatchlistView: View {
                 Section {
                     Text("Spending here repeats on an interval rather than every year. The last spike and the interval put the next one in \(String(h.proposalYear)), the year this budget covers.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                     ForEach(h.dueInBudgetYear) { c in
                         VStack(alignment: .leading, spacing: 4) {
                             Text(c.name)
@@ -367,7 +367,7 @@ struct BudgetAccuracyWatchlistView: View {
                 Section {
                     Text("These accounts stopped and an identically-named one started. Nothing was cut and nothing appeared from nowhere \u{2014} the money changed account numbers. Listed so neither half is read as a finding.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                     ForEach(h.renumbered) { r in
                         VStack(alignment: .leading, spacing: 3) {
                             Text(r.name)
@@ -411,7 +411,7 @@ struct BudgetAccuracyWatchlistView: View {
             Section {
                 Text("Beyond the curated flags above, these are auto-detected across the expenditure lines of the \(String(o.budgetYear)) Supplement. Mandated costs (pension, workers' comp, insurance, debt service) and revenue are excluded — their variance is obligation or timing, not waste.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             } header: {
                 Text("Data-Detected · \(String(o.budgetYear)) Supplement")
             }
@@ -424,12 +424,12 @@ struct BudgetAccuracyWatchlistView: View {
             outlierSection(
                 "Chronic Overruns",
                 subtitle: "\(String(o.budgetYear - 2)) actual ran well above the \(String(o.budgetYear - 1)) adopted budget — a sign the baseline is unrealistic.",
-                items: o.chronicOverrun, tint: .orange, amountLabel: "over budget", year: o.budgetYear
+                items: o.chronicOverrun, tint: .inkOrange, amountLabel: "over budget", year: o.budgetYear
             )
             outlierSection(
                 "Spending With No Budget",
                 subtitle: "Real spending on lines the \(String(o.budgetYear - 1)) budget set to zero (interfund transfers excluded).",
-                items: o.noBudget, tint: .red, amountLabel: "spent", year: o.budgetYear
+                items: o.noBudget, tint: .inkRed, amountLabel: "spent", year: o.budgetYear
             )
         }
     }
@@ -451,7 +451,7 @@ struct BudgetAccuracyWatchlistView: View {
                         }
                         Text("\(item.fund) · \(String(year - 2)) actual \(usd(item.actual)) → \(String(year)) \(BudgetLines.adoptedYear == year ? "adopted" : "proposed") \(usd(item.proposal)) · \(amountLabel)")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                     .padding(.vertical, 2)
                 }
@@ -471,11 +471,11 @@ struct BudgetAccuracyWatchlistView: View {
             let y = current.supplementYear
             let stage = BudgetLines.adoptedYear == y ? "adopted" : "proposed"
             HStack {
-                moneyBlock("\(String(y - 2)) actual", usd(line.actual), tint: .red)
+                moneyBlock("\(String(y - 2)) actual", usd(line.actual), tint: .inkRed)
                 Spacer()
-                moneyBlock("\(String(y - 1)) adopted", usd(line.adopted), tint: .secondary)
+                moneyBlock("\(String(y - 1)) adopted", usd(line.adopted), tint: .muted)
                 Spacer()
-                moneyBlock("\(String(y)) \(stage)", usd(line.proposal), tint: .blue)
+                moneyBlock("\(String(y)) \(stage)", usd(line.proposal), tint: .inkBlue)
             }
             .accessibilityElement(children: .combine)
         }
@@ -499,7 +499,7 @@ struct BudgetAccuracyWatchlistView: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(label)
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Text(value)
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(tint)

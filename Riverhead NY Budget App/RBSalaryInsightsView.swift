@@ -41,7 +41,7 @@ struct RBSalaryInsightsView: View {
                     Spacer()
                     Text(model.sourceLabel)
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .lineLimit(1)
                 }
 
@@ -54,7 +54,7 @@ struct RBSalaryInsightsView: View {
                 if let err = model.errorMessage, !err.isEmpty {
                     Text(err)
                         .font(.footnote)
-                        .foregroundStyle(.red)
+                        .foregroundStyle(.inkRed)
                 }
             }
 
@@ -85,7 +85,7 @@ struct RBSalaryInsightsView: View {
                     let top = model.topIncreases(for: y, limit: 12)
                     if top.isEmpty {
                         Text("No comparable changes available for \(prev) → \(y).")
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     } else {
                         ForEach(top) { row in
                             VStack(alignment: .leading, spacing: 6) {
@@ -94,15 +94,15 @@ struct RBSalaryInsightsView: View {
                                     .lineLimit(2)
                                 Text(row.name)
                                     .font(.footnote)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
 
                                 HStack(spacing: 10) {
                                     Text("\(prev): \(row.prevComparableAnnual?.currency ?? "—")")
                                         .font(.caption)
-                                        .foregroundStyle(.secondary)
+                                        .foregroundStyle(.muted)
                                     Text("\(y): \(row.comparableAnnual.currency)")
                                         .font(.caption)
-                                        .foregroundStyle(.secondary)
+                                        .foregroundStyle(.muted)
                                 }
 
                                 HStack(spacing: 10) {
@@ -110,7 +110,7 @@ struct RBSalaryInsightsView: View {
                                         .font(.caption.weight(.semibold))
                                     Text(row.pctPrevYear?.percent ?? "—")
                                         .font(.caption.monospacedDigit())
-                                        .foregroundStyle(.secondary)
+                                        .foregroundStyle(.muted)
                                 }
                             }
                             .padding(.vertical, 4)
@@ -118,7 +118,7 @@ struct RBSalaryInsightsView: View {
                     }
                 } else {
                     Text("Pick a year to view changes.")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
             }
 
@@ -193,9 +193,10 @@ struct RBSalaryInsightsView: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Payroll clarity, fast")
                         .font(.headline.weight(.semibold))
+                        .accessibilityAddTraits(.isHeader)
                     Text("Uses 37.5 hrs/week • 75 hrs/biweekly • 1950 hrs/year to compare annual and hourly lines on the same basis.")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 Spacer()
@@ -293,7 +294,7 @@ private struct SalaryRowCell: View {
 
             Text(row.name)
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             HStack(spacing: 10) {
                 Text(row.comparableAnnual.currency)
@@ -301,18 +302,18 @@ private struct SalaryRowCell: View {
 
                 Text(row.hourlyEquiv.hourly)
                     .font(.caption.monospacedDigit())
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
 
                 if let p = row.pctPrevYear {
                     Text(p.percent)
                         .font(.caption.monospacedDigit())
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 if row.minWageApplies, row.belowMinWageApplies {
                     Text("⚠︎ below min")
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(.red)
+                        .foregroundStyle(.inkRed)
                 }
 
                 Spacer()
@@ -333,7 +334,7 @@ private struct SalaryStatRow: View {
             Spacer()
             Text(value)
                 .font(.subheadline.monospacedDigit().weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
     }
 }
@@ -347,7 +348,7 @@ private struct SalaryPill: View {
         HStack(spacing: 6) {
             Image(systemName: systemImage).font(.caption.weight(.semibold))
             VStack(alignment: .leading, spacing: 1) {
-                Text(label).font(.caption).foregroundStyle(.secondary)
+                Text(label).font(.caption).foregroundStyle(.muted)
                 Text(value).font(.caption.weight(.semibold))
             }
         }

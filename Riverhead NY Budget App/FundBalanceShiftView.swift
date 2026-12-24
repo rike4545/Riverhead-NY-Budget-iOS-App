@@ -70,9 +70,10 @@ public struct FundBalanceShiftView: View {
         VStack(alignment: .leading, spacing: 4) {
             Text("Fund Balance")
                 .font(.title.bold())
+                .accessibilityAddTraits(.isHeader)
             Text("Policy minimum vs. estimated unassigned fund balance")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
         .accessibilityElement(children: .combine)
     }
@@ -130,11 +131,11 @@ public struct FundBalanceShiftView: View {
                 LabeledContent(surplus >= 0 ? "Cushion above Minimum" : "Shortfall to Minimum") {
                     Text(nfCurrency.string(from: abs(surplus) as NSNumber) ?? "—")
                         .monospacedDigit()
-                        .foregroundStyle(surplus >= 0 ? .green : .red)
+                        .foregroundStyle(surplus >= 0 ? .inkGreen : .inkRed)
                 }
 
                 ProgressView(value: progressRatio)
-                    .tint(surplus >= 0 ? .green : .red)
+                    .tint(surplus >= 0 ? .inkGreen : .inkRed)
                     .accessibilityLabel("Estimated balance as a fraction of minimum")
             }
         }
@@ -145,6 +146,7 @@ public struct FundBalanceShiftView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("What-if: Adjust Inputs")
                     .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
 
                 Stepper(value: $appropriations, in: 0...1_000_000_000, step: 50_000) {
                     HStack {
@@ -182,6 +184,7 @@ public struct FundBalanceShiftView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Policy Notes")
                     .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
 
                 if !policyNotes.isEmpty {
                     Text(policyNotes)
@@ -189,7 +192,7 @@ public struct FundBalanceShiftView: View {
 
                 Text("Recommended replenishment timeline: \(replenishYears) year\(replenishYears == 1 ? "" : "s").")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
     }

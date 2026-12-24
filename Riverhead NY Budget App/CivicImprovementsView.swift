@@ -309,8 +309,8 @@ private struct ScorecardSignal: Identifiable, Hashable {
 
     var color: Color {
         switch level {
-        case .strong: return .green
-        case .watch: return .orange
+        case .strong: return .inkGreen
+        case .watch: return .inkOrange
         case .risk: return RiverheadTheme.brandCoral
         }
     }
@@ -534,7 +534,7 @@ struct CivicImprovementsHubView: View {
             if !recents.isEmpty {
                 Label("Recently viewed", systemImage: "clock")
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
                         ForEach(recents.prefix(6), id: \.self) { dest in
@@ -548,7 +548,7 @@ struct CivicImprovementsHubView: View {
             if !favorites.isEmpty {
                 Label("Favorites", systemImage: "star.fill")
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
                         ForEach(favorites.prefix(6), id: \.self) { dest in
@@ -616,7 +616,7 @@ struct CivicImprovementsHubView: View {
                     .fixedSize(horizontal: false, vertical: true)
                 Text(card.subtitle)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
@@ -676,7 +676,7 @@ struct CivicImprovementsHubView: View {
                 .fixedSize(horizontal: false, vertical: true)
             Text(item.subtitle)
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .lineLimit(3)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -708,7 +708,7 @@ struct CivicImprovementsHubView: View {
                     Spacer()
                     Image(systemName: showAllTools ? "chevron.up" : "chevron.down")
                         .font(.caption.weight(.bold))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
             }
             .buttonStyle(.plain)
@@ -740,7 +740,7 @@ struct CivicImprovementsHubView: View {
                     .accessibilityHidden(true)
                 Text(group.title)
                     .font(.caption.weight(.bold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
             .padding(.horizontal, 14)
             .padding(.top, 12)
@@ -763,14 +763,14 @@ struct CivicImprovementsHubView: View {
                                     .foregroundStyle(RiverheadTheme.textPrimary)
                                 Text(item.subtitle)
                                     .font(.caption2)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                                     .lineLimit(2)
                                     .fixedSize(horizontal: false, vertical: true)
                             }
                             Spacer(minLength: 8)
                             Image(systemName: "chevron.right")
                                 .font(.caption2.weight(.bold))
-                                .foregroundStyle(.tertiary)
+                                .foregroundStyle(.muted)
                         }
                         .padding(.horizontal, 14)
                         .padding(.vertical, 10)
@@ -807,7 +807,7 @@ struct CivicImprovementsHubView: View {
             } else {
                 Text("\(searchResults.count) result\(searchResults.count == 1 ? "" : "s")")
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
 
                 VStack(spacing: 0) {
                     ForEach(searchResults) { item in
@@ -826,13 +826,13 @@ struct CivicImprovementsHubView: View {
                                         .foregroundStyle(RiverheadTheme.textPrimary)
                                     Text(item.subtitle)
                                         .font(.caption)
-                                        .foregroundStyle(.secondary)
+                                        .foregroundStyle(.muted)
                                         .lineLimit(2)
                                 }
                                 Spacer()
                                 Image(systemName: "chevron.right")
                                     .font(.caption2.weight(.bold))
-                                    .foregroundStyle(.tertiary)
+                                    .foregroundStyle(.muted)
                             }
                             .padding(.horizontal, 14)
                             .padding(.vertical, 10)
@@ -892,9 +892,10 @@ struct StartHereView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("What do you need to do next?")
                         .font(.title2.weight(.bold))
+                        .accessibilityAddTraits(.isHeader)
                     Text("Pick the resident task in front of you. The app will route you to the right workspace and keep the source trail close.")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 .padding(.vertical, 8)
             }
@@ -907,7 +908,7 @@ struct StartHereView: View {
                         Label {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(path.0).font(.headline)
-                                Text(path.1).font(.caption).foregroundStyle(.secondary)
+                                Text(path.1).font(.caption).foregroundStyle(.muted)
                             }
                         } icon: {
                             Image(systemName: path.2).foregroundStyle(RiverheadTheme.accent)
@@ -994,7 +995,7 @@ struct UniversalSearchView: View {
                     Text(item.title).font(.headline)
                     Text(item.subtitle)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             } icon: {
@@ -1102,7 +1103,7 @@ struct SourceTrailView: View {
             Section {
                 Text("Every serious number should show its trail: what it says, where it came from, and how much confidence residents should place in it.")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             Section("Evidence Trail") {
@@ -1118,8 +1119,8 @@ struct SourceTrailView: View {
                             .font(.footnote)
                         LabeledContent("Where to check", value: item.pageHint)
                             .font(.footnote)
-                        Text(item.detail).font(.footnote).foregroundStyle(.secondary)
-                        Text(item.confidence).font(.caption).foregroundStyle(.secondary)
+                        Text(item.detail).font(.footnote).foregroundStyle(.muted)
+                        Text(item.confidence).font(.caption).foregroundStyle(.muted)
                         ShareLink(item: "\(item.claim)\n\nCitation: \(item.citation)\nWhere to check: \(item.pageHint)\nConfidence: \(item.confidence)") {
                             Label("Share citation", systemImage: "square.and.arrow.up")
                                 .font(.caption.weight(.semibold))
@@ -1187,7 +1188,7 @@ struct SavedScenariosView: View {
                             Text("Levy change: \(scenario.levyChangePercent.formatted(.number.precision(.fractionLength(2))))%")
                             Text("Illustrative annual Town-tax change: \(scenario.annualTownTaxChange.formatted(.currency(code: "USD").precision(.fractionLength(0))))")
                                 .font(.subheadline.weight(.semibold))
-                            if !scenario.note.isEmpty { Text(scenario.note).font(.caption).foregroundStyle(.secondary) }
+                            if !scenario.note.isEmpty { Text(scenario.note).font(.caption).foregroundStyle(.muted) }
                             ViewThatFits(in: .horizontal) {
                                 scenarioActions(for: scenario, vertical: false)
                                 scenarioActions(for: scenario, vertical: true)
@@ -1216,6 +1217,7 @@ struct SavedScenariosView: View {
         return VStack(alignment: .leading, spacing: 6) {
             Text("Scenario comparison")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
             if let highest, let lowest {
                 Text("Highest annual change: \(highest.name), \(highest.annualTownTaxChange.formatted(.currency(code: "USD").precision(.fractionLength(0))))")
                 Text("Lowest annual change: \(lowest.name), \(lowest.annualTownTaxChange.formatted(.currency(code: "USD").precision(.fractionLength(0))))")
@@ -1249,7 +1251,7 @@ struct SavedScenariosView: View {
             .accessibilityLabel("Duplicate \(scenario.name)")
         Button("Restore Inputs") { restore(scenario) }
             .buttonStyle(.borderedProminent)
-            .tint(RiverheadTheme.accent)
+            .tint(RiverheadTheme.buttonFill)
             .accessibilityLabel("Restore \(scenario.name) into the input fields")
         ShareLink(item: shareText(for: scenario)) {
             Label("Share", systemImage: "square.and.arrow.up")
@@ -1325,7 +1327,7 @@ struct BudgetScorecardView: View {
             Section {
                 Text("A civic scorecard is not an audit opinion. It is a quick resident-facing map of what deserves attention first.")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             Section("Signals") {
@@ -1352,7 +1354,7 @@ struct BudgetScorecardView: View {
                             }
                         }
                         Text(signal.value).font(.title3.weight(.bold))
-                        Text(signal.explanation).font(.footnote).foregroundStyle(.secondary)
+                        Text(signal.explanation).font(.footnote).foregroundStyle(.muted)
                         Text("Next step: \(signal.nextStep)").font(.caption.weight(.semibold))
                     }
                     .padding(.vertical, 6)
@@ -1381,7 +1383,7 @@ struct BudgetDiffView: View {
             Section {
                 Text("This view is a resident-friendly diff: not just what changed numerically, but what changed in the budget story and what residents should ask next.")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             Section("Changes to Watch") {
@@ -1395,7 +1397,7 @@ struct BudgetDiffView: View {
                             fromToView(change, vertical: true)
                         }
                         Text(change.impact).font(.subheadline.weight(.semibold))
-                        Text(change.explanation).font(.caption).foregroundStyle(.secondary)
+                        Text(change.explanation).font(.caption).foregroundStyle(.muted)
                     }
                     .padding(.vertical, 6)
                     .accessibilityElement(children: .combine)
@@ -1431,14 +1433,14 @@ struct BudgetDiffView: View {
 
     private func fromBlock(_ text: String) -> some View {
         VStack(alignment: .leading) {
-            Text("From").font(.caption.weight(.bold)).foregroundStyle(.secondary)
+            Text("From").font(.caption.weight(.bold)).foregroundStyle(.muted)
             Text(text).font(.footnote).fixedSize(horizontal: false, vertical: true)
         }
     }
 
     private func toBlock(_ text: String) -> some View {
         VStack(alignment: .leading) {
-            Text("To").font(.caption.weight(.bold)).foregroundStyle(.secondary)
+            Text("To").font(.caption.weight(.bold)).foregroundStyle(.muted)
             Text(text).font(.footnote).fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -1461,7 +1463,7 @@ struct ResidentActionToolkitView: View {
             Section {
                 Text("Turn a concern into a question someone can answer on the record. Start with the source, name the budget line or policy choice, and ask for the document, number, or timeline that would resolve it.")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             Section("Question Templates") {
@@ -1556,7 +1558,7 @@ struct BudgetPDFSearchView: View {
                     .accessibilityHint("Searches bundled PDFs and official document titles.")
                 Text("Search checks official document metadata plus the first pages of bundled PDFs. Use results as pointers, then verify in the source document.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
@@ -1578,7 +1580,7 @@ struct BudgetPDFSearchView: View {
                             }
                             Text(result.excerpt)
                                 .font(.footnote)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                                 .fixedSize(horizontal: false, vertical: true)
                             if let url = result.url {
                                 ShareLink(item: url) {
@@ -1621,7 +1623,7 @@ struct ExportCenterView: View {
             Section {
                 Text("Share app-generated work products as plain text. This keeps exports transparent and easy to paste into email, notes, or meeting prep.")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             Section("Export") {
@@ -1639,7 +1641,7 @@ struct ExportCenterView: View {
             Section("Export Next") {
                 Text("A future PDF export can use the same text payloads and render them into a formatted resident packet.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .navigationTitle("Export & Share")
@@ -1711,7 +1713,7 @@ struct TrustPrivacyView: View {
             Section("Ads & Sponsorships") {
                 Text("Sponsored links and ad placements should remain visibly labeled so civic content and monetized links do not blur together.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .navigationTitle("Trust & Privacy")
@@ -1751,8 +1753,8 @@ struct BudgetTermGlossaryView: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Text(entry.term).font(.headline)
                         Text(entry.shortDefinition).font(.subheadline)
-                        Text("Why it matters: \(entry.whyItMatters)").font(.footnote).foregroundStyle(.secondary)
-                        Text("Example: \(entry.example)").font(.caption).foregroundStyle(.secondary)
+                        Text("Why it matters: \(entry.whyItMatters)").font(.footnote).foregroundStyle(.muted)
+                        Text("Example: \(entry.example)").font(.caption).foregroundStyle(.muted)
                     }
                     .padding(.vertical, 5)
                     .accessibilityElement(children: .combine)

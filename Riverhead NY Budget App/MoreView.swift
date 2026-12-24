@@ -107,7 +107,7 @@ struct MoreView: View {
                 title: "Cash Back & Rewards",
                 subtitle: "Earn money back on everyday shopping and groceries.",
                 systemImage: "dollarsign.circle.fill",
-                tint: .green,
+                tint: .inkGreen,
                 offers: [
                     DiscountOffer(
                         title: "Rakuten — Cash Back Shopping",
@@ -145,7 +145,7 @@ struct MoreView: View {
                 title: "Gas & Groceries",
                 subtitle: "Save on fuel and warehouse shopping.",
                 systemImage: "fuelpump.fill",
-                tint: .orange,
+                tint: .inkOrange,
                 offers: [
                     DiscountOffer(
                         title: "Upside — Gas Discounts",
@@ -169,7 +169,7 @@ struct MoreView: View {
                 title: "Shopping & Apparel",
                 subtitle: "Clothing, eyewear, and outlet deals.",
                 systemImage: "bag.fill",
-                tint: .purple,
+                tint: .inkPurple,
                 offers: [
                     DiscountOffer(
                         title: "Comfrt — 15% Off",
@@ -551,6 +551,7 @@ struct MoreView: View {
                         Text("Riverhead shortcuts")
                             .font(.headline.weight(.semibold))
                             .foregroundStyle(.white)
+                            .accessibilityAddTraits(.isHeader)
                         Text("Official links, local tools, scorecards, and app info in one place.")
                             .font(.subheadline)
                             .foregroundStyle(Color.white.opacity(0.82))
@@ -738,7 +739,7 @@ struct MoreView: View {
 
             Text("Referral and partner links chosen by the app's developer, who may earn a credit or commission when you use them. They are not Town services, and the Town does not endorse them.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
     }
 
@@ -767,7 +768,7 @@ struct MoreView: View {
                     .padding(.top, 1)
                 Text("Not endorsed or financed by any campaign, candidate, party, or PAC. Independent community tool.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .listRowBackground(Color.clear)
@@ -799,7 +800,7 @@ struct MoreView: View {
                         .foregroundStyle(RiverheadTheme.textPrimary)
                     Text(subtitle)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 Spacer()
@@ -883,7 +884,7 @@ private struct DiscountsHubView: View {
                                     .foregroundStyle(RiverheadTheme.textPrimary)
                                 Text(section.subtitle)
                                     .font(.subheadline)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                             }
                         }
 
@@ -905,11 +906,11 @@ private struct DiscountsHubView: View {
 
                                     Text(offer.subtitle)
                                         .font(.subheadline.weight(.medium))
-                                        .foregroundStyle(.secondary)
+                                        .foregroundStyle(.muted)
 
                                     Text(offer.detail)
                                         .font(.footnote)
-                                        .foregroundStyle(.secondary)
+                                        .foregroundStyle(.muted)
 
                                     if let code = offer.code {
                                         Label("Code: \(code)", systemImage: "number.square.fill")
@@ -935,10 +936,10 @@ private struct DiscountsHubView: View {
             Section {
                 Label("These links support the app, but they sit in one optional place rather than throughout the product.", systemImage: "info.circle.fill")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 Label("Always confirm final pricing and any code eligibility on the destination site before using an offer.", systemImage: "checkmark.shield.fill")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .listStyle(.insetGrouped)

@@ -152,7 +152,7 @@ public struct ExpertTabView: View {
                         .font(.headline)
                     Text(selected.subtitle)
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 Spacer(minLength: 0)
             }
@@ -200,6 +200,7 @@ public struct ExpertTabView: View {
                 Text("Expert View")
                     .font(.system(.title2, design: .rounded).weight(.semibold))
                     .foregroundStyle(scheme == .dark ? .white : .primary)
+                    .accessibilityAddTraits(.isHeader)
 
                 Text("Beta")
                     .font(.caption2.weight(.semibold))
@@ -214,7 +215,7 @@ public struct ExpertTabView: View {
 
             Text("A sharper Riverhead budget workbench for reserve policy, levy pressure, and Town-only tax math. Use it to stress-test claims before or after hearings.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal)
@@ -225,7 +226,7 @@ public struct ExpertTabView: View {
             HStack(spacing: 10) {
                 ExpertMetric("Budget year", value: store.fiscalYearLabel, tint: RiverheadTheme.accent)
                 ExpertMetric("Appropriations", value: Fmt.currency.string(from: store.appropriations as NSNumber) ?? "—", tint: RiverheadTheme.gold)
-                ExpertMetric("Fund balance", value: Fmt.currency.string(from: store.estimatedFundBalance as NSNumber) ?? "—", tint: .green)
+                ExpertMetric("Fund balance", value: Fmt.currency.string(from: store.estimatedFundBalance as NSNumber) ?? "—", tint: .inkGreen)
                 ExpertMetric("Town rate", value: "$" + (Fmt.num2.string(from: store.ratePerThousand as NSNumber) ?? "—"), tint: RiverheadTheme.brandSky)
             }
             .padding(.horizontal)
@@ -265,7 +266,7 @@ fileprivate struct FundBalancePanel: View {
                             .font(.title2.weight(.semibold))
                         Text("Policy minimum vs. estimated unassigned fund balance")
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
 
                     Spacer(minLength: 0)
@@ -309,12 +310,12 @@ fileprivate struct FundBalancePanel: View {
                             Text(Fmt.currency.string(from: abs(surplus) as NSNumber) ?? "—")
                                 .monospacedDigit()
                                 .fontWeight(.semibold)
-                                .foregroundStyle(surplus >= 0 ? .green : .orange)
+                                .foregroundStyle(surplus >= 0 ? .inkGreen : .inkOrange)
                         }
                         RatioBar(
                             title: "Coverage of minimum",
                             progress: minimumCoverageProgress,
-                            tint: surplus >= 0 ? .green : .orange
+                            tint: surplus >= 0 ? .inkGreen : .inkOrange
                         )
                     }
                 }
@@ -323,10 +324,11 @@ fileprivate struct FundBalancePanel: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Riverhead Guidance")
                             .font(.headline)
+                            .accessibilityAddTraits(.isHeader)
 
                         Text("Treat the 15% policy floor as the legal minimum, not the automatic destination. A stronger Riverhead operating range sits above the floor, with the 28.8% target acting as a moderation point between minimum compliance and reserve overaccumulation.")
                             .font(.callout)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
 
                         if let targetUpper {
                             let deployable = max(store.estimatedFundBalance - targetUpper, 0)
@@ -334,13 +336,13 @@ fileprivate struct FundBalancePanel: View {
                                 Text(Fmt.currency.string(from: deployable as NSNumber) ?? "—")
                                     .monospacedDigit()
                                     .fontWeight(.semibold)
-                                    .foregroundStyle(deployable > 0 ? .green : .secondary)
+                                    .foregroundStyle(deployable > 0 ? .inkGreen : .muted)
                             }
                         }
 
                         Text("Expert framing: ask whether reserve use corrects imbalances, reduces future debt pressure, or backfills recurring costs that should instead be budgeted openly.")
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                 }
 
@@ -349,6 +351,7 @@ fileprivate struct FundBalancePanel: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("What the Cushion Means")
                             .font(.headline)
+                            .accessibilityAddTraits(.isHeader)
 
                         Text("""
 The “cushion above the minimum” is the portion of unassigned fund balance above your policy floor (for example, 15% of next-year appropriations). It can be used flexibly, ideally for one-time needs such as emergencies, tax stabilization, equipment, timing gaps, or seeding reserves, so you don’t create new structural costs.
@@ -357,7 +360,7 @@ Using only the cushion simply shrinks how much cushion you carry forward; it doe
 """
                         )
                         .font(.callout)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityLabel("Plain-language explanation of the cushion above the minimum and how replenishment policies typically work.")
                     }
@@ -368,13 +371,14 @@ Using only the cushion simply shrinks how much cushion you carry forward; it doe
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Compliance & History")
                             .font(.headline)
+                            .accessibilityAddTraits(.isHeader)
 
                         Text("""
 Riverhead exceeded the state's 2% property tax cap nine years running, 2018–2026. The first five years (2018–2022) were WITHOUT the required override local law — an auditor-confirmed violation traced to an error in the Town's 2018 tax-cap calculation that carried forward uncorrected. Every year since (2023, 2024, 2025, 2026) has used a proper override local law, adopted by the required 60% Town Board vote before the budget — so piercing the cap has become the Town's routine, not the exception. The 2027 budget, adopted November 17, 2026, has no override local law in the record.
 """
                         )
                         .font(.callout)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
 
                         VStack(alignment: .leading, spacing: 6) {
@@ -389,17 +393,17 @@ Riverhead exceeded the state's 2% property tax cap nine years running, 2018–20
 
                         Text("The 2026 budget was Supervisor Tim Hubbard's (R): his board adopted the override local law on Nov. 18, 2025, then he narrowly lost re-election to Jerry Halpin (D) by 37 votes days later — so it was Halpin who took office in January 2026 to administer a budget he did not write.")
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                             .fixedSize(horizontal: false, vertical: true)
 
                         Text("Sources: Town of Riverhead 2022 Audited Financial Statements (MD&A tax-cap note); 2021 Independent Auditor's Report (origin of the 2018 calculation error); RiverheadLOCAL and Riverhead News-Review budget coverage (2023–2025); East End Beacon, Hubbard recount/concession coverage (Nov. 2025); NYS Office of the State Comptroller levy-limit formula (General Municipal Law §3-c).")
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                             .fixedSize(horizontal: false, vertical: true)
 
                         Text("Always confirm details directly in the Town’s adopted budgets, local laws, and audited financial statements.")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                 }
 
@@ -408,6 +412,7 @@ Riverhead exceeded the state's 2% property tax cap nine years running, 2018–20
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Community Note")
                             .font(.headline)
+                            .accessibilityAddTraits(.isHeader)
 
                         Text("""
 Some residents argue that the Town should revisit, clarify, and modernize its fund balance policy to better match current best practices and its own recent history.
@@ -416,7 +421,7 @@ Residents are also organizing around the Long Island Science Center, arguing tha
 """
                         )
                         .font(.callout)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
 
                         Link(
                             destination: TownSquareCoreTerms.fundBalancePetitionURL
@@ -441,6 +446,7 @@ Residents are also organizing around the Long Island Science Center, arguing tha
                     VStack(alignment: .leading, spacing: 8) {
                         Text("What-if: Adjust Inputs")
                             .font(.headline)
+                            .accessibilityAddTraits(.isHeader)
 
                         Stepper(
                             value: $store.appropriations,
@@ -475,14 +481,15 @@ Residents are also organizing around the Long Island Science Center, arguing tha
                         VStack(alignment: .leading, spacing: 8) {
                             Text("Policy Notes")
                                 .font(.headline)
+                                .accessibilityAddTraits(.isHeader)
 
                             Text(store.policyNotes)
                                 .font(.callout)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
 
                             Text("Typical replenishment timeline: \(years) year\(years == 1 ? "" : "s").")
                                 .font(.footnote)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                     }
                 }
@@ -497,7 +504,7 @@ Residents are also organizing around the Long Island Science Center, arguing tha
         HStack(spacing: 6) {
             Circle()
                 .frame(width: 8, height: 8)
-                .foregroundStyle(surplus >= 0 ? .green : .orange)
+                .foregroundStyle(surplus >= 0 ? .inkGreen : .inkOrange)
 
             Text(surplus >= 0 ? "Above minimum" : "Below minimum")
                 .font(.caption2.weight(.semibold))
@@ -531,7 +538,7 @@ Residents are also organizing around the Long Island Science Center, arguing tha
                 .frame(width: 76, alignment: .leading)
             Text(detail)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -566,6 +573,7 @@ fileprivate struct TaxCapPanel: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Inputs (illustrative)")
                             .font(.headline)
+                            .accessibilityAddTraits(.isHeader)
 
                         moneyStepper("Prior-Year Levy", value: $store.priorYearLevy, step: 50_000)
                         numberStepper("CPI %", value: $store.cpiPercent, step: 0.10, fmt: Fmt.num2, suffix: "%")
@@ -584,6 +592,7 @@ fileprivate struct TaxCapPanel: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Result")
                             .font(.headline)
+                            .accessibilityAddTraits(.isHeader)
 
                         LabeledContent("Computed Levy Limit") {
                             Text(Fmt.currency.string(from: levyLimit as NSNumber) ?? "—")
@@ -594,31 +603,31 @@ fileprivate struct TaxCapPanel: View {
                         LabeledContent("Status") {
                             if needsOverride {
                                 Label("Override required", systemImage: "exclamationmark.triangle.fill")
-                                    .foregroundStyle(.orange)
+                                    .foregroundStyle(.inkOrange)
                             } else {
                                 Label("Within cap", systemImage: "checkmark.seal.fill")
-                                    .foregroundStyle(.green)
+                                    .foregroundStyle(.inkGreen)
                             }
                         }
 
                         if needsOverride {
                             Text("Over cap by \(Fmt.currency.string(from: overAmount as NSNumber) ?? "—").")
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         } else {
                             let pct = Fmt.percent1.string(from: headroomPercent as NSNumber) ?? "—"
                             Text("Headroom below the limit: \(pct).")
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
 
                         RatioBar(
                             title: "Proposed levy vs. limit",
                             progress: levyProgress,
-                            tint: needsOverride ? .orange : .green
+                            tint: needsOverride ? .inkOrange : .inkGreen
                         )
 
                         Text("This is a simplified illustration of New York’s property tax cap formula and should be cross-checked against NYS OSC guidance and actual Town calculations.")
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                 }
 
@@ -626,14 +635,15 @@ fileprivate struct TaxCapPanel: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Expert Read")
                             .font(.headline)
+                            .accessibilityAddTraits(.isHeader)
 
                         Text("Riverhead should show both a cap-compliant baseline and any managed override case. If spending growth is exceeding recurring revenue growth, the issue is structural, not just procedural.")
                             .font(.callout)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
 
                         Text("A Brookhaven-style trigger can help here: tie Town-wide General Fund expenditure growth to the three-year average of revenue growth plus the three-year average population growth rate, then require a public override process to exceed it.")
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                 }
             }
@@ -689,7 +699,7 @@ fileprivate struct RatioBar: View {
         VStack(alignment: .leading, spacing: 6) {
             Text(title)
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             GeometryReader { proxy in
                 ZStack(alignment: .leading) {
@@ -733,6 +743,7 @@ fileprivate struct QuickTaxesPanel: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Inputs")
                             .font(.headline)
+                            .accessibilityAddTraits(.isHeader)
 
                         Stepper(value: $assessedValue, in: 0...5_000_000, step: 1_000) {
                             HStack {
@@ -767,6 +778,7 @@ fileprivate struct QuickTaxesPanel: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Estimate")
                             .font(.headline)
+                            .accessibilityAddTraits(.isHeader)
 
                         LabeledContent("Taxable (per $1,000)") {
                             Text(String(format: "%.2f", taxablePerThousand))
@@ -787,7 +799,7 @@ fileprivate struct QuickTaxesPanel: View {
 
                         Text("This is a rough Town-only estimate. Your actual bill will also reflect county, school, library, and other jurisdictions, plus final adopted rates and roll data.")
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                 }
             }
@@ -844,7 +856,7 @@ fileprivate struct ReferencesPanel: View {
             Section("Reminder") {
                 Text("These tools are for education and discussion only. Always rely on the Town’s adopted budgets, local laws, tax rolls, and audited financial statements for official numbers.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .listStyle(.insetGrouped)
@@ -871,7 +883,7 @@ fileprivate struct ExpertMetric: View {
         VStack(alignment: .leading, spacing: 6) {
             Text(title)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Text(value)
                 .font(.subheadline.weight(.semibold))
                 .lineLimit(2)

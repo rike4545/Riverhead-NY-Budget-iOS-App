@@ -55,8 +55,8 @@ struct DepartmentExpenseExplorerView: View {
 
     private var payrollLayerData: [DepartmentCostLayer] {
         [
-            .init(name: "Salary", amount: salaryTotal, tint: .blue),
-            .init(name: "Other", amount: max(otherExpenseTotal, 0), tint: .orange)
+            .init(name: "Salary", amount: salaryTotal, tint: .inkBlue),
+            .init(name: "Other", amount: max(otherExpenseTotal, 0), tint: .inkOrange)
         ].filter { $0.amount > 0 }
     }
 
@@ -81,14 +81,14 @@ struct DepartmentExpenseExplorerView: View {
 
                 Text("This view blends the 2026 payroll's staffing count and salary base with the \(String(DepartmentBudgetLensData.departmentRecords.first?.budgetYear ?? 2026)) Adopted Budget's department totals, so residents can see how much of each function is payroll and how much is everything else. The salary base is last year's payroll, so part of each department's growth shows up as non-salary until the 2027 payroll is published.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             Section("Snapshot") {
                 summaryRow(title: "Visible functions", value: "\(filteredRecords.count)")
-                summaryRow(title: "Matched salary base", value: salaryTotal, tint: .blue)
-                summaryRow(title: "Adopted department totals", value: adoptedTotal, tint: .green)
-                summaryRow(title: "Implied non-salary layer", value: otherExpenseTotal, tint: .orange)
+                summaryRow(title: "Matched salary base", value: salaryTotal, tint: .inkBlue)
+                summaryRow(title: "Adopted department totals", value: adoptedTotal, tint: .inkGreen)
+                summaryRow(title: "Implied non-salary layer", value: otherExpenseTotal, tint: .inkOrange)
             }
 
             Section("Visual Snapshot") {
@@ -109,7 +109,7 @@ struct DepartmentExpenseExplorerView: View {
                                         .font(.headline)
                                     Text(record.fundCode)
                                         .font(.caption)
-                                        .foregroundStyle(.secondary)
+                                        .foregroundStyle(.muted)
                                 }
                                 Spacer(minLength: 12)
                                 Text(record.category.rawValue)
@@ -134,15 +134,15 @@ struct DepartmentExpenseExplorerView: View {
                                     .font(.subheadline.weight(.semibold))
                             }
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
 
                             if let salaryBase = record.salaryBase, let otherExpense = record.otherExpense {
                                 HStack {
-                                    metricPill("Salary", value: salaryBase, tint: .blue)
+                                    metricPill("Salary", value: salaryBase, tint: .inkBlue)
                                     metricPill(
                                         otherExpense < 0 ? "Allocation gap" : "Other",
                                         value: otherExpense,
-                                        tint: otherExpense < 0 ? .red : .orange
+                                        tint: otherExpense < 0 ? .inkRed : .inkOrange
                                     )
                                 }
                             }
@@ -150,7 +150,7 @@ struct DepartmentExpenseExplorerView: View {
                             if let title = record.keyTitles.first {
                                 Text(title)
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                             }
                         }
                         .padding(.vertical, 4)
@@ -197,11 +197,11 @@ struct DepartmentExpenseExplorerView: View {
 
     private func color(for category: DepartmentBudgetCategory) -> Color {
         switch category {
-        case .governance: return .indigo
-        case .publicSafety: return .red
-        case .services: return .teal
-        case .infrastructure: return .orange
-        case .utilities: return .blue
+        case .governance: return .inkIndigo
+        case .publicSafety: return .inkRed
+        case .services: return .inkTeal
+        case .infrastructure: return .inkOrange
+        case .utilities: return .inkBlue
         }
     }
 
@@ -223,13 +223,13 @@ struct DepartmentExpenseExplorerView: View {
                 visualAmountRow(
                     title: "Salary base",
                     value: salaryTotal,
-                    tint: .blue,
+                    tint: .inkBlue,
                     systemImage: "person.text.rectangle.fill"
                 )
                 visualAmountRow(
                     title: "Other layer",
                     value: otherExpenseTotal,
-                    tint: .orange,
+                    tint: .inkOrange,
                     systemImage: "shippingbox.fill"
                 )
             }
@@ -241,7 +241,7 @@ struct DepartmentExpenseExplorerView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Adopted total by category")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             Chart(visibleCategoryTotals) { item in
                 BarMark(
@@ -252,7 +252,7 @@ struct DepartmentExpenseExplorerView: View {
                 .annotation(position: .trailing) {
                     Text(shortCurrency(item.total))
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .monospacedDigit()
                 }
             }
@@ -268,7 +268,7 @@ struct DepartmentExpenseExplorerView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Most payroll-driven functions")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             ForEach(topPersonnelShares) { record in
                 VStack(alignment: .leading, spacing: 4) {
@@ -279,12 +279,12 @@ struct DepartmentExpenseExplorerView: View {
                         Spacer()
                         Text((record.personnelShare ?? 0).formatted(.percent.precision(.fractionLength(0))))
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(.blue)
+                            .foregroundStyle(.inkBlue)
                             .monospacedDigit()
                     }
 
                     ProgressView(value: min(max(record.personnelShare ?? 0, 0), 1))
-                        .tint(.blue)
+                        .tint(.inkBlue)
                         .accessibilityLabel("\(record.budgetDepartment) payroll share")
                         .accessibilityValue((record.personnelShare ?? 0).formatted(.percent.precision(.fractionLength(0))))
                 }
@@ -302,7 +302,7 @@ struct DepartmentExpenseExplorerView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 Text(shortCurrency(value))
                     .font(.subheadline.weight(.bold))
                     .foregroundStyle(tint)
@@ -391,19 +391,19 @@ private struct DepartmentExpenseDetailView: View {
             }
 
             Section("\(String(record.budgetYear)) Adopted Budget cost view") {
-                detailCurrencyRow("Adopted total", record.adoptedTotal, tint: .green)
+                detailCurrencyRow("Adopted total", record.adoptedTotal, tint: .inkGreen)
                 if let prior = record.priorAdoptedTotal {
-                    detailCurrencyRow("\(String(record.budgetYear - 1)) adopted total", prior, tint: .secondary)
-                    detailCurrencyRow("Change from \(String(record.budgetYear - 1))", record.adoptedTotal - prior, tint: record.adoptedTotal >= prior ? .orange : .green)
+                    detailCurrencyRow("\(String(record.budgetYear - 1)) adopted total", prior, tint: .muted)
+                    detailCurrencyRow("Change from \(String(record.budgetYear - 1))", record.adoptedTotal - prior, tint: record.adoptedTotal >= prior ? .inkOrange : .inkGreen)
                 }
                 if let salaryBase = record.salaryBase {
-                    detailCurrencyRow("Salary base (2026 payroll)", salaryBase, tint: .blue)
+                    detailCurrencyRow("Salary base (2026 payroll)", salaryBase, tint: .inkBlue)
                 }
                 if let otherExpense = record.otherExpense {
                     detailCurrencyRow(
                         otherExpense < 0 ? "Allocation gap" : "Other expense",
                         otherExpense,
-                        tint: otherExpense < 0 ? .red : .orange
+                        tint: otherExpense < 0 ? .inkRed : .inkOrange
                     )
                 }
                 if let personnelShare = record.personnelShare {
@@ -422,7 +422,7 @@ private struct DepartmentExpenseDetailView: View {
             if let note = record.note {
                 Section("Reading Note") {
                     Text(note)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
             }
         }
@@ -436,7 +436,7 @@ private struct DepartmentExpenseDetailView: View {
             Text(title)
             Spacer()
             Text(value)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .multilineTextAlignment(.trailing)
         }
     }

@@ -187,7 +187,7 @@ struct OffBalanceLiabilitiesView: View {
 
             Text("Use it as a public-question checklist, not as a claim that every item is already a booked liability. The next step is to match each signal to the latest audit note, contract, claim schedule, or board action.")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(16)
@@ -215,13 +215,13 @@ struct OffBalanceLiabilitiesView: View {
 
                 Text("combined OPEB and pension liabilities")
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
             Text("As of December 31, 2025, from the Town's audited financial statements for 2025 (Management's Discussion and Analysis), which the Town Board accepted on September 1, 2026 (Resolution 2026-834). They report all three on one basis, water and sewer included. A year earlier the same three totaled $154,973,574. OPEB is the dominant exposure because retiree healthcare is handled on a pay-as-you-go basis rather than through a funded investment trust like NYSLRS. The 2025 Annual Financial Report puts OPEB at $129,479,192, but that is the governmental-activities share only — it leaves out water and sewer, so it is not comparable to the all-activities total shown here.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
 
             VStack(spacing: 10) {
@@ -232,7 +232,7 @@ struct OffBalanceLiabilitiesView: View {
 
             Text("Accounting note: the 2024 ES1 Sewer hospitalization spike is consistent with a non-cash GASB 75/OPEB actuarial allocation through an enterprise-fund benefit account, not normal insurance payments. The audit trail should identify the exact allocation entry.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 2)
 
@@ -251,7 +251,7 @@ struct OffBalanceLiabilitiesView: View {
 
                 Text("Riverhead's 2025 Annual Financial Report shows total bonded debt outstanding falling by about $5.54M, or 12.6%, since no new bonds were issued during the year — every existing bond and BAN, including the enterprise-fund water and sewer debt that had driven 2024's increase, simply paid down principal on its existing schedule.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -277,6 +277,7 @@ struct OffBalanceLiabilitiesView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Liability Signals")
                 .font(.title3.weight(.semibold))
+                .accessibilityAddTraits(.isHeader)
 
             ForEach(signals) { signal in
                 signalCard(signal)
@@ -288,6 +289,7 @@ struct OffBalanceLiabilitiesView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Review Discipline")
                 .font(.title3.weight(.semibold))
+                .accessibilityAddTraits(.isHeader)
 
             ForEach(reviewSteps) { step in
                 HStack(alignment: .top, spacing: 12) {
@@ -301,7 +303,7 @@ struct OffBalanceLiabilitiesView: View {
                             .font(.subheadline.weight(.semibold))
                         Text(step.detail)
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -321,10 +323,11 @@ struct OffBalanceLiabilitiesView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Board-Level Question")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             Text("For each possible exposure, can the Town show the source document, the latest estimated range, the likely fiscal year, and the funding source if it becomes payable?")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(16)
@@ -383,7 +386,7 @@ struct OffBalanceLiabilitiesView: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Text(value)
                 .font(.title3.weight(.bold))
                 .foregroundStyle(tint)
@@ -403,7 +406,7 @@ struct OffBalanceLiabilitiesView: View {
         VStack(alignment: .leading, spacing: 3) {
             Text(title)
                 .font(.caption2.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Text(value)
                 .font(.subheadline.weight(.bold))
                 .foregroundStyle(tint)
@@ -424,7 +427,7 @@ struct OffBalanceLiabilitiesView: View {
                     .font(.subheadline.weight(.semibold))
                 Text(liability.basis)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             Spacer(minLength: 10)
@@ -443,14 +446,14 @@ struct OffBalanceLiabilitiesView: View {
         .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
     }
 
-    private func detailRow(_ label: String, _ value: String, tint: Color = .secondary) -> some View {
+    private func detailRow(_ label: String, _ value: String, tint: Color = .muted) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(label)
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(tint)
             Text(value)
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }

@@ -65,9 +65,10 @@ struct RBTownSquareQEBudgetMathView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Town Square Q&E — Budget Math")
                 .font(.title2.weight(.semibold))
+                .accessibilityAddTraits(.isHeader)
             Text("Validates arithmetic + highlights reconciliation needs.")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             HStack(spacing: 10) {
                 Label("Evidence", systemImage: "doc.text")
@@ -75,7 +76,7 @@ struct RBTownSquareQEBudgetMathView: View {
                 Label("Reconcile", systemImage: "arrow.left.arrow.right")
             }
             .font(.caption)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.muted)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -84,6 +85,7 @@ struct RBTownSquareQEBudgetMathView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Sources (Town-hosted)")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             sourceRow(
                 title: "Downtown Revitalization Projects (hub)",
@@ -108,10 +110,10 @@ struct RBTownSquareQEBudgetMathView: View {
         } label: {
             VStack(alignment: .leading, spacing: 4) {
                 Text(title).font(.subheadline.weight(.semibold))
-                Text(subtitle).font(.caption).foregroundStyle(.secondary)
+                Text(subtitle).font(.caption).foregroundStyle(.muted)
                 Text(url.absoluteString)
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .lineLimit(1)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -124,6 +126,7 @@ struct RBTownSquareQEBudgetMathView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Q&E Budget (\(TownSquareCoreTerms.qeBudgetDate))")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             // High-level
             metric("Total project cost (sources = uses)", model.total.currency2)
@@ -195,12 +198,12 @@ struct RBTownSquareQEBudgetMathView: View {
                         Spacer()
                         Text(pct.percent2)
                             .font(.body.weight(.semibold))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
 
                     Text("If this delta exists across sources, your app should label it as: “**needs reconciliation**” (parcel scope, amendment timing, inclusions, or rounding).")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 .padding(.top, 6)
             }
@@ -214,15 +217,16 @@ struct RBTownSquareQEBudgetMathView: View {
         return VStack(alignment: .leading, spacing: 12) {
             Text("Math checks")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             ForEach(checks) { c in
                 HStack(alignment: .top, spacing: 10) {
                     Image(systemName: c.passed ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
-                        .foregroundStyle(c.passed ? .green : .orange)
+                        .foregroundStyle(c.passed ? .inkGreen : .inkOrange)
 
                     VStack(alignment: .leading, spacing: 3) {
                         Text(c.title).font(.subheadline.weight(.semibold))
-                        Text(c.detail).font(.footnote).foregroundStyle(.secondary)
+                        Text(c.detail).font(.footnote).foregroundStyle(.muted)
                     }
                 }
                 .padding(.vertical, 2)
@@ -234,7 +238,7 @@ struct RBTownSquareQEBudgetMathView: View {
                 .font(.subheadline.weight(.semibold))
             Text("If the Town posts an updated budget, you can paste updated figures here and immediately re-run checks.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             VStack(spacing: 10) {
                 currencyField("Total", $model.total)
@@ -255,10 +259,10 @@ struct RBTownSquareQEBudgetMathView: View {
                 Divider().padding(.vertical, 2)
 
                 Stepper(value: $model.hotelRooms, in: 0...500) {
-                    HStack { Text("Hotel rooms"); Spacer(); Text("\(model.hotelRooms)").foregroundStyle(.secondary) }
+                    HStack { Text("Hotel rooms"); Spacer(); Text("\(model.hotelRooms)").foregroundStyle(.muted) }
                 }
                 Stepper(value: $model.condoUnits, in: 0...500) {
-                    HStack { Text("Condo units"); Spacer(); Text("\(model.condoUnits)").foregroundStyle(.secondary) }
+                    HStack { Text("Condo units"); Spacer(); Text("\(model.condoUnits)").foregroundStyle(.muted) }
                 }
             }
         }
@@ -269,6 +273,7 @@ struct RBTownSquareQEBudgetMathView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("How this helps the “sweetheart” audit")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             bullet("This Q&E packet provides **official budget context** (sources/uses) that’s more reliable than secondhand summaries.")
             bullet("The table shows a large **developer equity** component and a **construction loan**, which can reduce “public subsidy” concerns for the private build—but it doesn’t answer procurement fairness by itself.")
@@ -282,9 +287,10 @@ struct RBTownSquareQEBudgetMathView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Disclaimer")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             Text("This screen validates arithmetic and flags reconciliation needs. It does not allege wrongdoing. A true “sweetheart deal” finding usually requires procurement records (RFP/RFQ, bids), board resolutions, executed contracts, subsidy/tax docs, and market benchmarking.")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -303,13 +309,13 @@ struct RBTownSquareQEBudgetMathView: View {
     private func bullet(_ text: String) -> some View {
         HStack(alignment: .top, spacing: 8) {
             Text("•").font(.headline)
-            Text(text).foregroundStyle(.secondary)
+            Text(text).foregroundStyle(.muted)
         }
     }
 
     private func currencyField(_ title: String, _ value: Binding<Double>) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title).font(.caption).foregroundStyle(.secondary)
+            Text(title).font(.caption).foregroundStyle(.muted)
             TextField(title, text: Binding(
                 get: { value.wrappedValue.currency2 },
                 set: { value.wrappedValue = Double.parseCurrencyLoose($0) ?? 0 }

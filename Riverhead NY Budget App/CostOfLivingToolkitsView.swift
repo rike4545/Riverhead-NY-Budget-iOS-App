@@ -63,6 +63,7 @@ private struct EnergyToolkitView: View {
                     VStack(alignment: .leading, spacing: 10) {
                         Text("Energy checklist")
                             .font(.headline)
+                            .accessibilityAddTraits(.isHeader)
 
                         ChecklistRow("Audit big loads", "HVAC, electric water heaters, pool pumps, space heaters.")
                         ChecklistRow("Time shifting", "Run heavy loads off‑peak if your plan supports it.")
@@ -77,6 +78,7 @@ private struct EnergyToolkitView: View {
                     VStack(alignment: .leading, spacing: 10) {
                         Text("Municipal levers (examples)")
                             .font(.headline)
+                            .accessibilityAddTraits(.isHeader)
                         Bullet("Energy performance contracts (EPC) for public buildings.")
                         Bullet("Competitive supply procurement / aggregation (where applicable).")
                         Bullet("Streetlight conversions & smart controls.")
@@ -87,7 +89,7 @@ private struct EnergyToolkitView: View {
 
                 Text("Note: This section is a planning aid. Confirm programs, tariffs, and eligibility with official sources.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .padding(.horizontal, 2)
 
                 Spacer(minLength: 16)
@@ -126,10 +128,11 @@ private struct BroadbandToolkitView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Broadband & Competition")
                         .font(.title3.weight(.semibold))
+                        .accessibilityAddTraits(.isHeader)
 
                     Text("Track the Optimum franchise conversation and the practical steps that enable more competitors (for example, Verizon), while still logging resident‑level service problems.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 .padding(.vertical, 4)
             }
@@ -156,7 +159,7 @@ private struct BroadbandToolkitView: View {
                 HStack {
                     Text("\(filtered.count) item(s)")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                     Spacer()
                     Button {
                         showAddLog = true
@@ -194,7 +197,7 @@ private struct BroadbandToolkitView: View {
                 VStack(alignment: .leading, spacing: 10) {
                     Text("If Riverhead is reviewing or renegotiating an Optimum franchise agreement, these are the knobs that usually matter when the goal is more competition and better service.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
 
                     FactRow("Non‑exclusivity", "Confirm the agreement is non‑exclusive and does not create barriers for other providers to serve residents.")
                     FactRow("Rights‑of‑way & permitting", "Speed and predictability of ROW permits often determines whether competitors expand. Track timelines, bottlenecks, and standard conditions.")
@@ -265,7 +268,7 @@ private struct BroadbandToolkitView: View {
             Section {
                 Text("Disclaimer: This toolkit is an informational organizer. It is not legal advice. Always confirm the current franchise terms, state rules, and ROW/pole processes with official sources and counsel.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .sheet(isPresented: $showAddLog) {
@@ -585,7 +588,7 @@ private struct AddBroadbandItemSheet: View {
                         .overlay(alignment: .topLeading) {
                             if notes.isEmpty {
                                 Text("Notes… (meeting dates, key points, requests, evidence)")
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                                     .padding(.top, 8)
                                     .padding(.leading, 5)
                             }
@@ -645,29 +648,29 @@ private struct BroadbandLogRow: View {
                     .font(.caption2.weight(.semibold))
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
-                    .background(Capsule().fill(entry.scope == .policy ? Color.blue.opacity(0.15) : Color.orange.opacity(0.15)))
-                    .foregroundStyle(entry.scope == .policy ? .blue : .orange)
+                    .background(Capsule().fill(entry.scope == .policy ? Color.inkBlue.opacity(0.15) : Color.inkOrange.opacity(0.15)))
+                    .foregroundStyle(entry.scope == .policy ? .inkBlue : .inkOrange)
             }
 
             HStack(spacing: 8) {
                 Text(entry.provider)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 if !entry.neighborhood.isEmpty {
                     Text("• \(entry.neighborhood)")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 Spacer()
                 Text(entry.date, format: .dateTime.year().month().day())
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             if !entry.notes.isEmpty {
                 Text(entry.notes)
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .lineLimit(4)
             }
 
@@ -676,12 +679,12 @@ private struct BroadbandLogRow: View {
                     if let d = entry.measuredDownMbps {
                         Text("Down \(d, specifier: "%.0f") Mbps")
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                     if let u = entry.measuredUpMbps {
                         Text("Up \(u, specifier: "%.0f") Mbps")
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                     Spacer()
                 }
@@ -692,8 +695,8 @@ private struct BroadbandLogRow: View {
                     .font(.caption2.weight(.semibold))
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
-                    .background(Capsule().fill(entry.resolved ? Color.green.opacity(0.18) : Color.gray.opacity(0.14)))
-                    .foregroundStyle(entry.resolved ? .green : .secondary)
+                    .background(Capsule().fill(entry.resolved ? Color.inkGreen.opacity(0.18) : Color.gray.opacity(0.14)))
+                    .foregroundStyle(entry.resolved ? .inkGreen : .muted)
 
                 Spacer()
 
@@ -726,12 +729,12 @@ private struct ChecklistRow: View {
         } label: {
             HStack(alignment: .top, spacing: 10) {
                 Image(systemName: done ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(done ? .green : .secondary)
+                    .foregroundStyle(done ? .inkGreen : .muted)
                     .font(.title3)
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title).font(.subheadline.weight(.semibold))
-                    Text(detail).font(.footnote).foregroundStyle(.secondary)
+                    Text(detail).font(.footnote).foregroundStyle(.muted)
                 }
 
                 Spacer()
@@ -751,7 +754,7 @@ private struct Bullet: View {
             Text(text).fixedSize(horizontal: false, vertical: true)
         }
         .font(.footnote)
-        .foregroundStyle(.secondary)
+        .foregroundStyle(.muted)
     }
 }
 
@@ -765,7 +768,7 @@ private struct FactRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title).font(.subheadline.weight(.semibold))
-            Text(bodyText).font(.footnote).foregroundStyle(.secondary)
+            Text(bodyText).font(.footnote).foregroundStyle(.muted)
         }
         .padding(.vertical, 4)
     }

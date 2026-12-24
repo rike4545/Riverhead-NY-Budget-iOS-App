@@ -17,29 +17,35 @@ enum RiverheadTheme {
 
     // MARK: - Brand Palette (sampled from townofriverheadny.gov)
 
-    /// Deep navy — extracted directly from townofriverheadny.gov's own CSS variables (#284A69).
-    static let brandNavy: Color = Color(red: 0.157, green: 0.290, blue: 0.412)
+    /// Deep navy, from townofriverheadny.gov's own CSS variables (#284A69), and a pale blue in dark mode, where navy
+    /// words vanish. For a navy fill under white words, use `navyFill`.
+    static let brandNavy: Color = web(0x284A69, 0x8DB6D6)
 
-    /// Medium header/nav blue — extracted directly from townofriverheadny.gov's own CSS variables (#4A7297).
-    static let brandBlue: Color = Color(red: 0.290, green: 0.447, blue: 0.592)
+    // The Town's other colours, in shades that can be read. Its own sky (#4285A7), teal (#8DBABE), gold (#BDAC34),
+    // mint and coral suit drawings: as words on a white card they measure 2.1 to 4.6 to 1, and navy on a dark card
+    // measures 1.7. WCAG 2.1 AA asks for 4.5. The screens use each colour for words as well as bars, so each is darker
+    // in light mode and lighter in dark mode. ReadableColorsTests measures them all.
 
-    /// Shoreline / pie-chart blue accent (#4285A7).
-    static let brandSky: Color = Color(red: 0.259, green: 0.522, blue: 0.655)
+    /// Medium header/nav blue: the Town's #4A7297, a little darker.
+    static let brandBlue: Color = web(0x3F658A, 0x8DB6D6)
 
-    /// Soft teal used in charts / accents (#8DBABE).
-    static let brandTeal: Color = Color(red: 0.553, green: 0.729, blue: 0.745)
+    /// Shoreline / pie-chart blue accent.
+    static let brandSky: Color = web(0x28637F, 0x79B8D6)
 
-    /// Gold stripe from the logo (#BDAC34).
-    static let brandGold: Color = Color(red: 0.741, green: 0.675, blue: 0.204)
+    /// Soft teal used in charts / accents.
+    static let brandTeal: Color = web(0x29656A, 0x8DBABE)
+
+    /// Gold stripe from the logo.
+    static let brandGold: Color = web(0x735709, 0xD2C04E)
 
     /// Warm sand used as a low-volume complement to the shoreline blues.
     static let brandSand: Color = Color(red: 0.812, green: 0.760, blue: 0.541)
 
     /// Fresh civic green used sparingly for positive signals and service cards.
-    static let brandMint: Color = Color(red: 0.290, green: 0.595, blue: 0.520)
+    static let brandMint: Color = web(0x1A6A4F, 0x6CC0AB)
 
     /// Warm civic accent for alerts, deadlines, and calls to action.
-    static let brandCoral: Color = Color(red: 0.775, green: 0.314, blue: 0.235)
+    static let brandCoral: Color = web(0xA63C2A, 0xF2917F)
 
     /// The page behind everything: the website's `--rbl-page`.
     static let brandBackground: Color = web(0xF0F4F7, 0x0C141D)
@@ -50,6 +56,16 @@ enum RiverheadTheme {
     /// The navy behind a screen's heading: the website's `--rbl-fill-brand`.
     /// Text on it is white in both modes.
     static let headerFill: Color = web(0x1D405D, 0x102B42)
+
+    /// A navy circle or badge under white words, in both modes.
+    static let navyFill: Color = web(0x284A69, 0x2F6C8F)
+
+    /// The fill of a prominent button, whose label the system sets in white in both modes.
+    static let buttonFill: Color = navyFill
+
+    /// Words on a fill made of an accent or an `Ink`: white on the dark fills of light mode, navy on the pale fills of
+    /// dark mode. The website's `--rbl-on-fill`.
+    static let onFill: Color = web(0xFFFFFF, 0x102B42)
 
     /// One of the website's colours, from its light and dark hex values
     /// (web/app/layout.tsx and web/app/site.css).
@@ -64,17 +80,8 @@ enum RiverheadTheme {
     /// Primary Riverhead blue used across the app (deep navy).
     static let primaryBlue: Color = brandNavy
 
-    /// Adaptive accent: navy in light mode, lighter sky-blue in dark mode so it
-    /// remains readable on dark surfaces without switching to a different brand color.
-    static let accent: Color = Color(
-        uiColor: UIColor { trait in
-            trait.userInterfaceStyle == .dark
-            // Lighter variant (#4E9FC8) — readable on dark gray / near-black backgrounds.
-            ? UIColor(red: 0.306, green: 0.624, blue: 0.784, alpha: 1.0)
-            // Original navy (#19537B) — works on light backgrounds.
-            : UIColor(red: 0.157, green: 0.290, blue: 0.412, alpha: 1.0)
-        }
-    )
+    /// Adaptive accent: navy in light mode, the website's pale blue in dark mode.
+    static let accent: Color = brandNavy
 
     /// Legacy alias used in older views (same as `accent`).
     static let tint: Color = accent
@@ -133,7 +140,10 @@ enum RiverheadTheme {
     // MARK: - Text
 
     static let textPrimary: Color = Color.primary
-    static let textSecondary: Color = Color.secondary
+
+    /// Captions, notes and units. Apple's `.secondary` gray measures 3.4 to 1 on a white card; this is the website's
+    /// `--rbl-text-muted`, a little darker so it can also sit on a tint.
+    static let textSecondary: Color = web(0x566479, 0x9AABBA)
 
     /// Legacy alias used by some older views.
     static let slateText: Color = textSecondary
@@ -176,6 +186,45 @@ extension UIColor {
             alpha: 1
         )
     }
+}
+
+// MARK: - Colours for words
+
+// Apple's system colours are made for fills. As words on a white card `.orange` measures 2.3 to 1, `.green` 2.2, `.teal`
+// 2.2 and the gray `.secondary` 3.4, and WCAG 2.1 AA asks for 4.5. These are the same hues, darker in light mode and
+// lighter in dark mode, so each can be read on a card, on the page and on a pale tint of itself (a badge). Use them for
+// words, symbols and charts in place of the system's. ReadableColorsTests measures them all.
+extension RiverheadTheme {
+    enum Ink {
+        static let green: Color = RiverheadTheme.web(0x166534, 0x4ADE80)
+        static let orange: Color = RiverheadTheme.web(0x984408, 0xFBBF24)
+        static let red: Color = RiverheadTheme.web(0xB3201C, 0xF98B8B)
+        static let yellow: Color = RiverheadTheme.web(0x735709, 0xFACC15)
+        static let blue: Color = RiverheadTheme.web(0x1D4ED8, 0x8ABAFF)
+        static let teal: Color = RiverheadTheme.web(0x115E59, 0x5EEAD4)
+        static let mint: Color = RiverheadTheme.web(0x1A6A4F, 0x6EE7B7)
+        static let cyan: Color = RiverheadTheme.web(0x0E6377, 0x67D9EE)
+        static let purple: Color = RiverheadTheme.web(0x6D28A8, 0xD0A8F5)
+        static let indigo: Color = RiverheadTheme.web(0x4338CA, 0xA5B0FB)
+        static let pink: Color = RiverheadTheme.web(0xA21A5B, 0xF59AC2)
+    }
+}
+
+// Public because a public view's default colour can only name something public.
+extension ShapeStyle where Self == Color {
+    /// Captions, notes and units, in place of `.secondary`.
+    public static var muted: Color { RiverheadTheme.textSecondary }
+    public static var inkGreen: Color { RiverheadTheme.Ink.green }
+    public static var inkOrange: Color { RiverheadTheme.Ink.orange }
+    public static var inkRed: Color { RiverheadTheme.Ink.red }
+    public static var inkYellow: Color { RiverheadTheme.Ink.yellow }
+    public static var inkBlue: Color { RiverheadTheme.Ink.blue }
+    public static var inkTeal: Color { RiverheadTheme.Ink.teal }
+    public static var inkMint: Color { RiverheadTheme.Ink.mint }
+    public static var inkCyan: Color { RiverheadTheme.Ink.cyan }
+    public static var inkPurple: Color { RiverheadTheme.Ink.purple }
+    public static var inkIndigo: Color { RiverheadTheme.Ink.indigo }
+    public static var inkPink: Color { RiverheadTheme.Ink.pink }
 }
 
 // MARK: - Legacy Color helpers used by older views

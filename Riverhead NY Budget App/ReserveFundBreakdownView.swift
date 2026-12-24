@@ -89,7 +89,7 @@ struct ReserveFundBreakdownView: View {
             purpose: "The one written for Riverhead\u{2019}s actual problem. It funds unanticipated revenue losses and unanticipated expenditures, and it may be used to lessen or prevent a projected levy increase above 2\u{00BD}%. For a town the \u{201C}eligible portion\u{201D} is the town-wide general and highway funds \u{2014} about $77.0M for 2026, so the fund could hold up to roughly $7.7M.",
             withdrawalRule: "Establishing it is a board resolution subject to permissive referendum. Spending from it takes a recommendation from the chief executive officer plus a two-thirds vote of the board.",
             interestRule: "Hard ceiling of 10% of the eligible portion of the annual budget. If the balance is over that when the tentative budget is prepared, the excess MUST be applied to reduce next year\u{2019}s levy.",
-            tint: .purple
+            tint: .inkPurple
         ),
         .init(
             name: "Employee Benefit Accrued Liability Reserve",
@@ -97,7 +97,7 @@ struct ReserveFundBreakdownView: View {
             purpose: "Pays the cash value of accumulated sick, vacation, holiday and compensatory leave owed to employees when they separate from service. This matches Riverhead\u{2019}s largest workforce liability outside retiree health \u{2014} accrued leave stood at $11.6M at the end of 2025 and has risen every year since 2023.",
             withdrawalRule: "Board resolution; no referendum to create or to spend. Cannot be used for a benefit already covered by another reserve.",
             interestRule: "Interest credited to the reserve. Funded from budgetary appropriations or transfers from certain other reserves.",
-            tint: .orange
+            tint: .inkOrange
         ),
         .init(
             name: "Retirement Contribution Reserve",
@@ -105,7 +105,7 @@ struct ReserveFundBreakdownView: View {
             purpose: "Smooths pension-cost volatility. Strictly for employer contributions to the State retirement systems \u{2014} NYSLRS and the Police and Fire Retirement System. Riverhead\u{2019}s net pension liability moved from $21.4M to $27.3M in a single year on investment returns alone.",
             withdrawalRule: "Board resolution; no referendum. Only for employer retirement-system contributions \u{2014} this reserve has nothing to do with retiree health.",
             interestRule: "Interest credited to the reserve. Several other reserves may transfer unexpended balances here, subject to a public hearing on 15 days\u{2019} notice.",
-            tint: .red
+            tint: .inkRed
         ),
         .init(
             name: "Capital Reserve Fund",
@@ -113,7 +113,7 @@ struct ReserveFundBreakdownView: View {
             purpose: "Finances construction, reconstruction or acquisition of a capital improvement or item of equipment. Can be written for a named project (\u{201C}specific\u{201D}) or a category such as highway equipment (\u{201C}type\u{201D}).",
             withdrawalRule: "For a town, establishing a SPECIFIC capital reserve is subject to permissive referendum unless the item\u{2019}s period of probable usefulness is under five years; spending from it then needs only a board resolution. A TYPE reserve is the mirror image \u{2014} no referendum to establish, but the expenditure is subject to permissive referendum.",
             interestRule: "Interest follows the principal. Residual balances after a project completes may be moved to another capital reserve without referendum.",
-            tint: .blue
+            tint: .inkBlue
         ),
         .init(
             name: "Repair Reserve Fund",
@@ -121,7 +121,7 @@ struct ReserveFundBreakdownView: View {
             purpose: "Pays for repairs to capital improvements or equipment of a kind that does NOT recur annually or more often. Routine yearly maintenance does not qualify.",
             withdrawalRule: "No referendum to establish or spend, but a resolution appropriating money from it requires a public hearing with at least five days\u{2019} notice. In an emergency the board can skip the hearing on a two-thirds vote \u{2014} then half must be repaid the next fiscal year and the rest the year after.",
             interestRule: "Interest credited to the reserve. Balances may be transferred to a capital reserve or a contingency and tax stabilization reserve.",
-            tint: .teal
+            tint: .inkTeal
         ),
         .init(
             name: "Reserve Fund for Payment of Bonded Indebtedness",
@@ -129,7 +129,7 @@ struct ReserveFundBreakdownView: View {
             purpose: "Pays principal and interest on, or buys back, the Town\u{2019}s own bonds \u{2014} limited to issues with a maximum maturity of at least five years. It cannot be used for debt payable from assessments or from taxes on an area smaller than the whole town.",
             withdrawalRule: "Board resolution; no referendum to establish or to spend. If the current budget already funds that debt service from another source, the reserve may not also be used for it this year.",
             interestRule: "Interest follows the principal. Transferring the balance out to a capital reserve is subject to permissive referendum.",
-            tint: .indigo
+            tint: .inkIndigo
         ),
         .init(
             name: "Insurance Reserve Fund",
@@ -137,7 +137,7 @@ struct ReserveFundBreakdownView: View {
             purpose: "Funds uninsured losses, claims, actions or judgments, plus the professional services used to investigate and settle them. A long list of coverages is excluded \u{2014} life, health, workers\u{2019} compensation, fidelity and surety, title and several others.",
             withdrawalRule: "Board resolution; no referendum. Settlements paid from it are capped at $25,000 each where compromised or settled with judicial approval.",
             interestRule: "Annual contributions are capped at the greater of $33,000 or 5% of the total budget, though there is no ceiling on the balance itself. A separate account must be kept for each kind of risk.",
-            tint: .mint
+            tint: .inkMint
         ),
     ]
 
@@ -185,10 +185,10 @@ struct ReserveFundBreakdownView: View {
 
                 Divider().opacity(0.25)
 
-                policyRow(label: "Policy minimum (15%)", value: policyMin, color: .orange)
-                policyRow(label: "20% reference line (not Town policy)", value: policyMax, color: .green)
-                policyRow(label: "Cushion above minimum", value: max(0, unassigned - policyMin), color: .blue)
-                policyRow(label: "Above the 20% reference line", value: max(0, unassigned - policyMax), color: .purple)
+                policyRow(label: "Policy minimum (15%)", value: policyMin, color: .inkOrange)
+                policyRow(label: "20% reference line (not Town policy)", value: policyMax, color: .inkGreen)
+                policyRow(label: "Cushion above minimum", value: max(0, unassigned - policyMin), color: .inkBlue)
+                policyRow(label: "Above the 20% reference line", value: max(0, unassigned - policyMax), color: .inkPurple)
 
                 Text("The full unassigned balance is currently in one undifferentiated pool. Formally establishing named reserves converts portions of this balance into restricted or committed tiers with legal purpose constraints and board-level withdrawal rules.")
                     .font(.caption)
@@ -207,7 +207,7 @@ struct ReserveFundBreakdownView: View {
                 tier54Row(
                     number: "1",
                     name: "Nonspendable",
-                    color: .gray,
+                    color: .muted,
                     definition: "Amounts that cannot be spent — inventory, prepaid items, long-term receivables, permanent-fund corpus.",
                     riverheadContext: "Reported at $2,012,534.08 in the General Fund at December 31, 2025 \u{2014} prepaid items and similar assets that exist but cannot be spent.",
                     amount: 2_012_534.08
@@ -216,7 +216,7 @@ struct ReserveFundBreakdownView: View {
                 tier54Row(
                     number: "2",
                     name: "Restricted",
-                    color: .red,
+                    color: .inkRed,
                     definition: "Constrained by external parties: state law, federal grants, bond covenants, or creditors.",
                     riverheadContext: "Just $17,924.16 at the end of 2025, and all of it opioid-settlement money, which may only be spent on the purposes that settlement allows. Formally established reserve funds would also sit here once adopted \u{2014} Riverhead has essentially none, which is why this tier is so small.",
                     amount: 17_924.16
@@ -225,7 +225,7 @@ struct ReserveFundBreakdownView: View {
                 tier54Row(
                     number: "3",
                     name: "Committed",
-                    color: .orange,
+                    color: .inkOrange,
                     definition: "Self-imposed constraints set by the highest level of decision-making (Town Board resolution or local law). Can only be released by the same Board action.",
                     riverheadContext: "$42,435 at the end of 2025, up from $22,005 a year earlier. Committed balance takes a formal Board action to create, and the same level of action to release.",
                     amount: 42_435.00
@@ -234,7 +234,7 @@ struct ReserveFundBreakdownView: View {
                 tier54Row(
                     number: "4",
                     name: "Assigned",
-                    color: .yellow,
+                    color: .inkYellow,
                     definition: "Amounts the Board intends to use for a specific purpose but has not formally committed. An adopted budget that appropriates fund balance moves it here.",
                     riverheadContext: "$1,663,273.34 at the end of 2025 \u{2014} $1,250,000 of it the fund balance appropriated into the 2026 budget, and $413,273.34 assigned but unappropriated.",
                     amount: 1_663_273.34
@@ -243,7 +243,7 @@ struct ReserveFundBreakdownView: View {
                 tier54Row(
                     number: "5",
                     name: "Unassigned",
-                    color: .green,
+                    color: .inkGreen,
                     definition: "The residual — everything not in Tiers 1–4. This is the truly discretionary balance and the figure OSC and GFOA benchmark against appropriations.",
                     riverheadContext: "Riverhead's \(unassigned.formatted(.currency(code: "USD").precision(.fractionLength(0)))) is classified here. It is not broken into sub-buckets by law or resolution, which gives the Board maximum flexibility but also means there is no formal constraint on its use.",
                     amount: unassigned
@@ -264,21 +264,21 @@ struct ReserveFundBreakdownView: View {
                     hint: "Covers revenue shortfalls, emergency operating costs, and tax-levy smoothing. OSC's Budget Reserve Fund (§6-c) is the legal vehicle.",
                     value: $operatingSlider,
                     dollarAmount: operatingBucket,
-                    color: .blue
+                    color: .inkBlue
                 )
                 segSlider(
                     label: "Pension Stabilization Reserve",
                     hint: "Absorbs NYSLRS rate volatility. OSC's §6-r Retirement Contribution Reserve is the formal vehicle.",
                     value: $pensionSlider,
                     dollarAmount: pensionBucket,
-                    color: .red
+                    color: .inkRed
                 )
                 segSlider(
                     label: "Capital / Equipment Reserve",
                     hint: "Funds vehicles, facility repairs, and infrastructure without borrowing. §6-e Machinery and §6-g Capital Reserve are the legal vehicles.",
                     value: $capitalSlider,
                     dollarAmount: capitalBucket,
-                    color: .green
+                    color: .inkGreen
                 )
 
                 Divider().opacity(0.3)
@@ -286,14 +286,14 @@ struct ReserveFundBreakdownView: View {
                 // Summary waterfall
                 VStack(alignment: .leading, spacing: 8) {
                     summaryRow(label: "Total unassigned balance", value: unassigned, color: RiverheadTheme.accent, bold: false)
-                    summaryRow(label: "Operating stabilization", value: -operatingBucket, color: .blue, bold: false)
-                    summaryRow(label: "Pension stabilization", value: -pensionBucket, color: .red, bold: false)
-                    summaryRow(label: "Capital / equipment", value: -capitalBucket, color: .green, bold: false)
+                    summaryRow(label: "Operating stabilization", value: -operatingBucket, color: .inkBlue, bold: false)
+                    summaryRow(label: "Pension stabilization", value: -pensionBucket, color: .inkRed, bold: false)
+                    summaryRow(label: "Capital / equipment", value: -capitalBucket, color: .inkGreen, bold: false)
                     Divider().opacity(0.2)
                     summaryRow(
                         label: overAllocated ? "Over-allocated — reduce buckets" : "Remaining unallocated",
                         value: overAllocated ? allocatedTotal - unassigned : unallocated,
-                        color: overAllocated ? .red : .purple,
+                        color: overAllocated ? .inkRed : .inkPurple,
                         bold: true
                     )
                 }
@@ -307,7 +307,7 @@ struct ReserveFundBreakdownView: View {
                 } else {
                     Text("The modeled buckets exceed the available balance. Reduce one or more sliders.")
                         .font(.caption)
-                        .foregroundStyle(.red)
+                        .foregroundStyle(.inkRed)
                 }
 
                 Text("Note: This is a what-if model only. Formally establishing any of these reserves requires a Town Board resolution, an OSC-prescribed format, and potentially a permissive referendum for some reserve types. No money moves until the Board acts.")
@@ -447,6 +447,8 @@ struct ReserveFundBreakdownView: View {
                 }
             }
             Slider(value: value, in: 0...0.40, step: 0.01)
+                .accessibilityLabel(label)
+                .accessibilityValue("\(value.wrappedValue.formatted(.percent.precision(.fractionLength(0)))), \(dollarAmount.formatted(.currency(code: "USD").precision(.fractionLength(0))))")
                 .tint(color)
             Text(hint)
                 .font(.caption2)
@@ -508,9 +510,9 @@ struct ReserveFundBreakdownView: View {
     // MARK: - Helpers
 
     private func colorForPercent(_ p: Double) -> Color {
-        if p < 0.15 { return .red }
-        if p <= 0.20 { return .green }
-        return .blue
+        if p < 0.15 { return .inkRed }
+        if p <= 0.20 { return .inkGreen }
+        return .inkBlue
     }
 }
 

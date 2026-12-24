@@ -168,8 +168,8 @@ struct PeerReserveBenchmarkView: View {
         ) {
             HStack(spacing: 8) {
                 badgeView("Suffolk County towns", color: RiverheadTheme.accent)
-                badgeView("OSC AFR data", color: .purple)
-                badgeView("GFOA benchmark", color: .green)
+                badgeView("OSC AFR data", color: .inkPurple)
+                badgeView("GFOA benchmark", color: .inkGreen)
             }
         }
     }
@@ -195,11 +195,11 @@ struct PeerReserveBenchmarkView: View {
                 }
 
                 if riverheadPercent >= riverheadPolicyMax {
-                    statusPill("Above the 15% floor and the app's 20% reference line", color: .blue)
+                    statusPill("Above the 15% floor and the app's 20% reference line", color: .inkBlue)
                 } else if riverheadPercent >= riverheadPolicyMin {
-                    statusPill("Above the 15% floor", color: .green)
+                    statusPill("Above the 15% floor", color: .inkGreen)
                 } else {
-                    statusPill("Below 15% local minimum — policy alert", color: .red)
+                    statusPill("Below 15% local minimum — policy alert", color: .inkRed)
                 }
 
                 Text("Riverhead's policy, Resolution 918 of 2011, requires unassigned fund balance of at least 15% of General Fund appropriations and sets no ceiling. Money above the floor may be used to cut the next year's taxes, for one-time capital or for natural emergencies. The 20% line is a reference point this app draws, not Town policy.")
@@ -224,13 +224,13 @@ struct PeerReserveBenchmarkView: View {
                 // Benchmark reference lines legend
                 VStack(alignment: .leading, spacing: 6) {
                     HStack(spacing: 6) {
-                        Rectangle().fill(Color.green).frame(width: 24, height: 2)
+                        Rectangle().fill(Color.inkGreen).frame(width: 24, height: 2)
                         Text("GFOA two-month benchmark ≈ 16.7%")
                             .font(.caption2)
                             .foregroundStyle(RiverheadTheme.textSecondary)
                     }
                     HStack(spacing: 6) {
-                        Rectangle().fill(Color.orange).frame(width: 24, height: 2)
+                        Rectangle().fill(Color.inkOrange).frame(width: 24, height: 2)
                         Text("OSC FSMS concern threshold: 15%")
                             .font(.caption2)
                             .foregroundStyle(RiverheadTheme.textSecondary)
@@ -249,14 +249,14 @@ struct PeerReserveBenchmarkView: View {
                 benchmarkRow(
                     label: "GFOA two-month minimum",
                     value: "≈ 16.7%",
-                    color: .green,
+                    color: .inkGreen,
                     explanation: "The Government Finance Officers Association recommends that general purpose governments maintain unrestricted fund balance equal to at least two months of operating revenue or expenditures — roughly 16.7% of annual spending."
                 )
                 Divider().opacity(0.2)
                 benchmarkRow(
                     label: "OSC FSMS fiscal-stress indicator",
                     value: "< 15%",
-                    color: .orange,
+                    color: .inkOrange,
                     explanation: "The NYS Office of the State Comptroller's Fiscal Stress Monitoring System scores municipalities that carry unassigned fund balance below 15% of appropriations as a negative indicator. Falling below this threshold contributes points toward a fiscal-stress classification."
                 )
                 Divider().opacity(0.2)
@@ -270,7 +270,7 @@ struct PeerReserveBenchmarkView: View {
                 benchmarkRow(
                     label: "NY statutory \"rainy day\" spirit",
                     value: "Varies",
-                    color: .purple,
+                    color: .inkPurple,
                     explanation: "New York State does not mandate a single reserve percentage for towns, but OSC guidance and the FSMS framework create strong de facto benchmarks. The statutory budget-note filing requirement triggers when fund balance appropriations exceed available balance — a signal of structural imbalance, not reserve strength."
                 )
             }
@@ -387,14 +387,14 @@ struct PeerReserveBenchmarkView: View {
                     // GFOA reference line
                     let gfoaX = geo.size.width * (gfoaBenchmark / maxPercent)
                     Rectangle()
-                        .fill(Color.green)
+                        .fill(Color.inkGreen)
                         .frame(width: 1.5, height: 14)
                         .offset(x: gfoaX, y: -2)
 
                     // OSC FSMS threshold line
                     let oscX = geo.size.width * (oscFSMSThreshold / maxPercent)
                     Rectangle()
-                        .fill(Color.orange)
+                        .fill(Color.inkOrange)
                         .frame(width: 1.5, height: 14)
                         .offset(x: oscX, y: -2)
                 }
@@ -486,24 +486,24 @@ struct PeerReserveBenchmarkView: View {
                 .font(.caption2.weight(.medium))
                 .padding(.horizontal, 5)
                 .padding(.vertical, 2)
-                .background(Color.blue.opacity(0.12))
-                .foregroundStyle(Color.blue)
+                .background(Color.inkBlue.opacity(0.12))
+                .foregroundStyle(Color.inkBlue)
                 .clipShape(RoundedRectangle(cornerRadius: 4))
         case .financialPolicy:
             Text("policy")
                 .font(.caption2.weight(.medium))
                 .padding(.horizontal, 5)
                 .padding(.vertical, 2)
-                .background(Color.purple.opacity(0.12))
-                .foregroundStyle(Color.purple)
+                .background(Color.inkPurple.opacity(0.12))
+                .foregroundStyle(Color.inkPurple)
                 .clipShape(RoundedRectangle(cornerRadius: 4))
         case .oscAFREstimate:
             Text("est.")
                 .font(.caption2.weight(.medium))
                 .padding(.horizontal, 5)
                 .padding(.vertical, 2)
-                .background(Color.orange.opacity(0.12))
-                .foregroundStyle(Color.orange)
+                .background(Color.inkOrange.opacity(0.12))
+                .foregroundStyle(Color.inkOrange)
                 .clipShape(RoundedRectangle(cornerRadius: 4))
         case .riverheadLive:
             Text("live")
@@ -529,16 +529,16 @@ struct PeerReserveBenchmarkView: View {
     // MARK: - Helpers
 
     private func colorForPercent(_ p: Double) -> Color {
-        if p < oscFSMSThreshold { return .red }
-        if p < riverheadPolicyMin { return .orange }
-        if p <= riverheadPolicyMax { return .green }
-        return .blue
+        if p < oscFSMSThreshold { return .inkRed }
+        if p < riverheadPolicyMin { return .inkOrange }
+        if p <= riverheadPolicyMax { return .inkGreen }
+        return .inkBlue
     }
 
     private func barColor(peer: ReservePeer) -> Color {
         if peer.source == .riverheadLive { return RiverheadTheme.accent }
-        if peer.source == .financialPolicy { return .purple }
-        if peer.source == .oscAFREstimate { return .orange }
+        if peer.source == .financialPolicy { return .inkPurple }
+        if peer.source == .oscAFREstimate { return .inkOrange }
         return colorForPercent(peer.percent)
     }
 }

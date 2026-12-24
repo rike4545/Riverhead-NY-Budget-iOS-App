@@ -47,6 +47,7 @@ struct BudgetSignalsView: View {
                 Text("Budget Signals Beta")
                     .font(.title3.weight(.bold))
                     .foregroundStyle(RiverheadTheme.textPrimary)
+                    .accessibilityAddTraits(.isHeader)
 
                 Text("A local pattern scan powered by a tiny on-device neural network that highlights funds and departments worth a closer look based on reserve position, levy reliance, growth, staffing mix, and data confidence.")
                     .font(.subheadline)
@@ -73,6 +74,7 @@ struct BudgetSignalsView: View {
                 Text("Training Pipeline")
                     .font(.headline)
                     .foregroundStyle(RiverheadTheme.textPrimary)
+                    .accessibilityAddTraits(.isHeader)
 
                 Text("The app now runs a two-stage scoring path: neural inference first, then a deterministic RL-style calibration loop that rewards rankings closer to the app's fiscal-risk objectives.")
                     .font(.footnote)
@@ -122,10 +124,11 @@ struct BudgetSignalsView: View {
                 Text("Signal Summary")
                     .font(.headline)
                     .foregroundStyle(RiverheadTheme.textPrimary)
+                    .accessibilityAddTraits(.isHeader)
 
                 HStack(spacing: 10) {
-                    severityPill(count: critical, label: "High", color: .red)
-                    severityPill(count: elevated, label: "Elevated", color: .orange)
+                    severityPill(count: critical, label: "High", color: .inkRed)
+                    severityPill(count: elevated, label: "Elevated", color: .inkOrange)
                     severityPill(count: watch, label: "Watch", color: RiverheadTheme.brandSky)
                 }
 
@@ -145,6 +148,7 @@ struct BudgetSignalsView: View {
                 Text("Signal Mix")
                     .font(.headline)
                     .foregroundStyle(RiverheadTheme.textPrimary)
+                    .accessibilityAddTraits(.isHeader)
 
                 Text("A quick infographic of how the RL-calibrated model is distributing the current budget watchlist.")
                     .font(.footnote)
@@ -185,6 +189,7 @@ struct BudgetSignalsView: View {
                 Text("Fund Signals")
                     .font(.headline)
                     .foregroundStyle(RiverheadTheme.textPrimary)
+                    .accessibilityAddTraits(.isHeader)
 
                 Text("Funds ranked by the strongest local risk or watch signals in the current dataset.")
                     .font(.footnote)
@@ -217,6 +222,7 @@ struct BudgetSignalsView: View {
                 Text("Department Signals")
                     .font(.headline)
                     .foregroundStyle(RiverheadTheme.textPrimary)
+                    .accessibilityAddTraits(.isHeader)
 
                 Text("Operational and data-quality patterns inferred from the department budget lens.")
                     .font(.footnote)
@@ -237,6 +243,7 @@ struct BudgetSignalsView: View {
                 Text("Take This Further")
                     .font(.headline)
                     .foregroundStyle(RiverheadTheme.textPrimary)
+                    .accessibilityAddTraits(.isHeader)
 
                 Text("Open the in-app assistant with a prefilled question that asks it to explain the biggest local budget signals in plain English.")
                     .font(.footnote)
@@ -252,7 +259,7 @@ struct BudgetSignalsView: View {
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
-                .tint(RiverheadTheme.brandSky)
+                .tint(RiverheadTheme.buttonFill)
             }
         }
     }
@@ -383,8 +390,8 @@ struct BudgetSignalsView: View {
     private var severityRows: [SignalSeverityRow] {
         let signals = allSignals
         return [
-            SignalSeverityRow(label: "High", count: signals.filter { $0.severity == .high }.count, color: .red),
-            SignalSeverityRow(label: "Elevated", count: signals.filter { $0.severity == .elevated }.count, color: .orange),
+            SignalSeverityRow(label: "High", count: signals.filter { $0.severity == .high }.count, color: .inkRed),
+            SignalSeverityRow(label: "Elevated", count: signals.filter { $0.severity == .elevated }.count, color: .inkOrange),
             SignalSeverityRow(label: "Watch", count: signals.filter { $0.severity == .watch }.count, color: RiverheadTheme.brandSky)
         ]
     }
@@ -418,9 +425,9 @@ private enum BudgetSignalSeverity: Equatable {
     var color: Color {
         switch self {
         case .high:
-            return .red
+            return .inkRed
         case .elevated:
-            return .orange
+            return .inkOrange
         case .watch:
             return RiverheadTheme.brandSky
         }

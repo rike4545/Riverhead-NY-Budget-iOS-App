@@ -206,10 +206,11 @@ struct RiverheadDebtSavingsView: View {
             Text("How Riverhead can reduce interest costs without pretending principal disappears.")
                 .font(.title3.weight(.semibold))
                 .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
 
             Text("The strongest plan combines refunding analysis, fewer BAN rollovers, targeted reserve use, cheaper state financing, and pay-go funding for routine equipment.")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(16)
@@ -228,7 +229,7 @@ struct RiverheadDebtSavingsView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(metric.title)
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
 
                     Text(metric.value)
                         .font(.title3.weight(.bold))
@@ -238,7 +239,7 @@ struct RiverheadDebtSavingsView: View {
 
                     Text(metric.note)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(14)
@@ -312,7 +313,7 @@ struct RiverheadDebtSavingsView: View {
             HStack(alignment: .firstTextBaseline) {
                 Text("Estimated first-year interest avoided")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 Spacer(minLength: 12)
                 Text(currency(estimatedInterestAvoided))
                     .font(.title3.weight(.bold))
@@ -321,7 +322,7 @@ struct RiverheadDebtSavingsView: View {
 
             Text("This is a simple directional sketch. A real analysis must use each bond's call terms, remaining life, issuance costs, and reserve-policy floor.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(16)
@@ -338,6 +339,7 @@ struct RiverheadDebtSavingsView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Savings Levers")
                 .font(.title3.weight(.semibold))
+                .accessibilityAddTraits(.isHeader)
 
             ForEach(savingsLevers) { lever in
                 leverCard(lever)
@@ -349,6 +351,7 @@ struct RiverheadDebtSavingsView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Next Public Ask")
                 .font(.title3.weight(.semibold))
+                .accessibilityAddTraits(.isHeader)
 
             ForEach(actionSteps) { step in
                 HStack(alignment: .top, spacing: 12) {
@@ -362,7 +365,7 @@ struct RiverheadDebtSavingsView: View {
                             .font(.headline)
                         Text(step.detail)
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -383,10 +386,11 @@ struct RiverheadDebtSavingsView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Draft 2027 Policy Package")
                     .font(.title3.weight(.semibold))
+                    .accessibilityAddTraits(.isHeader)
 
                 Text("Recommended adoption items that connect the budget to accounting disclosure, capital planning, and long-term obligation management.")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
@@ -400,10 +404,11 @@ struct RiverheadDebtSavingsView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Source Note")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             Text("Debt figures are based on the Statement of Indebtedness in Riverhead's 2025 Annual Financial Report (filed with the NY State Comptroller): $38,423,858 bonded debt excluding BANs and premiums, $21,975,000 in BANs, $60,398,858 total including BANs. The debt-limit-exhausted figure (5.48%) is from the 2025 audited financial statements (Note 3.E), which the Town Board accepted on September 1, 2026, and covers the same December 31, 2025 debt as the totals above; the 2024 audit put it at 6.74% on the same basis. The 2023 audit's 3.78% is not a comparable prior reading: that aggregate counted bonds only, while the 2024 and 2025 figures count the bond anticipation notes as well, so the basis changed rather than the borrowing. The General Fund cushion figure is the 2025 audit's General Fund balance sheet ($33,303,051 total fund balance at 12/31/2025; the unaudited Annual Financial Report said $33,407,251). Policy framing is based on GASB debt and OPEB disclosure concepts, GASB 54-style fund-balance discipline, and GFOA debt-management and capital-planning best practices.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(16)
@@ -430,7 +435,7 @@ struct RiverheadDebtSavingsView: View {
                         .font(.headline)
                     Text(lever.whatItDoes)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -462,7 +467,7 @@ struct RiverheadDebtSavingsView: View {
                     .font(.subheadline.weight(.semibold))
                 Text(detail)
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -482,7 +487,7 @@ struct RiverheadDebtSavingsView: View {
                         .font(.headline)
                     Text(recommendation.standardBasis)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -509,7 +514,7 @@ struct RiverheadDebtSavingsView: View {
                 .foregroundStyle(color)
             Text(body)
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -532,6 +537,8 @@ struct RiverheadDebtSavingsView: View {
             }
 
             Slider(value: value, in: range, step: step)
+                .accessibilityLabel(title)
+                .accessibilityValue(formattedValue)
         }
     }
 

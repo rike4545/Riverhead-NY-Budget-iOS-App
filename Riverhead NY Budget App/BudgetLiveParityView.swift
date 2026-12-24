@@ -234,7 +234,8 @@ enum BudgetLiveParityCatalog {
         .init(title: "Keeping residents informed", routes: [
             .init(title: "A 90-day communications plan", path: "/communications-plan/", systemImage: "megaphone.fill", detail: "A 90-day proposal to make Town news regular and easy to find, beside what the Town tells residents now."),
             .init(title: "Open Meetings Law", path: "/open-meetings/", systemImage: "person.2.wave.2.fill", detail: "What the law requires of the Town’s boards, how the Board’s own rules compare, and what the records show."),
-            .init(title: "Officials on social media", path: "/official-social-media/", systemImage: "bubble.left.and.bubble.right.fill", detail: "When an official’s social media account counts as government speech, and what that means for blocking residents.")
+            .init(title: "Officials on social media", path: "/official-social-media/", systemImage: "bubble.left.and.bubble.right.fill", detail: "When an official’s social media account counts as government speech, and what that means for blocking residents."),
+            .init(title: "Is the Town’s website accessible?", path: "/town-website/", systemImage: "accessibility", detail: "What a federal rule asks of the Town’s website by April 26, 2028, what a test of it found, and how to fix each problem.")
         ])
     ]
 
@@ -255,7 +256,8 @@ enum BudgetLiveParityCatalog {
         .init(title: "Plans and housing", routes: [
             .init(title: "Comprehensive Plan tracker", path: "/comprehensive-plan/", systemImage: "map.circle.fill", detail: "Which 2024 Comprehensive Plan recommendations the Town Board has adopted, and which show no action."),
             .init(title: "2003 and 2024 plans compared", path: "/comprehensive-plans/", systemImage: "doc.on.doc", detail: "The 2003 Comprehensive Plan beside the 2024 update, subject by subject, in each plan’s own words."),
-            .init(title: "Community Housing Plan", path: "/housing-plan/", systemImage: "house.lodge.fill", detail: "The 0.5% transfer tax for housing that four East End towns adopted, and the housing plan Riverhead would need first.")
+            .init(title: "Community Housing Plan", path: "/housing-plan/", systemImage: "house.lodge.fill", detail: "The 0.5% transfer tax for housing that four East End towns adopted, and the housing plan Riverhead would need first."),
+            .init(title: "Vacant homes in Riverhead", path: "/housing-vacancy/", systemImage: "key.fill", detail: "How many Riverhead homes are vacant and why, beside Suffolk and the other towns, and what the Town can do.")
         ]),
         .init(title: "Open space", routes: [
             .init(title: "Community Preservation Fund", path: "/community-preservation-fund/", systemImage: "leaf.fill", detail: "What the 2% transfer tax has brought in, what the fund still owes, and whether the rate is still enough."),
@@ -285,7 +287,8 @@ enum BudgetLiveParityCatalog {
         .init(title: "New here", routes: [
             .init(title: "Start here", path: "/guide/", systemImage: "signpost.right.and.left.fill", detail: "A plain-English guide to every tool on the site, and a 30-second budget primer."),
             .init(title: "Guided tour", path: "/explore/", systemImage: "map.fill", detail: "A plain-English tour of where the Town’s money comes from, where it goes, and who decides."),
-            .init(title: "Questions residents ask", path: "/answers/", systemImage: "questionmark.bubble.fill", detail: "Plain answers to the questions residents ask, each with the figure and the page that proves it.")
+            .init(title: "Questions residents ask", path: "/answers/", systemImage: "questionmark.bubble.fill", detail: "Plain answers to the questions residents ask, each with the figure and the page that proves it."),
+            .init(title: "Accessibility of this site", path: "/accessibility/", systemImage: "accessibility", detail: "What the website does to work for people with disabilities, and how to report something that does not work.")
         ]),
         .init(title: "Explained", routes: [
             .init(title: "Glossary of terms", path: "/glossary/", systemImage: "character.book.closed.fill", detail: "Plain-English meanings of the budget, tax, accounting, debt, pay and Town Board words used here."),
@@ -302,7 +305,8 @@ enum BudgetLiveParityCatalog {
         .init(title: "Tools and rights", routes: [
             .init(title: "Fiscal impact statement helper", path: "/fiscal-impact-helper/", systemImage: "doc.text.fill", detail: "For Town staff: pick a department and up to ten journal entries, reconcile them, and print the Fiscal Impact Statement."),
             .init(title: "Resolution builder", path: "/resolution-builder/", systemImage: "doc.richtext", detail: "For Town staff: draft a Town Board resolution in the Town’s layout, with a budget table, checks and a printable copy."),
-            .init(title: "Know your rights (ICE)", path: "/know-your-rights/", systemImage: "person.badge.shield.checkmark.fill", detail: "Your rights if immigration agents come to your home, workplace or car, and who to call.")
+            .init(title: "Know your rights (ICE)", path: "/know-your-rights/", systemImage: "person.badge.shield.checkmark.fill", detail: "Your rights if immigration agents come to your home, workplace or car, and who to call."),
+            .init(title: "Weather and warnings", path: "/weather/", systemImage: "cloud.sun.fill", detail: "What the National Weather Service says about Riverhead now: warnings first, then today, the week ahead and the water.")
         ])
     ]
 }

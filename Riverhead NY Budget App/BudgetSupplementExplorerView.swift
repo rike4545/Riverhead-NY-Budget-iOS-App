@@ -33,8 +33,8 @@ private enum SupplementLineKind: String {
 
     var tint: Color {
         switch self {
-        case .expense: return .orange
-        case .revenue: return .green
+        case .expense: return .inkOrange
+        case .revenue: return .inkGreen
         }
     }
 }
@@ -264,11 +264,11 @@ private enum BudgetSupplementExplorerData {
     ]
 
     static let annualFinancialWatchItems: [AnnualFinancialWatchItem] = [
-        .init(title: "General Fund unassigned balance", value: "$28.8M", systemImage: "checkmark.seal.fill", tint: .green, note: "From the 2025 audit ($28,829,513), accepted September 1, 2026. The unaudited Annual Financial Report said $29.7M."),
-        .init(title: "Sewer operating result", value: "-$1.1M", systemImage: "exclamationmark.triangle.fill", tint: .orange, note: "The enterprise fund spent more than it brought in during 2025."),
+        .init(title: "General Fund unassigned balance", value: "$28.8M", systemImage: "checkmark.seal.fill", tint: .inkGreen, note: "From the 2025 audit ($28,829,513), accepted September 1, 2026. The unaudited Annual Financial Report said $29.7M."),
+        .init(title: "Sewer operating result", value: "-$1.1M", systemImage: "exclamationmark.triangle.fill", tint: .inkOrange, note: "The enterprise fund spent more than it brought in during 2025."),
         .init(title: "BAN exposure due in 2026", value: "$22.0M", systemImage: "calendar.badge.exclamationmark", tint: RiverheadTheme.brandCoral, note: "Short-term notes for Town Hall and Town Square properties need repayment, renewal, or permanent financing."),
-        .init(title: "General Fund benefits", value: "$18.8M", systemImage: "person.2.wave.2.fill", tint: .purple, note: "Benefits rose from $16.4M in 2024 and should stay tied to payroll, health enrollment, and retirement assumptions."),
-        .init(title: "Cannabis tax actual", value: "$801K", systemImage: "leaf.fill", tint: .green, note: "Actual 2025 receipts exceeded the 2026 tentative estimate of $400K, but the line is still young enough to treat carefully."),
+        .init(title: "General Fund benefits", value: "$18.8M", systemImage: "person.2.wave.2.fill", tint: .inkPurple, note: "Benefits rose from $16.4M in 2024 and should stay tied to payroll, health enrollment, and retirement assumptions."),
+        .init(title: "Cannabis tax actual", value: "$801K", systemImage: "leaf.fill", tint: .inkGreen, note: "Actual 2025 receipts exceeded the 2026 tentative estimate of $400K, but the line is still young enough to treat carefully."),
         .init(title: "Cash from financials", value: "$160.3M", systemImage: "banknote.fill", tint: RiverheadTheme.brandSky, note: "Large cash and collateral figures should be visible so deposits in transit and pledged coverage do not get misunderstood.")
     ]
 
@@ -438,7 +438,7 @@ struct BudgetSupplementExplorerView: View {
                  ? "This view reads the official 2026 Budget Supplement alongside the 2025 Annual Financial Report: actual results, fund balance, material variances and request-to-tentative differences."
                  : "This view reads the official \(String(BudgetSupplementExplorerData.year)) Budget Supplement, line by line, alongside the 2025 Annual Financial Report. Its new-year figures are the \(String(BudgetSupplementExplorerData.year)) Preliminary, which the Town Board adopted unchanged on November 17, 2026. The fund, variance, request and department panels are computed from its lines; the tax-cut, retirement and 2027 control panels are this app's earlier model.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             Link(destination: BudgetSupplementExplorerData.officialURL) {
                 Label("Open official supplement PDF", systemImage: "link")
@@ -472,10 +472,10 @@ struct BudgetSupplementExplorerView: View {
             Section("Quick Read") {
                 quickReadRow("Tracked funds", value: "\(BudgetSupplementExplorerData.fundSummaries.count)", tint: RiverheadTheme.brandSky)
                 quickReadRow("2025 General Fund increase (audited)", value: currency(4_899_127), tint: RiverheadTheme.brandMint)
-                quickReadRow("2025 unassigned General Fund balance (audited)", value: currency(28_829_513), tint: .green)
+                quickReadRow("2025 unassigned General Fund balance (audited)", value: currency(28_829_513), tint: .inkGreen)
                 quickReadRow("ERI planning-case annual savings", value: currency(461_000), tint: RiverheadTheme.brandSky)
-                quickReadRow("Planning-case levy reduction", value: currency(BudgetSupplementExplorerData.planningLevyReductionTotal), tint: .green)
-                quickReadRow("Largest General Fund revenue variance", value: currency(4_260_330), tint: .green)
+                quickReadRow("Planning-case levy reduction", value: currency(BudgetSupplementExplorerData.planningLevyReductionTotal), tint: .inkGreen)
+                quickReadRow("Largest General Fund revenue variance", value: currency(4_260_330), tint: .inkGreen)
                 quickReadRow("General Fund tentative surplus", value: currency(167_742), tint: RiverheadTheme.brandMint)
             }
 
@@ -490,7 +490,7 @@ struct BudgetSupplementExplorerView: View {
                                     .font(.headline)
                                 Text("\(BudgetSupplementExplorerData.newLabel.capitalized) revenue less appropriations: \(currency(fund.balance))")
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                             }
                             Spacer()
                             Text(currency(fund.tentativeExpenditures))
@@ -498,8 +498,8 @@ struct BudgetSupplementExplorerView: View {
                         }
 
                         HStack {
-                            metricPill("Revenue change", value: fund.revenueChange, tint: .green)
-                            metricPill("Expense change", value: fund.expenditureChange, tint: .orange)
+                            metricPill("Revenue change", value: fund.revenueChange, tint: .inkGreen)
+                            metricPill("Expense change", value: fund.expenditureChange, tint: .inkOrange)
                         }
                     }
                     .padding(.vertical, 4)
@@ -513,7 +513,7 @@ struct BudgetSupplementExplorerView: View {
             Section("Use $5M Without Creating a 2028 Hole") {
                 Text("The surplus plan separates one-time priorities from recurring levy reduction. Parks, vehicles, and software can use cash once; a tax levy should come down only by recurring savings or recurring revenue.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
 
                 surplusUseChart
 
@@ -529,7 +529,7 @@ struct BudgetSupplementExplorerView: View {
                         }
                         Text(use.note)
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                     .padding(.vertical, 5)
                 }
@@ -538,7 +538,7 @@ struct BudgetSupplementExplorerView: View {
                 quickReadRow(
                     BudgetSupplementExplorerData.surplusRemaining >= 0 ? "Remaining from $5M surplus" : "Amount over $5M surplus",
                     value: currency(abs(BudgetSupplementExplorerData.surplusRemaining)),
-                    tint: BudgetSupplementExplorerData.surplusRemaining >= 0 ? .green : .orange
+                    tint: BudgetSupplementExplorerData.surplusRemaining >= 0 ? .inkGreen : .inkOrange
                 )
             }
 
@@ -546,7 +546,7 @@ struct BudgetSupplementExplorerView: View {
                 levyReductionChart
 
                 HStack {
-                    metricBlock("Conservative cut", value: BudgetSupplementExplorerData.conservativeLevyReductionTotal, tint: .green)
+                    metricBlock("Conservative cut", value: BudgetSupplementExplorerData.conservativeLevyReductionTotal, tint: .inkGreen)
                     metricBlock("Planning cut", value: BudgetSupplementExplorerData.planningLevyReductionTotal, tint: RiverheadTheme.brandMint)
                 }
 
@@ -558,22 +558,22 @@ struct BudgetSupplementExplorerView: View {
                                     .font(.headline)
                                 Text(offset.note)
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                             }
                             Spacer()
                             Text(currency(offset.planning))
                                 .font(.subheadline.weight(.semibold))
-                                .foregroundStyle(.green)
+                                .foregroundStyle(.inkGreen)
                         }
 
                         ViewThatFits(in: .horizontal) {
                             HStack {
-                                metricBlock("Conservative", value: offset.conservative, tint: .secondary)
-                                metricBlock("Planning", value: offset.planning, tint: .green)
+                                metricBlock("Conservative", value: offset.conservative, tint: .muted)
+                                metricBlock("Planning", value: offset.planning, tint: .inkGreen)
                             }
                             VStack(alignment: .leading) {
-                                metricBlock("Conservative", value: offset.conservative, tint: .secondary)
-                                metricBlock("Planning", value: offset.planning, tint: .green)
+                                metricBlock("Conservative", value: offset.conservative, tint: .muted)
+                                metricBlock("Planning", value: offset.planning, tint: .inkGreen)
                             }
                         }
                     }
@@ -584,7 +584,7 @@ struct BudgetSupplementExplorerView: View {
             Section("Guardrail") {
                 Label("Do not use the $5M one-time surplus to pay recurring salaries, benefits, or routine operating lines. That lowers taxes once and creates a replacement problem the next year.", systemImage: "lock.shield")
                     .font(.footnote)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(.inkOrange)
             }
         }
     }
@@ -594,7 +594,7 @@ struct BudgetSupplementExplorerView: View {
             Section("Early Retirement Incentive") {
                 Text("This model estimates budget impact from retirements, lower-cost backfill, and one-time incentive costs. It is a planning screen, not an eligibility list; actual savings require age, service, title, accrued leave, and replacement decisions.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
 
                 earlyRetirementChart
 
@@ -607,14 +607,14 @@ struct BudgetSupplementExplorerView: View {
                 ForEach(BudgetSupplementExplorerData.earlyRetirementAssumptions, id: \.self) { assumption in
                     Label(assumption, systemImage: "checkmark.circle")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
             }
 
             Section("Budget Rule") {
                 Label("Do not count incentive savings as recurring until the first-year payout, accrued-leave liability, backfill plan, and overtime exposure are shown separately.", systemImage: "exclamationmark.triangle")
                     .font(.footnote)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(.inkOrange)
             }
         }
     }
@@ -624,7 +624,7 @@ struct BudgetSupplementExplorerView: View {
             Section("2025 Actual Results") {
                 Text("The Annual Financial Report adds the reality check: it shows what actually happened in 2025 before the 2026 budget became the launch point for the 2027 budget, which the Town Board adopted on November 17, 2026.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
 
                 annualFinancialResultsChart
 
@@ -652,7 +652,7 @@ struct BudgetSupplementExplorerView: View {
 
                             Text(item.note)
                                 .font(.footnote)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                     }
                     .padding(.vertical, 5)
@@ -678,7 +678,7 @@ struct BudgetSupplementExplorerView: View {
             Section("Department Request vs Tentative") {
                 Text("These lines show material differences between the department request and the \(BudgetSupplementExplorerData.newLabel) appropriation. A difference is not automatically good or bad; it should be supported by a budget note, accounting classification, service-level decision, or funding-source explanation.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
 
                 ForEach(BudgetSupplementExplorerData.requestGaps.sorted { $0.gap > $1.gap }) { line in
                     VStack(alignment: .leading, spacing: 8) {
@@ -688,28 +688,28 @@ struct BudgetSupplementExplorerView: View {
                                     .font(.headline)
                                 Text(line.fund)
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                             }
                             Spacer()
                             Text(currency(line.gap))
                                 .font(.subheadline.weight(.semibold))
-                                .foregroundStyle(.red)
+                                .foregroundStyle(.inkRed)
                         }
 
                         ViewThatFits(in: .horizontal) {
                             HStack {
-                                metricBlock("Requested", value: line.request, tint: .blue)
-                                metricBlock(BudgetSupplementExplorerData.newLabel.capitalized, value: line.tentative, tint: .orange)
+                                metricBlock("Requested", value: line.request, tint: .inkBlue)
+                                metricBlock(BudgetSupplementExplorerData.newLabel.capitalized, value: line.tentative, tint: .inkOrange)
                             }
                             VStack(alignment: .leading) {
-                                metricBlock("Requested", value: line.request, tint: .blue)
-                                metricBlock(BudgetSupplementExplorerData.newLabel.capitalized, value: line.tentative, tint: .orange)
+                                metricBlock("Requested", value: line.request, tint: .inkBlue)
+                                metricBlock(BudgetSupplementExplorerData.newLabel.capitalized, value: line.tentative, tint: .inkOrange)
                             }
                         }
 
                         Text(line.note)
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                     .padding(.vertical, 5)
                 }
@@ -730,7 +730,7 @@ struct BudgetSupplementExplorerView: View {
                                     .font(.headline)
                                 Text("Function \(line.code)")
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                             }
                             Spacer()
                             Text(currency(line.tentative))
@@ -740,16 +740,16 @@ struct BudgetSupplementExplorerView: View {
                         HStack {
                             Text("Change from \(BudgetSupplementExplorerData.current == nil ? "2025" : String(BudgetSupplementExplorerData.year - 1))")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                             Spacer()
                             Text(currency(line.change))
                                 .font(.caption.weight(.semibold))
-                                .foregroundStyle(line.change >= 0 ? .orange : .green)
+                                .foregroundStyle(line.change >= 0 ? .inkOrange : .inkGreen)
                         }
 
                         Text(line.note)
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                     .padding(.vertical, 5)
                 }
@@ -762,7 +762,7 @@ struct BudgetSupplementExplorerView: View {
             Section("Convert 2026 Variances Into 2027 Controls (this app's earlier model)") {
                 Text("The accounting test is simple: recurring expenditures should be supported by recurring revenues, one-time resources should be used for one-time needs, and material variances should have a traceable explanation before they become the next year's baseline.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
 
                 ForEach(BudgetSupplementExplorerData.scenarioActions) { action in
                     VStack(alignment: .leading, spacing: 8) {
@@ -788,7 +788,7 @@ struct BudgetSupplementExplorerView: View {
 
                         Text(action.action)
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                     .padding(.vertical, 5)
                 }
@@ -818,7 +818,7 @@ struct BudgetSupplementExplorerView: View {
             .annotation(position: .trailing) {
                 Text(shortCurrency(fund.balance))
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .frame(height: 190)
@@ -835,7 +835,7 @@ struct BudgetSupplementExplorerView: View {
             .annotation(position: .trailing) {
                 Text(shortCurrency(line.change))
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .frame(height: 230)
@@ -852,7 +852,7 @@ struct BudgetSupplementExplorerView: View {
             .annotation(position: .trailing) {
                 Text(shortCurrency(result.operatingResult))
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .frame(height: 210)
@@ -869,7 +869,7 @@ struct BudgetSupplementExplorerView: View {
             .annotation(position: .trailing) {
                 Text(shortCurrency(scenario.annualSavings))
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .frame(height: 190)
@@ -886,7 +886,7 @@ struct BudgetSupplementExplorerView: View {
             .annotation(position: .trailing) {
                 Text(shortCurrency(use.amount))
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .frame(height: 190)
@@ -903,7 +903,7 @@ struct BudgetSupplementExplorerView: View {
             .annotation(position: .trailing) {
                 Text(shortCurrency(offset.planning))
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .frame(height: 230)
@@ -920,7 +920,7 @@ struct BudgetSupplementExplorerView: View {
             .annotation(position: .trailing) {
                 Text(shortCurrency(line.tentative))
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .frame(height: 230)
@@ -935,7 +935,7 @@ struct BudgetSupplementExplorerView: View {
                         .font(.headline)
                     Text("\(line.fund) • \(line.kind.rawValue)")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 Spacer()
                 Text(currency(line.change))
@@ -945,18 +945,18 @@ struct BudgetSupplementExplorerView: View {
 
             ViewThatFits(in: .horizontal) {
                 HStack {
-                    metricBlock(BudgetSupplementExplorerData.priorLabel.capitalized, value: line.adopted2025, tint: .secondary)
+                    metricBlock(BudgetSupplementExplorerData.priorLabel.capitalized, value: line.adopted2025, tint: .muted)
                     metricBlock(BudgetSupplementExplorerData.newLabel.capitalized, value: line.tentative2026, tint: line.kind.tint)
                 }
                 VStack(alignment: .leading) {
-                    metricBlock(BudgetSupplementExplorerData.priorLabel.capitalized, value: line.adopted2025, tint: .secondary)
+                    metricBlock(BudgetSupplementExplorerData.priorLabel.capitalized, value: line.adopted2025, tint: .muted)
                     metricBlock(BudgetSupplementExplorerData.newLabel.capitalized, value: line.tentative2026, tint: line.kind.tint)
                 }
             }
 
             Text(line.note)
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             Label(line.scenarioQuestion, systemImage: "questionmark.bubble")
                 .font(.caption)
@@ -973,30 +973,30 @@ struct BudgetSupplementExplorerView: View {
                         .font(.headline)
                     Text("Fund \(result.fund) • \(BudgetSupplementExplorerData.annualFinancialReportTitle)")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 Spacer()
                 Text(currency(result.operatingResult))
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(result.operatingResult >= 0 ? .green : .orange)
+                    .foregroundStyle(result.operatingResult >= 0 ? .inkGreen : .inkOrange)
             }
 
             ViewThatFits(in: .horizontal) {
                 HStack {
-                    metricBlock("Revenues and sources", value: result.revenuesAndSources, tint: .green)
-                    metricBlock("Expenditures and uses", value: result.expendituresAndUses, tint: .orange)
+                    metricBlock("Revenues and sources", value: result.revenuesAndSources, tint: .inkGreen)
+                    metricBlock("Expenditures and uses", value: result.expendituresAndUses, tint: .inkOrange)
                     metricBlock("Ending balance", value: result.endingBalance, tint: RiverheadTheme.brandSky)
                 }
                 VStack(alignment: .leading) {
-                    metricBlock("Revenues and sources", value: result.revenuesAndSources, tint: .green)
-                    metricBlock("Expenditures and uses", value: result.expendituresAndUses, tint: .orange)
+                    metricBlock("Revenues and sources", value: result.revenuesAndSources, tint: .inkGreen)
+                    metricBlock("Expenditures and uses", value: result.expendituresAndUses, tint: .inkOrange)
                     metricBlock("Ending balance", value: result.endingBalance, tint: RiverheadTheme.brandSky)
                 }
             }
 
             Text(result.note)
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
         .padding(.vertical, 5)
     }
@@ -1009,31 +1009,31 @@ struct BudgetSupplementExplorerView: View {
                         .font(.headline)
                     Text("\(scenario.retirements) retirements • \(replacementText(scenario.replacementRate))")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 Spacer()
                 Text(currency(scenario.annualSavings))
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.green)
+                    .foregroundStyle(.inkGreen)
             }
 
             ViewThatFits(in: .horizontal) {
                 HStack {
-                    metricBlock("Annual savings", value: scenario.annualSavings, tint: .green)
-                    metricBlock("One-time cost", value: scenario.oneTimeCost, tint: .orange)
-                    metricBlock("First-year net", value: scenario.firstYearNet, tint: scenario.firstYearNet >= 0 ? .green : .orange)
+                    metricBlock("Annual savings", value: scenario.annualSavings, tint: .inkGreen)
+                    metricBlock("One-time cost", value: scenario.oneTimeCost, tint: .inkOrange)
+                    metricBlock("First-year net", value: scenario.firstYearNet, tint: scenario.firstYearNet >= 0 ? .inkGreen : .inkOrange)
                 }
                 VStack(alignment: .leading) {
-                    metricBlock("Annual savings", value: scenario.annualSavings, tint: .green)
-                    metricBlock("One-time cost", value: scenario.oneTimeCost, tint: .orange)
-                    metricBlock("First-year net", value: scenario.firstYearNet, tint: scenario.firstYearNet >= 0 ? .green : .orange)
+                    metricBlock("Annual savings", value: scenario.annualSavings, tint: .inkGreen)
+                    metricBlock("One-time cost", value: scenario.oneTimeCost, tint: .inkOrange)
+                    metricBlock("First-year net", value: scenario.firstYearNet, tint: scenario.firstYearNet >= 0 ? .inkGreen : .inkOrange)
                 }
             }
 
             HStack {
                 Text("Estimated payback")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 Spacer()
                 Text("\(String(format: "%.1f", scenario.breakEvenYears)) years")
                     .font(.caption.weight(.semibold))
@@ -1042,7 +1042,7 @@ struct BudgetSupplementExplorerView: View {
 
             Text(scenario.note)
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
         .padding(.vertical, 5)
     }
@@ -1071,7 +1071,7 @@ struct BudgetSupplementExplorerView: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title)
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Text(currency(value))
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(tint)

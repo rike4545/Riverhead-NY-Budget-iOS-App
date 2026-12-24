@@ -34,7 +34,7 @@ struct MeetingDetailView: View {
                             HStack {
                                 VStack(alignment: .leading, spacing: 1) {
                                     Text(m.name).font(.subheadline.weight(.semibold))
-                                    Text(m.title).font(.caption).foregroundStyle(.secondary)
+                                    Text(m.title).font(.caption).foregroundStyle(.muted)
                                 }
                                 Spacer()
                                 if let party = m.party, !party.isEmpty {
@@ -90,7 +90,7 @@ struct MeetingDetailView: View {
         Section {
             Text("Minutes for this meeting haven't been posted yet, so the roll-call votes aren't available. Below is the agenda docket — what the Board was scheduled to decide. The votes will appear here once the Town publishes the minutes (usually two to three days after the meeting).")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .listRowBackground(Color.clear)
         }
 
@@ -134,7 +134,7 @@ struct MeetingDetailView: View {
             if shown.isEmpty {
                 Text(contestedOnly ? "Every resolution at this meeting was unanimous." : "No resolutions recorded.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             } else {
                 ForEach(shown) { res in
                     ResolutionRow(res: res, roster: detail.roster)
@@ -149,7 +149,7 @@ struct MeetingDetailView: View {
         switch party.lowercased().first {
         case "d": return RiverheadTheme.brandBlue
         case "r": return RiverheadTheme.brandCoral
-        default:  return .secondary
+        default:  return .muted
         }
     }
 }
@@ -185,7 +185,7 @@ private struct ResolutionRow: View {
                 let second = (res.seconder.map { ", seconded by \($0)" }) ?? ""
                 Text("Moved by \(mover)\(second)")
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             if let votes = res.votes, !votes.isEmpty {
@@ -248,7 +248,7 @@ private struct FlowChips: View {
         case "aye", "yes":       return RiverheadTheme.brandTeal
         case "nay", "no":        return RiverheadTheme.brandCoral
         case "abstain":          return RiverheadTheme.brandGold
-        default:                 return .secondary   // absent / recused
+        default:                 return .muted   // absent / recused
         }
     }
 }

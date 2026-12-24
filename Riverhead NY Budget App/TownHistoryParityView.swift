@@ -111,10 +111,10 @@ struct NativeTownHistoryParityView: View {
                     Text(data.title).font(.headline)
                     Text(data.asOf)
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                     Text(data.intro)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .historyCard()
@@ -127,7 +127,7 @@ struct NativeTownHistoryParityView: View {
                         .font(.subheadline.weight(.semibold))
                     Text(data.scopeNote)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .historyCard()
@@ -146,10 +146,10 @@ struct NativeTownHistoryParityView: View {
         let officials = terms.inOffice()
         if !officials.isEmpty {
             VStack(alignment: .leading, spacing: 12) {
-                Text("In office now").font(.headline)
+                Text("In office now").font(.headline).accessibilityAddTraits(.isHeader)
                 Text("Riverhead elects \(terms.offices.values.reduce(0) { $0 + $1.seats }) officials. A term starts on January 1 after the election and ends on December 31.")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
 
                 ForEach(officials, id: \.self) { term in
@@ -167,7 +167,7 @@ struct NativeTownHistoryParityView: View {
                 .font(.subheadline.weight(.semibold))
             Text(title)
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Text("\(homeLongDate(term.starts)) to \(homeLongDate(term.ends))")
                 .font(.caption)
             if let next {
@@ -177,14 +177,14 @@ struct NativeTownHistoryParityView: View {
             }
             Text("Next on the ballot: \(homeLongDate((next ?? term).ballotDay))")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
         .accessibilityElement(children: .combine)
     }
 
     private func roster(_ title: String, _ people: [TownHistoryParityDocument.Officeholder]) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(title).font(.headline)
+            Text(title).font(.headline).accessibilityAddTraits(.isHeader)
 
             // Keyed by position: two officeholders can share a name across
             // different terms, and the Sewer Rents collision showed what keying
@@ -212,19 +212,19 @@ struct NativeTownHistoryParityView: View {
                 Spacer(minLength: 6)
                 Text(TownHistoryFormatting.term(start: person.termStart, end: person.termEnd))
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(person.isServing ? Color.accentColor : .secondary)
+                    .foregroundStyle(person.isServing ? Color.accentColor : .muted)
                     .monospacedDigit()
             }
 
             Text(person.note)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
 
             ForEach(Array(person.sources.enumerated()), id: \.offset) { _, source in
                 Text(source)
                     .font(.caption2)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }

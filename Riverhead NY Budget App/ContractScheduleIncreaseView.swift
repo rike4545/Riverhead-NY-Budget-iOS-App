@@ -53,10 +53,11 @@ struct ContractScheduleIncreaseView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Contract Increase Snapshot")
                         .font(.headline)
+                        .accessibilityAddTraits(.isHeader)
 
                     Text("This view estimates how the app's current contract schedules could change 2026 payroll if you carry them forward to \(selectedYear). It is a planning tool, not a substitute for adopted agreements or payroll setup.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
 
                     HStack {
                         projectionMetric("Rows", value: "\(filteredSummary.rowCount)")
@@ -65,15 +66,15 @@ struct ContractScheduleIncreaseView: View {
                     }
 
                     HStack {
-                        projectionMetric("Modeled increase", value: model.currency(filteredSummary.totalIncrease), accent: .orange)
+                        projectionMetric("Modeled increase", value: model.currency(filteredSummary.totalIncrease), accent: .inkOrange)
                         Spacer()
-                        projectionMetric("Projected payroll", value: model.currency(filteredSummary.totalProjected), accent: .green)
+                        projectionMetric("Projected payroll", value: model.currency(filteredSummary.totalProjected), accent: .inkGreen)
                     }
 
                     HStack(spacing: 8) {
-                        statusPill("Active schedule", count: filteredSummary.appliedCount, color: .green)
-                        statusPill("Elapsed", count: filteredSummary.elapsedCount, color: .orange)
-                        statusPill("No future map", count: filteredSummary.unmappedCount, color: .secondary)
+                        statusPill("Active schedule", count: filteredSummary.appliedCount, color: .inkGreen)
+                        statusPill("Elapsed", count: filteredSummary.elapsedCount, color: .inkOrange)
+                        statusPill("No future map", count: filteredSummary.unmappedCount, color: .muted)
                     }
                 }
                 .padding(.vertical, 4)
@@ -101,7 +102,7 @@ struct ContractScheduleIncreaseView: View {
 
                 Text("Future projection carries the current payroll year forward using the app's built-in contract schedule assumptions. If a contract does not reach the selected year, the estimate stops and is marked as elapsed.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             Section("Department → Union Map") {
@@ -112,7 +113,7 @@ struct ContractScheduleIncreaseView: View {
                                 .font(.subheadline)
                             Text("Rows: \(item.count)")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                         Spacer()
                         Text(model.displayName(for: item.group))
@@ -129,11 +130,11 @@ struct ContractScheduleIncreaseView: View {
                 if filteredRows.isEmpty {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(model.errorMessage ?? "No rows found.")
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                         if !model.sourceLabel.isEmpty {
                             Text("Data source: \(model.sourceLabel)")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                     }
                 } else {
@@ -150,7 +151,7 @@ struct ContractScheduleIncreaseView: View {
 
                                     Text(row.title)
                                         .font(.subheadline)
-                                        .foregroundStyle(.secondary)
+                                        .foregroundStyle(.muted)
                                 }
 
                                 Spacer(minLength: 8)
@@ -182,20 +183,20 @@ struct ContractScheduleIncreaseView: View {
                                 VStack(alignment: .trailing, spacing: 2) {
                                     Text(model.currency(estimate.increaseAmount))
                                         .font(.subheadline.weight(.semibold))
-                                        .foregroundStyle(estimate.increaseAmount > 0 ? .orange : .secondary)
+                                        .foregroundStyle(estimate.increaseAmount > 0 ? .inkOrange : .muted)
                                     Text("Projected \(selectedYear): \(model.currency(estimate.projectedAmount))")
                                         .font(.caption)
-                                        .foregroundStyle(.secondary)
+                                        .foregroundStyle(.muted)
                                     Text(estimate.methodLabel)
                                         .font(.caption2)
-                                        .foregroundStyle(.secondary)
+                                        .foregroundStyle(.muted)
                                 }
                             }
 
                             if let note = estimate.note {
                                 Text(note)
                                     .font(.caption2)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                             }
                         }
                         .padding(.vertical, 4)
@@ -220,7 +221,7 @@ struct ContractScheduleIncreaseView: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(label)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Text(value)
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(accent)
@@ -240,7 +241,7 @@ struct ContractScheduleIncreaseView: View {
     private func detailRow(_ label: String, value: String) -> some View {
         HStack(spacing: 8) {
             Text("\(label):")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Text(value)
                 .font(.subheadline.weight(.semibold))
                 .lineLimit(1)
@@ -262,7 +263,7 @@ private struct DepartmentUnionMapEditor: View {
                                 .font(.subheadline)
                             Text("Auto: \(model.displayName(for: model.defaultGroup(forDepartment: dept)))")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
 
                         Spacer()
@@ -656,10 +657,10 @@ enum ContractEstimateStatus: Hashable {
 
     var color: Color {
         switch self {
-        case .baseYear: return .blue
-        case .applied: return .green
-        case .elapsed: return .orange
-        case .unmapped: return .secondary
+        case .baseYear: return .inkBlue
+        case .applied: return .inkGreen
+        case .elapsed: return .inkOrange
+        case .unmapped: return .muted
         }
     }
 }

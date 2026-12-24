@@ -48,6 +48,7 @@ private extension RiverheadCampaignContributionsView {
             VStack(alignment: .leading, spacing: 12) {
                 Text("Original Question")
                     .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
 
                 Text("A developer contributes $225 to a Town official's campaign and later is awarded a Town contract. Does this violate the Town's ethics code?")
                     .fixedSize(horizontal: false, vertical: true)
@@ -56,6 +57,7 @@ private extension RiverheadCampaignContributionsView {
 
                 Text("Key Detail")
                     .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
 
                 Text("A single $225 contribution is below the $1,000 aggregation threshold, so it does not automatically trigger conflict-of-interest disclosure or recusal requirements under §113-4(B)(1)(f).")
                     .fixedSize(horizontal: false, vertical: true)
@@ -73,10 +75,11 @@ private extension RiverheadCampaignContributionsView {
             VStack(alignment: .leading, spacing: 12) {
                 Text("Riverhead Ethics Code")
                     .font(.title.bold())
+                    .accessibilityAddTraits(.isHeader)
 
                 Text("How aggregated campaign donations are treated under Town Code §§ 113-4 and 113-5.")
                     .font(.body)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
 
                 HStack(spacing: 10) {
                     TagView(title: "Threshold", value: ">$1,000")
@@ -120,10 +123,11 @@ private extension RiverheadCampaignContributionsView {
                 HStack {
                     Text("Aggregate Total")
                         .font(.headline)
+                        .accessibilityAddTraits(.isHeader)
                     Spacer()
                     Text(aggregateTotal.currencyString)
                         .font(.headline)
-                        .foregroundStyle(exceedsThreshold ? .red : .primary)
+                        .foregroundStyle(exceedsThreshold ? .inkRed : .primary)
                 }
 
                 Label(
@@ -133,7 +137,7 @@ private extension RiverheadCampaignContributionsView {
                     systemImage: exceedsThreshold ? "exclamationmark.triangle.fill" : "checkmark.circle.fill"
                 )
                 .font(.subheadline.weight(.medium))
-                .foregroundStyle(exceedsThreshold ? .red : .green)
+                .foregroundStyle(exceedsThreshold ? .inkRed : .inkGreen)
             }
         }
     }
@@ -222,6 +226,7 @@ private extension RiverheadCampaignContributionsView {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Still Allowed")
                         .font(.headline)
+                        .accessibilityAddTraits(.isHeader)
                     BulletRow(text: "Receiving lawful campaign contributions")
                     BulletRow(text: "Adding together smaller donations for threshold analysis")
                     BulletRow(text: "An elected official participating after proper disclosure")
@@ -232,6 +237,7 @@ private extension RiverheadCampaignContributionsView {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Not Allowed")
                         .font(.headline)
+                        .accessibilityAddTraits(.isHeader)
                     BulletRow(text: "Quid pro quo arrangements")
                     BulletRow(text: "Steering contracts or approvals in exchange for support")
                     BulletRow(text: "Concealing a relationship that must be disclosed")
@@ -279,6 +285,7 @@ private extension RiverheadCampaignContributionsView {
             VStack(alignment: .leading, spacing: 12) {
                 Text("Claim")
                     .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
 
                 Text("A $225 campaign donation from a developer automatically means the later contract award was unethical or illegal.")
                     .fixedSize(horizontal: false, vertical: true)
@@ -287,6 +294,7 @@ private extension RiverheadCampaignContributionsView {
 
                 Text("Rebuttal")
                     .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
 
                 BulletRow(text: "A single $225 contribution is below the code's $1,000 aggregation threshold for campaign-contributor conflict treatment.")
                 BulletRow(text: "That amount alone does not automatically require recusal or transactional disclosure under the specific contributor provision.")
@@ -336,7 +344,7 @@ private extension RiverheadCampaignContributionsView {
 
                 Text("Source: Suffolk County BOE 2026 Comprehensive Limits Report; NCSL 2025–26 State Limits on Contributions to Candidates.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -350,7 +358,7 @@ private extension RiverheadCampaignContributionsView {
 
                 Text("Immediate family: child, parent, grandparent, sibling, and their spouses.")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
 
                 VStack(alignment: .leading, spacing: 6) {
@@ -368,7 +376,7 @@ private extension RiverheadCampaignContributionsView {
 
                 Text("Source: Suffolk County BOE voter enrollment, Feb 20, 2026 (25,341 total; 6,914 Democrats; 8,919 Republicans).")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -395,7 +403,7 @@ private extension RiverheadCampaignContributionsView {
 
                 Text("Source: Suffolk County BOE 2026 Comprehensive Limits Report; NCSL 2025–26.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -460,7 +468,7 @@ private struct TagView: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title.uppercased())
                 .font(.caption2.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Text(value)
                 .font(.subheadline.weight(.semibold))
         }
@@ -483,7 +491,7 @@ private struct HighlightBox: View {
                 .font(.subheadline.bold())
             Text(message)
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -502,7 +510,7 @@ private struct LimitRow: View {
         HStack {
             Text(label)
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Spacer()
             Text(value)
                 .font(.subheadline.weight(.semibold))
@@ -535,7 +543,7 @@ private struct ComparisonRow: View {
                 .font(.headline)
             Text(detail)
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(14)
@@ -558,7 +566,7 @@ private struct SideBySideRow: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text(leftTitle)
                     .font(.caption.bold())
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 Text(leftDetail)
                     .font(.subheadline)
                     .fixedSize(horizontal: false, vertical: true)
@@ -570,7 +578,7 @@ private struct SideBySideRow: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text(rightTitle)
                     .font(.caption.bold())
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 Text(rightDetail)
                     .font(.subheadline)
                     .fixedSize(horizontal: false, vertical: true)

@@ -54,14 +54,14 @@ struct NewsAndEventsView: View {
             Image(systemName: icon)
                 .font(.title3)
                 .frame(width: 28)
-                .foregroundStyle(.blue)
+                .foregroundStyle(.inkBlue)
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(.headline)
                 Text(subtitle)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             Spacer()

@@ -211,7 +211,7 @@ struct MyTaxesView: View {
         VStack(spacing: 8) {
             Text("Estimate your Town tax and see how it relates to the overall budget.")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .multilineTextAlignment(.center)
         }
         .padding(.top, 6)
@@ -256,7 +256,7 @@ struct MyTaxesView: View {
 
                     Text("per $1,000")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 ViewThatFits(in: .horizontal) {
@@ -275,13 +275,13 @@ struct MyTaxesView: View {
 
                 Label(rateSourceLabel, systemImage: "checkmark.seal")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
             Text("Tip: Assessed value and rate vary by year and property class. For an exact bill, refer to your assessment roll and the adopted tax rates.")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
         .padding()
         .background(cardBG, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
@@ -295,8 +295,8 @@ struct MyTaxesView: View {
 
             sourceChipStrip([
                 ("User inputs", "person.crop.square", Color.accentColor),
-                ("App estimate", "function", .orange),
-                ("Not a bill", "exclamationmark.triangle", .red)
+                ("App estimate", "function", .inkOrange),
+                ("Not a bill", "exclamationmark.triangle", .inkRed)
             ])
 
             VStack(spacing: 8) {
@@ -309,7 +309,7 @@ struct MyTaxesView: View {
 
             Text("Using \(rateSourceLabel.lowercased()) at \(ratePerThousand.formatted(.number.precision(.fractionLength(4)))) per $1,000.")
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding()
@@ -333,18 +333,18 @@ struct MyTaxesView: View {
                 For context, here’s how your estimated bill compares to the total \(ctx.levyYear) **General Fund tax levy**.
                 """)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
                 sourceChipStrip([
                     ("Extracted levy", "tablecells", Color.accentColor),
-                    ("Your estimate", "person.crop.square", .orange)
+                    ("Your estimate", "person.crop.square", .inkOrange)
                 ])
 
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("\(ctx.levyYear) General Fund Levy")
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                         Text(
                             ctx.levy,
                             format: .currency(code: currencyCode)
@@ -358,7 +358,7 @@ struct MyTaxesView: View {
                     VStack(alignment: .trailing, spacing: 4) {
                         Text("Your Estimated Share")
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                         Text("\(sharePct, specifier: "%.3f")%")
                             .font(.title3.weight(.bold))
                             .monospacedDigit()
@@ -374,7 +374,7 @@ struct MyTaxesView: View {
 
                 Text("This is a rough illustration using your inputs and the modelled \(ctx.levyYear) levy. Other funds, special districts, and charges may also appear on your actual bill.")
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
             .padding()
             .background(cardBG, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
@@ -389,11 +389,11 @@ struct MyTaxesView: View {
 
             Text("The rate presets above use the \(String(contextLevyYear)) Adopted Budget's rate table. For last year's bill, Riverhead's official 2025-2026 Receiver of Taxes sheet shows how district charges stack on top of the Town-wide bill. It lists General Town at `61.9482` per $1,000 of assessed value, Highway at `8.6948`, Riverhead Sewer Rent at `11.4606`, Calverton Sewer Rent at `79.2149`, and a single-family residential refuse-collection charge of `$482.40`. The same sheet reports a 2025 equalization rate of `8.16%` and a residential assessment ratio of `7.44%`. The Town's Receiver of Taxes archive also preserves annual tax-rate PDFs back through `2013-2014`, which makes historical year-over-year comparison possible. Town Code also makes clear that Calverton sewer rents are set annually by Town Board resolution with the sewer budget, collected by the Receiver of Taxes, and become a lien on the served property.")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             sourceChipStrip([
                 ("Official rate sheet", "building.columns", Color.accentColor),
-                ("2025-2026", "calendar", .secondary)
+                ("2025-2026", "calendar", .muted)
             ])
 
             VStack(spacing: 8) {
@@ -418,7 +418,7 @@ struct MyTaxesView: View {
             if annualTax <= 0 {
                 Text("Enter values above to see your personal breakdown.")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             } else {
                 VStack(spacing: 10) {
                     ForEach(Array(breakdown.enumerated()), id: \.offset) { _, item in
@@ -432,7 +432,7 @@ struct MyTaxesView: View {
 
             Text("Percentages are illustrative. Replace with adopted budget shares for accuracy.")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
         .padding()
         .background(cardBG, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
@@ -448,7 +448,7 @@ struct MyTaxesView: View {
             New York’s property tax cap generally limits levy growth to the **lesser of 2% or inflation (CPI-U)**, with limited exclusions and a **60% override**. The **Tax Base Growth Factor (TBGF)** adjusts for physical growth in the tax base. This section is an **educational illustration** only; see official guidance for the full formula.
             """)
             .font(.caption)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.muted)
 
             VStack(spacing: 10) {
                 CurrencyField(title: "Prior Year Total Tax Levy", value: $priorYearLevy)
@@ -482,7 +482,7 @@ struct MyTaxesView: View {
 
                         Text("Example TBGF: 1.0072")
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                 }
             }
@@ -604,11 +604,11 @@ struct MyTaxesView: View {
 
                 Text("• Official levy-limit calculations include PILOT adjustments, carryover, capital exclusions, certain pension/tort exclusions, and the 60% override. This demo omits those for clarity.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
 
                 Text("• Always rely on the State Comptroller’s forms and guidance for official filings.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .padding()
@@ -627,7 +627,7 @@ struct MyTaxesView: View {
             For an accurate bill, please refer to the Town of Riverhead’s official assessment roll, adopted tax rates, and any applicable exemptions or special district charges.
             """)
             .font(.caption)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.muted)
         }
         .padding()
         .background(cardBG, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
@@ -649,7 +649,7 @@ struct MyTaxesView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .buttonStyle(.bordered)
-        .tint(ratePerThousand.isApproximately(rate) ? .accentColor : .secondary)
+        .tint(ratePerThousand.isApproximately(rate) ? Color.accentColor : Color.muted)
         .accessibilityLabel("Use \(title) tax rate")
         .accessibilityValue(rate.formatted(.number.precision(.fractionLength(4))) + " per one thousand dollars")
     }
@@ -765,7 +765,7 @@ private struct ReceiptRow: View {
                 Spacer()
                 Text(String(format: "%.1f%%", percent))
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .monospacedDigit()
             }
 

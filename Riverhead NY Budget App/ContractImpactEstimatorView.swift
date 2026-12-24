@@ -43,7 +43,7 @@ public struct ContractImpactEstimatorView: View {
                 if let warning = yearRangeWarning {
                     Label(warning, systemImage: "exclamationmark.triangle.fill")
                         .font(.footnote)
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(.inkOrange)
                 }
 
                 Toggle("Model total town budget impact", isOn: $includeTotalBudget)
@@ -54,7 +54,7 @@ public struct ContractImpactEstimatorView: View {
                 } else {
                     Text("Tip: If you only care about contract pressure, focus on personnel % increase.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
             }
 
@@ -72,7 +72,7 @@ public struct ContractImpactEstimatorView: View {
                                 Text("FTE: \(g.fte, format: .number.precision(.fractionLength(1)))")
                             }
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                         }
                     }
                 }
@@ -90,7 +90,7 @@ public struct ContractImpactEstimatorView: View {
 
                 if results.isEmpty {
                     Text(yearRangeWarning != nil ? "Fix the year range to see results." : "No results — check year range and group inputs.")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 } else {
                     ForEach(results) { r in
                         VStack(alignment: .leading, spacing: 6) {
@@ -104,20 +104,20 @@ public struct ContractImpactEstimatorView: View {
                             if let pct = r.yoyPersonnelPct {
                                 Text("Personnel YoY: \(pct, format: .percent.precision(.fractionLength(2)))  (\((r.yoyPersonnelDelta ?? 0), format: .currency(code: "USD")))")
                                     .font(.footnote)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                             } else {
                                 Text("Personnel YoY: —")
                                     .font(.footnote)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                             }
 
                             if includeTotalBudget, let b = r.totalBudgetCost, let bpct = r.yoyBudgetPct {
                                 Text("Total Budget YoY: \(bpct, format: .percent.precision(.fractionLength(2)))  (\((r.yoyBudgetDelta ?? 0), format: .currency(code: "USD")))")
                                     .font(.footnote)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                                 Text("Total Budget: \(b, format: .currency(code: "USD"))")
                                     .font(.footnote)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                             }
 
                             DisclosureGroup("By group") {
@@ -142,7 +142,7 @@ public struct ContractImpactEstimatorView: View {
             Section("Notes") {
                 Text("This estimator is designed for budget planning: it models wage actions + optional OT/other comp loads + benefits. For best accuracy, enter baseline payroll that already reflects any mid-year contract adjustments in your adopted budget year.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .navigationTitle("Contract Impact Estimator")
@@ -183,7 +183,7 @@ private struct GroupEditor: View {
                     .keyboardType(.decimalPad)
                 Text("Used only if a year has no explicit contract action for this group.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
     }

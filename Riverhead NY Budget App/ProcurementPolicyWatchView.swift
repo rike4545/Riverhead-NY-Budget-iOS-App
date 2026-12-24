@@ -35,7 +35,7 @@ struct ProcurementPolicyWatchView: View {
 
                     Text("A resident-facing lens for when repeat professional-services awards, sole-source claims, or master developer contracts appear to move around the spirit of Riverhead's procurement policy.")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 .padding(.vertical, 4)
             }
@@ -92,7 +92,7 @@ struct ProcurementPolicyWatchView: View {
             Section("Petrocelli / Town Square contract") {
                 Text("J. Petrocelli Riverhead Town Square LLC is the designated master developer for Riverhead's Town Square project. The deal is not just a private hotel application: it ties together public land, a town square, public amenities, construction management, long-term operation and maintenance, grant commitments, and a private hotel / restaurant / retail development.")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
 
                 FactRow(label: "Hearing", value: "A qualified-and-eligible sponsor hearing was held July 22, 2025. RiverheadLOCAL reported the hearing was required before the Town Board could use Urban Renewal Law to designate the sponsor and sell 127 East Main Street without competitive bidding.")
                 FactRow(label: "Designation path", value: "The Town Board had approved an April 2022 resolution designating J. Petrocelli Development Associates as master developer, followed by the 2025 qualified-and-eligible sponsor process. RiverheadLOCAL reported the Aug. 5, 2025 Town Board vote was unanimous.")
@@ -109,7 +109,7 @@ struct ProcurementPolicyWatchView: View {
 
                 Text("That structure does not prove a procurement violation by itself. It does mean the public should be able to see the competitive selection record, the scoring, the appraisal / valuation support, every credit, every amendment, and the taxpayer rationale in one place.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             Section("Public ledger") {
@@ -284,7 +284,7 @@ struct ProcurementPolicyWatchView: View {
 
                 Text("This screen is an oversight checklist, not a legal finding. The standard is simple: if public money, public land, public approvals, or public infrastructure are part of the deal, the public should be able to see why this vendor, why this structure, and why now.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             Section("Sources") {
@@ -385,7 +385,7 @@ struct ProcurementPolicyWatchView: View {
                 .padding(.top, 2)
 
             Text(text)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
     }
 }
@@ -407,7 +407,7 @@ private struct WatchRow: View {
                     .font(.subheadline.weight(.semibold))
                 Text(detail)
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .padding(.vertical, 4)
@@ -424,7 +424,7 @@ private struct FactRow: View {
                 .font(.subheadline.weight(.semibold))
             Text(value)
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
         .padding(.vertical, 3)
     }

@@ -29,7 +29,7 @@ public struct RiverheadFundBalanceAuditView: View {
                         HStack(alignment: .firstTextBaseline, spacing: 8) {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(row.fund).font(.body.weight(.semibold))
-                                Text("Year \(row.year)").font(.caption).foregroundStyle(.secondary)
+                                Text("Year \(row.year)").font(.caption).foregroundStyle(.muted)
                             }
                             Spacer(minLength: 8)
 
@@ -43,13 +43,13 @@ public struct RiverheadFundBalanceAuditView: View {
                             MetricCell(
                                 title: "Gap (pp)",
                                 value: row.gapPercentagePoints.map { String(format: "%.2f", $0) } ?? "—",
-                                tint: row.gapPercentagePoints.map { $0 >= 0 ? .green : .orange }
+                                tint: row.gapPercentagePoints.map { $0 >= 0 ? .inkGreen : .inkOrange }
                             )
 
                             MetricCell(
                                 title: "$ Needed",
                                 value: row.dollarsNeededToTarget.map { nfMoney.string(from: $0 as NSNumber) ?? "—" } ?? "—",
-                                tint: (row.dollarsNeededToTarget ?? 0) == 0 ? .green : .orange
+                                tint: (row.dollarsNeededToTarget ?? 0) == 0 ? .inkGreen : .inkOrange
                             )
                         }
                         .padding(.vertical, 4)
@@ -60,7 +60,7 @@ public struct RiverheadFundBalanceAuditView: View {
             .toolbar {
                 ToolbarItem(placement: .principal) {
                     HStack(spacing: 8) {
-                        Text("Audit").font(.headline)
+                        Text("Audit").font(.headline).accessibilityAddTraits(.isHeader)
                         Divider().frame(height: 16)
                         YearPicker(year: $year, available: availableYears)
                     }
@@ -105,9 +105,9 @@ public struct RiverheadFundBalanceAuditView: View {
             HStack(spacing: 12) {
                 Image(systemName: "shield.checkerboard").font(.title3)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Riverhead — Policy vs Actuals").font(.headline)
+                    Text("Riverhead — Policy vs Actuals").font(.headline).accessibilityAddTraits(.isHeader)
                     Text("Policy: 10% GF • 5% Others • Replenish within 3 years")
-                        .font(.footnote).foregroundStyle(.secondary)
+                        .font(.footnote).foregroundStyle(.muted)
                 }
                 Spacer()
                 StatusBadge(text: gfStatus)
@@ -135,7 +135,7 @@ public struct RiverheadFundBalanceAuditView: View {
 
     private var tableHeader: some View {
         HStack {
-            Text("Fund").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+            Text("Fund").font(.caption.weight(.semibold)).foregroundStyle(.muted)
             Spacer(minLength: 8)
             MetricHeader("% of Exp")
             MetricHeader("Target")
@@ -152,7 +152,7 @@ public struct RiverheadFundBalanceAuditView: View {
 
     private func tintForPercent(_ fraction: Double?, target: Double) -> Color? {
         guard let f = fraction else { return nil }
-        return f >= target ? .green : .orange
+        return f >= target ? .inkGreen : .inkOrange
     }
 }
 
@@ -199,7 +199,7 @@ private struct MetricHeader: View {
     let text: String
     init(_ text: String) { self.text = text }
     var body: some View {
-        Text(text).font(.caption2).foregroundStyle(.secondary)
+        Text(text).font(.caption2).foregroundStyle(.muted)
             .frame(width: 86, alignment: .trailing)
     }
 }
@@ -210,7 +210,7 @@ private struct MetricCell: View {
     var tint: Color? = nil
     var body: some View {
         VStack(alignment: .trailing, spacing: 2) {
-            Text(title).font(.caption2).foregroundStyle(.secondary)
+            Text(title).font(.caption2).foregroundStyle(.muted)
             Text(value).font(.callout.monospacedDigit()).foregroundStyle(tint ?? .primary)
         }
         .frame(width: 86, alignment: .trailing)
@@ -220,8 +220,8 @@ private struct MetricCell: View {
 private struct StatusBadge: View {
     let text: String
     private var badgeColor: Color {
-        if text.localizedCaseInsensitiveContains("Meets") { return Color.green.opacity(0.15) }
-        if text.localizedCaseInsensitiveContains("Below") { return Color.orange.opacity(0.15) }
+        if text.localizedCaseInsensitiveContains("Meets") { return Color.inkGreen.opacity(0.15) }
+        if text.localizedCaseInsensitiveContains("Below") { return Color.inkOrange.opacity(0.15) }
         return Color.gray.opacity(0.15)
     }
     var body: some View {

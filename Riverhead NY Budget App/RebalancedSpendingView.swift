@@ -56,13 +56,13 @@ struct RebalancedSpendingView: View {
 
                 Text("This view is a practical rebalancing lens, not an audit accusation. It surfaces the accounts that moved the most, look unusually stretched, or appear too lean for the service goals the Town is describing. It compares the 2025 and 2026 Adopted Budgets account by account, the lines this app flagged before 2027, and shows what the 2027 Adopted Budget did with each.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             Section("Quick Read") {
-                quickReadRow("Tighten list", value: "\(tightenCount) accounts", tint: .orange)
-                quickReadRow("Strengthen list", value: "\(strengthenCount) accounts", tint: .teal)
-                quickReadRow("Largest upward watch list", value: tightenShift.formatted(.currency(code: "USD")), tint: .red)
+                quickReadRow("Tighten list", value: "\(tightenCount) accounts", tint: .inkOrange)
+                quickReadRow("Strengthen list", value: "\(strengthenCount) accounts", tint: .inkTeal)
+                quickReadRow("Largest upward watch list", value: tightenShift.formatted(.currency(code: "USD")), tint: .inkRed)
             }
 
             Section("Visual Summary") {
@@ -79,7 +79,7 @@ struct RebalancedSpendingView: View {
                                     .font(.headline)
                                 Text(item.fundFunction)
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                             }
                             Spacer(minLength: 12)
                             Text(item.direction.rawValue)
@@ -95,7 +95,7 @@ struct RebalancedSpendingView: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("2025")
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                                 Text(item.adopted2025, format: .currency(code: "USD"))
                                     .font(.subheadline.weight(.semibold))
                             }
@@ -103,10 +103,10 @@ struct RebalancedSpendingView: View {
                             VStack(alignment: .center, spacing: 2) {
                                 Text("Change")
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                                 Text(primaryChangeText(for: item))
                                     .font(.subheadline.weight(.semibold))
-                                    .foregroundStyle(item.change >= 0 ? .orange : .green)
+                                    .foregroundStyle(item.change >= 0 ? .inkOrange : .inkGreen)
                                 if let changeLabel = item.changeLabel, abs(item.change) >= 0.5 {
                                     Text(changeLabel)
                                         .font(.caption2.weight(.semibold))
@@ -117,7 +117,7 @@ struct RebalancedSpendingView: View {
                             VStack(alignment: .trailing, spacing: 2) {
                                 Text("2026")
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                                 Text(item.adopted2026, format: .currency(code: "USD"))
                                     .font(.subheadline.weight(.semibold))
                             }
@@ -131,13 +131,13 @@ struct RebalancedSpendingView: View {
                             } else {
                                 Text("Not a separate line in the \(String(year)) Adopted Budget.")
                                     .font(.footnote.weight(.semibold))
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                             }
                         }
 
                         Text(item.rationale)
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                     .padding(.vertical, 6)
                 }
@@ -160,8 +160,8 @@ struct RebalancedSpendingView: View {
 
     private func color(for direction: RebalanceDirection) -> Color {
         switch direction {
-        case .tighten: return .orange
-        case .strengthen: return .teal
+        case .tighten: return .inkOrange
+        case .strengthen: return .inkTeal
         }
     }
 
@@ -200,7 +200,7 @@ struct RebalancedSpendingView: View {
                     title: "Tighten",
                     value: "\(tightenCount) accounts",
                     detail: tightenShift.formatted(.currency(code: "USD")),
-                    tint: .orange,
+                    tint: .inkOrange,
                     systemImage: "slider.horizontal.3"
                 )
 
@@ -208,7 +208,7 @@ struct RebalancedSpendingView: View {
                     title: "Strengthen",
                     value: "\(strengthenCount) accounts",
                     detail: strengthenShift.formatted(.currency(code: "USD")),
-                    tint: .teal,
+                    tint: .inkTeal,
                     systemImage: "plus.forwardslash.minus"
                 )
             }
@@ -220,7 +220,7 @@ struct RebalancedSpendingView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Largest movement, 2025 to 2026 adopted")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             Chart(topMovers) { item in
                 BarMark(
@@ -231,7 +231,7 @@ struct RebalancedSpendingView: View {
                 .annotation(position: .trailing) {
                     Text(chartAnnotation(for: item))
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .monospacedDigit()
                 }
                 .accessibilityLabel("\(item.account), changed \(item.change.formatted(.currency(code: "USD")))")
@@ -256,7 +256,7 @@ struct RebalancedSpendingView: View {
                     .font(.subheadline.weight(.semibold))
                 Text(value)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 Text(detail)
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(tint)

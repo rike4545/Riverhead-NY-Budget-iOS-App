@@ -136,7 +136,7 @@ struct PeerTitlePayView: View {
                 if let m = s.medianRiverheadVsSouthampton2026Pct {
                     Text("For the typical title, Riverhead's median salary is \(pct(abs(m))) \(m < 0 ? "below" : "above") Southampton's. Southold publishes salaries only for elected offices, so it appears there alone.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -155,7 +155,7 @@ struct PeerTitlePayView: View {
         }
         return Section {
             if rows.isEmpty {
-                Text("No job title matches.").foregroundStyle(.secondary)
+                Text("No job title matches.").foregroundStyle(.muted)
             }
             ForEach(rows) { t in
                 NavigationLink {
@@ -181,7 +181,7 @@ struct PeerTitlePayView: View {
                 if let gap {
                     Text(signedPct(gap))
                         .font(.footnote.weight(.bold))
-                        .foregroundStyle(gap < 0 ? RiverheadTheme.brandCoral : .green)
+                        .foregroundStyle(gap < 0 ? RiverheadTheme.brandCoral : .inkGreen)
                         .monospacedDigit()
                         .accessibilityLabel("Riverhead \(pct(abs(gap))) \(gap < 0 ? "below" : "above") \(peer)")
                 }
@@ -190,7 +190,7 @@ struct PeerTitlePayView: View {
                 t.towns[town]?.current.map { "\(town) \(money($0.median))" }
             }.joined(separator: " · "))
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .monospacedDigit()
         }
         .accessibilityElement(children: .combine)
@@ -271,7 +271,7 @@ struct PeerTitlePayDetailView: View {
                                 }
                                 Text(detailLine(p.stat))
                                     .font(.caption2)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                                     .monospacedDigit()
                             }
                             .accessibilityElement(children: .combine)
@@ -283,13 +283,13 @@ struct PeerTitlePayDetailView: View {
                                 Spacer()
                                 Text(signedPct(real))
                                     .font(.footnote.weight(.bold))
-                                    .foregroundStyle(real < -2 ? RiverheadTheme.brandCoral : (real > 2 ? .green : .secondary))
+                                    .foregroundStyle(real < -2 ? RiverheadTheme.brandCoral : (real > 2 ? .inkGreen : .muted))
                                     .monospacedDigit()
                             }
                             .accessibilityElement(children: .combine)
                             Text("\(signedPct(nominal)) before inflation; New York-area prices rose \(pct(inflation(s.year, c.year))) over the same years.")
                                 .font(.caption2)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                     }
                 }
@@ -297,7 +297,7 @@ struct PeerTitlePayDetailView: View {
             Section {
                 Text("A median moves with who holds the title, how many are new and how many senior, as well as with the pay scale. Salaries only: no benefits, overtime, longevity or stipends.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .listStyle(.insetGrouped)

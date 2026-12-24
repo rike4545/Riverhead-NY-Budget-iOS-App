@@ -38,7 +38,7 @@ struct SeparationPayView: View {
         Section {
             Text(SeparationPay.overtimeFinding)
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         } header: {
             Label("Where end-of-career money shows up", systemImage: "arrow.down.right.circle")
         }
@@ -52,10 +52,10 @@ struct SeparationPayView: View {
             let maxAmt = SeparationPay.liability.map(\.amount).max() ?? 1
             ForEach(SeparationPay.liability) { y in
                 HStack(spacing: 8) {
-                    Text(y.asOf).font(.caption2).foregroundStyle(.secondary).frame(width: 108, alignment: .leading)
+                    Text(y.asOf).font(.caption2).foregroundStyle(.muted).frame(width: 108, alignment: .leading)
                     GeometryReader { geo in
                         RoundedRectangle(cornerRadius: 3)
-                            .fill(Color.red.opacity(0.75))
+                            .fill(Color.inkRed.opacity(0.75))
                             .frame(width: max(2, geo.size.width * (y.amount / maxAmt)), height: 14)
                             .frame(maxHeight: .infinity, alignment: .center)
                     }
@@ -67,9 +67,9 @@ struct SeparationPayView: View {
             }
 
             Text("Read this before quoting the jump: \(SeparationPay.gasb101Note)")
-                .font(.caption).foregroundStyle(.secondary)
+                .font(.caption).foregroundStyle(.muted)
             Text("Source: \(SeparationPay.liabilitySource)")
-                .font(.caption2).foregroundStyle(.tertiary)
+                .font(.caption2).foregroundStyle(.muted)
         } header: {
             Label("What the Town says it owes", systemImage: "doc.text.magnifyingglass")
         }
@@ -87,7 +87,7 @@ struct SeparationPayView: View {
             }
             Text("The median is the important number. At \(money(summary.medianFinalYearResidual)), the typical separation is unremarkable. Precisely **\(summary.concentratedCount) of the \(summary.separations)** people here account for **\(Int((summary.concentratedShare * 100).rounded()))%** of the entire total. This is a tail, not a norm, and any reading that implies most departing employees receive a windfall is wrong.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         } header: {
             Label("What separations actually paid out", systemImage: "dollarsign.circle")
         } footer: {
@@ -101,7 +101,7 @@ struct SeparationPayView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(SeparationPay.label(g.group)).font(.footnote.weight(.semibold))
                     Text("\(g.separations) separations · \(money(g.excessOverCareerAverage)) above career average · median year \(money(g.medianFinalYearResidual))")
-                        .font(.caption2).foregroundStyle(.secondary)
+                        .font(.caption2).foregroundStyle(.muted)
                 }
                 .padding(.vertical, 1)
             }
@@ -123,10 +123,10 @@ struct SeparationPayView: View {
     private var caveatsSection: some View {
         Section {
             ForEach(SeparationPay.caveats, id: \.self) { c in
-                Label(c, systemImage: "info.circle").font(.caption).foregroundStyle(.secondary)
+                Label(c, systemImage: "info.circle").font(.caption).foregroundStyle(.muted)
             }
             Text("What's missing: \(SeparationPay.whatWouldSettleIt)")
-                .font(.caption).foregroundStyle(.secondary)
+                .font(.caption).foregroundStyle(.muted)
         } header: {
             Label("The limits of this analysis", systemImage: "exclamationmark.triangle")
         }
@@ -134,7 +134,7 @@ struct SeparationPayView: View {
 
     private func stat(_ label: String, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 1) {
-            Text(label.uppercased()).font(.caption2.weight(.bold)).foregroundStyle(.tertiary)
+            Text(label.uppercased()).font(.caption2.weight(.bold)).foregroundStyle(.muted)
             Text(value).font(.subheadline.weight(.semibold)).monospacedDigit()
         }
         .frame(maxWidth: .infinity, alignment: .leading)

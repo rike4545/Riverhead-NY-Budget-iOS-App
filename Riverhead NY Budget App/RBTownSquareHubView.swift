@@ -21,7 +21,7 @@ struct RBTownSquareHubView: View {
 
     @Environment(\.openURL) private var openURL
 
-    var accent: Color = .indigo
+    var accent: Color = .inkIndigo
 
     var body: some View {
         List {
@@ -29,9 +29,10 @@ struct RBTownSquareHubView: View {
                 VStack(alignment: .leading, spacing: 10) {
                     Text("Start Here")
                         .font(.headline)
+                        .accessibilityAddTraits(.isHeader)
 
                     Text("Town Square is a downtown redevelopment deal that combines public land, a new public square, private hotel/restaurant/retail construction, grants, debt timing, and long-term operations. This page separates the public agreement from later project announcements so residents can see what is actually in the deal.")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
 
                     VStack(alignment: .leading, spacing: 6) {
                         bullet("**Master Developer Agreement:** the main contract naming the developer and setting land-sale, grant-credit, construction-management, and operation terms.")
@@ -41,7 +42,7 @@ struct RBTownSquareHubView: View {
                         bullet("**Tools below:** calculators and checklists that turn those documents into resident-friendly questions.")
                     }
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 }
                 .padding(.vertical, 4)
             }
@@ -49,7 +50,7 @@ struct RBTownSquareHubView: View {
             Section("Project snapshot") {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("The simplest way to read the project is in two layers: the signed agreement controls the land and deal terms, while later public reporting describes the bigger buildout residents expect to see downtown.")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
 
                     VStack(alignment: .leading, spacing: 6) {
                         bullet("**Signed deal terms:** \(TownSquareCoreTerms.mdaExecutionMonthYear) agreement; $\(Int(TownSquareCoreTerms.purchasePrice).formatted()) land purchase price; 5% down payment; up to $\(Int(TownSquareCoreTerms.totalGrantCommitments).formatted()) in listed grant credits if already paid to the Town.")
@@ -60,7 +61,7 @@ struct RBTownSquareHubView: View {
                         bullet("**Ongoing obligation:** the agreement references a $\(Int(TownSquareCoreTerms.townSquareOMAnnualFee).formatted()) annual operation-and-management fee for \(TownSquareCoreTerms.townSquareOMTermYears) years.")
                     }
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 }
                 .padding(.vertical, 4)
             }
@@ -68,7 +69,7 @@ struct RBTownSquareHubView: View {
             Section("Current Hotel Plan Review") {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("The Peconic River Hotel plan had its site plan and special permit hearing on \(TownSquareCoreTerms.latestHotelProposalPublicHearingDate), and the Town Board approved it unanimously on August 4, 2026 (resolution 2026-746). This is the site-plan and special-permit layer, not the same thing as the executed Master Developer Agreement.")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
 
                     VStack(alignment: .leading, spacing: 6) {
                         bullet("**Hotel scale:** \(TownSquareCoreTerms.latestHotelProposalStories) stories, \(TownSquareCoreTerms.latestHotelProposalRooms) rooms, and about \(TownSquareCoreTerms.latestHotelProposalSquareFeet.formatted()) square feet.")
@@ -80,14 +81,14 @@ struct RBTownSquareHubView: View {
                         bullet("**SEQRA scope to watch:** the Town's consultant recommended a limited review on the theory that Town Square is a flood-mitigation project. A 94-room hotel is its own action — watch for a segmentation question under 6 NYCRR 617.3(g), and ask that Water and Sewer District letters of availability be in the file before any approval.")
                     }
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 }
             }
 
             Section("IDA tax-break application") {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("The developer has applied to the Riverhead Industrial Development Agency for tax breaks. The agency accepted the amended application on August 3, 2026 (resolution #18-26), held hearings on September 28, October 5 and December 7, 2026. On December 7 it closed the hearing 3-0 without deciding; its chair said the payment schedule was not finished. As of December 10 no meeting to vote had been scheduled. Figures below are the applicant's own, from the application the agency has posted.")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
 
                     VStack(alignment: .leading, spacing: 6) {
                         bullet("**Property tax:** a 20-year PILOT (payment in lieu of taxes), which the application calls an enhanced abatement. The agency's standard is 10 years, starting at 50 percent of the added assessed value and falling 5 points a year.")
@@ -98,7 +99,7 @@ struct RBTownSquareHubView: View {
                         bullet("**Dropped since 2022:** the April 2022 plan had 3,600 square feet of museum space and a rooftop bar and pool, as RiverheadLOCAL reported it. Neither is in the approved building.")
                     }
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
 
                     LinkRow(title: "IDA application (PDF)", url: TownSquareCoreTerms.idaApplicationURL)
                     LinkRow(title: "IDA resolution #18-26 (PDF)", url: TownSquareCoreTerms.idaResolution1826URL)
@@ -109,7 +110,7 @@ struct RBTownSquareHubView: View {
             Section("What Residents Should Watch") {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("The important question is not just whether Town Square sounds good. It is whether the public costs, private benefits, competition, debt, grants, parking, and operating duties are visible enough for residents to judge the tradeoff.")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
 
                     VStack(alignment: .leading, spacing: 6) {
                         bullet("Does every public dollar have a named funding source?")
@@ -119,7 +120,7 @@ struct RBTownSquareHubView: View {
                         bullet("If the Final Pattern Book was adopted or treated as official guidance, does the hotel review show a clear consistency analysis for massing, frontage, streetscape, parking, and public-space design?")
                     }
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 }
                 .padding(.vertical, 4)
             }
@@ -127,7 +128,7 @@ struct RBTownSquareHubView: View {
             Section("Science Center Civic Action") {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("The Long Island Science Center issue should be read as part of the same downtown-policy file: the Town Square plan depends on land control, but Riverhead also has a public interest in keeping a visible STEM museum active downtown.")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
 
                     VStack(alignment: .leading, spacing: 6) {
                         bullet("After the \(TownSquareCoreTerms.scienceCenterPublicHearingDate) public hearing, the Town Board voted on \(TownSquareCoreTerms.scienceCenterCondemnationVoteDate) to begin condemnation of the Science Center's \(TownSquareCoreTerms.scienceCenterBuildingAddress) building (the former Swezey's). That vote — not the hearing — is the likely trigger for the EDPL §207 challenge window.")
@@ -136,7 +137,7 @@ struct RBTownSquareHubView: View {
                         bullet("Resident questions should focus on public purpose, cost, appraisal, relocation or reuse plan, impact on the nonprofit, and whether a negotiated museum-support path is cheaper and better than a taking.")
                     }
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 }
                 .padding(.vertical, 4)
 
@@ -148,7 +149,7 @@ struct RBTownSquareHubView: View {
             Section("Museum Tax Lens") {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("A museum tax is not the only answer, but Long Island examples show a concrete policy alternative to repeated crisis fights: voters can be asked whether a cultural or educational institution deserves stable, recurring community support in exchange for public benefits.")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
 
                     VStack(alignment: .leading, spacing: 6) {
                         bullet("**Legal hook:** New York Education Law §253 says the provisions in that library-law part apply equally to libraries, museums, and combined library/museum institutions, which is why museum propositions can be discussed through the library-tax framework.")
@@ -158,7 +159,7 @@ struct RBTownSquareHubView: View {
                         bullet("For Riverhead, the policy question is whether a STEM/cultural district support model should be studied before the Town spends money on condemnation, litigation, acquisition, demolition, or replacement public amenities. Any proposal should cite the exact legal authority and ballot language.")
                     }
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 }
                 .padding(.vertical, 4)
 
@@ -171,7 +172,7 @@ struct RBTownSquareHubView: View {
             Section("Fund balance lens") {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Fund balance is the Town's financial cushion. Town Square affects that cushion if the Town uses reserves to pay costs, cover overruns, or fill timing gaps before grants, sale proceeds, or debt repayment arrive.")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
 
                     VStack(alignment: .leading, spacing: 6) {
                         bullet("Riverhead's policy floor used elsewhere in the app is **15% of operating appropriations** for the General Fund.")
@@ -180,7 +181,7 @@ struct RBTownSquareHubView: View {
                         bullet("Using debt can protect cash in the short run but adds future debt-service payments. Using fund balance avoids borrowing but lowers the reserve cushion unless the Town rebuilds it later.")
                     }
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 }
                 .padding(.vertical, 4)
             }
@@ -267,7 +268,7 @@ struct RBTownSquareHubView: View {
             Label(title, systemImage: systemImage)
             Text(subtitle)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
         .padding(.vertical, 2)
     }
@@ -295,7 +296,7 @@ private struct LinkRow: View {
                 Text(title).font(.subheadline.weight(.semibold))
                 Text(url.absoluteString)
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .lineLimit(1)
             }
             .padding(.vertical, 2)

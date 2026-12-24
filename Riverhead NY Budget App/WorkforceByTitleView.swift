@@ -125,9 +125,10 @@ struct WorkforceByTitleView: View {
                     Text("Workforce by Title")
                         .font(.title3.weight(.bold))
                         .foregroundStyle(RiverheadTheme.textPrimary)
+                        .accessibilityAddTraits(.isHeader)
                     Text("How many people hold each job title, and how each title's headcount has changed. Titles are available 2022 onward; seasonal roles such as lifeguards and recreation aides run high because everyone paid during the season counts for that year.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(.vertical, 4)
@@ -158,7 +159,7 @@ struct WorkforceByTitleView: View {
             Section {
                 if rows.isEmpty {
                     Text(file == nil ? "Title data is unavailable." : "No titles match “\(query)”.")
-                        .font(.footnote).foregroundStyle(.secondary)
+                        .font(.footnote).foregroundStyle(.muted)
                 } else {
                     ForEach(rows) { row in
                         TitleRowView(row: row, years: years, latestYear: latestYearLabel)
@@ -204,10 +205,10 @@ private struct TitleRowView: View {
                 ForEach(years, id: \.self) { y in
                     let v = row.counts[String(y)] ?? 0
                     VStack(alignment: .leading, spacing: 1) {
-                        Text(String(y)).font(.caption2).foregroundStyle(.secondary)
+                        Text(String(y)).font(.caption2).foregroundStyle(.muted)
                         Text(v > 0 ? "\(v)" : "—")
                             .font(.headline.weight(String(y) == latestYear ? .black : .regular))
-                            .foregroundStyle(v > 0 ? RiverheadTheme.textPrimary : .secondary)
+                            .foregroundStyle(v > 0 ? RiverheadTheme.textPrimary : .muted)
                     }
                 }
             }
@@ -220,7 +221,7 @@ private struct TitleRowView: View {
             if let w = row.wage2026, !w.derivedLine.isEmpty {
                 Text(w.derivedLine)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -231,7 +232,7 @@ private struct TitleRowView: View {
         let (label, tint): (String, Color) = {
             if row.delta > 0 { return ("▲ +\(row.delta)", RiverheadTheme.brandTeal) }
             if row.delta < 0 { return ("▼ \(-row.delta)", RiverheadTheme.brandCoral) }
-            return ("no change", .secondary)
+            return ("no change", .muted)
         }()
         return Text(label)
             .font(.caption2.weight(.bold))

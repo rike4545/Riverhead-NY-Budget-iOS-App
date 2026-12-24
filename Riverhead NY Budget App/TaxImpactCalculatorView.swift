@@ -144,6 +144,8 @@ struct TaxImpactCalculatorView: View {
                             .foregroundStyle(RiverheadTheme.accent)
                     }
                     Slider(value: $assessedValue, in: 10_000...200_000, step: 1_000)
+                        .accessibilityLabel("Your assessed value")
+                        .accessibilityValue(assessedValue.formatted(.currency(code: "USD").precision(.fractionLength(0))))
                         .tint(RiverheadTheme.accent)
                     HStack {
                         Text("Estimated market value: \(estimatedMarketValue.formatted(.currency(code: "USD").precision(.fractionLength(0))))")
@@ -166,10 +168,12 @@ struct TaxImpactCalculatorView: View {
                         Spacer()
                         Text((levyChangePct / 100), format: .percent.precision(.fractionLength(1)))
                             .font(.subheadline.weight(.bold))
-                            .foregroundStyle(levyChangePct >= 0 ? .orange : .green)
+                            .foregroundStyle(levyChangePct >= 0 ? .inkOrange : .inkGreen)
                     }
                     Slider(value: $levyChangePct, in: -5...10, step: 0.1)
-                        .tint(levyChangePct >= 0 ? .orange : .green)
+                        .accessibilityLabel("Proposed levy change")
+                        .accessibilityValue((levyChangePct / 100).formatted(.percent.precision(.fractionLength(1))))
+                        .tint(levyChangePct >= 0 ? .inkOrange : .inkGreen)
                     HStack {
                         Text("Dollar change in levy")
                             .font(.caption2)
@@ -178,7 +182,7 @@ struct TaxImpactCalculatorView: View {
                         let rawDelta = baseLevy * (levyChangePct / 100)
                         Text(rawDelta, format: .currency(code: "USD").precision(.fractionLength(0)))
                             .font(.caption2.weight(.semibold))
-                            .foregroundStyle(rawDelta >= 0 ? .orange : .green)
+                            .foregroundStyle(rawDelta >= 0 ? .inkOrange : .inkGreen)
                     }
                 }
 
@@ -192,10 +196,12 @@ struct TaxImpactCalculatorView: View {
                         Spacer()
                         Text(reserveOffset, format: .currency(code: "USD").precision(.fractionLength(0)))
                             .font(.subheadline.weight(.bold))
-                            .foregroundStyle(reserveOffset > 0 ? .blue : RiverheadTheme.textSecondary)
+                            .foregroundStyle(reserveOffset > 0 ? .inkBlue : RiverheadTheme.textSecondary)
                     }
                     Slider(value: $reserveOffset, in: 0...5_000_000, step: 50_000)
-                        .tint(.blue)
+                        .accessibilityLabel("Reserve draw")
+                        .accessibilityValue(reserveOffset.formatted(.currency(code: "USD").precision(.fractionLength(0))))
+                        .tint(.inkBlue)
                     Text("Appropriating fund balance reduces the net levy, lowering the rate. $1M deployed ≈ \((1_000_000 / totalTaxableAV * 1_000).formatted(.number.precision(.fractionLength(4)))) per $1,000 AV rate reduction.")
                         .font(.caption2)
                         .foregroundStyle(RiverheadTheme.textSecondary)
@@ -235,27 +241,27 @@ struct TaxImpactCalculatorView: View {
                         .foregroundStyle(RiverheadTheme.textSecondary)
                 }
                 .font(.system(.largeTitle, design: .rounded, weight: .bold))
-                .foregroundStyle(annualImpact > 0 ? .red : (annualImpact < 0 ? .green : RiverheadTheme.textSecondary))
+                .foregroundStyle(annualImpact > 0 ? .inkRed : (annualImpact < 0 ? .inkGreen : RiverheadTheme.textSecondary))
 
                 HStack {
                     Text("\(monthlyImpact >= 0 ? "+" : "")\(monthlyImpact, format: .currency(code: "USD").precision(.fractionLength(2))) / month")
                 }
                 .font(.subheadline)
-                .foregroundStyle(annualImpact > 0 ? .red.opacity(0.8) : .green.opacity(0.8))
+                .foregroundStyle(annualImpact > 0 ? .inkRed.opacity(0.8) : .inkGreen.opacity(0.8))
 
                 Divider().opacity(0.25)
 
                 metricRow("Net levy (proposed)", value: netLevy.formatted(.currency(code: "USD").precision(.fractionLength(0))), color: RiverheadTheme.textPrimary)
-                metricRow("Levy change from base", value: (levyDelta >= 0 ? "+" : "") + levyDelta.formatted(.currency(code: "USD").precision(.fractionLength(0))), color: levyDelta >= 0 ? .orange : .green)
+                metricRow("Levy change from base", value: (levyDelta >= 0 ? "+" : "") + levyDelta.formatted(.currency(code: "USD").precision(.fractionLength(0))), color: levyDelta >= 0 ? .inkOrange : .inkGreen)
                 metricRow("New General Town rate", value: "\(newGeneralTownRate.formatted(.number.precision(.fractionLength(4)))) per $1,000", color: RiverheadTheme.textPrimary)
-                metricRow("Rate change", value: (rateChange >= 0 ? "+" : "") + rateChange.formatted(.number.precision(.fractionLength(4))), color: rateChange >= 0 ? .orange : .green)
+                metricRow("Rate change", value: (rateChange >= 0 ? "+" : "") + rateChange.formatted(.number.precision(.fractionLength(4))), color: rateChange >= 0 ? .inkOrange : .inkGreen)
 
                 if reserveOffset > 0 {
                     Divider().opacity(0.2)
                     let savingFromReserve = -(reserveOffset / totalTaxableAV * 1_000) * (assessedValue / 1_000)
                     Text("The \(reserveOffset.formatted(.currency(code: "USD").precision(.fractionLength(0)))) reserve draw saves approximately \(abs(savingFromReserve).formatted(.currency(code: "USD").precision(.fractionLength(2))))/year on this assessment, or \((abs(savingFromReserve)/12).formatted(.currency(code: "USD").precision(.fractionLength(2))))/month.")
                         .font(.caption)
-                        .foregroundStyle(.blue)
+                        .foregroundStyle(.inkBlue)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -342,7 +348,7 @@ struct TaxImpactCalculatorView: View {
                     Text("• General Town rate falls by \((1_000_000 / totalTaxableAV * 1_000).formatted(.number.precision(.fractionLength(4))))/M")
                         .font(.caption2).foregroundStyle(RiverheadTheme.textSecondary)
                     Text("• This assessment saves \(perMillionSaving.formatted(.currency(code: "USD").precision(.fractionLength(2))))/year")
-                        .font(.caption2).foregroundStyle(.blue)
+                        .font(.caption2).foregroundStyle(.inkBlue)
                 }
 
                 Text("OSC cautions that using fund balance as a recurring levy offset is a structural risk — it depletes reserves without addressing the underlying spending growth. Reserve draws are appropriate for one-time purposes or to smooth a transition, with a clear replenishment plan.")

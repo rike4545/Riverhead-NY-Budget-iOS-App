@@ -58,7 +58,7 @@ struct FundDetailExplorerView: View {
             Section {
                 Text("Figures are each adopted budget’s Summary page, newest first: \(BudgetStages.currentYear.map(String.init) ?? "2027") here, with every adopted year on file in the detail view.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .automatic), prompt: "Search funds")
@@ -162,14 +162,14 @@ private struct FundExplorerRow: View {
                     snapshot(label: "App \(BudgetStages.currentYear.map(String.init) ?? "2027")", value: app2026)
                 }
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             }
 
             Spacer()
 
             Button(action: toggleFavorite) {
                 Image(systemName: isFavorite ? "star.fill" : "star")
-                    .foregroundStyle(isFavorite ? RiverheadTheme.accent : .secondary)
+                    .foregroundStyle(isFavorite ? RiverheadTheme.accent : .muted)
                     .imageScale(.medium)
                     .padding(.top, 2)
             }
@@ -182,7 +182,7 @@ private struct FundExplorerRow: View {
     @ViewBuilder
     private func snapshot(label: String, value: Double?) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(label).font(.caption2).foregroundStyle(.secondary)
+            Text(label).font(.caption2).foregroundStyle(.muted)
             Text(valueString(value))
                 .font(.caption.monospacedDigit())
                 .foregroundStyle(RiverheadTheme.textSecondary)

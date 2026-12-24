@@ -305,7 +305,8 @@ enum BudgetLiveParityCatalog {
         .init(title: "Tools and rights", routes: [
             .init(title: "Fiscal impact statement helper", path: "/fiscal-impact-helper/", systemImage: "doc.text.fill", detail: "For Town staff: pick a department and up to ten journal entries, reconcile them, and print the Fiscal Impact Statement."),
             .init(title: "Resolution builder", path: "/resolution-builder/", systemImage: "doc.richtext", detail: "For Town staff: draft a Town Board resolution in the Town’s layout, with a budget table, checks and a printable copy."),
-            .init(title: "Know your rights (ICE)", path: "/know-your-rights/", systemImage: "person.badge.shield.checkmark.fill", detail: "Your rights if immigration agents come to your home, workplace or car, and who to call.")
+            .init(title: "Know your rights (ICE)", path: "/know-your-rights/", systemImage: "person.badge.shield.checkmark.fill", detail: "Your rights if immigration agents come to your home, workplace or car, and who to call."),
+            .init(title: "Weather and warnings", path: "/weather/", systemImage: "cloud.sun.fill", detail: "What the National Weather Service says about Riverhead now: warnings first, then today, the week ahead and the water.")
         ])
     ]
 }

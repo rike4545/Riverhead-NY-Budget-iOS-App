@@ -105,7 +105,7 @@ the developer, who may earn a credit or commission. They are not Town services.
 
 ## The website's pages, in the app
 
-**All topics** has all 109 entries in the website's menu (December 24, 2026),
+**All topics** has all 110 entries in the website's menu (December 24, 2026),
 sorted the same way. Sixteen open as native screens. Most of those read the
 website's own published data, and show the web page if they can't:
 

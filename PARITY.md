@@ -6,7 +6,7 @@ This document defines parity against the website's current menu,
 ## Current parity layer
 
 `BudgetLiveParityView` exposes every page in the website's menu inside the iOS
-app. As of 2026-12-24 the catalog holds **109 entries**: search, and nine topics
+app. As of 2026-12-24 the catalog holds **110 entries**: search, and nine topics
 split into headed sections of five pages at most, as on the website.
 
 - Taxes: 11
@@ -17,7 +17,7 @@ split into headed sections of five pages at most, as on the website.
 - Town Board: 12
 - Land and projects: 16
 - Elections: 8
-- Help: 15
+- Help: 16
 
 Each topic has the website's colour and icon (`BudgetLiveTopic.swift`). The Home
 tab shows the topics, and the Budget tab's toolbar opens the whole catalog, which
@@ -51,7 +51,7 @@ PR #25 shipped.
 
 ## Native routes in the parity hub
 
-16 of the 109 entries render natively. This list is generated from
+16 of the 110 entries render natively. This list is generated from
 `BudgetLiveParityCatalog.nativePaths` and the `parityDestination` switch; it
 went twelve routes stale once, so update it in the same commit that adds a
 route.

@@ -108,9 +108,10 @@ struct CandidateWatchView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("2026 Town Campaign Candidate Watch")
                         .font(.headline)
+                        .accessibilityAddTraits(.isHeader)
                     Text("Who was on the November 3, 2026 ballot for Riverhead Town office, the unofficial result, and each candidate's campaign links and stated platform — sourced from each campaign's own website and social media plus local news coverage.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 .padding(.vertical, 4)
             }
@@ -125,7 +126,7 @@ struct CandidateWatchView: View {
                             if !row.lines.isEmpty {
                                 Text(row.lines)
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                             }
                         }
                         Spacer()
@@ -134,14 +135,14 @@ struct CandidateWatchView: View {
                                 .font(.subheadline.weight(.semibold).monospacedDigit())
                             Text(row.percent)
                                 .font(.caption.monospacedDigit())
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                     }
                     .accessibilityElement(children: .combine)
                 }
                 Text("\(r.total.formatted()) votes in the race. Halpin leads by \(r.margin.formatted()) votes. These numbers are unofficial and can change; the County Board of Elections certifies the final count.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
                 Link(destination: r.sourceURL) {
                     Label(r.sourceTitle, systemImage: "arrow.up.forward.square")
@@ -179,7 +180,7 @@ struct CandidateWatchView: View {
             Section {
                 Text(CandidateWatchData.noRaceNote)
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             } header: {
                 Text("Only the Supervisor seat was on this ballot")
@@ -212,14 +213,14 @@ struct CandidateWatchView: View {
                 Text(candidate.incumbent ? "Incumbent" : "Challenger")
                     .font(.caption2.weight(.bold))
                     .padding(.horizontal, 9).padding(.vertical, 3)
-                    .background(candidate.incumbent ? RiverheadTheme.brandNavy : RiverheadTheme.brandNavy.opacity(0.12))
+                    .background(candidate.incumbent ? RiverheadTheme.navyFill : RiverheadTheme.brandNavy.opacity(0.12))
                     .foregroundStyle(candidate.incumbent ? .white : RiverheadTheme.brandNavy)
                     .clipShape(Capsule())
                 Text(candidate.partyLabel ?? partyName(candidate.party))
                     .font(.caption2.weight(.bold))
                     .padding(.horizontal, 9).padding(.vertical, 3)
-                    .background((isDem ? Color.blue : Color.red).opacity(0.14))
-                    .foregroundStyle(isDem ? Color.blue : Color.red)
+                    .background((isDem ? Color.inkBlue : Color.inkRed).opacity(0.14))
+                    .foregroundStyle(isDem ? Color.inkBlue : Color.inkRed)
                     .clipShape(Capsule())
             }
 
@@ -254,7 +255,7 @@ struct CandidateWatchView: View {
 
             Text("Sources: \(candidate.sources)")
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .padding(.top, 2)
         }
         .padding(.vertical, 6)

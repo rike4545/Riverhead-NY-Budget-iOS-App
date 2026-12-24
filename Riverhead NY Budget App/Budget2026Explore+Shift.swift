@@ -203,7 +203,7 @@ public struct ExploreView: View {
                     .minimumScaleFactor(0.8)
                     .accessibilityAddTraits(.isHeader)
                 Text("Simple view for residents")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }
@@ -216,7 +216,7 @@ public struct ExploreView: View {
                     .minimumScaleFactor(0.75)
                     .accessibilityAddTraits(.isHeader)
                 Text("Simple view for residents")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .lineLimit(1)
                     .minimumScaleFactor(0.75)
             }
@@ -284,14 +284,14 @@ public struct ExploreView: View {
                         .minimumScaleFactor(0.85)
                     Text(card.subtitle)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .lineLimit(1)
                         .minimumScaleFactor(0.85)
                 }
 
                 Spacer(minLength: 8)
                 Image(systemName: "chevron.right")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .accessibilityHidden(true)
             }
             .riverheadCard(padding: 14, radius: 14)
@@ -439,14 +439,14 @@ private struct FundCard: View {
                 Spacer(minLength: 6)
                 Text("\(card.displayYear)")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }
 
             Text(card.metricTitle)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
 
@@ -466,7 +466,7 @@ private struct FundCard: View {
                         .accessibilityHidden(true)
                 }
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             }
 
             Chart(card.smallTrend, id: \.0) { (year, value) in
@@ -501,11 +501,11 @@ private struct HollowFundCard: View {
                 Spacer(minLength: 6)
                 Text("\(targetYear)")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
             Text("No \(String(targetYear)) data")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .lineLimit(1)
             Text("—")
                 .font(.title2.weight(.bold))

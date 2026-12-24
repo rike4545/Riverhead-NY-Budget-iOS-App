@@ -14,14 +14,14 @@ struct GrossEarningsNewsdayView: View {
                     Label("Payroll Rows", systemImage: "list.bullet")
                     Spacer()
                     Text("\(yearScopedRows.count)")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 HStack {
                     Label("Matches", systemImage: "line.3.horizontal.decrease.circle")
                     Spacer()
                     Text("\(filteredRows.count)")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 HStack {
@@ -29,7 +29,7 @@ struct GrossEarningsNewsdayView: View {
                     Spacer()
                     Text(model.sourceLabel)
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .lineLimit(1)
                 }
 
@@ -38,13 +38,13 @@ struct GrossEarningsNewsdayView: View {
                     Spacer()
                     Text("Regular, overtime, gross")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 if let error = model.errorMessage {
                     Text(error)
                         .font(.footnote)
-                        .foregroundStyle(.red)
+                        .foregroundStyle(.inkRed)
                 }
             }
 
@@ -63,56 +63,56 @@ struct GrossEarningsNewsdayView: View {
                     Label(activeEmployeesLabel, systemImage: "person.fill.checkmark")
                     Spacer()
                     Text("\(activeEmployeesInScope)")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 HStack {
                     Label(separationsLabel, systemImage: "person.fill.xmark")
                     Spacer()
                     Text("\(separationsInScope)")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 HStack {
                     Label("Turnover vs Prior Year", systemImage: "percent")
                     Spacer()
                     Text(yoyComparisonAvailable ? yoyTurnoverRate.percent1 : "—")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 HStack {
                     Label("New Employees vs Prior Year", systemImage: "person.badge.plus")
                     Spacer()
                     Text(yoyComparisonAvailable ? "\(newEmployeesThisYear)" : "—")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 HStack {
                     Label("Net Active Headcount Change", systemImage: "arrow.up.arrow.down")
                     Spacer()
                     Text(yoyComparisonAvailable ? netActiveHeadcountChangeLabel : "—")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 HStack {
                     Label("Average Tenure (\(summaryScopeLabel))", systemImage: "calendar")
                     Spacer()
                     Text(averageTenureYearsInScope > 0 ? "\(averageTenureYearsInScope.number1) years" : "—")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 HStack {
                     Label("Median Gross Salary (\(summaryScopeLabel))", systemImage: "chart.bar.fill")
                     Spacer()
                     Text(medianGrossSalaryInScope > 0 ? medianGrossSalaryInScope.currency : "—")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 HStack {
                     Label("Average Gross Salary (\(summaryScopeLabel))", systemImage: "chart.line.uptrend.xyaxis")
                     Spacer()
                     Text(averageGrossSalaryInScope > 0 ? averageGrossSalaryInScope.currency : "—")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 if !isAllYearsSelection && yoyComparisonAvailable {
@@ -120,7 +120,7 @@ struct GrossEarningsNewsdayView: View {
                         Label("Avg Tenure of \(summaryYearLabel) Separations", systemImage: "hourglass")
                         Spacer()
                         Text(avgTenureOfTerminatedThisYear > 0 ? "\(avgTenureOfTerminatedThisYear.number1) years" : "—")
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                 }
             }
@@ -423,7 +423,7 @@ private struct GrossEarningsEmployeeRowView: View {
                     .fontWeight(.semibold)
             }
             .font(.caption)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.muted)
 
             HStack(spacing: 12) {
                 Text(row.positionStatusLabel)
@@ -432,7 +432,7 @@ private struct GrossEarningsEmployeeRowView: View {
                 Text("Tenure: \(row.tenureLabel)")
             }
             .font(.caption)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.muted)
 
             if row.regularPay > 0 || row.overtimePay > 0 {
                 HStack(spacing: 12) {
@@ -441,7 +441,7 @@ private struct GrossEarningsEmployeeRowView: View {
                     Spacer(minLength: 0)
                 }
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             }
         }
         .padding(.vertical, 2)

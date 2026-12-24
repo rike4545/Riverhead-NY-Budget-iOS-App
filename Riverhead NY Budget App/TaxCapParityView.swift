@@ -118,11 +118,11 @@ enum TaxCapStatus {
     static func style(_ status: String) -> Style {
         switch status {
         case "over-no-law":
-            return Style(tint: .red, symbol: "xmark.circle.fill")
+            return Style(tint: .inkRed, symbol: "xmark.circle.fill")
         case "over-with-law":
-            return Style(tint: .green, symbol: "checkmark.circle.fill")
+            return Style(tint: .inkGreen, symbol: "checkmark.circle.fill")
         default:
-            return Style(tint: .secondary, symbol: "circle.fill")
+            return Style(tint: .muted, symbol: "circle.fill")
         }
     }
 }
@@ -337,7 +337,7 @@ struct NativeTaxCapParityView: View {
                 .font(.subheadline)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .riverheadCard(tint: .red)
+        .riverheadCard(tint: .inkRed)
     }
 
     private func complianceRecord(_ data: TaxCapParityDocument) -> some View {
@@ -353,7 +353,7 @@ struct NativeTaxCapParityView: View {
                 if data.everyYearIsAboveTheLimit {
                     Text("Every one is above the calculated levy limit. \(data.yearsWithoutOverrideLaw) without an override local law, \(data.yearsWithOverrideLaw) with one adopted.")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -375,7 +375,7 @@ struct NativeTaxCapParityView: View {
                 .monospacedDigit()
             Text(row.label)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
@@ -407,20 +407,21 @@ struct NativeTaxCapParityView: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text("Later treatment")
                     .font(.caption2.weight(.bold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 Text(data.finding.correction)
                     .font(.caption)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.top, 2)
         }
-        .riverheadCard(tint: .orange)
+        .riverheadCard(tint: .inkOrange)
     }
 
     private func whatTheCapLimits(_ data: TaxCapParityDocument) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("What the cap actually limits")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             // `limit` first: it corrects the common misreading, that the cap
             // caps a tax rate or that 2% is the limit.
@@ -444,9 +445,10 @@ struct NativeTaxCapParityView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text("How the limit is actually calculated")
                     .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
                 Text("The allowable growth factor is one input of several.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             ForEach(TaxCapFormula.steps) { step in
@@ -465,7 +467,7 @@ struct NativeTaxCapParityView: View {
                             .fixedSize(horizontal: false, vertical: true)
                         Text(step.detail)
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -478,6 +480,7 @@ struct NativeTaxCapParityView: View {
         VStack(alignment: .leading, spacing: 14) {
             Text("What this means")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             ForEach(Array(data.implications.enumerated()), id: \.offset) { index, item in
                 if index > 0 { Divider() }
@@ -487,7 +490,7 @@ struct NativeTaxCapParityView: View {
                         .fixedSize(horizontal: false, vertical: true)
                     Text(item.text)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -513,9 +516,10 @@ struct NativeTaxCapParityView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text("General Fund levy growth")
                     .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
                 Text(data.levyContext.note)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
@@ -539,7 +543,7 @@ struct NativeTaxCapParityView: View {
             Text(dollars)
                 .font(.caption)
                 .monospacedDigit()
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             // minWidth, not width: the six-character values align today, and a
             // future "+10.00%" should widen rather than truncate.
             Text(percent)
@@ -559,12 +563,12 @@ struct NativeTaxCapParityView: View {
         VStack(alignment: .leading, spacing: 6) {
             Text("Sources")
                 .font(.caption.weight(.bold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             ForEach(data.sources.indices, id: \.self) { index in
                 Text(verbatim: data.sources[index])
                     .font(.caption2)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -575,7 +579,7 @@ struct NativeTaxCapParityView: View {
         VStack(alignment: .leading, spacing: 3) {
             Text(label)
                 .font(.caption2.weight(.bold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Text(body)
                 .font(.caption)
                 .fixedSize(horizontal: false, vertical: true)

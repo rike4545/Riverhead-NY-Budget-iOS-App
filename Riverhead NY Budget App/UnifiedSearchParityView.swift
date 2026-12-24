@@ -481,11 +481,11 @@ struct NativeUnifiedSearchView: View {
                     .font(.headline)
                 Text("Search budget line items, actual payroll, authorized salaries, Town Board votes, funds, and — when needed — more than twelve thousand official document pages.")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 if let manifest {
                     Text("\(manifest.total.formatted()) indexed records • schema v\(manifest.version)")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
             }
             .searchParityCard()
@@ -502,6 +502,7 @@ struct NativeUnifiedSearchView: View {
             HStack {
                 Text("Record types")
                     .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
                 Spacer()
                 if !selectedTypes.isEmpty {
                     Button("Clear") { selectedTypes.removeAll() }
@@ -524,10 +525,11 @@ struct NativeUnifiedSearchView: View {
                                 .font(.caption.weight(.semibold))
                                 .padding(.horizontal, 9)
                                 .padding(.vertical, 6)
-                                .foregroundStyle(selected ? Color.white : RiverheadTheme.textPrimary)
+                                .foregroundStyle(selected ? RiverheadTheme.onFill : RiverheadTheme.textPrimary)
                                 .background(selected ? RiverheadTheme.accent : RiverheadTheme.Surface.elevated, in: Capsule())
                         }
                         .buttonStyle(.plain)
+                        .accessibilityAddTraits(selected ? .isSelected : [])
                     }
                 }
             }
@@ -540,6 +542,7 @@ struct NativeUnifiedSearchView: View {
             HStack {
                 Text("\(results.count.formatted()) results")
                     .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
                 Spacer()
                 if isLoadingPages {
                     ProgressView()
@@ -595,12 +598,12 @@ struct NativeUnifiedSearchView: View {
 
             Text(searchSnippet(entry.x, terms: RiverheadSearchScorer.findTerms(query)))
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .lineLimit(4)
 
             Text(entry.u)
                 .font(.caption2.monospaced())
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(.muted)
                 .lineLimit(1)
         }
         .contentShape(Rectangle())
@@ -623,7 +626,7 @@ struct NativeUnifiedSearchView: View {
 
             Text("The question is answered only from records retrieved from the same search index shown in Find Records. The source records stay visible below the answer.")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             if showKeyPanel || apiKey.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
@@ -639,6 +642,7 @@ struct NativeUnifiedSearchView: View {
                             }
                         }
                         .buttonStyle(.borderedProminent)
+                        .tint(RiverheadTheme.buttonFill)
                         .disabled(keyDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
 
                         if !apiKey.isEmpty {
@@ -650,7 +654,7 @@ struct NativeUnifiedSearchView: View {
                     }
                     Text("Stored only in this device's Keychain. The key is sent directly to OpenAI when you ask a question.")
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
             }
 
@@ -664,12 +668,13 @@ struct NativeUnifiedSearchView: View {
                 }
             }
             .buttonStyle(.borderedProminent)
+            .tint(RiverheadTheme.buttonFill)
             .disabled(query.trimmingCharacters(in: .whitespacesAndNewlines).count < 3 || isAskingAI)
 
             if let aiError {
                 Label(aiError, systemImage: "exclamationmark.triangle.fill")
                     .font(.caption)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(.inkOrange)
             }
         }
         .searchParityCard()
@@ -678,6 +683,7 @@ struct NativeUnifiedSearchView: View {
             VStack(alignment: .leading, spacing: 10) {
                 Text("Answer")
                     .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
                 Text(aiAnswer)
                     .font(.body)
                     .textSelection(.enabled)
@@ -689,6 +695,7 @@ struct NativeUnifiedSearchView: View {
             VStack(alignment: .leading, spacing: 9) {
                 Text("Records used")
                     .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
 
                 ForEach(Array(aiSources.enumerated()), id: \.element.id) { index, entry in
                     if let url = entry.destinationURL {
@@ -714,7 +721,7 @@ struct NativeUnifiedSearchView: View {
         HStack(alignment: .top, spacing: 9) {
             Text("\(number)")
                 .font(.caption.monospacedDigit().bold())
-                .foregroundStyle(.white)
+                .foregroundStyle(RiverheadTheme.onFill)
                 .frame(width: 24, height: 24)
                 .background(RiverheadTheme.accent, in: Circle())
 
@@ -724,7 +731,7 @@ struct NativeUnifiedSearchView: View {
                     .foregroundStyle(RiverheadTheme.textPrimary)
                 Text(entry.x)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .lineLimit(3)
             }
         }

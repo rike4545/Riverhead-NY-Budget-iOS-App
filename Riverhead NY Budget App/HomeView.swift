@@ -189,7 +189,7 @@ struct HomeView: View {
             statusLine(
                 "Budget data is still loading. Charts and numbers will appear shortly.",
                 systemImage: "exclamationmark.triangle.fill",
-                tint: .orange
+                tint: .inkOrange
             )
         } else if store.funds.isEmpty {
             statusLine(

@@ -198,7 +198,7 @@ struct RoadsDashboardView: View {
             if appropriationSeries.isEmpty {
                 Text("No Highway Fund series loaded. Open the Budget tab and let data warm up.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             } else {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Appropriations Trend")
@@ -269,7 +269,7 @@ struct RoadsDashboardView: View {
                         .frame(width: 72, alignment: .trailing)
                 }
                 .font(.caption2.weight(.bold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .padding(.vertical, 6)
                 .padding(.horizontal, 4)
 
@@ -314,7 +314,7 @@ struct RoadsDashboardView: View {
             // Source note
             Text(RoadSpendingPeers.sourceNote)
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .padding(.top, 4)
         } header: {
             Label("Peer Comparison", systemImage: "chart.bar.xaxis.ascending")
@@ -337,7 +337,7 @@ struct RoadsDashboardView: View {
                 .annotation(position: .top, alignment: .center) {
                     Text(shortMoney(town.spendPerMile))
                         .font(.caption2.weight(.semibold))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
             }
             .chartYAxis {
@@ -385,7 +385,7 @@ struct RoadsDashboardView: View {
 
                         Text("\(Int(town.roadMiles)) mi")
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                             .frame(width: 52, alignment: .trailing)
                     }
                     .accessibilityElement(children: .combine)
@@ -396,7 +396,7 @@ struct RoadsDashboardView: View {
 
                 Text("Median across the ten towns: \(shortMoney(RoadSpendingPeers.medianSpendPerMile)) per mile. Riverhead ranks \(RoadSpendingPeers.riverheadRank) of 10, about \(Int((RoadSpendingPeers.riverheadVsMedian * 100).rounded()))% below it — spending at the median rate across its \(Int(RoadSpendingPeers.riverhead.roadMiles)) miles would cost roughly \(shortMoney(RoadSpendingPeers.gapToMedianAnnual)) more a year.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
             .padding(.vertical, 4)
         } header: {
@@ -413,8 +413,8 @@ struct RoadsDashboardView: View {
             VStack(alignment: .leading, spacing: 6) {
                 ForEach(RoadSpendingPeers.caveats, id: \.self) { c in
                     HStack(alignment: .top, spacing: 6) {
-                        Text("\u{2022}").foregroundStyle(.secondary)
-                        Text(c).font(.caption).foregroundStyle(.secondary)
+                        Text("\u{2022}").foregroundStyle(.muted)
+                        Text(c).font(.caption).foregroundStyle(.muted)
                     }
                 }
             }
@@ -459,7 +459,7 @@ struct RoadsDashboardView: View {
         Section {
             Text("Highway Fund (DA1) data is sourced from the app's parsed Riverhead adopted budget series. Peer figures are from each town's published adopted budget documents and are used for directional comparison only. Road-mile figures are approximate and based on published highway department and town records. CHIPS and PAVE-NY allocations vary annually.")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         } header: {
             Text("Sources & Methodology")
         }
@@ -480,7 +480,7 @@ struct RoadsDashboardView: View {
                 .lineLimit(1)
             Text(title)
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .lineLimit(2)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -510,7 +510,7 @@ struct RoadsDashboardView: View {
                     .font(.subheadline.weight(.semibold))
                 Text(detail)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }

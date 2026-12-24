@@ -148,10 +148,11 @@ struct RBCapitalProjectsMapView: View {
             VStack(alignment: .leading, spacing: 12) {
                 Text("Capital Plan Story")
                     .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
 
                 Text("This view works best when read as a funding-stack dashboard: which projects are in the pipeline, which ones look debt-heavy, and where Riverhead should push grants or reimbursement before creating new levy or BAN pressure.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
 
                 HStack {
                     overviewMetric("Projects", value: "\(filteredProjects.count)")
@@ -166,16 +167,16 @@ struct RBCapitalProjectsMapView: View {
                 }
 
                 HStack(spacing: 8) {
-                    summaryPill("Grant-ready: \(grantReadyCount)", color: .green)
-                    summaryPill("Debt-heavy: \(debtHeavyCount)", color: .orange)
-                    summaryPill("Missing location: \(unmappable.count)", color: .secondary)
+                    summaryPill("Grant-ready: \(grantReadyCount)", color: .inkGreen)
+                    summaryPill("Debt-heavy: \(debtHeavyCount)", color: .inkOrange)
+                    summaryPill("Missing location: \(unmappable.count)", color: .muted)
                 }
 
                 if !categoriesSummary.isEmpty {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("Where the pipeline is concentrated")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
 
                         ForEach(categoriesSummary, id: \.label) { item in
                             HStack {
@@ -184,7 +185,7 @@ struct RBCapitalProjectsMapView: View {
                                 Spacer()
                                 Text("\(item.count)")
                                     .font(.caption.weight(.semibold))
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                             }
                         }
                     }
@@ -212,25 +213,25 @@ struct RBCapitalProjectsMapView: View {
                         Text("Show Town Square (MDA-derived)")
                         Text("If it isn’t in the capital-project dataset, this adds a derived item for discoverability.")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                 }
 
                 HStack {
                     Text("Official: \(officialProjects.count) • Showing: \(displayProjects.count) • Filtered: \(filteredProjects.count)")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                     Spacer()
                     if !officialProjects.isEmpty, !officialProjects.contains(where: isTownSquare(_:)) {
                         Text("Town Square not in dataset")
                             .font(.caption2.weight(.semibold))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                 }
 
                 Text("Planning rule of thumb: if a project is long-lived or mandate-driven, Riverhead should test grants, reimbursement, or outside aid before normalizing it into local debt or levy pressure.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
             .padding(.vertical, 4)
         }
@@ -270,9 +271,10 @@ struct RBCapitalProjectsMapView: View {
                             .font(.title2)
                         Text("No map pins yet")
                             .font(.headline)
+                            .accessibilityAddTraits(.isHeader)
                         Text("Add coordinates (lat/lon) to projects to show pins.")
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                             .multilineTextAlignment(.center)
                             .padding(.horizontal, 18)
                     }
@@ -289,7 +291,7 @@ struct RBCapitalProjectsMapView: View {
         Section("Projects") {
             if filteredProjects.isEmpty {
                 Text(displayProjects.isEmpty ? "No projects loaded." : "No matches.")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             } else {
                 ForEach(filteredProjects) { p in
                     Button { selected = p } label: {
@@ -310,10 +312,10 @@ struct RBCapitalProjectsMapView: View {
                         Text(p.name).font(.subheadline.weight(.semibold))
                         Text("Status: \(p.status.rawValue)")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                         Text((p.address?.isEmpty == false) ? (p.address ?? "") : "Add address + coordinates to show on map.")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                     .padding(.vertical, 4)
                 }
@@ -393,7 +395,7 @@ private struct ProjectRow: View {
                         .padding(.horizontal, 8)
                         .padding(.vertical, 4)
                         .background(Capsule().fill(.gray.opacity(0.15)))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 Spacer(minLength: 10)
@@ -419,20 +421,20 @@ private struct ProjectRow: View {
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
                     .background(Capsule().fill(.primary.opacity(0.08)))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             HStack(spacing: 10) {
                 if let budget = project.budget {
                     Text("Budget \(budget, format: .currency(code: "USD"))")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .monospacedDigit()
                 }
                 if let spent = project.spent {
                     Text("Spent \(spent, format: .currency(code: "USD"))")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .monospacedDigit()
                 }
             }
@@ -440,15 +442,15 @@ private struct ProjectRow: View {
             if let dept = project.department, !dept.isEmpty {
                 Text(dept)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             } else if let cat = project.category, !cat.isEmpty {
                 Text(cat)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             } else if !project.fundingSource.isEmpty {
                 Text(project.fundingSource)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .lineLimit(2)
             }
         }
@@ -476,20 +478,20 @@ private struct ProjectRow: View {
 
     private var fundingRiskColor: Color {
         switch fundingRiskLabel {
-        case "Grant-ready": return .green
-        case "Debt-heavy": return .orange
-        case "Need funding plan": return .red
-        default: return .secondary
+        case "Grant-ready": return .inkGreen
+        case "Debt-heavy": return .inkOrange
+        case "Need funding plan": return .inkRed
+        default: return .muted
         }
     }
 
     private func statusTint(_ s: RBCivicToolkitStore.CapitalStatus) -> Color {
         switch s {
-        case .planned: return .blue
-        case .design: return .purple
-        case .bid: return .orange
-        case .construction: return .yellow
-        case .complete: return .green
+        case .planned: return .inkBlue
+        case .design: return .inkPurple
+        case .bid: return .inkOrange
+        case .construction: return .inkYellow
+        case .complete: return .inkGreen
         }
     }
 }
@@ -511,23 +513,23 @@ private struct ProjectDetailSheet: View {
                     Text(displayName)
                         .font(.title3.weight(.semibold))
                     Text("Status: \(project.status.rawValue)")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
 
                     if isTownSquare {
                         Text("App summary based on executed agreements and Town financial reports.")
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
 
                     if let dept = project.department, !dept.isEmpty {
                         Text("Department: \(dept)")
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                     if let cat = project.category, !cat.isEmpty {
                         Text("Category: \(cat)")
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                 }
 
@@ -542,15 +544,15 @@ private struct ProjectDetailSheet: View {
                     if isTownSquare {
                         Text("Funding context: MDA purchase terms, BAN history, lease timing, and possible reserve impact.")
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     } else if !project.fundingSource.isEmpty {
                         Text("Funding: \(project.fundingSource)")
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     } else {
                         Text("Funding source is not yet clear in the project record. That makes this a good candidate for a CIP sheet that states grants, useful life, financing path, and operating impact explicitly.")
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                 }
 
@@ -560,7 +562,7 @@ private struct ProjectDetailSheet: View {
                         if let c = project.coordinate, !isTownSquare {
                             Text("\(c.lat), \(c.lon)")
                                 .font(.footnote)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                     }
                 }
@@ -587,7 +589,7 @@ private struct ProjectDetailSheet: View {
                     Section("Town Square snapshot") {
                         Text("Town Square now has both official executed-MDA terms and a later reported construction-phase scope, so the project should not be read as only a land-acquisition deal.")
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
 
                         LabeledContent("Reported full project cost") {
                             Text(TownSquareCoreTerms.currentReportedProjectCost, format: .currency(code: "USD"))
@@ -615,7 +617,7 @@ private struct ProjectDetailSheet: View {
                     Section("Debt timeline") {
                         Text("Audited statements and the 2024 Annual Financial Report update show that Town Square has been financed through BAN activity, not just discussed as a future concept.")
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
 
                         Text("2022 audited statements: the Town refunded \(TownSquareCoreTerms.refundedBANsDuring2022.currency0) of BANs for acquisition and improvement of land for the downtown Town Square project.")
                             .font(.subheadline)
@@ -630,7 +632,7 @@ private struct ProjectDetailSheet: View {
                     Section("Fund balance impact") {
                         Text("If the Town chooses to pay more of Town Square from reserves instead of debt, the General Fund cushion falls immediately.")
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
 
                         Text("The policy benchmark used elsewhere in the app is a 15% minimum General Fund reserve. If a Town Square appropriation would reduce projected fund balance below that level, the Town Board should approve that draw by resolution.")
                             .font(.subheadline)
@@ -641,7 +643,7 @@ private struct ProjectDetailSheet: View {
 
                     Section("Town Square analysis") {
                         NavigationLink("BAN + lease impact (calculator)") {
-                            TownSquareBANImpactView(accent: .indigo)
+                            TownSquareBANImpactView(accent: .inkIndigo)
                         }
                         NavigationLink("Q&E budget math") {
                             RBTownSquareQEBudgetMathView()
@@ -722,7 +724,7 @@ private func overviewMetric(_ label: String, value: String) -> some View {
     VStack(alignment: .leading, spacing: 2) {
         Text(label)
             .font(.caption)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.muted)
         Text(value)
             .font(.subheadline.weight(.semibold))
     }

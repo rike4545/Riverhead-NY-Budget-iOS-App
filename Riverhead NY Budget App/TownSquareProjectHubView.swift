@@ -17,13 +17,13 @@ struct TownSquareProjectHubView: View {
             Section("Town Square") {
                 Text("Town Square is a public/private downtown redevelopment project. This hub collects the official documents, planning materials, and app tools that explain what the Town agreed to, what the developer is expected to build, and what public costs or risks residents should track.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             Section("Downtown revitalization context") {
                 Text("Town Square sits inside a larger downtown plan. The documents below cover the square itself, nearby infrastructure, riverfront amenities, design plans, and transit-oriented redevelopment.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
 
                 VStack(alignment: .leading, spacing: 6) {
                     bullet("**Town Square documents:** Q&E packet with \(TownSquareCoreTerms.qeBudgetDate) budget evidence, presentation materials, and the Master Developer Agreement.")
@@ -34,14 +34,14 @@ struct TownSquareProjectHubView: View {
                     bullet("**Transit materials:** Railroad Avenue TOD plan, the 2021 RFQ (closed), and First Mile/Last Mile pilot study.")
                 }
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .padding(.vertical, 2)
             }
 
             Section("Latest hotel review") {
                 Text("RiverheadLOCAL's May 14, 2026 evening story says the five-story, 94-room Peconic River Hotel at 117-127 East Main Street received a warm Town Board reception. It now goes to a special-meeting public hearing on its site plan and special permit on \(TownSquareCoreTerms.latestHotelProposalPublicHearingDate) at \(TownSquareCoreTerms.latestHotelProposalHearingTime). The review issues include water and sewer capacity, traffic flow, valet operations, off-site parking, and whether approval materials stay easy for residents to inspect.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
 
                 VStack(alignment: .leading, spacing: 6) {
                     bullet("The proposal reportedly includes a \(TownSquareCoreTerms.latestHotelProposalBrand) boutique hotel, restaurant/bar, terrace, coffee shop, retail space, hotel lounge, fitness facilities, and \(TownSquareCoreTerms.latestHotelProposalSuites) fifth-floor suites.")
@@ -52,13 +52,13 @@ struct TownSquareProjectHubView: View {
                     bullet("SEQRA scope to watch: the Town's consultant recommended a limited review on the theory that Town Square is a flood-mitigation project. A 94-room hotel is its own action; residents can ask why its water, sewer, and traffic impacts are not segmented under 6 NYCRR 617.3(g).")
                 }
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             }
 
             Section("Pattern Book Question") {
                 Text("Residents should ask whether the Final Pattern Book was formally adopted, incorporated by reference, or used as a review guide for Town Square. That answer affects how much weight it should carry in the Petrocelli hotel review.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
 
                 VStack(alignment: .leading, spacing: 6) {
                     bullet("If adopted as a binding or official design standard, the review should explain how the hotel matches the Pattern Book's frontage, massing, height, pedestrian-realm, parking, and public-space expectations.")
@@ -66,12 +66,12 @@ struct TownSquareProjectHubView: View {
                     bullet("Any consistency finding should be public before approvals, especially where the project relies on off-site parking, valet circulation, public infrastructure, and a major riverfront public-space setting.")
                 }
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             }
 
             Section("In-app analysis") {
                 NavigationLink {
-                    TownSquareBANImpactView(accent: .indigo)
+                    TownSquareBANImpactView(accent: .inkIndigo)
                 } label: {
                     Label("BAN Impact Calculator", systemImage: "percent")
                 }

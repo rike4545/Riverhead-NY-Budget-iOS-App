@@ -160,6 +160,7 @@ struct BudgetPolicyInsightsView: View {
                 } label: {
                     Image(systemName: "ellipsis.circle")
                 }
+                .accessibilityLabel("More")
             }
         }
         .overlay(alignment: .top) {
@@ -189,6 +190,7 @@ struct BudgetPolicyInsightsView: View {
                     Text("Policy Focus Points")
                         .font(.headline)
                         .foregroundStyle(RiverheadTheme.textPrimary)
+                        .accessibilityAddTraits(.isHeader)
 
                     Text("Energy + housing affordability: why costs are high, what Riverhead can do locally, and which programs can help pay for solutions.")
                         .font(.subheadline)
@@ -232,7 +234,7 @@ struct BudgetPolicyInsightsView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Urgency")
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
 
                 UrgencyPicker(selected: $urgency)
             }
@@ -252,12 +254,13 @@ struct BudgetPolicyInsightsView: View {
                 Text("Policy Actions & Recommendations")
                     .font(.title3.weight(.semibold))
                     .foregroundStyle(RiverheadTheme.textPrimary)
+                    .accessibilityAddTraits(.isHeader)
 
                 Spacer()
 
                 Text("\(filteredActions.count)")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 6)
                     .background(Color.primary.opacity(0.06))
@@ -288,6 +291,7 @@ struct BudgetPolicyInsightsView: View {
             Text("New York State Funding Matches")
                 .font(.title3.weight(.semibold))
                 .foregroundStyle(RiverheadTheme.textPrimary)
+                .accessibilityAddTraits(.isHeader)
 
             Text("Use these to fund audits, efficiency, solar/storage, and water/wastewater energy reductions. Confirm current eligibility and deadlines.")
                 .font(.subheadline)
@@ -309,6 +313,7 @@ struct BudgetPolicyInsightsView: View {
             Text("Notes")
                 .font(.headline)
                 .foregroundStyle(RiverheadTheme.textPrimary)
+                .accessibilityAddTraits(.isHeader)
 
             Text("This is a civic-facing summary (not legal/engineering advice). Procurement rules, interconnection, permitting, and engineering constraints apply. Coordinate with Town staff/counsel before final commitments.")
                 .font(.subheadline)
@@ -583,9 +588,9 @@ private struct ActionCard: View {
                         .fixedSize(horizontal: false, vertical: true)
 
                     HStack(spacing: 8) {
-                        Badge(text: item.area.rawValue, tint: .gray)
+                        Badge(text: item.area.rawValue, tint: .muted)
                         if !item.fundingMatches.isEmpty {
-                            Badge(text: "Has NYS Match", tint: .green)
+                            Badge(text: "Has NYS Match", tint: .inkGreen)
                         }
                     }
                 }
@@ -736,7 +741,7 @@ private struct Pill: View {
         .padding(.horizontal, 10)
         .padding(.vertical, 6)
         .background(Color.primary.opacity(0.06))
-        .foregroundStyle(.secondary)
+        .foregroundStyle(.muted)
         .clipShape(Capsule())
     }
 }
@@ -758,10 +763,11 @@ private struct FilterChip: View {
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
             .background(isSelected ? RiverheadTheme.accent.opacity(0.16) : Color.primary.opacity(0.06))
-            .foregroundStyle(isSelected ? RiverheadTheme.accent : Color.secondary)
+            .foregroundStyle(isSelected ? RiverheadTheme.accent : Color.muted)
             .clipShape(Capsule())
         }
         .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
 
@@ -776,10 +782,11 @@ private struct UrgencyPicker: View {
                     .padding(.horizontal, 10)
                     .padding(.vertical, 7)
                     .background(selected == nil ? RiverheadTheme.accent.opacity(0.16) : Color.primary.opacity(0.06))
-                    .foregroundStyle(selected == nil ? RiverheadTheme.accent : Color.secondary)
+                    .foregroundStyle(selected == nil ? RiverheadTheme.accent : Color.muted)
                     .clipShape(Capsule())
             }
             .buttonStyle(.plain)
+            .accessibilityAddTraits(selected == nil ? .isSelected : [])
 
             ForEach(EnergyUrgency.allCases) { u in
                 Button {
@@ -790,10 +797,11 @@ private struct UrgencyPicker: View {
                         .padding(.horizontal, 10)
                         .padding(.vertical, 7)
                         .background((selected == u) ? u.tint.opacity(0.18) : Color.primary.opacity(0.06))
-                        .foregroundStyle((selected == u) ? u.tint : Color.secondary)
+                        .foregroundStyle((selected == u) ? u.tint : Color.muted)
                         .clipShape(Capsule())
                 }
                 .buttonStyle(.plain)
+                .accessibilityAddTraits(selected == u ? .isSelected : [])
             }
         }
     }

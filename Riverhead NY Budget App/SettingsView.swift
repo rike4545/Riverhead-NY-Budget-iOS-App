@@ -121,7 +121,7 @@ struct SettingsView: View {
                      ? "Plain-language summaries — recommended for most residents."
                      : "Full numbers, detailed analysis, and source trails.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .accessibilityHidden(true)
             }
             .padding(.vertical, 4)
@@ -142,7 +142,7 @@ struct SettingsView: View {
 
                 HStack {
                     Text("Assessed value")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                     Spacer()
                     TextField("e.g. 450000", value: $assessedValue, format: .number)
                         .keyboardType(.decimalPad)
@@ -156,7 +156,7 @@ struct SettingsView: View {
             // Exemptions
             HStack {
                 Text("Exemptions")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 Spacer()
                 TextField("e.g. 0", value: $exemptions, format: .number)
                     .keyboardType(.decimalPad)
@@ -169,7 +169,7 @@ struct SettingsView: View {
             // Tax rate
             HStack {
                 Text("Town tax rate (per $1,000)")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 Spacer()
                 TextField("e.g. 61.95", value: $ratePerThousand, format: .number)
                     .keyboardType(.decimalPad)
@@ -210,7 +210,7 @@ struct SettingsView: View {
                     Text("Usage analytics and ads")
                     Text("This app uses Google Analytics for Firebase to count which screens are used, and shows Google banner ads. Neither uses your device's ad identifier unless you allow tracking. You can change that in iOS Settings > Privacy & Security > Tracking.")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             } icon: {
@@ -228,12 +228,12 @@ struct SettingsView: View {
                         clearedFilings ? "Filings cache cleared" : "Clear campaign filings cache",
                         systemImage: clearedFilings ? "checkmark.circle.fill" : "arrow.counterclockwise.circle"
                     )
-                    .foregroundStyle(clearedFilings ? .green : .primary)
+                    .foregroundStyle(clearedFilings ? .inkGreen : .primary)
                     Spacer()
                     if !fetchedSnapshotsJSON.isEmpty {
                         Text("Cached")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                 }
             }
@@ -249,7 +249,7 @@ struct SettingsView: View {
                     clearedRatings ? "Your ratings cleared" : "Clear my scorecard ratings",
                     systemImage: clearedRatings ? "checkmark.circle.fill" : "star.slash"
                 )
-                .foregroundStyle(clearedRatings ? .green : .primary)
+                .foregroundStyle(clearedRatings ? .inkGreen : .primary)
             }
             .accessibilityLabel("Clear my Council Scorecard ratings")
             .accessibilityHint("Removes only the grades you personally assigned. App-supplied grades are not affected.")
@@ -259,11 +259,11 @@ struct SettingsView: View {
             if !filingsLastUpdatedISO.isEmpty {
                 HStack {
                     Label("Last filings refresh", systemImage: "clock")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                     Spacer()
                     Text(filingsLastUpdatedISO.prefix(10))
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityLabel("Last campaign filings refresh: \(filingsLastUpdatedISO.prefix(10))")
@@ -317,7 +317,7 @@ struct SettingsView: View {
                         .font(.subheadline.weight(.semibold))
                     Text("This app is not endorsed by, financed by, affiliated with, or produced on behalf of any political campaign, candidate, political party, political action committee, or elected official. It is an independent, community-built civic tool. No candidate or campaign has paid for, directed, or approved any content in this app.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -338,10 +338,10 @@ struct SettingsView: View {
 
             HStack {
                 Text("Version")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 Spacer()
                 Text(appVersion)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
             .accessibilityElement(children: .combine)
             .accessibilityLabel("App version \(appVersion)")
@@ -362,7 +362,7 @@ struct SettingsView: View {
                     .font(.subheadline.weight(.semibold))
                 Text(detail)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }

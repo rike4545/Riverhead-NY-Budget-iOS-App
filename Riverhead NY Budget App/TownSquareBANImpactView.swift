@@ -36,7 +36,7 @@ import Charts
 
 public struct TownSquareBANImpactView: View {
 
-    public init(accent: Color = .indigo) {
+    public init(accent: Color = .inkIndigo) {
         self.accent = accent
     }
 
@@ -87,7 +87,7 @@ public struct TownSquareBANImpactView: View {
 
             Text("BAN costs • MDA purchase terms • lease coverage • 15-year conversion")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             HStack(spacing: 10) {
                 Label("BAN", systemImage: "percent")
@@ -96,7 +96,7 @@ public struct TownSquareBANImpactView: View {
                 Label("15y conversion", systemImage: "building.columns")
             }
             .font(.caption)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.muted)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -107,16 +107,18 @@ public struct TownSquareBANImpactView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("What a BAN is")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             Text("A Bond Anticipation Note (BAN) is short-term borrowing—often used to fund a project now, with the expectation it will later be “taken out” by permanent financing (like a long-term bond) or another funding source.")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             Text("What “conversion to long-term debt” means")
                 .font(.headline)
                 .padding(.top, 4)
+                .accessibilityAddTraits(.isHeader)
 
             Text("If the BAN is converted, the town replaces short-term borrowing with long-term debt service. That spreads repayment over years, but creates an annual debt-service obligation (principal + interest) for the term.")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -129,9 +131,10 @@ public struct TownSquareBANImpactView: View {
         return VStack(alignment: .leading, spacing: 10) {
             Text("Executed Master Developer Agreement • Key terms")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             Text("These figures come from the executed Master Developer Agreement (MDA).")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             Divider().padding(.vertical, 2)
 
@@ -144,11 +147,11 @@ public struct TownSquareBANImpactView: View {
             metricRow("Grant commitments listed", mda.totalGrantCommitments.currency(allowCents: false))
             Text("Breakdown: \(mda.grantCommitments.map { $0.currency(allowCents: false) }.joined(separator: " + ")).")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             Text("Per MDA: credited against the closing balance **to the extent already paid to the Town**.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             Divider().padding(.vertical, 2)
 
@@ -180,9 +183,10 @@ public struct TownSquareBANImpactView: View {
         return VStack(alignment: .leading, spacing: 12) {
             Text("Acquisition math (what-if)")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             Text("MDA purchase price is “plus transfer tax and other real-property transfer costs.” Enter your best estimate, and how much of the listed grant commitments has already been paid to the Town (credited at closing).")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             Divider().padding(.vertical, 2)
 
@@ -191,7 +195,7 @@ public struct TownSquareBANImpactView: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text("Grant credits already paid to Town (credited at closing)")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
 
                 HStack(spacing: 10) {
                     TextField("Credits paid", text: Binding(
@@ -212,6 +216,8 @@ public struct TownSquareBANImpactView: View {
                     ),
                     in: 0...creditsCap
                 )
+                    .accessibilityLabel("Credits paid")
+                    .accessibilityValue(creditsPaid.currency(allowCents: false))
             }
 
             Divider().padding(.vertical, 2)
@@ -236,12 +242,13 @@ public struct TownSquareBANImpactView: View {
                     }
                 }
                 .buttonStyle(.borderedProminent)
+                .tint(RiverheadTheme.buttonFill)
             }
             .padding(.top, 6)
 
             Text("Tip: “Net balance” is a helpful financing target, but your BAN principal should match the actual note amount in the BAN documents.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -281,9 +288,10 @@ public struct TownSquareBANImpactView: View {
         return VStack(alignment: .leading, spacing: 12) {
             Text("Lease coverage (what-if)")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             Text("Compares monthly lease payments against modeled BAN interest/month and the modeled bond monthly-equivalent (conversion).")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             Divider().padding(.vertical, 2)
 
@@ -299,7 +307,7 @@ public struct TownSquareBANImpactView: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text("Optional: stated BAN interest for the period (total)")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 TextField("Stated interest (optional)", text: Binding(
                     get: { inputs.statedBANAnnualInterestForPeriod == 0 ? "" : inputs.statedBANAnnualInterestForPeriod.currency(allowCents: false) },
                     set: { inputs.statedBANAnnualInterestForPeriod = Double.parseCurrency($0) }
@@ -310,7 +318,7 @@ public struct TownSquareBANImpactView: View {
                 if let statedMonthly, statedMonthly > 0 {
                     Text("That’s ≈ \(statedMonthly.currency(allowCents: false)) / month.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
             }
 
@@ -334,7 +342,7 @@ public struct TownSquareBANImpactView: View {
 
                     Text("Modeled BAN interest/month uses your BAN dates, rate, and day-count basis.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 Divider().padding(.vertical, 2)
@@ -350,14 +358,14 @@ public struct TownSquareBANImpactView: View {
 
                     Text("Modeled bond monthly-equivalent: \(bond.monthlyEquivalent.currency(allowCents: false)) / month.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 if base.days > 0 {
                     Divider().padding(.vertical, 2)
                     Text("Your current BAN inputs estimate interest of \(base.interest.currency(allowCents: false)) over \(base.days) days.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
             }
         }
@@ -372,6 +380,7 @@ public struct TownSquareBANImpactView: View {
             HStack {
                 Text("BAN + Conversion inputs")
                     .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
                 Spacer()
                 Button("Reset to MDA Defaults") {
                     withMotionAnimation(.snappy) { inputs = .defaultsFromMDA }
@@ -408,7 +417,7 @@ public struct TownSquareBANImpactView: View {
                             Text("Expected rollovers")
                             Spacer()
                             Text("\(inputs.rolloverCount)")
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                     }
 
@@ -417,7 +426,7 @@ public struct TownSquareBANImpactView: View {
                             Text("Days per rollover")
                             Spacer()
                             Text("\(inputs.rolloverDurationDays) days")
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                     }
 
@@ -444,7 +453,7 @@ public struct TownSquareBANImpactView: View {
                             Text("Bond term")
                             Spacer()
                             Text("\(inputs.bondTermYears) years")
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                     }
 
@@ -467,6 +476,7 @@ public struct TownSquareBANImpactView: View {
         return VStack(alignment: .leading, spacing: 12) {
             Text("Estimated cost (BAN term)")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             metricRow("Days outstanding", "\(base.days)")
             metricRow("Estimated interest", base.interest.currency(allowCents: false))
@@ -480,7 +490,7 @@ public struct TownSquareBANImpactView: View {
             if base.days <= 0 {
                 Text("Check your dates: maturity should be after issue date.")
                     .font(.caption)
-                    .foregroundStyle(.red)
+                    .foregroundStyle(.inkRed)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -498,6 +508,7 @@ public struct TownSquareBANImpactView: View {
         return VStack(alignment: .leading, spacing: 12) {
             Text("Scenarios")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             VStack(spacing: 10) {
                 scenarioCard(
@@ -525,7 +536,7 @@ public struct TownSquareBANImpactView: View {
 
                     Text("Town Square Operation & Management fee: \(om.currency(allowCents: false))/yr (≈ \(omMonthly.currency(allowCents: false))/mo) for \(TownSquareMDATerms.townSquareOMTermYears) years.")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
 
                     metricRow("Bond monthly-equivalent", bond.monthlyEquivalent.currency(allowCents: false))
                     metricRow("Bond + O&M (monthly)", (bond.monthlyEquivalent + omMonthly).currency(allowCents: false))
@@ -587,9 +598,10 @@ public struct TownSquareBANImpactView: View {
         return VStack(alignment: .leading, spacing: 12) {
             Text("Rate sensitivity")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             Text("How much BAN interest changes if the BAN rate moves ±1.00%.")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             VStack(spacing: 10) {
                 metricRow("At \(down.percentString())", iDown.currency(allowCents: false))
@@ -607,9 +619,10 @@ public struct TownSquareBANImpactView: View {
         return VStack(alignment: .leading, spacing: 10) {
             Text("Fund balance context")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             Text("This tool estimates financing cost, but the budget question is how the Town chooses to pay for it.")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             bullet("If the Town borrows, debt service becomes a recurring budget line and the reserve cushion is preserved more in the short term.")
             bullet("If the Town uses fund balance instead, there is less new debt but the General Fund cushion falls immediately.")
@@ -625,6 +638,7 @@ public struct TownSquareBANImpactView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Notes")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             bullet("This focuses on **interest**. BAN issuance/renewal costs (legal, underwriting, bank fees) aren’t included.")
             bullet("Day-count basis often uses **Actual/360** for short-term instruments. Confirm the actual convention in the BAN documents.")
@@ -650,30 +664,30 @@ public struct TownSquareBANImpactView: View {
         HStack(alignment: .top, spacing: 8) {
             Text("•").font(.headline)
             Text(.init(text))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
     }
 
     private func scenarioCard(title: String, subtitle: String, interest: Double, total: Double, days: Int) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(title).font(.subheadline.weight(.semibold))
-            Text(subtitle).font(.caption).foregroundStyle(.secondary)
+            Text(subtitle).font(.caption).foregroundStyle(.muted)
 
             Divider().padding(.vertical, 4)
 
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Interest").font(.caption).foregroundStyle(.secondary)
+                    Text("Interest").font(.caption).foregroundStyle(.muted)
                     Text(interest.currency(allowCents: false)).font(.body.weight(.semibold))
                 }
                 Spacer()
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Total due").font(.caption).foregroundStyle(.secondary)
+                    Text("Total due").font(.caption).foregroundStyle(.muted)
                     Text(total.currency(allowCents: false)).font(.body.weight(.semibold))
                 }
                 Spacer()
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Days").font(.caption).foregroundStyle(.secondary)
+                    Text("Days").font(.caption).foregroundStyle(.muted)
                     Text("\(max(0, days))").font(.body.weight(.semibold))
                 }
             }
@@ -691,23 +705,23 @@ public struct TownSquareBANImpactView: View {
 
             Text("Level-payment amortization using your conversion assumptions.")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             Divider().padding(.vertical, 4)
 
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Payment").font(.caption).foregroundStyle(.secondary)
+                    Text("Payment").font(.caption).foregroundStyle(.muted)
                     Text(bond.paymentPerPeriod.currency(allowCents: false)).font(.body.weight(.semibold))
                 }
                 Spacer()
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Payments/yr").font(.caption).foregroundStyle(.secondary)
+                    Text("Payments/yr").font(.caption).foregroundStyle(.muted)
                     Text("\(bond.paymentsPerYear)").font(.body.weight(.semibold))
                 }
                 Spacer()
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Monthly equiv.").font(.caption).foregroundStyle(.secondary)
+                    Text("Monthly equiv.").font(.caption).foregroundStyle(.muted)
                     Text(bond.monthlyEquivalent.currency(allowCents: false)).font(.body.weight(.semibold))
                 }
             }
@@ -716,12 +730,12 @@ public struct TownSquareBANImpactView: View {
 
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Total paid (term)").font(.caption).foregroundStyle(.secondary)
+                    Text("Total paid (term)").font(.caption).foregroundStyle(.muted)
                     Text(bond.totalPaid.currency(allowCents: false)).font(.body.weight(.semibold))
                 }
                 Spacer()
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Total interest (term)").font(.caption).foregroundStyle(.secondary)
+                    Text("Total interest (term)").font(.caption).foregroundStyle(.muted)
                     Text(bond.totalInterest.currency(allowCents: false)).font(.body.weight(.semibold))
                 }
             }
@@ -729,7 +743,7 @@ public struct TownSquareBANImpactView: View {
             if bond.isDegenerate {
                 Text("Bond estimate needs a positive term and rate; check conversion inputs.")
                     .font(.caption)
-                    .foregroundStyle(.red)
+                    .foregroundStyle(.inkRed)
                     .padding(.top, 4)
             }
         }
@@ -740,7 +754,7 @@ public struct TownSquareBANImpactView: View {
 
     private func currencyField(title: String, value: Binding<Double>) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title).font(.caption).foregroundStyle(.secondary)
+            Text(title).font(.caption).foregroundStyle(.muted)
             TextField(title, text: Binding(
                 get: { value.wrappedValue == 0 ? "" : value.wrappedValue.currency(allowCents: false) },
                 set: { value.wrappedValue = Double.parseCurrency($0) }
@@ -752,7 +766,7 @@ public struct TownSquareBANImpactView: View {
 
     private func percentField(title: String, value: Binding<Double>) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title).font(.caption).foregroundStyle(.secondary)
+            Text(title).font(.caption).foregroundStyle(.muted)
             TextField(title, text: Binding(
                 get: { value.wrappedValue.percentString() },
                 set: { value.wrappedValue = Double.parsePercent($0) }
@@ -1079,6 +1093,6 @@ private extension Comparable {
 
 #Preview("TownSquareBANImpactView") {
     NavigationStack {
-        TownSquareBANImpactView(accent: .indigo)
+        TownSquareBANImpactView(accent: .inkIndigo)
     }
 }

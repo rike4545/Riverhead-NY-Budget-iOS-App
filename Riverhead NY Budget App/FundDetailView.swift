@@ -67,7 +67,7 @@ public struct FundDetailView: View {
                 .minimumScaleFactor(0.85)
 
             Text("Key figures and recent trends")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -148,7 +148,7 @@ public struct FundDetailView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .lineLimit(1)
                 .minimumScaleFactor(0.85)
 
@@ -161,7 +161,7 @@ public struct FundDetailView: View {
             if let chip = chip {
                 Label(chip, systemImage: "arrow.up.right")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .lineLimit(1)
                     .minimumScaleFactor(0.85)
             }
@@ -182,6 +182,7 @@ public struct FundDetailView: View {
         return VStack(alignment: .leading, spacing: 10) {
             Text("Trends (last 7)")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             Chart {
                 ForEach(rows, id: \.year) { r in
@@ -198,7 +199,7 @@ public struct FundDetailView: View {
                             y: .value("Appropriations", v)
                         )
                         .interpolationMethod(.monotone)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                     }
                 }
             }
@@ -218,7 +219,7 @@ public struct FundDetailView: View {
                 legendDot(secondary: true)
                 Text("Appropriations")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 Spacer()
             }
             .padding(.horizontal, 6)
@@ -229,7 +230,7 @@ public struct FundDetailView: View {
     private func legendDot(secondary: Bool = false) -> some View {
         Circle()
             .frame(width: 8, height: 8)
-            .foregroundStyle(secondary ? .secondary : .primary)
+            .foregroundStyle(secondary ? Color.muted : Color.primary)
     }
 
     // MARK: Policy Card (clamped ProgressView)
@@ -276,15 +277,16 @@ public struct FundDetailView: View {
             VStack(alignment: .leading, spacing: 10) {
                 Text("Fund Balance Policy")
                     .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
 
                 Text("Target is at least 15% of appropriations.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
 
                 if let p = clampedProgress {
                     ProgressView(value: p, total: 1)   // always within 0...1 now
                         .progressViewStyle(.linear)
-                        .tint(overTarget ? .green : .blue)
+                        .tint(overTarget ? .inkGreen : .inkBlue)
 
                     HStack {
                         Text("Est. FB 12/31/25: \(fmt(est25))")
@@ -293,15 +295,15 @@ public struct FundDetailView: View {
                             Group {
                                 if overTarget {
                                     Label(dp, systemImage: "checkmark.seal.fill")
-                                        .foregroundStyle(.green)
+                                        .foregroundStyle(.inkGreen)
                                 } else {
                                     Text(dp)
-                                        .foregroundStyle(.secondary)
+                                        .foregroundStyle(.muted)
                                 }
                             }
                         }
                         Text("Target (15%): \(fmt(target))")
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                     .font(.footnote)
                 } else {
@@ -309,7 +311,7 @@ public struct FundDetailView: View {
                         Text("Est. FB 12/31/25: \(fmt(est25))")
                         Spacer()
                         Text("Target (15%): \(fmt(target))")
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                     .font(.footnote)
                 }
@@ -336,6 +338,7 @@ public struct FundDetailView: View {
         return VStack(alignment: .leading, spacing: 10) {
             Text("\(String(targetYear)) Adopted Budget")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             VStack(spacing: 8) {
                 rowKV("Appropriations", cur.map { fmtD($0.appropriations) } ?? fmt(sum?.appropriations2026))
@@ -356,10 +359,11 @@ public struct FundDetailView: View {
             HStack {
                 Text("Departments & Sub-Accounts (\(String(departments.first?.year ?? 2026)) Adopted Budget)")
                     .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
                 Spacer()
                 Text("\(departments.count)")
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             if departments.isEmpty {
@@ -373,7 +377,7 @@ public struct FundDetailView: View {
                 if let note = BudgetLines.sourceNote, departments.first?.year == BudgetLines.adoptedYear {
                     Text(note)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 VStack(spacing: 8) {
@@ -393,7 +397,7 @@ public struct FundDetailView: View {
 
     private func rowKV(_ k: String, _ v: String) -> some View {
         HStack {
-            Text(k).foregroundStyle(.secondary)
+            Text(k).foregroundStyle(.muted)
             Spacer()
             Text(v).monospacedDigit()
         }
@@ -571,7 +575,7 @@ private struct DepartmentLinkRow: View {
 
                 Text("\(department.fundCode) function \(department.functionCode) • \(department.accounts.count) sub-accounts")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             Spacer(minLength: 8)
@@ -584,7 +588,7 @@ private struct DepartmentLinkRow: View {
 
                 Image(systemName: "chevron.right")
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .padding(10)
@@ -617,7 +621,7 @@ private struct DepartmentBudgetDetailView: View {
 
                     Text("\(department.fundCode) function \(department.functionCode) · \(String(department.year)) Adopted Budget")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
 
                     HStack {
                         Label("\(department.accounts.count) sub-accounts", systemImage: "list.bullet.rectangle")
@@ -627,7 +631,7 @@ private struct DepartmentBudgetDetailView: View {
                             .monospacedDigit()
                     }
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 }
                 .padding(.vertical, 4)
             }
@@ -664,12 +668,12 @@ private struct SubAccountLinkRow: View {
                 Text(budgetLineMoney(account.primary))
                     .font(.footnote.weight(.semibold))
                     .monospacedDigit()
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             Text(account.accountNumber)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .textSelection(.enabled)
         }
         .padding(.vertical, 3)
@@ -690,7 +694,7 @@ private struct SubAccountDetailView: View {
 
                     Text(account.accountNumber)
                         .font(.footnote.monospaced())
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .textSelection(.enabled)
 
                     Text(departmentName)
@@ -708,7 +712,7 @@ private struct SubAccountDetailView: View {
                         Text(budgetLineMoney(column.value))
                             .fontWeight(column.isPrimary ? .semibold : .regular)
                             .monospacedDigit()
-                            .foregroundStyle(column.isPrimary ? RiverheadTheme.accent : .secondary)
+                            .foregroundStyle(column.isPrimary ? RiverheadTheme.accent : .muted)
                     }
                 }
             }

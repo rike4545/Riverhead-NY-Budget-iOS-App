@@ -41,7 +41,7 @@ public struct ToolRowTrailingView: View {
         case .chevron:
             Image(systemName: "chevron.right")
                 .font(.footnote.weight(.semibold))
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(.muted)
 
         case .text(let s):
             pill(text: s, systemImage: nil)
@@ -85,7 +85,7 @@ public struct ToolRowTrailingView: View {
                 .strokeBorder(Color.primary.opacity(0.10), lineWidth: 1)
         )
         .clipShape(Capsule())
-        .foregroundStyle(.secondary)
+        .foregroundStyle(.muted)
     }
 
     // MARK: - Formatting helpers

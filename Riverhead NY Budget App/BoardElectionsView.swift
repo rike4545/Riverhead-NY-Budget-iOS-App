@@ -130,9 +130,10 @@ struct BoardElectionsView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("How the current Town Board was elected")
                         .font(.headline)
+                        .accessibilityAddTraits(.isHeader)
                     Text("How many actual votes put each current board member in office — against the town's total population and its registered voters. A low share isn't an accusation; it's the normal reality of low-turnout local elections.")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 .padding(.vertical, 4)
             }
@@ -145,7 +146,7 @@ struct BoardElectionsView: View {
                 }
                 Text("The percentages below are each winner's own vote total divided by these denominators — not a turnout rate — showing how small a slice of the whole town chose the people who now control its budget.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
@@ -159,15 +160,15 @@ struct BoardElectionsView: View {
                             Spacer()
                             Text(m.electionLabel)
                                 .font(.caption2)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                         Text("\(m.office) · \(m.party)")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                         if let line = OfficeTerms.bundled.endsLine(m.name) {
                             Text(line)
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
 
@@ -177,7 +178,7 @@ struct BoardElectionsView: View {
                                 .foregroundStyle(RiverheadTheme.brandNavy)
                             Text("votes won the seat")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                         .padding(.top, 2)
 
@@ -211,7 +212,7 @@ struct BoardElectionsView: View {
                 Section("\(yearText(election.year)) General Election") {
                     Text(election.turnoutNote)
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                     ForEach(election.races) { race in
                         raceView(race)
                     }
@@ -222,7 +223,7 @@ struct BoardElectionsView: View {
             Section {
                 Text("The votes above put these people in office. This is what the law asked of them before they could stand for it — for the Supervisor and every Council member alike, since the qualifications are identical.")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 ForEach(OfficeQualifications.electedRequirements) { requirementRow($0) }
             } header: {
                 Label("What the Job Legally Requires", systemImage: "checkmark.seal")
@@ -231,17 +232,17 @@ struct BoardElectionsView: View {
             Section {
                 Text(OfficeQualifications.electorLede)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 ForEach(OfficeQualifications.electorTests) { t in
                     VStack(alignment: .leading, spacing: 2) {
                         Text(t.label).font(.footnote.weight(.semibold))
-                        Text(t.detail).font(.caption).foregroundStyle(.secondary)
+                        Text(t.detail).font(.caption).foregroundStyle(.muted)
                     }
                     .padding(.vertical, 2)
                 }
-                Text(OfficeQualifications.electorDisqualified).font(.caption).foregroundStyle(.secondary)
-                Text(OfficeQualifications.electorNote).font(.caption).foregroundStyle(.secondary)
-                Text(OfficeQualifications.electorSources).font(.caption2).foregroundStyle(.tertiary)
+                Text(OfficeQualifications.electorDisqualified).font(.caption).foregroundStyle(.muted)
+                Text(OfficeQualifications.electorNote).font(.caption).foregroundStyle(.muted)
+                Text(OfficeQualifications.electorSources).font(.caption2).foregroundStyle(.muted)
             } header: {
                 Label(OfficeQualifications.electorTitle, systemImage: "person.text.rectangle")
             }
@@ -254,29 +255,29 @@ struct BoardElectionsView: View {
                 }
                 Text(OfficeQualifications.notRequiredClosing)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             } header: {
                 Label(OfficeQualifications.notRequiredTitle, systemImage: "nosign")
             }
 
             Section {
-                Text(OfficeQualifications.termLimitAdopted).font(.caption2).foregroundStyle(.tertiary)
+                Text(OfficeQualifications.termLimitAdopted).font(.caption2).foregroundStyle(.muted)
                 Text(OfficeQualifications.termLimitIntent).font(.footnote)
-                Text(OfficeQualifications.termLimitMechanics).font(.footnote).foregroundStyle(.secondary)
-                Text(OfficeQualifications.termLimitAuthority).font(.caption).foregroundStyle(.secondary)
+                Text(OfficeQualifications.termLimitMechanics).font(.footnote).foregroundStyle(.muted)
+                Text(OfficeQualifications.termLimitAuthority).font(.caption).foregroundStyle(.muted)
             } header: {
                 Label(OfficeQualifications.termLimitTitle, systemImage: "clock.arrow.circlepath")
             }
 
             Section {
-                Text(OfficeQualifications.electedOfficesLede).font(.footnote).foregroundStyle(.secondary)
+                Text(OfficeQualifications.electedOfficesLede).font(.footnote).foregroundStyle(.muted)
                 Text(OfficeQualifications.electedOffices.joined(separator: " · "))
                     .font(.footnote.weight(.semibold))
                 ForEach(OfficeQualifications.codeDecisions) { d in
                     VStack(alignment: .leading, spacing: 2) {
                         Text(d.what).font(.footnote.weight(.semibold))
-                        Text(d.detail).font(.caption).foregroundStyle(.secondary)
-                        Text(d.source).font(.caption2).foregroundStyle(.tertiary)
+                        Text(d.detail).font(.caption).foregroundStyle(.muted)
+                        Text(d.source).font(.caption2).foregroundStyle(.muted)
                     }
                     .padding(.vertical, 2)
                 }
@@ -286,16 +287,16 @@ struct BoardElectionsView: View {
 
             Section {
                 ForEach(OfficeQualifications.oddYearBody, id: \.self) { para in
-                    Text(para).font(.footnote).foregroundStyle(.secondary)
+                    Text(para).font(.footnote).foregroundStyle(.muted)
                 }
             } header: {
                 Label(OfficeQualifications.oddYearTitle, systemImage: "calendar.badge.exclamationmark")
             }
 
             Section {
-                Text(OfficeQualifications.staffLede).font(.footnote).foregroundStyle(.secondary)
+                Text(OfficeQualifications.staffLede).font(.footnote).foregroundStyle(.muted)
                 ForEach(OfficeQualifications.staffRequirements) { requirementRow($0) }
-                Text(OfficeQualifications.officerVsEmployee).font(.caption).foregroundStyle(.secondary)
+                Text(OfficeQualifications.officerVsEmployee).font(.caption).foregroundStyle(.muted)
             } header: {
                 Label(OfficeQualifications.staffTitle, systemImage: "person.2.badge.gearshape")
             }
@@ -303,19 +304,19 @@ struct BoardElectionsView: View {
             Section {
                 Text(OfficeQualifications.disclaimer)
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             Section {
                 Text(BoardElectionsData.priorElectionsNote)
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 Text(BoardElectionsData.note)
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 Text("Sources: \(BoardElectionsData.sources)")
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .navigationTitle("Board Elections")
@@ -327,15 +328,15 @@ struct BoardElectionsView: View {
         VStack(alignment: .leading, spacing: 3) {
             Text(r.label.uppercased())
                 .font(.caption2.weight(.bold))
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(.muted)
             Text(r.value)
                 .font(.subheadline.weight(.semibold))
             Text(r.detail)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Text(r.source)
                 .font(.caption2)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(.muted)
         }
         .padding(.vertical, 3)
         .accessibilityElement(children: .combine)
@@ -343,9 +344,9 @@ struct BoardElectionsView: View {
 
     private func statTile(_ label: String, _ value: String, _ sub: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(label).font(.caption2).foregroundStyle(.secondary)
+            Text(label).font(.caption2).foregroundStyle(.muted)
             Text(value).font(.title3.weight(.bold)).foregroundStyle(RiverheadTheme.brandNavy)
-            Text(sub).font(.caption2).foregroundStyle(.secondary)
+            Text(sub).font(.caption2).foregroundStyle(.muted)
         }
     }
 
@@ -363,7 +364,7 @@ struct BoardElectionsView: View {
                 Spacer()
                 Text(race.seats == 1 ? "1 seat" : "\(race.seats) seats")
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
             if let note = race.note {
                 Text(note)
@@ -378,7 +379,7 @@ struct BoardElectionsView: View {
                             .foregroundStyle(c.won ? RiverheadTheme.brandNavy : RiverheadTheme.textSecondary)
                         Text("(\(c.party))")
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                         Spacer()
                         Text(c.votes.formatted())
                             .font(.caption.weight(c.won ? .bold : .regular))

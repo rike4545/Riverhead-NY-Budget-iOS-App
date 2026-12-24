@@ -110,6 +110,7 @@ struct Budget2027LabView: View {
                         Text("2027 Budget Lab")
                             .font(.system(.title2, design: .rounded).weight(.bold))
                             .foregroundStyle(.white)
+                            .accessibilityAddTraits(.isHeader)
 
                         Text("Build a 2027 scenario from the 2026 Adopted Budget, check the tax impact, and inspect department pressure. The Board adopted the actual 2027 budget on November 17, 2026: $120,854,219 across all funds. This lab is a model, not that budget.")
                             .font(.subheadline)
@@ -140,7 +141,7 @@ struct Budget2027LabView: View {
 
             Text(selectedPreset.detail)
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -167,6 +168,7 @@ struct Budget2027LabView: View {
                     }
                     .buttonStyle(.plain)
                     .foregroundStyle(selectedPanel == panel ? RiverheadTheme.brandNavy : .primary)
+                    .accessibilityAddTraits(selectedPanel == panel ? .isSelected : [])
                 }
             }
             .padding(.vertical, 2)
@@ -180,7 +182,7 @@ struct Budget2027LabView: View {
                 value: scenario.recurringBalance.currencyText,
                 detail: scenario.structuralStatus,
                 icon: scenario.recurringBalance >= 0 ? "checkmark.seal.fill" : "exclamationmark.triangle.fill",
-                tint: scenario.recurringBalance >= 0 ? .green : .orange
+                tint: scenario.recurringBalance >= 0 ? .inkGreen : .inkOrange
             )
             metricTile(
                 "Tax impact",
@@ -194,14 +196,14 @@ struct Budget2027LabView: View {
                 value: String(format: "%.1f%%", scenario.endingReservePercent),
                 detail: "\(scenario.endingReserveDollars.currencyText) after capital and one-time use",
                 icon: "banknote.fill",
-                tint: .green
+                tint: .inkGreen
             )
             metricTile(
                 "Recurring coverage",
                 value: String(format: "%.0f%%", scenario.recurringCoverageRatio * 100),
                 detail: "Recurring offsets divided by recurring uses",
                 icon: "gauge.with.dots.needle.67percent",
-                tint: scenario.recurringCoverageRatio >= 1 ? .green : .red
+                tint: scenario.recurringCoverageRatio >= 1 ? .inkGreen : .inkRed
             )
         }
     }
@@ -250,7 +252,7 @@ struct Budget2027LabView: View {
                         value: scenario.recurringBalance.currencyText,
                         detail: scenario.structuralStatus,
                         icon: scenario.recurringBalance >= 0 ? "checkmark.seal.fill" : "exclamationmark.triangle.fill",
-                        tint: scenario.recurringBalance >= 0 ? .green : .orange
+                        tint: scenario.recurringBalance >= 0 ? .inkGreen : .inkOrange
                     )
                     agentSummaryRow(
                         "Custom resident changes",
@@ -293,7 +295,7 @@ struct Budget2027LabView: View {
 
                 LazyVGrid(columns: columns, spacing: 10) {
                     miniResult("Current Town estimate", value: scenario.currentTownTax.currencyText, tint: RiverheadTheme.brandSky)
-                    miniResult("Annual change", value: scenario.sampleTaxChange.currencyText, tint: scenario.sampleTaxChange >= 0 ? .orange : .green)
+                    miniResult("Annual change", value: scenario.sampleTaxChange.currencyText, tint: scenario.sampleTaxChange >= 0 ? .inkOrange : .inkGreen)
                     miniResult("Monthly change", value: (scenario.sampleTaxChange / 12).currencyText, tint: RiverheadTheme.brandGold)
                     miniResult("Daily change", value: (scenario.sampleTaxChange / 365).currencyText, tint: RiverheadTheme.brandTeal)
                 }
@@ -309,7 +311,7 @@ struct Budget2027LabView: View {
                     .annotation(position: .top) {
                         Text(taxChange(for: preset).currencyText)
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                 }
                 .frame(height: 210)
@@ -346,13 +348,13 @@ struct Budget2027LabView: View {
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
-                .tint(RiverheadTheme.brandSky)
+                .tint(RiverheadTheme.buttonFill)
                 .disabled(draftItemTitle.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || draftItemAmount <= 0)
 
                 if customItems.isEmpty {
                     Text("No custom changes yet.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 } else {
                     Divider()
 
@@ -388,7 +390,7 @@ struct Budget2027LabView: View {
                                 .font(.subheadline.weight(.semibold))
                             Text(item.detail)
                                 .font(.footnote)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                                 .fixedSize(horizontal: false, vertical: true)
                             Text(item.question)
                                 .font(.caption.weight(.semibold))
@@ -409,7 +411,7 @@ struct Budget2027LabView: View {
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
-                .tint(RiverheadTheme.brandSky)
+                .tint(RiverheadTheme.buttonFill)
             }
         }
     }
@@ -427,7 +429,7 @@ struct Budget2027LabView: View {
                             .font(.caption.weight(.bold))
                             .foregroundStyle(.white)
                             .frame(width: 24, height: 24)
-                            .background(Circle().fill(RiverheadTheme.brandNavy))
+                            .background(Circle().fill(RiverheadTheme.navyFill))
                     }
                     .padding(.vertical, 3)
                 }
@@ -477,7 +479,7 @@ struct Budget2027LabView: View {
 
                             Text(source.detail)
                                 .font(.footnote)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                     }
@@ -503,16 +505,16 @@ struct Budget2027LabView: View {
         LabCard(title: "Structural Balance Meter", subtitle: "The key test: recurring costs should be paid with recurring offsets.") {
             VStack(alignment: .leading, spacing: 8) {
                 ProgressView(value: min(max(scenario.recurringCoverageRatio, 0), 1))
-                    .tint(scenario.recurringCoverageRatio >= 1 ? .green : .orange)
+                    .tint(scenario.recurringCoverageRatio >= 1 ? .inkGreen : .inkOrange)
 
                 Text(scenario.structuralExplanation)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
 
                 HStack {
-                    miniResult("Uses", value: scenario.totalRecurringUses.currencyText, tint: .red)
-                    miniResult("Offsets", value: scenario.totalRecurringOffsets.currencyText, tint: .green)
+                    miniResult("Uses", value: scenario.totalRecurringUses.currencyText, tint: .inkRed)
+                    miniResult("Offsets", value: scenario.totalRecurringOffsets.currencyText, tint: .inkGreen)
                 }
             }
         }
@@ -550,13 +552,13 @@ struct Budget2027LabView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(title)
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                     Text(value)
                         .font(.title3.weight(.bold))
                         .minimumScaleFactor(0.72)
                     Text(detail)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -583,11 +585,13 @@ struct Budget2027LabView: View {
             }
 
             Slider(value: value, in: range, step: step)
+                .accessibilityLabel(title)
+                .accessibilityValue(format.text(value.wrappedValue, suffix: suffix))
                 .tint(RiverheadTheme.brandSky)
 
             Text(note)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -599,7 +603,7 @@ struct Budget2027LabView: View {
                     .font(.subheadline.weight(.semibold))
                 Text(amount.currencyText)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .toggleStyle(.switch)
@@ -612,7 +616,7 @@ struct Budget2027LabView: View {
                     .font(.subheadline.weight(.semibold))
                 Text((Double(Int(value.wrappedValue)) * amountPerUnit).currencyText)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
     }
@@ -621,7 +625,7 @@ struct Budget2027LabView: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Text(value)
                 .font(.headline.weight(.bold))
                 .foregroundStyle(tint)
@@ -652,7 +656,7 @@ struct Budget2027LabView: View {
 
                 Text(detail)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -665,7 +669,7 @@ struct Budget2027LabView: View {
                 .foregroundStyle(RiverheadTheme.brandNavy)
             Text(detail)
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -688,7 +692,7 @@ struct Budget2027LabView: View {
 
                 Text(item.detail)
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -713,12 +717,12 @@ struct Budget2027LabView: View {
 
                 Text(item.kind.title)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
 
                 if !item.note.isEmpty {
                     Text(item.note)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -729,7 +733,7 @@ struct Budget2027LabView: View {
                 Image(systemName: "trash")
             }
             .buttonStyle(.borderless)
-            .foregroundStyle(.red)
+            .foregroundStyle(.inkRed)
             .accessibilityLabel("Remove \(item.title)")
         }
         .padding(.vertical, 6)
@@ -754,7 +758,7 @@ struct Budget2027LabView: View {
 
                     Text(item.meaning)
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
 
                     Text(item.question)
@@ -848,7 +852,7 @@ private struct LabCard<Content: View, Background: ShapeStyle>: View {
                     if let subtitle {
                         Text(subtitle)
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -930,9 +934,9 @@ private enum Budget2027LabPreset: String, CaseIterable, Identifiable {
 
     var tint: Color {
         switch self {
-        case .taxCap: return .green
+        case .taxCap: return .inkGreen
         case .bestPlan: return RiverheadTheme.brandSky
-        case .serviceBuildout: return .orange
+        case .serviceBuildout: return .inkOrange
         }
     }
 
@@ -1046,10 +1050,10 @@ private enum Budget2027CustomItemKind: String, CaseIterable, Identifiable {
 
     var tint: Color {
         switch self {
-        case .recurringCost: return .red
-        case .recurringSavings: return .green
+        case .recurringCost: return .inkRed
+        case .recurringSavings: return .inkGreen
         case .recurringRevenue: return RiverheadTheme.brandSky
-        case .oneTimeCost: return .orange
+        case .oneTimeCost: return .inkOrange
         }
     }
 }
@@ -1102,7 +1106,7 @@ private struct Budget2027AgentRecommendation: Identifiable {
                 amount: scenario.automaticPayrollPressure,
                 detail: "Carries CSEA's 2027 approved +2.5% plus $1,000 action, plus public-safety and non-contract fallback growth for planning.",
                 icon: "person.3.sequence.fill",
-                tint: .red
+                tint: .inkRed
             ),
             .init(
                 title: "Outlined service investments",
@@ -1116,14 +1120,14 @@ private struct Budget2027AgentRecommendation: Identifiable {
                 amount: scenario.otherRecurringPressure,
                 detail: "Keeps pension, insurance, utilities, and other baseline pressure visible instead of hiding it in one line.",
                 icon: "gauge.with.dots.needle.67percent",
-                tint: .orange
+                tint: .inkOrange
             ),
             .init(
                 title: "Recurring offsets",
                 amount: scenario.totalRecurringOffsets,
                 detail: "Uses the selected levy growth, recurring revenue adds, recurring savings, and custom resident-added offsets.",
                 icon: "arrow.down.right.circle.fill",
-                tint: .green
+                tint: .inkGreen
             ),
             .init(
                 title: "Capital and one-time package",
@@ -1137,7 +1141,7 @@ private struct Budget2027AgentRecommendation: Identifiable {
                 amount: scenario.recurringBalance,
                 detail: scenario.structuralExplanation,
                 icon: scenario.recurringBalance >= 0 ? "checkmark.seal.fill" : "exclamationmark.triangle.fill",
-                tint: scenario.recurringBalance >= 0 ? .green : .red
+                tint: scenario.recurringBalance >= 0 ? .inkGreen : .inkRed
             )
         ]
     }
@@ -1325,7 +1329,7 @@ private struct Budget2027DepartmentImpact: Identifiable {
                 meaning: "Carries new headcount while overtime and pension pressure remain separate budget tests.",
                 question: "Does added staffing reduce overtime, improve coverage, or add service level without offset?",
                 icon: "shield.lefthalf.filled",
-                tint: .blue
+                tint: .inkBlue
             ),
             .init(
                 name: "Town Clerk",
@@ -1333,7 +1337,7 @@ private struct Budget2027DepartmentImpact: Identifiable {
                 meaning: "Tests one additional recurring position for resident-facing service volume.",
                 question: "Which transaction or response-time metric proves the position is needed?",
                 icon: "doc.on.doc.fill",
-                tint: .purple
+                tint: .inkPurple
             ),
             .init(
                 name: "Townwide Technology",
@@ -1349,7 +1353,7 @@ private struct Budget2027DepartmentImpact: Identifiable {
                 meaning: "Keeps discretionary elected-pay decisions visible instead of burying them in payroll growth.",
                 question: "Should this be voted and explained separately from contractual workforce pressure?",
                 icon: "person.crop.rectangle.stack.fill",
-                tint: .orange
+                tint: .inkOrange
             )
         ]
     }
@@ -1369,21 +1373,21 @@ private struct Budget2027WatchItem: Identifiable {
             detail: "The app's existing watchlist flags police uniform overtime as a recurring baseline issue, not just a one-year story.",
             question: "What is the 2027 overtime recovery plan and monthly reporting cadence?",
             icon: "clock.badge.exclamationmark.fill",
-            tint: .orange
+            tint: .inkOrange
         ),
         .init(
             title: "Understated revenue risk",
             detail: "Interest and other revenues can make budgets look tighter than actual year-end results when recurring estimates are too conservative.",
             question: "Which revenue lines should be reset using recent actuals?",
             icon: "chart.line.uptrend.xyaxis",
-            tint: .green
+            tint: .inkGreen
         ),
         .init(
             title: "One-time money carrying recurring cost",
             detail: "Reserve use can be responsible when matched to one-time costs. It becomes risky when it supports payroll or benefits.",
             question: "Which recurring costs remain after the one-time money disappears?",
             icon: "arrow.triangle.2.circlepath",
-            tint: .red
+            tint: .inkRed
         ),
         .init(
             title: "Capital-to-operating spillover",
@@ -1416,7 +1420,7 @@ private struct Budget2027SourceTrail: Identifiable {
             detail: "CSEA action, public safety fallback growth, and non-contract growth are modeled from the existing 2027 simulator assumptions.",
             confidence: "Medium",
             icon: "person.3.sequence.fill",
-            tint: .orange
+            tint: .inkOrange
         ),
         .init(
             title: "Service investments",
@@ -1430,14 +1434,14 @@ private struct Budget2027SourceTrail: Identifiable {
             detail: "Draws from the budget accuracy watchlist: overtime, revenue baselines, special consulting/event lines, and capital/operating classification questions.",
             confidence: "Review",
             icon: "exclamationmark.triangle.fill",
-            tint: .red
+            tint: .inkRed
         ),
         .init(
             title: "Tax impact",
             detail: "Illustrative estimate using the current app Town rate per $1,000 and the selected levy-growth percentage.",
             confidence: "Estimate",
             icon: "house.and.flag.fill",
-            tint: .green
+            tint: .inkGreen
         )
     ]
 }

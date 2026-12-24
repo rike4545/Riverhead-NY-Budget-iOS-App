@@ -123,15 +123,16 @@ struct HistoricalTabView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Snapshot")
                     .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
 
                 if let minYear, let maxYear {
                     Text("Covers budgets from \(minYear)–\(maxYear).")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 } else {
                     Text("Budget documents loaded.")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 HStack(spacing: 12) {
@@ -149,10 +150,10 @@ struct HistoricalTabView: View {
                             Image(systemName: "line.3.horizontal.decrease.circle")
                         }
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                     }
                 }
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             }
             .padding(.vertical, 4)
         }
@@ -174,7 +175,7 @@ struct HistoricalTabView: View {
                 } else {
                     Label("Loading budget trend data...", systemImage: "chart.xyaxis.line")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 Divider().opacity(0.25)
@@ -202,7 +203,7 @@ struct HistoricalTabView: View {
             HStack {
                 Text("General Fund trend")
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 Spacer()
                 Text("Adopted budgets through \(BudgetStages.currentYear.map(String.init) ?? "2027")")
                     .font(.caption2.weight(.semibold))
@@ -274,7 +275,7 @@ struct HistoricalTabView: View {
                     .font(.caption2)
                 Spacer()
             }
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.muted)
         }
     }
 
@@ -290,7 +291,7 @@ struct HistoricalTabView: View {
 
             Text("This view uses the prior adopted-budget series to show money movement over time. The goal is not to count PDFs; it is to show whether spending and levy pressure are rising, flattening, or diverging.")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
 
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 130), spacing: 10)], spacing: 10) {
@@ -320,7 +321,7 @@ struct HistoricalTabView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(verbatim: "\(change.priorYear) to \(change.year)")
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             changeRow(
                 label: "Appropriations",
@@ -337,7 +338,7 @@ struct HistoricalTabView: View {
 
             Text(changeInterpretation(change))
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .padding(10)
@@ -358,7 +359,7 @@ struct HistoricalTabView: View {
 
             Text("The document list below remains the source drawer. Filters currently show \(filteredDocs.count) of \(allDocs.count) linked budget documents, but the chart above focuses on dollars instead of PDF counts.")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -367,7 +368,7 @@ struct HistoricalTabView: View {
         VStack(alignment: .leading, spacing: 5) {
             Text(title)
                 .font(.caption2.weight(.bold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Text(value)
                 .font(.subheadline.weight(.bold))
                 .foregroundStyle(RiverheadTheme.textPrimary)
@@ -681,11 +682,11 @@ private struct DocRow: View {
                             Label {
                                 Text(p, style: .date)
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                             } icon: {
                                 Image(systemName: "calendar")
                                     .font(.caption2)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                             }
                         }
 
@@ -693,11 +694,11 @@ private struct DocRow: View {
                             Label {
                                 Text(String(format: "%.1f MB", mb))
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                             } icon: {
                                 Image(systemName: "arrow.down.doc")
                                     .font(.caption2)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                             }
                         }
                     }
@@ -706,7 +707,7 @@ private struct DocRow: View {
                 Spacer()
 
                 Image(systemName: "arrow.up.right.square")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .contextMenu {
@@ -769,31 +770,31 @@ private extension RiverheadBudgetDoc.DocType {
 
     var badgeFill: Color {
         switch self {
-        case .tentative:   return .blue.opacity(0.14)
-        case .preliminary: return .teal.opacity(0.14)
-        case .adopted:     return .green.opacity(0.16)
-        case .capital:     return .orange.opacity(0.16)
-        case .audit:       return .purple.opacity(0.14)
+        case .tentative:   return .inkBlue.opacity(0.14)
+        case .preliminary: return .inkTeal.opacity(0.14)
+        case .adopted:     return .inkGreen.opacity(0.16)
+        case .capital:     return .inkOrange.opacity(0.16)
+        case .audit:       return .inkPurple.opacity(0.14)
         }
     }
 
     var badgeStroke: Color {
         switch self {
-        case .tentative:   return .blue.opacity(0.35)
-        case .preliminary: return .teal.opacity(0.35)
-        case .adopted:     return .green.opacity(0.40)
-        case .capital:     return .orange.opacity(0.38)
-        case .audit:       return .purple.opacity(0.35)
+        case .tentative:   return .inkBlue.opacity(0.35)
+        case .preliminary: return .inkTeal.opacity(0.35)
+        case .adopted:     return .inkGreen.opacity(0.40)
+        case .capital:     return .inkOrange.opacity(0.38)
+        case .audit:       return .inkPurple.opacity(0.35)
         }
     }
 
     var badgeText: Color {
         switch self {
-        case .tentative:   return .blue
-        case .preliminary: return .teal
-        case .adopted:     return .green
-        case .capital:     return .orange
-        case .audit:       return .purple
+        case .tentative:   return .inkBlue
+        case .preliminary: return .inkTeal
+        case .adopted:     return .inkGreen
+        case .capital:     return .inkOrange
+        case .audit:       return .inkPurple
         }
     }
 }

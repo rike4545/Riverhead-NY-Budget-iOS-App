@@ -85,7 +85,7 @@ struct BudgetExplainersView: View {
                 plainEnglish: "Appropriations are what the Town plans to spend. The tax levy is only the property-tax portion used to pay for that plan after other revenues.",
                 visualSteps: [
                     .init(label: "Spend plan", systemImage: "list.clipboard.fill", tint: RiverheadTheme.accent),
-                    .init(label: "Other revenue", systemImage: "arrow.down.circle.fill", tint: .green),
+                    .init(label: "Other revenue", systemImage: "arrow.down.circle.fill", tint: .inkGreen),
                     .init(label: "Tax levy", systemImage: "house.and.flag.fill", tint: RiverheadTheme.brandSky)
                 ],
                 whyItMatters: "A budget can grow without all of that increase landing on the levy if recurring revenues, fees, or aid are doing some of the work.",
@@ -100,7 +100,7 @@ struct BudgetExplainersView: View {
                 visualSteps: [
                     .init(label: "Town levy", systemImage: "building.columns.fill", tint: RiverheadTheme.brandSky),
                     .init(label: "Assessment", systemImage: "house.lodge.fill", tint: RiverheadTheme.gold),
-                    .init(label: "Full bill", systemImage: "doc.text.fill", tint: .orange)
+                    .init(label: "Full bill", systemImage: "doc.text.fill", tint: .inkOrange)
                 ],
                 whyItMatters: "Residents experience the whole bill, while the Town controls only one part of it.",
                 practicalQuestion: "What changed this year: Town levy, assessed value, county/school share, or special districts?"
@@ -114,7 +114,7 @@ struct BudgetExplainersView: View {
                 visualSteps: [
                     .init(label: "Estimates 9/20", systemImage: "tray.and.arrow.down.fill", tint: RiverheadTheme.brandSky),
                     .init(label: "Tentative 9/30", systemImage: "doc.text.fill", tint: RiverheadTheme.accent),
-                    .init(label: "Hearing", systemImage: "person.3.fill", tint: .green),
+                    .init(label: "Hearing", systemImage: "person.3.fill", tint: .inkGreen),
                     .init(label: "Adopt 11/20", systemImage: "checkmark.seal.fill", tint: RiverheadTheme.gold)
                 ],
                 whyItMatters: "If the Board fails to adopt by November 20, the preliminary budget becomes the budget automatically. Letting the clock run out is not a way to block a budget — it is a way to pass one without a final vote. These are the general Town Law dates: Suffolk County towns are all towns of the second class, so the December 20 deadline you may see quoted applies only to Westchester and Monroe County towns.",
@@ -124,11 +124,11 @@ struct BudgetExplainersView: View {
             .init(
                 category: .pressurePoints,
                 symbol: "signature",
-                accent: .teal,
+                accent: .inkTeal,
                 title: "How Salaries Get Set",
                 plainEnglish: "The Town Board fixes the pay of every town officer and employee, either by resolution or through a collective bargaining agreement, and it has to appear in the Board's minutes. Four salaries get extra protection: the proposed pay for each Board member, an elected town clerk, and an elected highway superintendent must be printed in the public-hearing notice for the preliminary budget.",
                 visualSteps: [
-                    .init(label: "Board fixes", systemImage: "gavel.fill", tint: .teal),
+                    .init(label: "Board fixes", systemImage: "gavel.fill", tint: .inkTeal),
                     .init(label: "Or contract", systemImage: "doc.plaintext.fill", tint: RiverheadTheme.brandSky),
                     .init(label: "In the minutes", systemImage: "book.closed.fill", tint: RiverheadTheme.accent)
                 ],
@@ -139,11 +139,11 @@ struct BudgetExplainersView: View {
             .init(
                 category: .reserves,
                 symbol: "banknote",
-                accent: .green,
+                accent: .inkGreen,
                 title: "Fund Balance Is Not Free Money",
                 plainEnglish: "Using fund balance can smooth one year, but it lowers reserves. Riverhead has long referenced a 15% floor, while GFOA-style guidance often treats roughly two months of spending, about 17%, as a minimum benchmark rather than the automatic target.",
                 visualSteps: [
-                    .init(label: "Reserve bucket", systemImage: "cylinder.split.1x2.fill", tint: .green),
+                    .init(label: "Reserve bucket", systemImage: "cylinder.split.1x2.fill", tint: .inkGreen),
                     .init(label: "One-year draw", systemImage: "drop.fill", tint: RiverheadTheme.gold),
                     .init(label: "Rebuild plan", systemImage: "arrow.trianglehead.2.clockwise.rotate.90", tint: RiverheadTheme.brandSky)
                 ],
@@ -154,13 +154,13 @@ struct BudgetExplainersView: View {
             .init(
                 category: .reserves,
                 symbol: "arrow.trianglehead.2.clockwise.rotate.90",
-                accent: .mint,
+                accent: .inkMint,
                 title: "One-Time Money vs. Recurring Costs",
                 plainEnglish: "Reserve draws, asset sales, settlements, or grants can help once. Payroll, benefits, and routine services come back every year.",
                 visualSteps: [
                     .init(label: "One-time help", systemImage: "calendar.badge.exclamationmark", tint: RiverheadTheme.gold),
-                    .init(label: "Annual costs", systemImage: "calendar", tint: .red),
-                    .init(label: "Next year gap", systemImage: "exclamationmark.triangle.fill", tint: .orange)
+                    .init(label: "Annual costs", systemImage: "calendar", tint: .inkRed),
+                    .init(label: "Next year gap", systemImage: "exclamationmark.triangle.fill", tint: .inkOrange)
                 ],
                 whyItMatters: "A budget can look balanced now and still create a structural gap next year if one-time money is carrying recurring costs. Riverhead's $28.8M unassigned fund balance (of a $33.3M General Fund balance, 2025 audit) could have erased this app's whole September-model cap gap on paper — but it is one-time money against a cost that returns every year, so it would buy one budget and leave the same hole behind.",
                 practicalQuestion: "Which part of this plan disappears after one year, and which costs still remain?",
@@ -169,13 +169,13 @@ struct BudgetExplainersView: View {
             .init(
                 category: .pressurePoints,
                 symbol: "person.3.sequence",
-                accent: .orange,
+                accent: .inkOrange,
                 title: "Contracts and Mandates Drive Baseline Costs",
                 plainEnglish: "Large parts of the budget are tied to contracts, health insurance, pensions, and mandated services that are hard to cut quickly.",
                 visualSteps: [
-                    .init(label: "Contracts", systemImage: "signature", tint: .orange),
-                    .init(label: "Benefits", systemImage: "cross.case.fill", tint: .pink),
-                    .init(label: "Baseline", systemImage: "chart.line.uptrend.xyaxis", tint: .red)
+                    .init(label: "Contracts", systemImage: "signature", tint: .inkOrange),
+                    .init(label: "Benefits", systemImage: "cross.case.fill", tint: .inkPink),
+                    .init(label: "Baseline", systemImage: "chart.line.uptrend.xyaxis", tint: .inkRed)
                 ],
                 whyItMatters: "That is why salary settlements, overtime, and retirement costs can move the budget before new priorities are even added.",
                 practicalQuestion: "What share of the increase is contractual or mandated versus discretionary policy choices?"
@@ -189,7 +189,7 @@ struct BudgetExplainersView: View {
                 visualSteps: [
                     .init(label: "Build or buy", systemImage: "hammer.fill", tint: RiverheadTheme.gold),
                     .init(label: "Run it yearly", systemImage: "gearshape.2.fill", tint: RiverheadTheme.brandSky),
-                    .init(label: "Show both", systemImage: "rectangle.split.2x1.fill", tint: .green)
+                    .init(label: "Show both", systemImage: "rectangle.split.2x1.fill", tint: .inkGreen)
                 ],
                 whyItMatters: "A project can be affordable to build and still create new recurring costs after the ribbon-cutting.",
                 practicalQuestion: "Will this project add recurring operating costs after construction is complete?",
@@ -198,11 +198,11 @@ struct BudgetExplainersView: View {
             .init(
                 category: .pressurePoints,
                 symbol: "percent",
-                accent: .pink,
+                accent: .inkPink,
                 title: "Tax Cap vs. Override",
                 plainEnglish: "The New York tax cap limits levy growth unless the Town Board overrides it by local law. It is a legal guardrail, not a promise that taxes never rise.",
                 visualSteps: [
-                    .init(label: "Cap formula", systemImage: "function", tint: .pink),
+                    .init(label: "Cap formula", systemImage: "function", tint: .inkPink),
                     .init(label: "Board vote", systemImage: "person.3.fill", tint: RiverheadTheme.brandSky),
                     .init(label: "Public reason", systemImage: "quote.bubble.fill", tint: RiverheadTheme.gold)
                 ],
@@ -219,9 +219,9 @@ struct BudgetExplainersView: View {
                 title: "GASB 54: The Five Fund Balance Tiers",
                 plainEnglish: "Under GASB Statement 54, fund balance is not one bucket. It is five: nonspendable, restricted, committed, assigned, and unassigned. Only the last is truly discretionary.",
                 visualSteps: [
-                    .init(label: "Nonspendable", systemImage: "lock.fill", tint: .gray),
-                    .init(label: "Restricted / Committed", systemImage: "checkmark.shield.fill", tint: .purple),
-                    .init(label: "Assigned / Unassigned", systemImage: "hand.raised.fill", tint: .green)
+                    .init(label: "Nonspendable", systemImage: "lock.fill", tint: .muted),
+                    .init(label: "Restricted / Committed", systemImage: "checkmark.shield.fill", tint: .inkPurple),
+                    .init(label: "Assigned / Unassigned", systemImage: "hand.raised.fill", tint: .inkGreen)
                 ],
                 whyItMatters: "A town can report a large total fund balance and still have very little that is legally free to spend. OSC's GASB 54 guidance, adopted by NYS local governments, requires every budget document to show which tier each dollar sits in.",
                 practicalQuestion: "Of the fund balance shown in this budget, how much is actually unassigned, and what are the constraints on the rest?",
@@ -230,11 +230,11 @@ struct BudgetExplainersView: View {
             .init(
                 category: .gasbAccounting,
                 symbol: "arrow.left.arrow.right",
-                accent: .purple,
+                accent: .inkPurple,
                 title: "Interfund Loans vs. Interfund Transfers",
                 plainEnglish: "An interfund loan must be repaid with interest; an interfund transfer is a one-way move of money between funds. NYS towns routinely confuse the two in discussion, but the accounting and legal requirements are very different.",
                 visualSteps: [
-                    .init(label: "Loan (repay)", systemImage: "arrow.left.arrow.right", tint: .purple),
+                    .init(label: "Loan (repay)", systemImage: "arrow.left.arrow.right", tint: .inkPurple),
                     .init(label: "Transfer (permanent)", systemImage: "arrow.right.circle.fill", tint: RiverheadTheme.gold),
                     .init(label: "ARM rules apply", systemImage: "doc.text.fill", tint: RiverheadTheme.brandSky)
                 ],
@@ -245,13 +245,13 @@ struct BudgetExplainersView: View {
             .init(
                 category: .gasbAccounting,
                 symbol: "calendar.badge.exclamationmark",
-                accent: .teal,
+                accent: .inkTeal,
                 title: "Budgetary Basis vs. GAAP Basis",
                 plainEnglish: "The adopted budget uses a modified cash or budgetary basis. The audited financial statements use GAAP. The same year can show a surplus on one basis and a deficit on the other.",
                 visualSteps: [
-                    .init(label: "Adopted budget", systemImage: "doc.badge.checkmark", tint: .teal),
-                    .init(label: "Audit adjustment", systemImage: "plusminus.circle.fill", tint: .orange),
-                    .init(label: "GAAP result", systemImage: "chart.line.uptrend.xyaxis", tint: .green)
+                    .init(label: "Adopted budget", systemImage: "doc.badge.checkmark", tint: .inkTeal),
+                    .init(label: "Audit adjustment", systemImage: "plusminus.circle.fill", tint: .inkOrange),
+                    .init(label: "GAAP result", systemImage: "chart.line.uptrend.xyaxis", tint: .inkGreen)
                 ],
                 whyItMatters: "OSC audits and the annual Comptroller report compare GAAP results. A town that looks fine in the budget can show structural deterioration in the audited statements because of deferred liabilities, recognition timing, or encumbrance treatment.",
                 practicalQuestion: "Does the budget presentation reconcile to GAAP, and what adjustments create the biggest gap between the two?",
@@ -262,13 +262,13 @@ struct BudgetExplainersView: View {
             .init(
                 category: .fiscalStress,
                 symbol: "waveform.path.ecg",
-                accent: .red,
+                accent: .inkRed,
                 title: "OSC Fiscal Stress Monitoring System (FSMS)",
                 plainEnglish: "OSC annually scores every municipality on financial and environmental stress indicators: fund balance ratio, operating deficits, cash position, and population and property-value trends. A designation of 'significant stress' or 'stress' is a public signal.",
                 visualSteps: [
-                    .init(label: "Financial score", systemImage: "dollarsign.circle.fill", tint: .red),
-                    .init(label: "Environmental score", systemImage: "house.and.flag.fill", tint: .orange),
-                    .init(label: "OSC designation", systemImage: "exclamationmark.triangle.fill", tint: .red)
+                    .init(label: "Financial score", systemImage: "dollarsign.circle.fill", tint: .inkRed),
+                    .init(label: "Environmental score", systemImage: "house.and.flag.fill", tint: .inkOrange),
+                    .init(label: "OSC designation", systemImage: "exclamationmark.triangle.fill", tint: .inkRed)
                 ],
                 whyItMatters: "A municipality can avoid an FSMS designation while still trending toward fiscal stress. The indicators OSC watches — especially recurring deficits, low unassigned fund balance, and negative cash — are the same ones that predict multi-year problems.",
                 practicalQuestion: "Where does Riverhead currently score on each FSMS indicator, and which ones are trending in the wrong direction?",
@@ -277,13 +277,13 @@ struct BudgetExplainersView: View {
             .init(
                 category: .fiscalStress,
                 symbol: "chart.line.uptrend.xyaxis.circle",
-                accent: .indigo,
+                accent: .inkIndigo,
                 title: "Multiyear Financial Planning",
                 plainEnglish: "A single-year budget shows next year's plan. A multiyear projection shows whether that plan is sustainable. OSC recommends municipalities project revenues and expenditures at least three to five years out, incorporating known cost drivers.",
                 visualSteps: [
-                    .init(label: "Year 1 budget", systemImage: "1.circle.fill", tint: .indigo),
-                    .init(label: "Years 2–5 trend", systemImage: "chart.line.uptrend.xyaxis", tint: .purple),
-                    .init(label: "Structural test", systemImage: "checkmark.seal", tint: .green)
+                    .init(label: "Year 1 budget", systemImage: "1.circle.fill", tint: .inkIndigo),
+                    .init(label: "Years 2–5 trend", systemImage: "chart.line.uptrend.xyaxis", tint: .inkPurple),
+                    .init(label: "Structural test", systemImage: "checkmark.seal", tint: .inkGreen)
                 ],
                 whyItMatters: "One-year balanced budgets can mask multi-year structural gaps if pension costs, debt service, and contract obligations are growing faster than revenues. OSC's Multiyear Financial Planning guide and spreadsheet tool are available free at osc.ny.gov.",
                 practicalQuestion: "Does this budget come with a three- or five-year projection, and what assumptions drive the out-years?"
@@ -291,13 +291,13 @@ struct BudgetExplainersView: View {
             .init(
                 category: .fiscalStress,
                 symbol: "drop.fill",
-                accent: .cyan,
+                accent: .inkCyan,
                 title: "Cash Flow vs. Fund Balance",
                 plainEnglish: "Fund balance is the year-end accounting result. Cash flow is whether you have money in the bank on a given day. A government can have a healthy year-end fund balance and still run out of cash in February.",
                 visualSteps: [
                     .init(label: "Tax bills go out", systemImage: "envelope.fill", tint: RiverheadTheme.gold),
-                    .init(label: "January cash low", systemImage: "arrow.down.circle.fill", tint: .red),
-                    .init(label: "Tax receipts land", systemImage: "arrow.up.circle.fill", tint: .green)
+                    .init(label: "January cash low", systemImage: "arrow.down.circle.fill", tint: .inkRed),
+                    .init(label: "Tax receipts land", systemImage: "arrow.up.circle.fill", tint: .inkGreen)
                 ],
                 whyItMatters: "OSC's cash management guidance recommends a monthly projected cash flow statement as a routine management tool, not just a crisis response. Towns that wait for a cash shortfall to build a forecast are already behind.",
                 practicalQuestion: "What month is Riverhead's expected cash low point, and what is the cushion at that moment?"
@@ -312,8 +312,8 @@ struct BudgetExplainersView: View {
                 plainEnglish: "A TAN is short-term borrowing issued before tax revenue arrives. The Town borrows to meet expenses, then repays the note when property tax payments land. It is legal, common, and carries interest cost.",
                 visualSteps: [
                     .init(label: "Issue TAN", systemImage: "doc.badge.plus", tint: RiverheadTheme.gold),
-                    .init(label: "Pay expenses", systemImage: "creditcard.fill", tint: .orange),
-                    .init(label: "Repay on receipt", systemImage: "arrow.clockwise", tint: .green)
+                    .init(label: "Pay expenses", systemImage: "creditcard.fill", tint: .inkOrange),
+                    .init(label: "Repay on receipt", systemImage: "arrow.clockwise", tint: .inkGreen)
                 ],
                 whyItMatters: "A TAN is not free. The interest cost is a real expense. Over-reliance on TANs year after year is an FSMS warning indicator that the operating budget is structurally thin and the town cannot self-fund cash gaps.",
                 practicalQuestion: "Does Riverhead use TANs, how large are they, and is the size growing or shrinking over time?"
@@ -321,13 +321,13 @@ struct BudgetExplainersView: View {
             .init(
                 category: .debtInstruments,
                 symbol: "building.2.crop.circle",
-                accent: .orange,
+                accent: .inkOrange,
                 title: "Budget Notes and Deficiency Notes",
                 plainEnglish: "A budget note finances a current-year operating deficit — the Town borrows to cover a shortfall. A deficiency note covers an actual cash deficiency after the year ends. Both are legal but both signal that the budget did not hold together.",
                 visualSteps: [
-                    .init(label: "Deficit identified", systemImage: "minus.circle.fill", tint: .red),
-                    .init(label: "Board authorizes", systemImage: "checkmark.rectangle.fill", tint: .orange),
-                    .init(label: "OSC notification", systemImage: "bell.fill", tint: .purple)
+                    .init(label: "Deficit identified", systemImage: "minus.circle.fill", tint: .inkRed),
+                    .init(label: "Board authorizes", systemImage: "checkmark.rectangle.fill", tint: .inkOrange),
+                    .init(label: "OSC notification", systemImage: "bell.fill", tint: .inkPurple)
                 ],
                 whyItMatters: "OSC must be notified of deficiency notes. They appear on the municipality's audit history. A pattern of budget notes or deficiency notes is an early stress indicator and often precedes FSMS designation.",
                 practicalQuestion: "Has Riverhead ever issued a budget note or deficiency note, and what was the cause?",
@@ -342,7 +342,7 @@ struct BudgetExplainersView: View {
                 visualSteps: [
                     .init(label: "Capital project", systemImage: "hammer.fill", tint: RiverheadTheme.brandSky),
                     .init(label: "Issue BAN", systemImage: "doc.badge.plus", tint: RiverheadTheme.gold),
-                    .init(label: "Convert to bonds", systemImage: "arrow.2.circlepath", tint: .green)
+                    .init(label: "Convert to bonds", systemImage: "arrow.2.circlepath", tint: .inkGreen)
                 ],
                 whyItMatters: "Riverhead currently carries BANs for capital projects. If a BAN matures and market conditions make permanent bonding expensive, the Town faces higher debt service costs or must roll the BAN again. OSC tracks BAN-heavy capital profiles as a monitoring item.",
                 practicalQuestion: "What BANs are outstanding, when do they mature, and is the capital plan funded to convert them?",
@@ -378,7 +378,7 @@ struct BudgetExplainersView: View {
 
                             Text(group.category.subtitle)
                                 .font(.subheadline)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
 
                         ForEach(group.items) { item in
@@ -406,7 +406,7 @@ struct BudgetExplainersView: View {
 
             Text("Use this screen before a hearing, work session, or tax conversation when the language gets technical faster than the public can follow.")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             ExplainerFlowLayout(spacing: 10, lineSpacing: 8) {
                 explainerBadge("Plain English", systemImage: "text.alignleft")
@@ -431,17 +431,18 @@ struct BudgetExplainersView: View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Current Context")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
                 metricCard("Budget year", value: store.fiscalYearTitle, tint: RiverheadTheme.accent)
                 metricCard("Town rate / $1,000", value: String(format: "$%.2f", store.ratePerThousand), tint: RiverheadTheme.brandSky)
                 metricCard("Appropriations", value: currency(store.appropriations), tint: RiverheadTheme.gold)
-                metricCard("Est. fund balance", value: currency(store.estimatedFundBalance), tint: .green)
+                metricCard("Est. fund balance", value: currency(store.estimatedFundBalance), tint: .inkGreen)
             }
 
             Text("That estimated fund balance is about \(String(format: "%.1f%%", reserveRatio)) of appropriations, so the public debate is not just whether reserves exist, but how much should be retained, deployed once, or rebuilt.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -467,7 +468,7 @@ struct BudgetExplainersView: View {
 
                     Text(item.plainEnglish)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -484,7 +485,7 @@ struct BudgetExplainersView: View {
             if let authority = item.authority {
                 Text("Authority: \(authority)")
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -512,7 +513,7 @@ struct BudgetExplainersView: View {
                         if index < item.visualSteps.count - 1 {
                             Image(systemName: "arrow.right")
                                 .font(.caption.weight(.bold))
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                                 .accessibilityHidden(true)
                         }
                     }
@@ -560,10 +561,11 @@ struct BudgetExplainersView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Related Deep Dives")
                 .font(.title3.weight(.semibold))
+                .accessibilityAddTraits(.isHeader)
 
             Text("Use these when a short explainer is not enough and you want a specific Riverhead case study or policy lens.")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             // The concepts above are abstract on purpose; these are the same
             // ideas worked out in Riverhead's actual 2026–27 numbers.
@@ -610,7 +612,7 @@ struct BudgetExplainersView: View {
                     title: "Snow Budget Overrun",
                     subtitle: "See how an in-year overrun can turn into transfers, reserve use, or next-year levy pressure.",
                     systemImage: "snowflake",
-                    accent: .cyan
+                    accent: .inkCyan
                 )
             }
             .buttonStyle(.plain)
@@ -622,7 +624,7 @@ struct BudgetExplainersView: View {
                     title: "Campaign Donation Ethics",
                     subtitle: "Review Riverhead’s ethics treatment of thresholds, aggregation, and disclosure.",
                     systemImage: "checkmark.shield",
-                    accent: .green
+                    accent: .inkGreen
                 )
             }
             .buttonStyle(.plain)
@@ -634,7 +636,7 @@ struct BudgetExplainersView: View {
                     title: "Defamation Risk Analysis",
                     subtitle: "Review safer wording and New York defamation principles for public statements.",
                     systemImage: "exclamationmark.bubble",
-                    accent: .orange
+                    accent: .inkOrange
                 )
             }
             .buttonStyle(.plain)
@@ -662,9 +664,10 @@ struct BudgetExplainersView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("OSC Financial Toolkit")
                         .font(.headline)
+                        .accessibilityAddTraits(.isHeader)
                     Text("Office of the State Comptroller — free guides for local officials")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
             }
 
@@ -678,43 +681,43 @@ struct BudgetExplainersView: View {
                 oscResourceRow(
                     title: "GASB 54: Fund Balance Reporting",
                     category: "Accounting",
-                    tint: .purple,
+                    tint: .inkPurple,
                     urlString: "https://www.osc.ny.gov/files/local-government/publications/pdf/gasb54.pdf"
                 )
                 oscResourceRow(
                     title: "Reserve Funds",
                     category: "Reserves",
-                    tint: .green,
+                    tint: .inkGreen,
                     urlString: "https://www.osc.ny.gov/files/local-government/publications/pdf/reservefunds.pdf"
                 )
                 oscResourceRow(
                     title: "Multiyear Financial Planning",
                     category: "Planning",
-                    tint: .indigo,
+                    tint: .inkIndigo,
                     urlString: "https://www.osc.ny.gov/files/local-government/publications/pdf/multiyear.pdf"
                 )
                 oscResourceRow(
                     title: "Investing and Protecting Public Funds",
                     category: "Cash Management",
-                    tint: .cyan,
+                    tint: .inkCyan,
                     urlString: "https://www.osc.ny.gov/files/local-government/publications/pdf/investingpublicfunds.pdf"
                 )
                 oscResourceRow(
                     title: "Trouble Ahead: Managing Your Budget in Fiscal Stress",
                     category: "Fiscal Stress",
-                    tint: .red,
+                    tint: .inkRed,
                     urlString: "https://www.osc.ny.gov/files/local-government/publications/pdf/managingbudget.pdf"
                 )
                 oscResourceRow(
                     title: "Fiscal Stress Monitoring System",
                     category: "FSMS",
-                    tint: .orange,
+                    tint: .inkOrange,
                     urlString: "https://www.osc.ny.gov/local-government/fiscal-monitoring"
                 )
                 oscResourceRow(
                     title: "Accounting Reference Manual (ARM) — Chapter 6",
                     category: "Accounting",
-                    tint: .teal,
+                    tint: .inkTeal,
                     urlString: "https://www.osc.ny.gov/files/local-government/publications/pdf/arm.pdf"
                 )
                 oscResourceRow(
@@ -733,7 +736,7 @@ struct BudgetExplainersView: View {
 
             Text("All resources published by the New York State Office of the State Comptroller. This app is unofficial and unaffiliated with OSC.")
                 .font(.caption2)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(.muted)
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -774,7 +777,7 @@ struct BudgetExplainersView: View {
 
             Image(systemName: "arrow.up.right")
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
         .padding(.vertical, 4)
     }
@@ -783,10 +786,11 @@ struct BudgetExplainersView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("How to Use This")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             Text("Pick the card that matches the claim you are hearing, then ask one follow-up about the funding source, the reserve effect, or whether the cost returns next year.")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             Text("The cleanest public-budget question is still: what line moves, by how much, and is it one-time or recurring?")
                 .font(.footnote.weight(.semibold))
@@ -802,7 +806,7 @@ struct BudgetExplainersView: View {
         )
     }
 
-    private func insightRow(title: String, body: String, accent: Color = .secondary) -> some View {
+    private func insightRow(title: String, body: String, accent: Color = .muted) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title)
                 .font(.footnote.weight(.semibold))
@@ -810,7 +814,7 @@ struct BudgetExplainersView: View {
 
             Text(body)
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
     }
 
@@ -830,7 +834,7 @@ struct BudgetExplainersView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(label)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             Text(value)
                 .font(.headline)
@@ -860,7 +864,7 @@ struct BudgetExplainersView: View {
 
                 Text(subtitle)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
@@ -868,7 +872,7 @@ struct BudgetExplainersView: View {
 
             Image(systemName: "chevron.right")
                 .font(.footnote.weight(.semibold))
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(.muted)
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -970,13 +974,15 @@ struct SnowRemovalOverrunView: View {
                      ? "Code set: DA1-5-5142-111 / 400. The \(String(Self.snowYear)) Adopted Budget sets OT at \(currency(personalServicesAdopted)) and contractual at \(currency(contractualAdopted)), up from $225,000 in 2026; the 2026 total was $300,000."
                      : "Code set: DA1-5-5142-000 / 100 / 111 / 400. 2026 adopted totals provided: OT $75,000 + Contractual $225,000 = $300,000.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             Section("Scenario") {
                 VStack(alignment: .leading, spacing: 10) {
                     valueRow("Projected Snow Spend", value: currency(projectedSnowSpend))
                     Slider(value: $projectedSnowSpend, in: 100_000...700_000, step: 5_000)
+                        .accessibilityLabel("Projected snow spend")
+                        .accessibilityValue(currency(projectedSnowSpend))
 
                     valueRow("Projected Overrun", value: currency(overrun))
                     valueRow("Overrun % of Adopted", value: String(format: "%.1f%%", overrunPercent))
@@ -1023,7 +1029,7 @@ struct SnowRemovalOverrunView: View {
             Text(title).font(.subheadline.weight(.semibold))
             Text(detail)
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
         .padding(.vertical, 2)
     }

@@ -65,11 +65,11 @@ struct Employee: Codable, Identifiable, Hashable {
 
     var statusColor: Color {
         switch status {
-        case "Active":     return .green
-        case "Terminated": return .red
-        case "Retired":    return .blue
+        case "Active":     return .inkGreen
+        case "Terminated": return .inkRed
+        case "Retired":    return .inkBlue
         case "Deceased":   return Color(.systemGray)
-        case "Leave":      return .orange
+        case "Leave":      return .inkOrange
         default:           return Color(.systemGray2)
         }
     }
@@ -422,6 +422,7 @@ struct EmployeeDirectoryView: View {
             Text("Employee Directory")
                 .font(.system(.title2, design: .rounded).weight(.bold))
                 .foregroundStyle(.white)
+                .accessibilityAddTraits(.isHeader)
 
             HStack(spacing: 6) {
                 if store.isLoaded {
@@ -456,6 +457,7 @@ struct EmployeeDirectoryView: View {
                         .foregroundStyle(RiverheadTheme.textSecondary)
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel("Clear search")
             }
         }
         .padding(10)
@@ -567,6 +569,7 @@ struct EmployeeDirectoryView: View {
             Text("Select an Employee")
                 .font(.system(.title2, design: .rounded).weight(.bold))
                 .foregroundStyle(RiverheadTheme.textPrimary)
+                .accessibilityAddTraits(.isHeader)
             Text("Choose a record from the list to view\nearnings history, department info, and more.")
                 .font(.footnote)
                 .foregroundStyle(RiverheadTheme.textSecondary)
@@ -779,13 +782,13 @@ struct EmployeeQuickLookView: View {
                 icon: "calendar.badge.checkmark",
                 label: "Peak Year",
                 value: employee.peakYear,
-                color: .orange
+                color: .inkOrange
             )
             quickTile(
                 icon: "chart.bar.fill",
                 label: "Years on File",
                 value: "\(employee.earnings.count)",
-                color: .blue
+                color: .inkBlue
             )
         }
     }
@@ -924,7 +927,7 @@ struct EmployeeQuickLookView: View {
                         Text(other > 0 ? other.formatted(.currency(code: "USD").precision(.fractionLength(0))) : "—")
                             .font(.caption)
                             .fontDesign(.monospaced)
-                            .foregroundStyle(.orange.opacity(0.85))
+                            .foregroundStyle(.inkOrange.opacity(0.85))
                             .frame(maxWidth: .infinity, alignment: .trailing)
 
                         Text(item.data.gross, format: .currency(code: "USD").precision(.fractionLength(0)))
@@ -1219,7 +1222,7 @@ struct EmployeeDetailView: View {
                             x: .value("Year", item.year),
                             y: .value("Overtime", item.data.overtime)
                         )
-                        .foregroundStyle(Color.orange.opacity(0.75))
+                        .foregroundStyle(Color.inkOrange.opacity(0.75))
                         .cornerRadius(4)
                     }
                 }
@@ -1252,7 +1255,7 @@ struct EmployeeDetailView: View {
 
             HStack(spacing: 14) {
                 legendDot(color: RiverheadTheme.accent.opacity(0.85), label: "Regular")
-                legendDot(color: .orange.opacity(0.75), label: "Overtime")
+                legendDot(color: .inkOrange.opacity(0.75), label: "Overtime")
             }
         }
         .padding(14)
@@ -1288,10 +1291,10 @@ struct EmployeeDetailView: View {
                             }
                             if item.data.overtime > 0 {
                                 HStack(spacing: 4) {
-                                    Circle().fill(Color.orange.opacity(0.8)).frame(width: 6, height: 6)
+                                    Circle().fill(Color.inkOrange.opacity(0.8)).frame(width: 6, height: 6)
                                     Text("OT: \(item.data.overtime, format: .currency(code: "USD").precision(.fractionLength(0)))")
                                         .font(.caption2)
-                                        .foregroundStyle(.orange)
+                                        .foregroundStyle(.inkOrange)
                                 }
                             }
                             Spacer()
@@ -1527,11 +1530,11 @@ final class WorkforceAnalytics: ObservableObject {
             statusCounts[s, default: 0] += 1
         }
         let statusColors: [String: Color] = [
-            "Active":     .green,
-            "Terminated": .red,
-            "Retired":    .blue,
+            "Active":     .inkGreen,
+            "Terminated": .inkRed,
+            "Retired":    .inkBlue,
             "Deceased":   Color(.systemGray),
-            "Leave":      .orange
+            "Leave":      .inkOrange
         ]
         let statusSnaps = statusCounts
             .map { StatusBreakdown(
@@ -1636,13 +1639,13 @@ struct WorkforceDashboardView: View {
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
                 analyticTile(label: "Total payroll 2018", value: "$58.4M", icon: "dollarsign.circle")
                 analyticTile(label: "Total payroll 2023", value: "$67.7M", icon: "dollarsign.circle.fill")
-                analyticTile(label: "5-year growth", value: "+15.9%", icon: "chart.line.uptrend.xyaxis", accent: .orange)
-                analyticTile(label: "2023 jump (YoY)", value: "+6.7%", icon: "arrow.up.right", accent: .red)
+                analyticTile(label: "5-year growth", value: "+15.9%", icon: "chart.line.uptrend.xyaxis", accent: .inkOrange)
+                analyticTile(label: "2023 jump (YoY)", value: "+6.7%", icon: "arrow.up.right", accent: .inkRed)
             }
 
             HStack(spacing: 8) {
-                insightPill("PBA (police)", tint: .red)
-                insightPill("CSEA", tint: .orange)
+                insightPill("PBA (police)", tint: .inkRed)
+                insightPill("CSEA", tint: .inkOrange)
             }
 
             Text("PBA payroll grew +28.6% from 2018 to 2023, outpacing CPI and total payroll growth significantly. CSEA held flat in 2021-2022 (+0.0%) then surged +11.4% in 2023. The 2023 employee count rose to 802 from 707 in 2022, suggesting a hiring push or reclassification of part-time/seasonal staff.")
@@ -1710,7 +1713,7 @@ struct WorkforceDashboardView: View {
                         label: "Net Change",
                         value: (delta >= 0 ? "+" : "") + "\(delta)",
                         icon: delta >= 0 ? "arrow.up.right" : "arrow.down.right",
-                        accent: delta == 0 ? nil : (delta > 0 ? Color.green : Color.orange)
+                        accent: delta == 0 ? nil : (delta > 0 ? Color.inkGreen : Color.inkOrange)
                     )
                 }
             }
@@ -1741,7 +1744,7 @@ struct WorkforceDashboardView: View {
                         y: .value("Median", snap.medianGross),
                         series: .value("Series", "Median")
                     )
-                    .foregroundStyle(Color.orange)
+                    .foregroundStyle(Color.inkOrange)
                     .symbol(Circle().strokeBorder(lineWidth: 2))
                     .interpolationMethod(.catmullRom)
                 }
@@ -1764,7 +1767,7 @@ struct WorkforceDashboardView: View {
 
             HStack(spacing: 14) {
                 legendDot(color: RiverheadTheme.accent, label: "Average gross")
-                legendDot(color: .orange, label: "Median gross")
+                legendDot(color: .inkOrange, label: "Median gross")
             }
 
             // Gap insight
@@ -1800,7 +1803,7 @@ struct WorkforceDashboardView: View {
                                 .fill(RiverheadTheme.accent.opacity(0.85))
                                 .frame(width: geo.size.width * regPct, height: 20)
                             RoundedRectangle(cornerRadius: 4)
-                                .fill(Color.orange.opacity(0.75))
+                                .fill(Color.inkOrange.opacity(0.75))
                                 .frame(width: max(geo.size.width * otherPct, 2), height: 20)
                         }
                     }
@@ -1812,7 +1815,7 @@ struct WorkforceDashboardView: View {
                             label: "Regular \(String(format: "%.0f", regPct * 100))%"
                         )
                         legendDot(
-                            color: .orange.opacity(0.75),
+                            color: .inkOrange.opacity(0.75),
                             label: "Other pay \(String(format: "%.0f", otherPct * 100))%"
                         )
                     }
@@ -1849,7 +1852,7 @@ struct WorkforceDashboardView: View {
                         label: "Premium > 50%",
                         value: "\(pba.highPremiumCount)",
                         icon: "exclamationmark.triangle.fill",
-                        accent: .orange
+                        accent: .inkOrange
                     )
                 }
 
@@ -1927,7 +1930,7 @@ struct WorkforceDashboardView: View {
             HStack(alignment: .top, spacing: 8) {
                 Image(systemName: "exclamationmark.triangle.fill")
                     .font(.subheadline)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(.inkOrange)
 
                 VStack(alignment: .leading, spacing: 6) {
                     Text("2026 budget implication")
@@ -1947,10 +1950,10 @@ struct WorkforceDashboardView: View {
             }
         }
         .padding(12)
-        .background(Color.orange.opacity(0.10), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .background(Color.inkOrange.opacity(0.10), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .strokeBorder(Color.orange.opacity(0.25), lineWidth: 1)
+                .strokeBorder(Color.inkOrange.opacity(0.25), lineWidth: 1)
         )
     }
 
@@ -1966,14 +1969,14 @@ struct WorkforceDashboardView: View {
                         x: .value("Year", snap.year),
                         y: .value("New Hires", snap.newHires)
                     )
-                    .foregroundStyle(Color.green.opacity(0.8))
+                    .foregroundStyle(Color.inkGreen.opacity(0.8))
                     .cornerRadius(4)
 
                     BarMark(
                         x: .value("Year", snap.year),
                         y: .value("Departures", -snap.departures)
                     )
-                    .foregroundStyle(Color.red.opacity(0.7))
+                    .foregroundStyle(Color.inkRed.opacity(0.7))
                     .cornerRadius(4)
                 }
             }
@@ -1994,8 +1997,8 @@ struct WorkforceDashboardView: View {
             .chartXAxis { AxisMarks { AxisValueLabel().foregroundStyle(RiverheadTheme.textSecondary) } }
 
             HStack(spacing: 14) {
-                legendDot(color: .green.opacity(0.8), label: "New active payroll")
-                legendDot(color: .red.opacity(0.7),   label: "Left active payroll")
+                legendDot(color: .inkGreen.opacity(0.8), label: "New active payroll")
+                legendDot(color: .inkRed.opacity(0.7),   label: "Left active payroll")
             }
 
             // Turnover table
@@ -2010,15 +2013,15 @@ struct WorkforceDashboardView: View {
                             .frame(width: 44, alignment: .leading)
                         Text("+\(snap.newHires) joined")
                             .font(.caption)
-                            .foregroundStyle(.green)
+                            .foregroundStyle(.inkGreen)
                         Spacer()
                         Text("\(snap.departures) left")
                             .font(.caption)
-                            .foregroundStyle(.red)
+                            .foregroundStyle(.inkRed)
                         Spacer()
                         Text((net >= 0 ? "net +" : "net ") + "\(net)")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(net >= 0 ? RiverheadTheme.textPrimary : .orange)
+                            .foregroundStyle(net >= 0 ? RiverheadTheme.textPrimary : .inkOrange)
                     }
                     .padding(.vertical, 5)
 
@@ -2066,7 +2069,7 @@ struct WorkforceDashboardView: View {
                         x: .value("Union", snap.code),
                         y: .value("Median Gross", snap.medianGross)
                     )
-                    .foregroundStyle(Color.orange.opacity(0.7))
+                    .foregroundStyle(Color.inkOrange.opacity(0.7))
                     .cornerRadius(4)
                 }
             }
@@ -2088,7 +2091,7 @@ struct WorkforceDashboardView: View {
 
             HStack(spacing: 14) {
                 legendDot(color: RiverheadTheme.accent.opacity(0.7), label: "Average")
-                legendDot(color: .orange.opacity(0.7), label: "Median")
+                legendDot(color: .inkOrange.opacity(0.7), label: "Median")
             }
 
             // Table

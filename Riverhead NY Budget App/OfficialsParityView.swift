@@ -136,10 +136,10 @@ enum OfficialsParityClient {
 /// grey for not yet reviewed.
 private func statusAccent(for status: String) -> Color {
     switch status {
-    case "pension", "unconfirmed": return .orange
-    case "active": return .blue
-    case "none": return .green
-    default: return .secondary
+    case "pension", "unconfirmed": return .inkOrange
+    case "active": return .inkBlue
+    case "none": return .inkGreen
+    default: return .muted
     }
 }
 
@@ -179,10 +179,10 @@ struct NativeOfficialsParityView: View {
                     Text(data.title).font(.headline)
                     Text(data.asOf)
                         .font(.caption.weight(.semibold))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                     Text(data.intro)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .officialsCard()
@@ -195,10 +195,10 @@ struct NativeOfficialsParityView: View {
                         .font(.subheadline.weight(.semibold))
                     Text(data.legalNote)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                .officialsCard(edge: .blue)
+                .officialsCard(edge: .inkBlue)
 
                 stats(data)
 
@@ -218,7 +218,7 @@ struct NativeOfficialsParityView: View {
                         separately. Private-sector business owners have no public pension at all.
                         """)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .officialsCard()
@@ -230,12 +230,12 @@ struct NativeOfficialsParityView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(data.note)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                     if !data.sources.isEmpty {
                         Text("Sources: " + data.sources.joined(separator: " · "))
                             .font(.caption2)
-                            .foregroundStyle(.tertiary)
+                            .foregroundStyle(.muted)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -248,8 +248,8 @@ struct NativeOfficialsParityView: View {
     private func stats(_ data: OfficialsParityDocument) -> some View {
         HStack(alignment: .top, spacing: 10) {
             stat("Reviewed", value: data.officials.count, tint: .primary)
-            stat("Collect a pension", value: data.pensionCount, tint: .orange)
-            stat("Still accruing", value: data.activeCount, tint: .blue)
+            stat("Collect a pension", value: data.pensionCount, tint: .inkOrange)
+            stat("Still accruing", value: data.activeCount, tint: .inkBlue)
         }
     }
 
@@ -257,7 +257,7 @@ struct NativeOfficialsParityView: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(label.uppercased())
                 .font(.caption2.weight(.bold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
             Text("\(value)")
                 .font(.title2.weight(.bold))
@@ -281,7 +281,7 @@ struct NativeOfficialsParityView: View {
 
             Text(officeLine(official))
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
 
             Text(statusLabel)
@@ -300,13 +300,13 @@ struct NativeOfficialsParityView: View {
             Text(official.pension)
                 .font(.caption)
                 .fontWeight(drawsPension ? .semibold : .regular)
-                .foregroundStyle(drawsPension ? tint : Color.secondary)
+                .foregroundStyle(drawsPension ? tint : Color.muted)
                 .fixedSize(horizontal: false, vertical: true)
 
             if !official.sources.isEmpty {
                 Text("Sources: " + official.sources.joined(separator: " · "))
                     .font(.caption2)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }

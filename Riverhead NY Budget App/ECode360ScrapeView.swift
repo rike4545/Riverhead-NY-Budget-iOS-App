@@ -20,17 +20,17 @@ struct ECode360ScrapeView: View {
                     HStack(spacing: 12) {
                         ProgressView()
                         Text("Scraping code index...")
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                 } else if let errorMessage {
                     Label(errorMessage, systemImage: "exclamationmark.triangle")
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(.inkOrange)
                         .font(.footnote)
                 } else {
                     Label("Last refresh: \(Date.now.formatted(date: .abbreviated, time: .shortened))",
                           systemImage: "checkmark.circle")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 }
             }
 
@@ -47,7 +47,7 @@ struct ECode360ScrapeView: View {
                 if payload.items.isEmpty && !isLoading {
                     Text("No extractable entries found yet. Tap Refresh or open the source page.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 } else {
                     ForEach(payload.items) { item in
                         if let href = item.href, let url = URL(string: href) {
@@ -101,7 +101,7 @@ struct ECode360ScrapeView: View {
             if !item.snippet.isEmpty {
                 Text(item.snippet)
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .lineLimit(3)
             }
         }

@@ -34,7 +34,7 @@ struct ContactView: View {
             Section {
                 Map(position: $cameraPosition, interactionModes: [.all]) {
                     Marker("Riverhead Town Hall", coordinate: townHallCoordinate)
-                        .tint(.red)
+                        .tint(.inkRed)
                 }
                 .frame(height: 220)
                 .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))

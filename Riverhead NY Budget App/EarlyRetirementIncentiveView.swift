@@ -207,7 +207,7 @@ struct EarlyRetirementIncentiveView: View {
                             ForEach(inputWarnings, id: \.self) { warning in
                                 Label(warning, systemImage: "exclamationmark.triangle.fill")
                                     .font(.footnote)
-                                    .foregroundStyle(.orange)
+                                    .foregroundStyle(.inkOrange)
                             }
                         }
                         .padding(.bottom, 4)
@@ -216,7 +216,7 @@ struct EarlyRetirementIncentiveView: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Quick scenario")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                         Picker("Scenario", selection: $selectedPreset) {
                             ForEach(ERIScenarioPreset.allCases) { preset in
                                 Text(preset.title).tag(preset)
@@ -307,7 +307,7 @@ struct EarlyRetirementIncentiveView: View {
                 panelCard(title: "Disclaimer", systemImage: "exclamationmark.triangle.fill") {
                     Text("The 2026 Voluntary Retirement Incentive Program was ratified by the Town Board on July 7, 2026. The official eligible count is 53 (29 CSEA, 18 PBA, 6 SOA); the 78-employee figure elsewhere on this page is our own hire-date/union upper-bound model, kept for comparison. Participation is voluntary and unknown until the September 1, 2026 election deadline. The sliders below remain a what-if tool for exploring your own assumptions about participation, backfill, and cost — they do not represent an official Town projection.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -335,6 +335,7 @@ struct EarlyRetirementIncentiveView: View {
                     Text("Early Retirement Budget Proposal")
                         .font(.headline.weight(.semibold))
                         .foregroundStyle(.white)
+                        .accessibilityAddTraits(.isHeader)
                     Text("A planning tool to test whether a one-time payout can produce recurring savings without weakening reserves or hiding labor costs.")
                         .font(.footnote)
                         .foregroundStyle(.white.opacity(0.92))
@@ -372,7 +373,7 @@ struct EarlyRetirementIncentiveView: View {
             .overlay {
                 VStack(spacing: 0) {
                     Text("\(totalEligible)").font(.title3.weight(.bold))
-                    Text("eligible").font(.caption2).foregroundStyle(.secondary)
+                    Text("eligible").font(.caption2).foregroundStyle(.muted)
                 }
             }
 
@@ -403,7 +404,7 @@ struct EarlyRetirementIncentiveView: View {
                     x: .value("Year", point.year),
                     y: .value("Net", point.cumulativeNet / 1_000)
                 )
-                .foregroundStyle(point.cumulativeNet >= 0 ? RiverheadTheme.accent : Color.red.opacity(0.75))
+                .foregroundStyle(point.cumulativeNet >= 0 ? RiverheadTheme.accent : Color.inkRed.opacity(0.75))
                 .cornerRadius(4)
 
                 RuleMark(y: .value("Break-even", 0))
@@ -430,7 +431,7 @@ struct EarlyRetirementIncentiveView: View {
                 ? "Cumulative net position by year, assuming current inputs. Crosses zero around year \(breakEvenYears.formatted(.number.precision(.fractionLength(1))))."
                 : "Cumulative net position by year, assuming current inputs. Never breaks even at these settings.")
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
         .padding(.bottom, 6)
     }
@@ -480,7 +481,7 @@ struct EarlyRetirementIncentiveView: View {
                 .annotation(position: annotationPosition(bar)) {
                     Text(bar.salary, format: .currency(code: "USD").precision(.fractionLength(0)))
                         .font(.caption2.weight(.semibold))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
             }
             .chartXAxis {
@@ -496,7 +497,7 @@ struct EarlyRetirementIncentiveView: View {
 
             Text(caption)
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
         .padding(.bottom, 6)
     }
@@ -528,7 +529,7 @@ struct EarlyRetirementIncentiveView: View {
 
             Text("ERS Tier 2 Age 55 plan: permanent benefit reduction for retiring before 62 with under 30 years of service.")
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
         .padding(.bottom, 6)
     }
@@ -618,10 +619,10 @@ struct EarlyRetirementIncentiveView: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(label)
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Text(text)
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(positive ? Color.green : RiverheadTheme.textPrimary)
+                .foregroundStyle(positive ? Color.inkGreen : RiverheadTheme.textPrimary)
                 .lineLimit(1)
         }
         .padding(.horizontal, 10)
@@ -634,9 +635,9 @@ struct EarlyRetirementIncentiveView: View {
 
     private func colorForResult(value: Double, positiveIsGood: Bool) -> Color {
         guard positiveIsGood else { return .primary }
-        if value > 0 { return .green }
-        if value < 0 { return .red }
-        return .secondary
+        if value > 0 { return .inkGreen }
+        if value < 0 { return .inkRed }
+        return .muted
     }
 
     private static func currency(_ value: Double) -> String {
@@ -649,7 +650,7 @@ struct EarlyRetirementIncentiveView: View {
                 .font(.system(size: 6))
                 .accessibilityHidden(true)
                 .padding(.top, 6)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Text(text)
                 .font(.subheadline)
         }
@@ -725,7 +726,7 @@ private struct MoneyField: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             TextField(title, value: $value, format: .currency(code: "USD"))
                 .keyboardType(.decimalPad)
                 .textFieldStyle(.roundedBorder)
@@ -743,13 +744,15 @@ private struct RateSliderField: View {
             HStack {
                 Text(title)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 Spacer()
                 Text(value, format: .percent.precision(.fractionLength(1)))
                     .font(.caption.monospacedDigit())
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
             Slider(value: $value, in: range, step: 0.01)
+                .accessibilityLabel(title)
+                .accessibilityValue(value.formatted(.percent.precision(.fractionLength(1))))
                 .tint(RiverheadTheme.accent)
         }
     }
@@ -766,7 +769,7 @@ private struct DealStructureCard: View {
                 .font(.subheadline.weight(.semibold))
             Text(details)
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Text("Watch for: \(watchFor)")
                 .font(.footnote)
         }

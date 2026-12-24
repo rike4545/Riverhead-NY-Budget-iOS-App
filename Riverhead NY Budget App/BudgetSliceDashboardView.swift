@@ -26,7 +26,7 @@ struct BudgetSliceDashboardView: View {
         return abs(largest.amount) / max(inflowTotal, outflowTotal)
     }
 
-    private var totalColor: Color { total >= 0 ? .green : .red }
+    private var totalColor: Color { total >= 0 ? .inkGreen : .inkRed }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -49,7 +49,7 @@ struct BudgetSliceDashboardView: View {
             Spacer()
             Text("\(slices.count) items")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
     }
 
@@ -57,7 +57,7 @@ struct BudgetSliceDashboardView: View {
         VStack(alignment: .leading, spacing: 4) {
             Text("Net position")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             Text(Formatters.currency0(total))
                 .font(.title2.weight(.bold))
@@ -66,7 +66,7 @@ struct BudgetSliceDashboardView: View {
 
             Text(totalExplanation)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
         .accessibilityElement(children: .combine)
     }
@@ -83,14 +83,14 @@ struct BudgetSliceDashboardView: View {
                 title: "Inflow",
                 value: Formatters.currency0Short(inflowTotal),
                 systemImage: "arrow.down.forward.circle.fill",
-                tint: .green
+                tint: .inkGreen
             )
 
             budgetMetricTile(
                 title: "Outflow",
                 value: Formatters.currency0Short(outflowTotal),
                 systemImage: "arrow.up.forward.circle.fill",
-                tint: .red
+                tint: .inkRed
             )
 
             budgetMetricTile(
@@ -117,7 +117,7 @@ struct BudgetSliceDashboardView: View {
                     .minimumScaleFactor(0.75)
                 Text(title)
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .lineLimit(1)
             }
         }
@@ -135,7 +135,7 @@ struct BudgetSliceDashboardView: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
                 ForEach(categoryTotals, id: \.0.id) { (category, total) in
-                    let color: Color = total >= 0 ? .green : .red
+                    let color: Color = total >= 0 ? .inkGreen : .inkRed
                     Label {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(category.displayName)
@@ -165,12 +165,12 @@ struct BudgetSliceDashboardView: View {
         VStack(alignment: .leading, spacing: 6) {
             Text("Largest slices by magnitude")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             if topSlices.isEmpty {
                 Text("No data to display.")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             } else {
                 Chart(topSlices, id: \.id) { slice in
                     BarMark(
@@ -180,7 +180,7 @@ struct BudgetSliceDashboardView: View {
                     .annotation(position: .trailing) {
                         Text(Formatters.currency0Short(slice.amount))
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                             .monospacedDigit()
                     }
                     .accessibilityLabel("\(slice.label), \(Formatters.currency0(slice.amount))")
@@ -199,7 +199,7 @@ struct BudgetSliceDashboardView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Category shape")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             if categoryTotals.isEmpty {
                 EmptyView()
@@ -229,7 +229,7 @@ struct BudgetSliceDashboardView: View {
                                 Spacer(minLength: 4)
                                 Text(Formatters.currency0Short(total))
                                     .font(.caption2)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                                     .monospacedDigit()
                             }
                         }
@@ -242,12 +242,12 @@ struct BudgetSliceDashboardView: View {
 
     private func color(for category: BudgetCategory) -> Color {
         switch category {
-        case .revenue: return .green
-        case .expense: return .red
+        case .revenue: return .inkGreen
+        case .expense: return .inkRed
         case .fundBalanceAdjustment: return RiverheadTheme.brandGold
-        case .capital: return .orange
-        case .debtService: return .purple
-        case .grants: return .teal
+        case .capital: return .inkOrange
+        case .debtService: return .inkPurple
+        case .grants: return .inkTeal
         case .other: return RiverheadTheme.brandSky
         }
     }

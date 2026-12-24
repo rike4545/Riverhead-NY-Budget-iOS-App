@@ -283,7 +283,7 @@ struct HomeTownTaxCard: View {
 
                 Text(note)
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
 
                 HStack(spacing: 4) {

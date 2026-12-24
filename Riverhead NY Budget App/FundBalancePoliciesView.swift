@@ -64,6 +64,7 @@ struct FundBalancePoliciesView: View {
                 Text("Fund balance policies")
                     .font(.title3.weight(.semibold))
                     .foregroundStyle(RiverheadTheme.textPrimary)
+                    .accessibilityAddTraits(.isHeader)
 
                 Text("Set policy targets for unassigned fund balance as a share of next-year appropriations. These are **unofficial what-ifs** meant to help interpret budgets and audits.")
                     .font(.subheadline)
@@ -89,6 +90,8 @@ struct FundBalancePoliciesView: View {
                 }
 
                 Slider(value: $appropriationsBaseline, in: 0...400_000_000, step: 1_000_000)
+                    .accessibilityLabel("Appropriations baseline")
+                    .accessibilityValue(appropriationsBaseline.formatted(.currency(code: "USD").precision(.fractionLength(0))))
                 Text("Used to translate policy % targets into dollar thresholds.")
                     .font(.caption)
                     .foregroundStyle(RiverheadTheme.textSecondary.opacity(0.9))
@@ -103,6 +106,7 @@ struct FundBalancePoliciesView: View {
                     Text(title)
                         .font(.headline)
                         .foregroundStyle(RiverheadTheme.textPrimary)
+                        .accessibilityAddTraits(.isHeader)
                     Spacer()
                 }
 
@@ -210,6 +214,7 @@ struct FundBalancePoliciesView: View {
                 Text("Export")
                     .font(.headline)
                     .foregroundStyle(RiverheadTheme.textPrimary)
+                    .accessibilityAddTraits(.isHeader)
 
                 ShareLink(item: shareText) {
                     Label("Share", systemImage: "square.and.arrow.up")
@@ -277,6 +282,8 @@ struct FundBalancePoliciesView: View {
                     .monospacedDigit()
             }
             Slider(value: value, in: 0...40, step: 0.5)
+                .accessibilityLabel(label)
+                .accessibilityValue((value.wrappedValue / 100).formatted(.percent.precision(.fractionLength(0))))
             Text(hint)
                 .font(.caption2)
                 .foregroundStyle(RiverheadTheme.textSecondary.opacity(0.9))

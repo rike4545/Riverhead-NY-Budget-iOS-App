@@ -130,9 +130,10 @@ struct SixSigmaProcessImprovementShiftView: View {
         HStack {
             Text("Projects")
                 .font(.title3.weight(.semibold))
+                .accessibilityAddTraits(.isHeader)
             Spacer()
             RBSS_Pill(text: "\(filteredProjects.count)", icon: "number")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
         .padding(.horizontal, 18)
         .padding(.top, 4)
@@ -218,9 +219,10 @@ private struct RBSS_HeaderCard: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("DMAIC Tracker")
                         .font(.headline.weight(.semibold))
+                        .accessibilityAddTraits(.isHeader)
                     Text("Define • Measure • Analyze • Improve • Control")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 Spacer()
@@ -256,11 +258,11 @@ private struct RBSS_HeaderCard: View {
             HStack(alignment: .top, spacing: 10) {
                 Image(systemName: "lightbulb")
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
 
                 Text("Tip: Add a baseline + target early. It keeps progress measurable and helps explain tradeoffs.")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
 
                 Spacer(minLength: 0)
             }
@@ -279,12 +281,12 @@ private struct RBSS_HeaderCard: View {
         HStack(spacing: 8) {
             Image(systemName: icon)
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             VStack(alignment: .leading, spacing: 1) {
                 Text(title)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                 Text(value)
                     .font(.subheadline.weight(.semibold))
             }
@@ -319,7 +321,7 @@ private struct RBSS_HeaderCard: View {
                         .padding(.horizontal, 7)
                         .padding(.vertical, 4)
                         .background(Color.primary.opacity(isSelected ? 0.20 : 0.08), in: Capsule())
-                        .foregroundStyle(isSelected ? .primary : .secondary)
+                        .foregroundStyle(isSelected ? Color.primary : Color.muted)
                 }
             }
             .padding(.horizontal, 12)
@@ -329,9 +331,10 @@ private struct RBSS_HeaderCard: View {
                 Capsule()
                     .stroke(isSelected ? Color.accentColor.opacity(0.35) : Color.primary.opacity(0.08), lineWidth: 1)
             )
-            .foregroundStyle(isSelected ? .primary : .secondary)
+            .foregroundStyle(isSelected ? Color.primary : Color.muted)
         }
         .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
 
@@ -373,7 +376,7 @@ private struct RBSS_ProjectCard: View {
 
                 Image(systemName: "chevron.right")
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(.muted)
                     .padding(.top, 4)
             }
 
@@ -383,19 +386,19 @@ private struct RBSS_ProjectCard: View {
                 if !project.owner.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                     Label(project.owner, systemImage: "person")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .lineLimit(1)
                 } else {
                     Label("Unassigned", systemImage: "person")
                         .font(.caption)
-                        .foregroundStyle(.tertiary)
+                        .foregroundStyle(.muted)
                 }
 
                 Spacer()
 
                 Text("Updated \(project.updatedAt, style: .date)")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .padding(16)
@@ -439,7 +442,7 @@ private struct RBSS_ProjectDetailView: View {
 
                         Text("Updated \(p.updatedAt, style: .date)")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                     .padding(16)
                     .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
@@ -555,7 +558,7 @@ private struct RBSS_Pill: View {
         .padding(.horizontal, 10)
         .padding(.vertical, 7)
         .background(Color.primary.opacity(0.05), in: Capsule())
-        .foregroundStyle(.secondary)
+        .foregroundStyle(.muted)
     }
 }
 
@@ -567,7 +570,7 @@ private struct RBSS_TextBlock: View {
         if !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             VStack(alignment: .leading, spacing: 6) {
                 Text(title).font(.subheadline.weight(.semibold))
-                Text(text).foregroundStyle(.secondary).textSelection(.enabled)
+                Text(text).foregroundStyle(.muted).textSelection(.enabled)
             }
             .padding(16)
             .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
@@ -585,7 +588,7 @@ private struct RBSS_FormTextEditor: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+            Text(title).font(.caption.weight(.semibold)).foregroundStyle(.muted)
             TextEditor(text: $text)
                 .frame(minHeight: 80)
         }
@@ -601,9 +604,9 @@ private struct RBSS_EmptyStateView: View {
         VStack(spacing: 10) {
             Image(systemName: "magnifyingglass")
                 .font(.system(size: 28, weight: .semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Text(title).font(.headline.weight(.semibold))
-            Text(message).font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
+            Text(message).font(.subheadline).foregroundStyle(.muted).multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
         .padding(22)

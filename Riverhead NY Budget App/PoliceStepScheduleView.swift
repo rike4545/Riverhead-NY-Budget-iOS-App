@@ -47,9 +47,10 @@ struct PoliceStepScheduleView: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text("Two things move police pay")
                     .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
                 Text("The contract raises the whole salary schedule by a set percentage each year. Separately, an individual officer climbs a step as they gain service. For an officer still on the ladder, the step is usually much larger than the across-the-board raise — which is why a department's payroll can grow faster than its contract percentage suggests.")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.vertical, 4)
@@ -83,7 +84,7 @@ struct PoliceStepScheduleView: View {
                     .fixedSize(horizontal: false, vertical: true)
                 Text("For example, the middle CSEA salary on the 2026 list, \(Self.money(PoliceContracts2027.cseaTypical2026)), would reach about \(Self.money(PoliceContracts2027.cseaSalary(from: PoliceContracts2027.cseaTypical2026, by: 2029))) in 2029.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
                 ForEach([2027, 2028, 2029, 2030], id: \.self) { year in
                     HStack {
@@ -93,7 +94,7 @@ struct PoliceStepScheduleView: View {
                             .font(.caption)
                         Text("CSEA: \(cseaLabel(year))")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                     .accessibilityElement(children: .combine)
                 }
@@ -134,7 +135,7 @@ struct PoliceStepScheduleView: View {
                  ? "Each step rises 3.75% from 2026, plus the $500 body-camera amount."
                  : "Each step rises 3.75% from \(String(changeYear - 1)).")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
 
             ForEach(PoliceContracts2027.pbaOfficers + PoliceContracts2027.pbaDetectives + PoliceContracts2027.soaRanks) { row in
                 if let c = PoliceContracts2027.yearlyChanges(row).first(where: { $0.year == changeYear }) {
@@ -196,7 +197,7 @@ struct PoliceStepScheduleView: View {
                     }
                     Text("At \(PoliceContracts2027.k9.rates[1].formatted(.currency(code: "USD").precision(.fractionLength(0)))) each in 2027, the K-9 amount for \(officers.count) officer\(officers.count == 1 ? "" : "s") comes to \((PoliceContracts2027.k9.rates[1] * Double(officers.count)).formatted(.currency(code: "USD").precision(.fractionLength(0)))), if the unit keeps the same handlers.")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(.vertical, 2)
@@ -219,7 +220,7 @@ struct PoliceStepScheduleView: View {
                     .fixedSize(horizontal: false, vertical: true)
                 Text("This term is not in the agenda packet, which printed only the pay tables. It was reported by RiverheadLOCAL: \u{201C}\(PoliceContracts2027.longevityQuote)\u{201D}")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
                 Link("Read the RiverheadLOCAL report", destination: PoliceContracts2027.longevityURL)
                     .font(.caption.weight(.semibold))
@@ -248,17 +249,17 @@ struct PoliceStepScheduleView: View {
                             .font(.footnote.weight(.semibold))
                         Text("\(person.title.replacingOccurrences(of: "  ", with: " ")) · \(person.union) · hired \(person.hireDate.formatted(date: .abbreviated, time: .omitted)) · 25 years on \(person.reaches25.formatted(date: .abbreviated, time: .omitted))")
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                             .fixedSize(horizontal: false, vertical: true)
                         if person.baseRows.isEmpty {
                             Text("This title is not on either salary schedule, so no amount is shown.")
                                 .font(.caption2)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         } else {
                             HStack(spacing: 10) {
                                 ForEach([2028, 2029, 2030], id: \.self) { year in
                                     VStack(alignment: .leading, spacing: 1) {
-                                        Text(String(year)).font(.caption2).foregroundStyle(.secondary)
+                                        Text(String(year)).font(.caption2).foregroundStyle(.muted)
                                         Text(person.amount(in: year).map(rangeText) ?? (person.reachesDuring(year) ? "from \(person.reaches25.formatted(.dateTime.month(.abbreviated).day()))" : "—"))
                                             .font(.caption.weight(.semibold))
                                             .monospacedDigit()
@@ -269,7 +270,7 @@ struct PoliceStepScheduleView: View {
                         if person.longevityPaid2025 > 0 {
                             Text("Longevity paid in 2025 under the current contract: \(Self.money(person.longevityPaid2025)).")
                                 .font(.caption2)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                     }
                     .accessibilityElement(children: .combine)
@@ -314,11 +315,11 @@ struct PoliceStepScheduleView: View {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text(row.rates[0], format: .currency(code: "USD").precision(.fractionLength(0)))
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .monospacedDigit()
                 Image(systemName: "arrow.right")
                     .font(.caption2)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(.muted)
                     .accessibilityHidden(true)
                 Text(row.rates[4], format: .currency(code: "USD").precision(.fractionLength(0)))
                     .font(.caption.weight(.bold))
@@ -409,7 +410,7 @@ struct PoliceStepScheduleView: View {
             }
             Text("Officers hired before 12/3/2012 reach the same top dollar figure a full year sooner — their schedule has no separate 6th-year step. The rest of that legacy ladder isn't reproduced in the contract text, because no one hired before 12/3/2012 is still climbing it 13+ years later; every such officer is already at or near the top.")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         } header: {
             Label("Officers hired before 12/3/2012", systemImage: "clock.arrow.circlepath")
@@ -445,7 +446,7 @@ struct PoliceStepScheduleView: View {
         Section {
             Text("What the ladder actually paid, 2025 → 2026. Each row is a group of Police Officers whose authorized salary moved by identical dollar amounts — the step increase and the across-the-board raise arriving together.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
 
             ForEach(PBAStepSchedule.realRaiseExamples) { ex in
@@ -458,16 +459,16 @@ struct PoliceStepScheduleView: View {
                         Spacer(minLength: 8)
                         Text("\(ex.officerCount)")
                             .font(.caption2.weight(.heavy))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
                         Text(ex.actual2025, format: .currency(code: "USD").precision(.fractionLength(0)))
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                             .monospacedDigit()
                         Image(systemName: "arrow.right")
                             .font(.caption2)
-                            .foregroundStyle(.tertiary)
+                            .foregroundStyle(.muted)
                         Text(ex.actual2026, format: .currency(code: "USD").precision(.fractionLength(0)))
                             .font(.caption.weight(.bold))
                             .foregroundStyle(RiverheadTheme.brandNavy)
@@ -484,7 +485,7 @@ struct PoliceStepScheduleView: View {
 
             Text("Every group's actual 2026 pay equals the contract's next-step 2026 rate plus a flat $2,550 that isn't itemized in Article XXXVI's base table — likely a holiday-pay or similar stipend the Board's authorized listing folds into “annual salary.” Not confirmed against contract text beyond Article XXXVI and Appendix B.")
                 .font(.caption2)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         } header: {
             Label("What the steps actually paid", systemImage: "arrow.up.right")
@@ -499,7 +500,7 @@ struct PoliceStepScheduleView: View {
         Section {
             Text(PBAStepSchedule.academyRuleExample)
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         } header: {
             Label("How the Academy step transitions", systemImage: "graduationcap")
@@ -515,7 +516,7 @@ struct PoliceStepScheduleView: View {
                     .font(.caption.weight(.semibold))
                 Text(PBAStepSchedule.sourceNote)
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.vertical, 2)
@@ -525,7 +526,7 @@ struct PoliceStepScheduleView: View {
                     .font(.caption.weight(.semibold))
                 Text(PBAStepSchedule.realRaiseSourceNote)
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.vertical, 2)

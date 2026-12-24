@@ -144,18 +144,26 @@ struct SalaryComparisonView: View {
                             Text("Increase Rate")
                             Spacer()
                             Text(String(format: "%.1f%%", selectedIncreasePercent))
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
 
                         switch autoIncreaseMethod {
                         case .inflation:
                             Slider(value: $inflationPercent, in: 0...8, step: 0.1)
+                                .accessibilityLabel("Increase rate")
+                                .accessibilityValue((selectedIncreasePercent / 100).formatted(.percent.precision(.fractionLength(1))))
                         case .cpiu:
                             Slider(value: $cpiUPercent, in: 0...8, step: 0.1)
+                                .accessibilityLabel("Increase rate")
+                                .accessibilityValue((selectedIncreasePercent / 100).formatted(.percent.precision(.fractionLength(1))))
                         case .cpi:
                             Slider(value: $cpiPercent, in: 0...8, step: 0.1)
+                                .accessibilityLabel("Increase rate")
+                                .accessibilityValue((selectedIncreasePercent / 100).formatted(.percent.precision(.fractionLength(1))))
                         case .custom:
                             Slider(value: $customPercent, in: 0...12, step: 0.1)
+                                .accessibilityLabel("Increase rate")
+                                .accessibilityValue((selectedIncreasePercent / 100).formatted(.percent.precision(.fractionLength(1))))
                         case .none:
                             EmptyView()
                         }
@@ -163,7 +171,7 @@ struct SalaryComparisonView: View {
 
                     Text("Shows a what-if projection if salaries auto-increased by the selected method.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 Toggle("Show roles without data", isOn: $showBlankRoles)
@@ -197,7 +205,7 @@ struct SalaryComparisonView: View {
 
                             Text(row.sourceNote)
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                         .padding(.top, 6)
@@ -208,7 +216,7 @@ struct SalaryComparisonView: View {
                             Spacer()
                             Text("\(Int(roleCount(for: row))) roles")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                     }
                     .padding(.vertical, 4)
@@ -218,13 +226,13 @@ struct SalaryComparisonView: View {
             Section("Scope") {
                 Text("This view compares current elected/payroll offices currently tracked in-app.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             Section("How To Read Deltas") {
                 Text("Expand each town to see role details. Delta is always shown vs Riverhead. Optional auto-increase adds a projected salary and projected delta line.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .navigationTitle("Elected Salary Compare")
@@ -255,7 +263,7 @@ struct SalaryComparisonView: View {
                     Spacer()
                     Text("With \(String(format: "%.1f%%", selectedIncreasePercent)) auto-increase: \(formatCurrency(projected)) (+\(formatCurrency(uplift))) | Delta vs Riverhead: \(formatDelta(projectedDelta))")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
             }
         }
@@ -326,9 +334,9 @@ struct SalaryComparisonView: View {
     }
 
     private func deltaColor(_ value: Double?) -> Color {
-        guard let value else { return .secondary }
-        if value > 0 { return .orange }
-        if value < 0 { return .green }
-        return .secondary
+        guard let value else { return .muted }
+        if value > 0 { return .inkOrange }
+        if value < 0 { return .inkGreen }
+        return .muted
     }
 }

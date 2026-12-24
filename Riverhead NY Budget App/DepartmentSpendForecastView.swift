@@ -19,9 +19,11 @@ struct DepartmentSpendForecastView: View {
                         Text("Non-Personnel Inflation")
                         Spacer()
                         Text(String(format: "%.1f%%", nonPersonnelInflation * 100))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                     Slider(value: $nonPersonnelInflation, in: 0...0.10, step: 0.001)
+                        .accessibilityLabel("Non-personnel inflation")
+                        .accessibilityValue(nonPersonnelInflation.formatted(.percent.precision(.fractionLength(1))))
                 }
 
                 VStack(alignment: .leading, spacing: 6) {
@@ -29,12 +31,14 @@ struct DepartmentSpendForecastView: View {
                         Text("Global Personnel Share Fallback")
                         Spacer()
                         Text(String(format: "%.0f%%", assumedPersonnelShare * 100))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                     Slider(value: $assumedPersonnelShare, in: 0.35...0.90, step: 0.01)
+                        .accessibilityLabel("Personnel share fallback")
+                        .accessibilityValue(assumedPersonnelShare.formatted(.percent.precision(.fractionLength(0))))
                     Text("Used when no adopted total is entered and no department-specific rule applies. Formula: Adopted Total ~= Personnel Base / Personnel Share.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 Toggle("Use Department-Specific Share Defaults", isOn: $useDepartmentShareDefaults)
@@ -42,22 +46,22 @@ struct DepartmentSpendForecastView: View {
                 if useDepartmentShareDefaults {
                     Text("Department rules improve realism by applying tailored payroll-share defaults and ranges (for example, police tends to be higher payroll share than highway operations).")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
 
                     ForEach(model.personnelShareRuleSummaries, id: \.self) { line in
                         Text("• \(line)")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                 } else {
                     Text("Range is limited to 35%–90% to avoid unrealistic extremes.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 Text("Contract rates are pulled from the in-app contract catalog by department union mapping. Adopted total can be edited per department.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             Section("Totals") {
@@ -73,7 +77,7 @@ struct DepartmentSpendForecastView: View {
 
                 statRow("Adopted Total", model.currency(adopted))
                 statRow("Projected Total", model.currency(projected))
-                statRow("Variance", model.currency(variance), color: variance >= 0 ? .orange : .green)
+                statRow("Variance", model.currency(variance), color: variance >= 0 ? .inkOrange : .inkGreen)
             }
 
             Section("Department Cost Center Forecast") {
@@ -86,7 +90,7 @@ struct DepartmentSpendForecastView: View {
 
                 if rows.isEmpty {
                     Text(model.errorMessage ?? "No department rows loaded.")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 ForEach(rows) { row in
@@ -125,7 +129,7 @@ struct DepartmentSpendForecastView: View {
                                 Text("\(Int(row.assumedPersonnelShare * 100))% (\(row.shareSourceLabel))")
                             }
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
 
                             HStack {
                                 Text("Adopted")
@@ -159,13 +163,13 @@ struct DepartmentSpendForecastView: View {
                                 Text("Variance")
                                 Spacer()
                                 Text(model.currency(row.variance))
-                                    .foregroundStyle(row.variance >= 0 ? .orange : .green)
+                                    .foregroundStyle(row.variance >= 0 ? .inkOrange : .inkGreen)
                             }
                             .font(.footnote)
 
                             Text(row.confidenceLabel)
                                 .font(.caption2)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                         .padding(.vertical, 4)
                     }
@@ -231,7 +235,7 @@ private struct DepartmentForecastDetailView: View {
                                 .font(.subheadline)
                             Text("Headcount: \(sched.headcount)")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                         Spacer()
                         Text(currency(sched.totalAnnualComparable))
@@ -265,7 +269,7 @@ private struct DepartmentForecastDetailView: View {
             Text(label)
             Spacer()
             Text(value)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .multilineTextAlignment(.trailing)
         }
     }

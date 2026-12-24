@@ -62,6 +62,7 @@ struct Budget2027ExecutiveWhiteboardView: View {
                         Text("This app's 2027 model")
                             .font(.system(.title2, design: .rounded).weight(.bold))
                             .foregroundStyle(WhiteboardInk.black)
+                            .accessibilityAddTraits(.isHeader)
 
                         Text("Whiteboard made before adoption")
                             .font(.subheadline.weight(.semibold))
@@ -526,7 +527,7 @@ private enum WhiteboardInk {
     static let black = Color(red: 0.105, green: 0.118, blue: 0.135)
     static let blue = Color(red: 0.090, green: 0.315, blue: 0.620)
     static let green = Color(red: 0.075, green: 0.470, blue: 0.285)
-    static let orange = Color(red: 0.760, green: 0.390, blue: 0.065)
+    static let orange = Color(red: 0.620, green: 0.290, blue: 0.030)
     static let red = Color(red: 0.700, green: 0.105, blue: 0.105)
     static let purple = Color(red: 0.430, green: 0.235, blue: 0.645)
 }

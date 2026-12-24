@@ -178,6 +178,7 @@ struct PurchasingPowerView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Is there an equilibrium?")
                     .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
                 Text("For most people, no: their pay has outrun inflation. Of \(s.people) Town employees with a salary on file before 2026, \(s.ahead) earn more in buying power than their first salary on file did, \(s.even) are about even, and \(s.behind) have fallen behind. The median employee is \(signedPct(s.medianRealChangePct ?? 0)) ahead of New York-area inflation.")
                     .font(.subheadline)
                     .fixedSize(horizontal: false, vertical: true)
@@ -188,8 +189,8 @@ struct PurchasingPowerView: View {
             .padding(.vertical, 4)
 
             HStack(spacing: 10) {
-                statusTile("Ahead", s.ahead, .green)
-                statusTile("Even", s.even, .secondary)
+                statusTile("Ahead", s.ahead, .inkGreen)
+                statusTile("Even", s.even, .muted)
                 statusTile("Behind", s.behind, RiverheadTheme.brandCoral)
             }
             .padding(.vertical, 2)
@@ -201,7 +202,7 @@ struct PurchasingPowerView: View {
     private func statusTile(_ label: String, _ count: Int, _ tint: Color) -> some View {
         VStack(spacing: 2) {
             Text("\(count)").font(.title2.weight(.bold)).foregroundStyle(tint).monospacedDigit()
-            Text(label).font(.caption).foregroundStyle(.secondary)
+            Text(label).font(.caption).foregroundStyle(.muted)
         }
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)
@@ -256,7 +257,7 @@ struct PurchasingPowerView: View {
                     }
                     Text("Median \(money(t.median2018)) in 2018 (\(money(t.median2018InTodayDollars)) in today's dollars) → \(money(t.median2026)) in 2026, \(signedPct(t.nominalChangePct)) before inflation. \(t.count2018) then, \(t.count2026) now.")
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .accessibilityElement(children: .combine)
@@ -314,7 +315,7 @@ struct PurchasingPowerView: View {
             }
             Text("\(n) people · \(a) ahead, \(e) even, \(b) behind (median real change)")
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
         .accessibilityElement(children: .combine)
     }
@@ -329,18 +330,18 @@ struct PurchasingPowerView: View {
                 .fixedSize(horizontal: false, vertical: true)
             Text("New York sets no official living wage, so this app uses none. The minimum wage is a legal floor, not a measure of what it costs to live here.")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
             ForEach(w.lowestSalaries) { l in
                 HStack {
                     VStack(alignment: .leading, spacing: 1) {
                         Text(l.name).font(.footnote.weight(.semibold))
-                        Text(l.title).font(.caption2).foregroundStyle(.secondary)
+                        Text(l.title).font(.caption2).foregroundStyle(.muted)
                     }
                     Spacer()
                     VStack(alignment: .trailing, spacing: 1) {
                         Text(money(l.salary)).font(.footnote.weight(.bold)).monospacedDigit()
-                        Text("\(money2(l.hourlyAt40))–\(money2(l.hourlyAt35))/hr").font(.caption2).foregroundStyle(.secondary).monospacedDigit()
+                        Text("\(money2(l.hourlyAt40))–\(money2(l.hourlyAt35))/hr").font(.caption2).foregroundStyle(.muted).monospacedDigit()
                     }
                 }
                 .accessibilityElement(children: .combine)
@@ -373,12 +374,12 @@ struct PurchasingPowerView: View {
                         VStack(alignment: .leading, spacing: 1) {
                             Text(p.name).font(.footnote.weight(.semibold))
                             Text("\(p.title) · first on file \(String(p.firstYear))")
-                                .font(.caption2).foregroundStyle(.secondary)
+                                .font(.caption2).foregroundStyle(.muted)
                         }
                         Spacer()
                         Text(p.realChangePct.map(signedPct) ?? "new")
                             .font(.footnote.weight(.bold))
-                            .foregroundStyle(p.realChangePct.map { ppTint($0, band: doc.evenBandPct) } ?? .secondary)
+                            .foregroundStyle(p.realChangePct.map { ppTint($0, band: doc.evenBandPct) } ?? .muted)
                             .monospacedDigit()
                     }
                 }
@@ -394,7 +395,7 @@ struct PurchasingPowerView: View {
         Section("How this is worked out") {
             Text(doc.method)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
@@ -412,9 +413,9 @@ struct PurchasingPowerPersonView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(person.name).font(.title3.weight(.bold))
                     Text("\(person.title) · \(person.department)")
-                        .font(.subheadline).foregroundStyle(.secondary)
+                        .font(.subheadline).foregroundStyle(.muted)
                     if let h = person.hireDate {
-                        Text("Hired \(h)").font(.footnote).foregroundStyle(.secondary)
+                        Text("Hired \(h)").font(.footnote).foregroundStyle(.muted)
                     }
                 }
                 .padding(.vertical, 2)
@@ -449,7 +450,7 @@ struct PurchasingPowerPersonView: View {
                             Text(String(p.year)).font(.footnote.weight(.semibold))
                             Spacer()
                             Text(money(p.salary)).font(.footnote).monospacedDigit()
-                            Text("vs \(money(p.parity))").font(.caption2).foregroundStyle(.secondary).monospacedDigit()
+                            Text("vs \(money(p.parity))").font(.caption2).foregroundStyle(.muted).monospacedDigit()
                         }
                         .accessibilityElement(children: .combine)
                     }
@@ -505,7 +506,7 @@ private func signedPct(_ v: Double) -> String {
 }
 
 private func ppTint(_ v: Double, band: Double) -> Color {
-    v > band ? .green : (v < -band ? RiverheadTheme.brandCoral : .secondary)
+    v > band ? .inkGreen : (v < -band ? RiverheadTheme.brandCoral : .muted)
 }
 
 private func median(_ xs: [Double]) -> Double {

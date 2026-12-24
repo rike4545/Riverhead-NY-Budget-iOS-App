@@ -44,9 +44,9 @@ public enum EnergyUrgency: String, CaseIterable, Identifiable, Codable, Hashable
 
     public var tint: Color {
         switch self {
-        case .now: return .red
-        case .next: return .orange
-        case .later: return .blue
+        case .now: return .inkRed
+        case .next: return .inkOrange
+        case .later: return .inkBlue
         }
     }
 }

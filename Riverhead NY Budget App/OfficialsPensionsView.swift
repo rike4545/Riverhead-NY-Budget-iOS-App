@@ -28,7 +28,7 @@ struct OfficialsPensionsView: View {
             case .unconfirmed: return RiverheadTheme.brandGold
             case .active: return RiverheadTheme.brandSky
             case .none: return RiverheadTheme.brandMint
-            case .review: return .secondary
+            case .review: return .muted
             }
         }
     }
@@ -196,9 +196,10 @@ struct OfficialsPensionsView: View {
                 VStack(alignment: .leading, spacing: 10) {
                     Text("Elected Officials & Public Pensions")
                         .font(.headline)
+                        .accessibilityAddTraits(.isHeader)
                     Text("Some of Riverhead's elected officials spent long careers in government, retired, and then served in elected office while collecting a New York State pension. This page reviews every current elected official — plus recently former ones with a notable pension story — and says plainly which ones do: a straightforward transparency question, since both the pension and the salary are public money.")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 .padding(.vertical, 6)
             }
@@ -210,7 +211,7 @@ struct OfficialsPensionsView: View {
                         .foregroundStyle(RiverheadTheme.brandNavy)
                     Text("Under New York law, an elected office is generally exempt from the earnings caps (Retirement and Social Security Law §§211–212) that limit other public retirees who return to government work — so a retiree can hold elected office and keep a full pension. Several of these officials had long, decorated public-service careers.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 .padding(.vertical, 4)
             }
@@ -236,7 +237,7 @@ struct OfficialsPensionsView: View {
                         .font(.subheadline)
                     Text("Sources: Suffolk County Board of Elections, unofficial results for November 3, 2026 · NYS Board of Elections, even-year local-elections guidance (2025).")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 .padding(.vertical, 4)
             }
@@ -244,7 +245,7 @@ struct OfficialsPensionsView: View {
             Section("Notes") {
                 Text("“Not confirmed” and “not yet reviewed” do not mean an official has no pension — only that public reporting did not settle it. Anyone can look up a specific retiree on SeeThroughNY. This app is not an official legal or pension authority; verify against source documents before relying on any figure.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
 
                 Link(destination: URL(string: "https://www.seethroughny.net/pensions")!) {
                     Label("SeeThroughNY Pension Database", systemImage: "link")
@@ -262,7 +263,7 @@ struct OfficialsPensionsView: View {
                 .foregroundStyle(color)
             Text(label)
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
@@ -276,7 +277,7 @@ struct OfficialsPensionsView: View {
                         .font(.subheadline.weight(.bold))
                     Text(official.party == "—" ? official.office : "\(official.office) · \(official.party)")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 Spacer()
                 Text(official.status.label)
@@ -293,12 +294,12 @@ struct OfficialsPensionsView: View {
 
             Text(official.pension)
                 .font(.caption)
-                .foregroundStyle(official.status == .pension ? RiverheadTheme.brandCoral : .secondary)
+                .foregroundStyle(official.status == .pension ? RiverheadTheme.brandCoral : .muted)
                 .fontWeight(official.status == .pension ? .semibold : .regular)
 
             Text("Sources: \(official.sources)")
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
         .padding(.vertical, 6)
     }

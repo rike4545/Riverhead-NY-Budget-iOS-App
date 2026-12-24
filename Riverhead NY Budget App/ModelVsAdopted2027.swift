@@ -115,12 +115,12 @@ struct ModelVsAdoptedCard: View {
                             .foregroundStyle(RiverheadTheme.textPrimary)
                         HStack(alignment: .top, spacing: 12) {
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("Model").font(.caption2).foregroundStyle(.secondary)
+                                Text("Model").font(.caption2).foregroundStyle(.muted)
                                 Text(row.modeled).font(.caption.weight(.semibold)).monospacedDigit()
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("Adopted").font(.caption2).foregroundStyle(.secondary)
+                                Text("Adopted").font(.caption2).foregroundStyle(.muted)
                                 Text(row.adopted).font(.caption.weight(.semibold)).monospacedDigit()
                                     .foregroundStyle(RiverheadTheme.accent)
                             }

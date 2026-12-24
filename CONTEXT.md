@@ -15,6 +15,7 @@ Keep it under ~40 lines. Update it at the end of every working session. This rep
 - The menu follows the website's nine topics; terms of office come only from the synced `office-terms.json`.
 - The Council Scorecard's committees, totals and limits follow the website's `campaign-finance.json`, `campaign-finance-totals.json` and `lib/campaign-finance.ts`. A donor is family only when the filing says so. Raise `snapshotFormat` when the figures are worked out differently, so phones drop the ones they saved.
 - Cards are flat and use the website's colours: no shadows, gradients or side stripes (`RiverheadTheme.swift`, `RiverheadCard.swift`).
+- WCAG 2.1 AA is the target. Apple's `.secondary`, `.green`, `.orange` and the rest measure 2.2 to 3.6 to 1 as words on a white card, so the screens use `.muted` and the `.ink…` colours, which `ReadableColorsTests` measures.
 
 ## Verify (run before calling anything done)
 ```bash
@@ -35,6 +36,6 @@ Expected: `** BUILD SUCCEEDED **` and `** TEST SUCCEEDED **`. UI tests are not p
 - GitHub lists this repo as public, but `CLAUDE.md`, the Makefile, two workflow comments and two agents still call it private and warn about billed macOS minutes.
 
 ## Pick up here
-No one has seen PR #94's screens on a device yet: look at Home, All topics, Town History and the Council Scorecard (and its campaign figures, which changed since) in light and dark mode. Then release it, and clear the parity drift in issue #35.
+No one has gone through the app with VoiceOver, or looked at the new colours in dark mode, on a device: do that first (the sliders on the tax calculator, the simulator and the budget hub). No one has seen PR #94's screens on a device yet: look at Home, All topics, Town History and the Council Scorecard (and its campaign figures, which changed since) in light and dark mode. Then release it, and clear the parity drift in issue #35.
 
-_Last updated: 2026-12-23_
+_Last updated: 2026-12-24_

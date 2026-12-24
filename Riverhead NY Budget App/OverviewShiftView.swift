@@ -77,6 +77,7 @@ struct BudgetOverviewShiftView: View {
                 Text("\(String(year)) Adopted Budget")
                     .font(.title2.weight(.bold))
                     .foregroundStyle(RiverheadTheme.textPrimary)
+                    .accessibilityAddTraits(.isHeader)
 
                 Text("High-level snapshot of the Town of Riverhead’s \(String(year)) Adopted Budget, from the Summary page of the official book\(BudgetStages.adoptionNote(year).map { ". The Town Board \($0)" } ?? "").")
                     .font(.subheadline)
@@ -104,6 +105,7 @@ struct BudgetOverviewShiftView: View {
             Text("Town Snapshot (All Operating Funds)")
                 .font(.headline.weight(.semibold))
                 .foregroundStyle(RiverheadTheme.textPrimary)
+                .accessibilityAddTraits(.isHeader)
             Spacer()
         }
     }
@@ -168,6 +170,7 @@ struct BudgetOverviewShiftView: View {
                 Text("Context")
                     .font(.headline)
                     .foregroundStyle(RiverheadTheme.textPrimary)
+                    .accessibilityAddTraits(.isHeader)
 
                 Text("“Town-wide” funds (A01, DA1, SL1) appear on every Town tax bill. Other funds, like ambulance or refuse districts, appear only where those districts apply.")
                     .font(.footnote)
@@ -310,6 +313,7 @@ private struct FundBalanceUseBreakdownView: View {
                         Text("Use of Fund Balance – \(String(year))")
                             .font(.title3.weight(.semibold))
                             .foregroundStyle(RiverheadTheme.textPrimary)
+                            .accessibilityAddTraits(.isHeader)
 
                         Text("This is the portion of previously accumulated fund balances that is planned to be used to support \(String(year)) appropriations, by fund.")
                             .font(.footnote)

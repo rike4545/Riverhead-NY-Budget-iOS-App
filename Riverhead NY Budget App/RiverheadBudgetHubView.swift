@@ -131,6 +131,7 @@ struct RiverheadBudgetHubView: View {
                 Text("Riverhead Town Budget")
                     .font(.system(.title2, design: .rounded).weight(.bold))
                     .foregroundStyle(.white)
+                    .accessibilityAddTraits(.isHeader)
 
                 // The section buttons just below this header are the way in, so
                 // the header names them rather than repeating them.
@@ -301,7 +302,7 @@ fileprivate struct BudgetToolsDirectoryView: View {
         VStack(alignment: .leading, spacing: 16) {
             Text(directorySubtitle)
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
 
             ForEach(groups) { group in
@@ -1253,7 +1254,7 @@ fileprivate struct ExecutiveBudgetSummaryView: View {
             RiverheadTheme.brandGold,
             RiverheadTheme.brandCoral,
             RiverheadTheme.brandSky,
-            .purple
+            .inkPurple
         ]
 
         return summaries
@@ -1331,7 +1332,7 @@ fileprivate struct ExecutiveBudgetSummaryView: View {
     private var bridgeItems: [ExecutiveBridgeItem] {
         [
             .init(label: "Automatic payroll pressure", amount: -BudgetRecommendations2027.modeledAutomaticPayrollPressure, role: "Cost driver", tint: RiverheadTheme.brandCoral),
-            .init(label: "Recurring savings package", amount: BudgetRecommendations2027.quantifiedPackageSavings, role: "Offset", tint: .green),
+            .init(label: "Recurring savings package", amount: BudgetRecommendations2027.quantifiedPackageSavings, role: "Offset", tint: .inkGreen),
             .init(label: "Revenue package", amount: BudgetRecommendations2027.modeledRevenuePackage, role: "Offset", tint: RiverheadTheme.brandTeal),
             .init(label: "Service investments", amount: -BudgetRecommendations2027.addedServiceInvestments, role: "Policy choice", tint: RiverheadTheme.brandGold),
             .init(label: "Modeled cushion", amount: BudgetRecommendations2027.balanceAfterRevenueAndInvestments, role: "Remaining room", tint: RiverheadTheme.accent)
@@ -1340,7 +1341,7 @@ fileprivate struct ExecutiveBudgetSummaryView: View {
 
     private var fundingItems: [ExecutiveBridgeItem] {
         [
-            .init(label: "Estimated revenues", amount: totalRevenues2026, role: "\(yearText) source", tint: .green),
+            .init(label: "Estimated revenues", amount: totalRevenues2026, role: "\(yearText) source", tint: .inkGreen),
             .init(label: "Tax levy", amount: totalTaxLevy2026, role: "\(yearText) source", tint: RiverheadTheme.brandTeal),
             .init(label: "Fund balance use", amount: totalFundBalanceUse2026, role: "\(yearText) source", tint: RiverheadTheme.brandGold)
         ].filter { $0.amount > 0 }
@@ -1878,7 +1879,7 @@ fileprivate struct ExecutiveBridgeImpactRow: View {
                 Spacer(minLength: 8)
                 Text(valueText)
                     .font(.caption.monospacedDigit().weight(.bold))
-                    .foregroundStyle(isOffset ? .green : RiverheadTheme.brandCoral)
+                    .foregroundStyle(isOffset ? .inkGreen : RiverheadTheme.brandCoral)
             }
 
             GeometryReader { proxy in
@@ -2051,7 +2052,7 @@ fileprivate struct BudgetPlanStepRow: View {
 
                 Text(valueText)
                     .font(.caption2.monospacedDigit().weight(.bold))
-                    .foregroundStyle(isPositive ? .green : RiverheadTheme.brandCoral)
+                    .foregroundStyle(isPositive ? .inkGreen : RiverheadTheme.brandCoral)
             }
 
             GeometryReader { proxy in
@@ -2383,6 +2384,8 @@ fileprivate struct MyTaxesLabView: View {
                     Slider(value: $marketValue,
                            in: 200_000.0...1_200_000.0,
                            step: 10_000.0)
+                        .accessibilityLabel("Market value")
+                        .accessibilityValue(marketValue.formatted(.currency(code: "USD").precision(.fractionLength(0))))
 
                     Toggle("Inside a village", isOn: $inVillage)
 
@@ -2393,11 +2396,13 @@ fileprivate struct MyTaxesLabView: View {
                             .fontWeight(.semibold)
                     }
                     Slider(value: $levyChangePercent, in: -2.0...6.0, step: 0.5)
+                        .accessibilityLabel("Levy change")
+                        .accessibilityValue((levyChangePercent / 100).formatted(.percent.precision(.fractionLength(1))))
 
                     if mode == .expert {
                         Text("NY property tax cap formula: prior levy, reserve offset, TBGF, allowable levy growth factor, PILOT adjustments, carryover, and exclusions. OSC's March 2026 table shows the 2026 calendar-year inflation factor at 2.64%, which still yields a 1.0200 allowable levy growth factor.")
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
 
                     Divider().opacity(0.3)
@@ -2423,7 +2428,7 @@ fileprivate struct MyTaxesLabView: View {
                             let diff = estimate.currentBill - estimate.priorBill
                             let sign = diff >= 0 ? "+" : "–"
                             Text("\(sign)\(abs(diff), format: .currency(code: "USD"))")
-                                .foregroundStyle(diff >= 0 ? .orange : .green)
+                                .foregroundStyle(diff >= 0 ? .inkOrange : .inkGreen)
                         }
                         .font(.subheadline.weight(.semibold))
 
@@ -2452,6 +2457,8 @@ fileprivate struct MyTaxesLabView: View {
                             .fontWeight(.semibold)
                     }
                     Slider(value: $altLevyChangePercent, in: -2.0...6.0, step: 0.5)
+                        .accessibilityLabel("Alternative levy change")
+                        .accessibilityValue((altLevyChangePercent / 100).formatted(.percent.precision(.fractionLength(1))))
 
                     let bill = altBill
                     let baseBill = estimate.currentBill
@@ -2475,7 +2482,7 @@ fileprivate struct MyTaxesLabView: View {
                         Spacer()
                         let sign = diff >= 0 ? "+" : "–"
                         Text("\(sign)\(abs(diff), format: .currency(code: "USD"))")
-                            .foregroundStyle(diff >= 0 ? .orange : .green)
+                            .foregroundStyle(diff >= 0 ? .inkOrange : .inkGreen)
                     }
                     .font(.subheadline)
                 }
@@ -2743,25 +2750,25 @@ fileprivate struct FundBalanceDashboardView: View {
                         HStack {
                             Text("20% reference line (not Town policy)")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                             Spacer()
                             Text(upper, format: .currency(code: "USD"))
                                 .font(.caption.weight(.semibold))
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                         let surplus = store.estimatedFundBalance - upper
                         HStack {
                             Text("Above the 20% reference line")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                             Spacer()
                             Text(surplus, format: .currency(code: "USD"))
                                 .font(.caption.weight(.semibold))
-                                .foregroundStyle(surplus >= 0 ? .green : .orange)
+                                .foregroundStyle(surplus >= 0 ? .inkGreen : .inkOrange)
                         }
                         Text("Resolution 918 of 2011 lets money above the 15% floor go to cutting the next year's taxes, one-time capital or natural emergencies.")
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                 }
             }
@@ -2844,7 +2851,7 @@ fileprivate struct FundBalanceDashboardView: View {
                         Spacer()
                         Text(remainingAfterDeploymentOptions, format: .currency(code: "USD"))
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(.green)
+                            .foregroundStyle(.inkGreen)
                     }
 
                     Text(mode == .resident
@@ -2908,7 +2915,7 @@ fileprivate struct FundBalanceDashboardView: View {
 
                     Text("Sources: NYS Comptroller, \u{201C}Reserve Funds\u{201D} (Local Government Management Guide); General Municipal Law Article 2. Liability figures from the 2025 Annual Financial Report, Schedule W (accounts 687 and 638).")
                         .font(.caption2)
-                        .foregroundStyle(.tertiary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -3022,7 +3029,7 @@ fileprivate struct FundBalanceDashboardView: View {
                                 Spacer()
                                 Text(abs(peer.deploymentCapacity), format: .currency(code: "USD"))
                                     .font(.caption.weight(.semibold))
-                                    .foregroundStyle(peer.deploymentCapacity >= 0 ? .green : .orange)
+                                    .foregroundStyle(peer.deploymentCapacity >= 0 ? .inkGreen : .inkOrange)
                             }
 
                             Text(peer.detail)
@@ -3113,7 +3120,7 @@ fileprivate struct FundBalanceCardView: View {
                     Text(snapshot.expenditures, format: .currency(code: "USD"))
                 }
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             }
 
             let pct = snapshot.percentOfExpenditures
@@ -3128,7 +3135,7 @@ fileprivate struct FundBalanceCardView: View {
                     Spacer()
                     Text("Policy min: \(min, format: .percent.precision(.fractionLength(0)))")
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
             }
 
@@ -3155,9 +3162,9 @@ fileprivate struct FundBalanceCardView: View {
 
     private func tagColor(for health: FundBalanceSnapshot.Health) -> Color {
         switch health {
-        case .healthy: return .green
-        case .watch:   return .orange
-        case .atRisk:  return .red
+        case .healthy: return .inkGreen
+        case .watch:   return .inkOrange
+        case .atRisk:  return .inkRed
         }
     }
 }
@@ -3190,6 +3197,8 @@ fileprivate struct ScenarioFundBalanceStrip: View {
             Slider(value: $drawDownAmount,
                    in: 0.0...selected.unassigned,
                    step: 50_000.0)
+                .accessibilityLabel("Use for capital or tax relief")
+                .accessibilityValue(drawDownAmount.formatted(.currency(code: "USD").precision(.fractionLength(0))))
 
             let newTotal = selected.totalFundBalance - drawDownAmount
             let newPct = selected.expenditures == 0 ? 0.0 : newTotal / selected.expenditures
@@ -3211,7 +3220,7 @@ fileprivate struct ScenarioFundBalanceStrip: View {
                     Spacer()
                     Text("Policy min: \(selected.policyMinimumPercent, format: .percent.precision(.fractionLength(0)))")
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
 
                 Text(
@@ -3220,7 +3229,7 @@ fileprivate struct ScenarioFundBalanceStrip: View {
                     : "This scenario would drop reserves below the policy minimum; long-term sustainability may be at risk."
                 )
                 .font(.caption)
-                .foregroundStyle(newPct >= selected.policyMinimumPercent ? .green : .red)
+                .foregroundStyle(newPct >= selected.policyMinimumPercent ? .inkGreen : .inkRed)
             }
         }
     }
@@ -3271,7 +3280,7 @@ fileprivate struct CapitalDebtExplorerView: View {
                     .font(.caption2.weight(.heavy))
                     .foregroundStyle(.white)
                     .frame(width: 18, height: 18)
-                    .background(RiverheadTheme.brandNavy, in: Circle())
+                    .background(RiverheadTheme.navyFill, in: Circle())
                 Text(name)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(RiverheadTheme.brandNavy)
@@ -3364,7 +3373,7 @@ fileprivate struct CapitalDebtExplorerView: View {
 
                     Text("Source: NYS Comptroller, \u{201C}Multiyear Capital Planning\u{201D} and \u{201C}Capital Projects Fund\u{201D} (Local Government Management Guides). Debt figures from the 2025 Annual Financial Report; debt-limit percentage from the 2024 audited statements.")
                         .font(.caption2)
-                        .foregroundStyle(.tertiary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -3381,7 +3390,7 @@ fileprivate struct CapitalDebtExplorerView: View {
                                     .font(.subheadline.weight(.semibold))
                                 Text(kindLabel(for: item.kind))
                                     .font(.caption2)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                             }
                             Spacer()
                             VStack(alignment: .trailing, spacing: 2) {
@@ -3389,7 +3398,7 @@ fileprivate struct CapitalDebtExplorerView: View {
                                     .font(.subheadline.weight(.semibold))
                                 Text(item.rateLabel.map { "\(item.yearsRemaining) yrs @ \($0)" } ?? "\(item.yearsRemaining) yrs \u{00B7} rate not published")
                                     .font(.caption2)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                             }
                         }
                         if item.id != debt.last?.id {
@@ -3401,7 +3410,7 @@ fileprivate struct CapitalDebtExplorerView: View {
                         Divider().opacity(0.2)
                         Text("Total outstanding: \(debt.reduce(0) { $0 + $1.outstanding }, format: .currency(code: "USD")). BANs must be converted to long-term bonds or paid off within their term. Review the 2027 Budget Supplement for the full debt schedule.")
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                 }
             }
@@ -3422,6 +3431,8 @@ fileprivate struct CapitalDebtExplorerView: View {
                     Slider(value: $projectCost,
                            in: 500_000.0...15_000_000.0,
                            step: 250_000.0)
+                        .accessibilityLabel("Project cost")
+                        .accessibilityValue(projectCost.formatted(.currency(code: "USD").precision(.fractionLength(0))))
 
                     Picker("Funding", selection: $fundingChoice) {
                         ForEach(CapitalFundingChoice.allCases) { choice in
@@ -3437,6 +3448,8 @@ fileprivate struct CapitalDebtExplorerView: View {
                             Text("\(assumedInterestRate, specifier: "%.2f")%")
                         }
                         Slider(value: $assumedInterestRate, in: 2.5...6.0, step: 0.25)
+                            .accessibilityLabel("Interest rate")
+                            .accessibilityValue((assumedInterestRate / 100).formatted(.percent.precision(.fractionLength(2))))
 
                         HStack {
                             Text("Term")
@@ -3444,6 +3457,8 @@ fileprivate struct CapitalDebtExplorerView: View {
                             Text("\(Int(termYears)) years")
                         }
                         Slider(value: $termYears, in: 5.0...20.0, step: 1.0)
+                            .accessibilityLabel("Term")
+                            .accessibilityValue("\(Int(termYears)) years")
                     }
 
                     Divider().opacity(0.3)
@@ -3467,12 +3482,12 @@ fileprivate struct CapitalDebtExplorerView: View {
 
                         Text(summary.caption)
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
 
                         if mode == .expert {
                             Text("Annual debt service becomes a recurring appropriation. For bond financing, the Town Board must pass a bond resolution and file with OSC.")
                                 .font(.caption2)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                     }
                 }
@@ -3613,7 +3628,7 @@ fileprivate struct OutlierWatchView: View {
                                     .font(.subheadline.weight(.semibold))
                                 Text(item.category)
                                     .font(.caption2)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(.muted)
                             }
                             Spacer()
                             VStack(alignment: .trailing, spacing: 2) {
@@ -3621,7 +3636,7 @@ fileprivate struct OutlierWatchView: View {
                                     .font(.footnote.weight(.semibold))
                                 Text("+\(item.changePercent, specifier: "%.1f")%")
                                     .font(.caption2)
-                                    .foregroundStyle(item.isOneTime ? .orange : .secondary)
+                                    .foregroundStyle(item.isOneTime ? .inkOrange : .muted)
                             }
                         }
 
@@ -3629,12 +3644,12 @@ fileprivate struct OutlierWatchView: View {
                             HStack(spacing: 4) {
                                 Image(systemName: "exclamationmark.triangle.fill")
                                     .font(.caption2)
-                                    .foregroundStyle(.orange)
+                                    .foregroundStyle(.inkOrange)
                                 Text(mode == .resident
                                     ? "One-time purchase — this cost should not repeat next year."
                                     : "One-time capital/equipment item. Confirm funding source (cash, BAN, or bond) and that it is not recurring in the baseline.")
                                     .font(.caption2)
-                                    .foregroundStyle(.orange)
+                                    .foregroundStyle(.inkOrange)
                             }
                         }
 
@@ -3839,7 +3854,7 @@ fileprivate struct BudgetGlossaryView: View {
             if filtered.isEmpty {
                 Text("No terms found. Try a simpler word, like \"levy\" or \"reserve.\"")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .padding(.top, 6)
             }
         }
@@ -4009,40 +4024,40 @@ fileprivate struct HearingToolkitView: View {
 
     private var payrollPressureVisuals: [BudgetVisualAmount] {
         [
-            .init(title: "PBA", amount: BudgetRecommendations2027.modeledPBAIncrease, tint: .red, systemImage: "shield.lefthalf.filled"),
-            .init(title: "SOA", amount: BudgetRecommendations2027.modeledSOAIncrease, tint: .purple, systemImage: "person.badge.shield.checkmark.fill"),
-            .init(title: "CSEA", amount: BudgetRecommendations2027.modeledCSEAIncrease, tint: .orange, systemImage: "person.3.fill"),
+            .init(title: "PBA", amount: BudgetRecommendations2027.modeledPBAIncrease, tint: .inkRed, systemImage: "shield.lefthalf.filled"),
+            .init(title: "SOA", amount: BudgetRecommendations2027.modeledSOAIncrease, tint: .inkPurple, systemImage: "person.badge.shield.checkmark.fill"),
+            .init(title: "CSEA", amount: BudgetRecommendations2027.modeledCSEAIncrease, tint: .inkOrange, systemImage: "person.3.fill"),
             .init(title: "Non-contract", amount: BudgetRecommendations2027.modeledExemptIncrease, tint: RiverheadTheme.brandSky, systemImage: "person.crop.rectangle.stack.fill")
         ]
     }
 
     private var offsetVisuals: [BudgetVisualAmount] {
         [
-            .init(title: "Healthcare share", amount: BudgetRecommendations2027.healthcareContributionSavings, tint: .green, systemImage: "cross.case.fill"),
+            .init(title: "Healthcare share", amount: BudgetRecommendations2027.healthcareContributionSavings, tint: .inkGreen, systemImage: "cross.case.fill"),
             .init(title: "Exempt raise hold", amount: BudgetRecommendations2027.exemptRaiseHoldSavings, tint: RiverheadTheme.brandSky, systemImage: "pause.circle.fill"),
             .init(title: "Elected raise hold", amount: BudgetRecommendations2027.electedRaiseHoldSavings, tint: RiverheadTheme.brandGold, systemImage: "person.crop.circle.badge.checkmark"),
-            .init(title: "Police OT recovery", amount: BudgetRecommendations2027.overtimeControlSavings, tint: .teal, systemImage: "clock.badge.checkmark.fill"),
-            .init(title: "Vacancy factor", amount: BudgetRecommendations2027.civilianVacancyFactorSavings, tint: .blue, systemImage: "person.crop.circle.dashed"),
-            .init(title: "Retirement refill", amount: BudgetRecommendations2027.targetedRetirementRefillSavings, tint: .indigo, systemImage: "arrow.triangle.2.circlepath.circle.fill")
+            .init(title: "Police OT recovery", amount: BudgetRecommendations2027.overtimeControlSavings, tint: .inkTeal, systemImage: "clock.badge.checkmark.fill"),
+            .init(title: "Vacancy factor", amount: BudgetRecommendations2027.civilianVacancyFactorSavings, tint: .inkBlue, systemImage: "person.crop.circle.dashed"),
+            .init(title: "Retirement refill", amount: BudgetRecommendations2027.targetedRetirementRefillSavings, tint: .inkIndigo, systemImage: "arrow.triangle.2.circlepath.circle.fill")
         ]
     }
 
     private var investmentVisuals: [BudgetVisualAmount] {
         [
-            .init(title: "Building", amount: BudgetRecommendations2027.buildingDepartmentHeadcountInvestment, tint: .orange, systemImage: "building.2.fill"),
+            .init(title: "Building", amount: BudgetRecommendations2027.buildingDepartmentHeadcountInvestment, tint: .inkOrange, systemImage: "building.2.fill"),
             .init(title: "Online tools", amount: BudgetRecommendations2027.onlinePlatformUpdateCost, tint: RiverheadTheme.brandSky, systemImage: "network"),
-            .init(title: "Code enforcement", amount: BudgetRecommendations2027.codeEnforcementOfficerCost * 2, tint: .teal, systemImage: "checklist.checked"),
-            .init(title: "Town Clerk", amount: BudgetRecommendations2027.deputyTownClerkCost, tint: .purple, systemImage: "doc.text.fill"),
-            .init(title: "Police", amount: BudgetRecommendations2027.policeOfficerCost * 2, tint: .red, systemImage: "shield.fill")
+            .init(title: "Code enforcement", amount: BudgetRecommendations2027.codeEnforcementOfficerCost * 2, tint: .inkTeal, systemImage: "checklist.checked"),
+            .init(title: "Town Clerk", amount: BudgetRecommendations2027.deputyTownClerkCost, tint: .inkPurple, systemImage: "doc.text.fill"),
+            .init(title: "Police", amount: BudgetRecommendations2027.policeOfficerCost * 2, tint: .inkRed, systemImage: "shield.fill")
         ]
     }
 
     private var planStepVisuals: [BudgetPlanStep] {
         [
-            .init(title: "Pressure", amount: -BudgetRecommendations2027.modeledAutomaticPayrollPressure, tint: .orange),
-            .init(title: "Offsets", amount: BudgetRecommendations2027.quantifiedPackageSavings, tint: .green),
+            .init(title: "Pressure", amount: -BudgetRecommendations2027.modeledAutomaticPayrollPressure, tint: .inkOrange),
+            .init(title: "Offsets", amount: BudgetRecommendations2027.quantifiedPackageSavings, tint: .inkGreen),
             .init(title: "Revenue", amount: BudgetRecommendations2027.modeledRevenuePackage, tint: RiverheadTheme.brandSky),
-            .init(title: "Investments", amount: -BudgetRecommendations2027.addedServiceInvestments, tint: .red),
+            .init(title: "Investments", amount: -BudgetRecommendations2027.addedServiceInvestments, tint: .inkRed),
             .init(title: "Net room", amount: BudgetRecommendations2027.balanceAfterRevenueAndInvestments, tint: RiverheadTheme.brandGold)
         ]
     }
@@ -4262,13 +4277,13 @@ fileprivate struct HearingToolkitView: View {
 
             Text(shortCurrency(item.amount))
                 .font(.caption2)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
                 .monospacedDigit()
 
             if let total, total > 0 {
                 Text((item.amount / total).formatted(.percent.precision(.fractionLength(0))))
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .monospacedDigit()
             }
         }
@@ -4310,7 +4325,7 @@ fileprivate struct HearingToolkitView: View {
                     ZStack(alignment: .topLeading) {
                         if boundNotes.wrappedValue.isEmpty {
                             Text(selectedTemplate.placeholder)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                                 .font(.footnote)
                                 .padding(.horizontal, 4)
                                 .padding(.vertical, 8)
@@ -4325,7 +4340,7 @@ fileprivate struct HearingToolkitView: View {
                     HStack {
                         Text("Saved locally on this device.")
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                         Spacer()
                         if !boundNotes.wrappedValue.isEmpty {
                             ShareLink(item: boundNotes.wrappedValue) {
@@ -4424,7 +4439,7 @@ fileprivate struct HearingToolkitView: View {
                         Spacer()
                         Text(BudgetRecommendations2027.quantifiedPackageSavings, format: .currency(code: "USD"))
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(.green)
+                            .foregroundStyle(.inkGreen)
                     }
 
                     HStack {
@@ -4433,7 +4448,7 @@ fileprivate struct HearingToolkitView: View {
                         Spacer()
                         Text(BudgetRecommendations2027.remainingRecurringGap, format: .currency(code: "USD"))
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(.inkOrange)
                     }
                 }
             }
@@ -4459,7 +4474,7 @@ fileprivate struct HearingToolkitView: View {
                         detail: mode == .resident
                             ? "Union and non-contract payroll already grow in the 2027 model, and published NYSLRS rates add a large pension increase before any new policy choice is made."
                             : "Automatic payroll pressure of about $936.7K is already embedded, and published NYSLRS rates add a townwide pension-pressure range of about $1.4M to $1.85M.",
-                        tint: .orange
+                        tint: .inkOrange
                     )
 
                     quickReadRow(
@@ -4483,7 +4498,7 @@ fileprivate struct HearingToolkitView: View {
                         detail: mode == .resident
                             ? "The practical offset package starts with Police Uniform OT. Recovering part of the 2024 overrun, plus selective refill after retirements, a small vacancy factor, healthcare sharing for senior staff, raise holds, and better recurring fees or rentals, can cover several hundred thousand dollars and, with stronger cost recovery, just over $1M."
                             : "A realistic recurring package is about $858K, including a $250K Police Uniform OT recovery target tied to the 2024 overrun, targeted retirement refill control, a 1% civilian vacancy factor, healthcare contribution policy, exempt/elected raise holds, and base recurring revenue adds. A $250K stretch target for fees, rentals, and service-cost recovery brings the package to roughly $1.1M.",
-                        tint: .green
+                        tint: .inkGreen
                     )
 
                     quickReadRow(
@@ -4499,7 +4514,7 @@ fileprivate struct HearingToolkitView: View {
                         detail: mode == .resident
                             ? "The March report is mixed: domestic incidents stayed at 60, accidents fell to 114 from 123, and summonses fell to 1,042 from 1,076. That supports a targeted OT review, not a claim that Police can simply absorb less work."
                             : "March 2026 activity: 167 criminal incidents, 2,994 total incidents, 60 domestic incidents, 114 accidents, and 1,042 summonses. Because the NIBRS transition was completed in July 2024, this is useful current workload context but should not be treated as a multi-year trend by itself.",
-                        tint: .orange
+                        tint: .inkOrange
                     )
 
                     quickReadRow(
@@ -4507,7 +4522,7 @@ fileprivate struct HearingToolkitView: View {
                         detail: mode == .resident
                             ? "The savings side leans on healthcare sharing, Police OT discipline, ordinary turnover, and more selective refilling of vacancies."
                             : "The offset package is built on healthcare contribution, Police Uniform OT recovery, vacancy-factor relief, and targeted retirement-refill control rather than a broad staff reduction.",
-                        tint: .green
+                        tint: .inkGreen
                     )
 
                     quickReadRow(
@@ -4557,7 +4572,7 @@ fileprivate struct HearingToolkitView: View {
                         Spacer()
                         Text(BudgetRecommendations2027.addedServiceInvestments, format: .currency(code: "USD"))
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(.inkOrange)
                     }
 
                     HStack {
@@ -4566,7 +4581,7 @@ fileprivate struct HearingToolkitView: View {
                         Spacer()
                         Text(BudgetRecommendations2027.balanceAfterRevenueAndInvestments, format: .currency(code: "USD"))
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(.inkOrange)
                     }
                 }
             }
@@ -4662,7 +4677,7 @@ fileprivate struct HearingToolkitView: View {
                     HStack(alignment: .top, spacing: 8) {
                         Image(systemName: "leaf")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(.green)
+                            .foregroundStyle(.inkGreen)
                             .frame(width: 16)
 
                         Text("SEQR note: these governance and fiscal-policy adoptions are framed here as Type II actions under 6 NYCRR 617.5(c)(20) and (27), meaning no further SEQR review is expected for the policy package itself.")
@@ -4771,7 +4786,7 @@ fileprivate struct HearingToolkitView: View {
                         Spacer()
                         Text(BudgetRecommendations2027.modeledRevenuePackage, format: .currency(code: "USD"))
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(.green)
+                            .foregroundStyle(.inkGreen)
                     }
 
                     HStack {
@@ -4780,7 +4795,7 @@ fileprivate struct HearingToolkitView: View {
                         Spacer()
                         Text(BudgetRecommendations2027.balanceAfterRevenuePackage, format: .currency(code: "USD"))
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(.green)
+                            .foregroundStyle(.inkGreen)
                     }
                 }
             }

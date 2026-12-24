@@ -109,7 +109,7 @@ struct LocalNewsEconomyView: View {
                                 .font(.headline)
                             Text(outlet.blurb)
                                 .font(.subheadline)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                         .padding(.vertical, 4)
                     }
@@ -126,7 +126,7 @@ struct LocalNewsEconomyView: View {
                             .foregroundStyle(RiverheadTheme.accent)
                         Text(item.detail)
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                     .padding(.vertical, 4)
                 }
@@ -137,25 +137,25 @@ struct LocalNewsEconomyView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Employer businesses")
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                         Text(totalEmployerFirms.formatted())
                             .font(.title3.weight(.bold))
                             .foregroundStyle(RiverheadTheme.accent)
                         Text("All employer firms, \(String(totalEmployerFirmsYear))")
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                     Spacer(minLength: 12)
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Total employment")
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                         Text(totalEmployment2024.formatted())
                             .font(.title3.weight(.bold))
                             .foregroundStyle(RiverheadTheme.brandNavy)
                         Text("2024, +\(employmentGrowth2023to2024Pct.formatted())% vs 2023")
                             .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                 }
                 .padding(.vertical, 4)
@@ -167,7 +167,7 @@ struct LocalNewsEconomyView: View {
                         HStack(alignment: .firstTextBaseline, spacing: 10) {
                             Text("\(row.rank)")
                                 .font(.caption.weight(.heavy))
-                                .foregroundStyle(row.rank == 1 ? RiverheadTheme.accent : .secondary)
+                                .foregroundStyle(row.rank == 1 ? RiverheadTheme.accent : .muted)
                                 .frame(width: 16, alignment: .leading)
                             Text(row.industry)
                                 .font(.footnote.weight(row.rank == 1 ? .semibold : .regular))
@@ -175,7 +175,7 @@ struct LocalNewsEconomyView: View {
                             Spacer(minLength: 8)
                             Text("\(row.employees.formatted()) employees")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(.muted)
                         }
                     }
                 }
@@ -183,12 +183,12 @@ struct LocalNewsEconomyView: View {
 
                 Text(industryNote)
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
 
                 Text("Source: \(industrySource)")
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
@@ -201,7 +201,7 @@ struct LocalNewsEconomyView: View {
                         .foregroundStyle(RiverheadTheme.accent)
                     Text("Implied from the audited debt-limit disclosure: the statutory debt limit is 7% of the Town's five-year-average full (market) valuation, and that limit is $495,782,621 — so the five-year-average full valuation is about $7.08 billion.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 .padding(.vertical, 4)
 
@@ -210,7 +210,7 @@ struct LocalNewsEconomyView: View {
                         .font(.subheadline.weight(.semibold))
                     Text("The Town does not publish a ranked principal-taxpayers schedule in its basic financial statements, so this is a list of major known commercial ratables from public reporting, not an official ranking.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                     taxpayerRow("Tanger Outlets", "Two outlet centers on Route 58 — repeatedly cited as the Town's largest single tax generator.")
                     taxpayerRow("PSEG Long Island", "Electric transmission and distribution property is a major utility ratable.")
                     taxpayerRow("Costco Wholesale", "Big-box anchor; has litigated its assessment (a claimed ~$20.3M over-valuation).")
@@ -225,13 +225,13 @@ struct LocalNewsEconomyView: View {
                         .font(.subheadline.weight(.semibold))
                     Text("More than 300 tax-grievance lawsuits are filed against the Town every year, and settlements shift the tax burden onto other taxpayers. A decades-old assessment error tied to the Friar's Head golf property produced tax spikes of up to ~160% for some residents in 2026. Riverhead assesses property at roughly 8% of market value — an assessed value of about $50,040 corresponds to a ~$600,000 market-value home (near the Town median) — so small percentage swings move large dollar amounts.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 .padding(.vertical, 4)
 
                 Text("Sources: Town of Riverhead 2022 Audited Basic Financial Statements (debt-limit and assessed-value disclosures) · RiverheadLOCAL and Riverhead News-Review reporting on Tanger, big-box assessments, grievance litigation, and the Friar's Head refund (2022, 2024, 2026).")
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             Section("Sources") {
@@ -245,7 +245,7 @@ struct LocalNewsEconomyView: View {
                     .font(.subheadline.weight(.semibold))
                 Text("Affiliate link")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .navigationTitle("Local News & Stats")
@@ -272,7 +272,7 @@ struct LocalNewsEconomyView: View {
                     .font(.caption.weight(.semibold))
                 Text(note)
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .padding(.vertical, 2)

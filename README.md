@@ -105,7 +105,7 @@ the developer, who may earn a credit or commission. They are not Town services.
 
 ## The website's pages, in the app
 
-**All topics** has all 106 entries in the website's menu (December 23, 2026),
+**All topics** has all 109 entries in the website's menu (December 24, 2026),
 sorted the same way. Sixteen open as native screens. Most of those read the
 website's own published data, and show the web page if they can't:
 
@@ -127,9 +127,14 @@ website's menu on every pull request; [PARITY.md](PARITY.md) explains how.
 ## What's new
 
 ### December 2026
-- **Four more website pages** in All topics: the WoodSpring Suites rezoning, a
-  three-year outlook for the Town budget, Social Security and Riverhead, and seven
-  years of capital spending.
+- **Words you can read, and controls that speak.** Every colour used for words now
+  has at least 4.5 to 1 contrast in light and dark mode. Each slider tells VoiceOver
+  its name and amount, section titles are headings, and a button that shows a choice
+  says when it is picked. See [Working for everyone](#working-for-everyone).
+- **Seven more website pages** in All topics: the WoodSpring Suites rezoning, a
+  three-year outlook for the Town budget, Social Security and Riverhead, seven
+  years of capital spending, vacant homes in Riverhead, whether the Town's website is
+  accessible, and the accessibility of our own.
 - **The website's look and its nine topics.** Home now opens with the Town itself,
   your Town tax and the latest from Town Hall. Cards are flat, and each topic has
   its colour.
@@ -157,6 +162,18 @@ website's menu on every pull request; [PARITY.md](PARITY.md) explains how.
 - **Purchasing Power** sets each Town salary against inflation, and another view
   compares the same job in Southampton and Southold.
 - **The 2025 audit's figures** replace the Town's own unaudited report.
+
+---
+
+## Working for everyone
+
+The app aims for WCAG 2.1 AA, the standard a
+[federal rule](https://www.ada.gov/resources/2024-03-08-web-rule/) sets for state and
+local government websites and apps. It is not a government app, so the rule does not
+bind it. Text grows with your iPhone's text size, movement stops when Reduce Motion is
+on, and the app turns with the phone. `ReadableColorsTests` measures every colour used
+for words, in both modes. No one has gone through the app with VoiceOver yet, and that
+is the test that counts.
 
 ---
 

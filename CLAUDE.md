@@ -15,8 +15,8 @@ here disagrees with the website, the website's data and `web/lib/` are right.
   (`@testable import Riverhead_NY_Budget_App`).
 - `Riverhead NY Budget AppUITests/`: UI tests. They tap the tab titles "Home",
   "Budget", "Civic", "Tools" and "More"; don't rename them.
-- `BudgetLiveParityView.swift`: the catalog of every website page (106 entries
-  as of December 23, 2026), in the website's nine topics. `BudgetLiveTopic.swift`
+- `BudgetLiveParityView.swift`: the catalog of every website page (109 entries
+  as of December 24, 2026), in the website's nine topics. `BudgetLiveTopic.swift`
   holds each topic's colour and icon. `PARITY.md` records how it tracks the
   website.
 - `OfficeTerms.swift`: who holds each elected office, and until when, read from
@@ -50,6 +50,14 @@ there: push to a draft PR and read the checks. `make drift` and
   or spending limit ran out, not that the code failed.
 - Swift 5 language mode, with no default actor isolation.
 - Animate with `withMotionAnimation` and `.motionAnimation(_:value:)` (`MotionAware.swift`), never bare `withAnimation` or `.animation(_:value:)`: they skip the motion when Reduce Motion is on.
+- Accessibility (WCAG 2.1 AA): words, symbols and charts use `RiverheadTheme`'s
+  colours, `.muted` in place of `.secondary`, and `.inkGreen`, `.inkOrange`, `.inkRed`
+  and the rest in place of `.green`, `.orange` and `.red`, which are too pale to read.
+  Words on such a fill are `RiverheadTheme.onFill`, and a prominent button's tint is
+  `.buttonFill`. `ReadableColorsTests` measures them; add a new colour there. A `Slider`
+  has an `accessibilityLabel` and an `accessibilityValue`, a section title has
+  `.accessibilityAddTraits(.isHeader)`, a button that shows a choice has `.isSelected`,
+  and a button with only a picture has a label.
 - Don't hand-edit `supplement-lines.json`, `supplement-outliers.json`,
   `reductions.json`, `payroll-records.json`, `titles-by-year.json`,
   `office-terms.json`, `riverhead-outline.json` or

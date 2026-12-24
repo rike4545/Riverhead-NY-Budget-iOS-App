@@ -39,7 +39,7 @@ struct RBBudgetExplorerView: View {
                     Section("Error") {
                         Text(err)
                             .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                 }
             }
@@ -76,6 +76,7 @@ struct RBBudgetExplorerView: View {
                     } label: {
                         Image(systemName: "ellipsis.circle")
                     }
+                    .accessibilityLabel("More")
                 }
             }
             .fileImporter(
@@ -117,7 +118,7 @@ struct RBBudgetExplorerView: View {
 
                 HStack {
                     Image(systemName: store.source.systemImage)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
 
                     Text("Dataset: \(store.source.label)")
                         .font(.subheadline.weight(.semibold))
@@ -127,7 +128,7 @@ struct RBBudgetExplorerView: View {
                     if let t = store.lastLoadedAt {
                         Text(t, format: .dateTime.year().month().day().hour().minute())
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                     }
                 }
 
@@ -137,11 +138,11 @@ struct RBBudgetExplorerView: View {
                 if store.nodes.isEmpty {
                     Text("Import a JSON budget tree to explore funds, departments, and line items.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 } else {
                     Text("\(store.nodes.count) root item(s) • \(store.availableYears.count) year(s)")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
             }
             .padding(.vertical, 4)
@@ -152,7 +153,7 @@ struct RBBudgetExplorerView: View {
         Section("Year") {
             if store.availableYears.isEmpty {
                 Text("No years available yet.")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             } else {
                 Picker("Year", selection: Binding(
                     get: { selectedYear },
@@ -171,7 +172,7 @@ struct RBBudgetExplorerView: View {
         Section("Tree") {
             if store.nodes.isEmpty {
                 Text("No data loaded.")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             } else {
                 OutlineGroup(roots, children: \.childrenOpt) { node in
                     NavigationLink {
@@ -189,12 +190,12 @@ struct RBBudgetExplorerView: View {
             VStack(alignment: .leading, spacing: 10) {
                 Text("Use this template to create a compatible JSON file.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
 
                 ScrollView(.horizontal, showsIndicators: false) {
                     Text(store.jsonTemplate)
                         .font(.system(.footnote, design: .monospaced))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .padding(10)
                         .background(.thinMaterial)
                         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
@@ -264,14 +265,14 @@ private struct BudgetNodeRow: View {
                 if let amt = amountForYear {
                     Text(amt, format: .currency(code: "USD"))
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .monospacedDigit()
                 }
             }
 
             Text(node.subtitleText ?? "")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
         .padding(.vertical, 2)
     }
@@ -295,12 +296,12 @@ private struct RBBudgetNodeDetailView: View {
                 Text(node.name)
                     .font(.title3.weight(.semibold))
                 Text(node.kind.displayName)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
 
                 if let notes = node.notes, !notes.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                     Text(notes)
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
             }
 
@@ -308,7 +309,7 @@ private struct RBBudgetNodeDetailView: View {
                 let years = node.amountsByYear.keys.sorted()
                 if years.isEmpty {
                     Text("No amounts for this node.")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 } else {
                     ForEach(years, id: \.self) { y in
                         LabeledContent(String(y)) {

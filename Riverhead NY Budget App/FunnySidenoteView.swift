@@ -62,6 +62,7 @@ struct FunnySidenoteView: View {
                     Text("Funny Sidenote")
                         .font(.headline.weight(.semibold))
                         .foregroundStyle(.white)
+                        .accessibilityAddTraits(.isHeader)
                     Text("A quick local-video detour from the budget spreadsheets.")
                         .font(.subheadline)
                         .foregroundStyle(Color.white.opacity(0.82))
@@ -96,7 +97,7 @@ private struct FunnySidenoteVideoRow: View {
                     .foregroundStyle(RiverheadTheme.textPrimary)
                 Text(video.subtitle)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
 
             Spacer()

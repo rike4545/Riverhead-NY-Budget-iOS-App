@@ -78,10 +78,11 @@ However, if interpreted as a factual claim about reputation, it may still be act
             Text("Defamation Risk Analysis")
                 .font(.title)
                 .fontWeight(.bold)
+                .accessibilityAddTraits(.isHeader)
 
             Text("New York Law | Employment Reputation | Public Commentary")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
     }
 
@@ -89,6 +90,7 @@ However, if interpreted as a factual claim about reputation, it may still be act
         VStack(alignment: .leading, spacing: 12) {
             Text("Key Case Law")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             caseRow(
                 name: "Steinhilber v. Alphonse (1986)",
@@ -124,6 +126,7 @@ However, if interpreted as a factual claim about reputation, it may still be act
         VStack(alignment: .leading, spacing: 10) {
             Text(title)
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             Text(content)
                 .font(.body)
@@ -141,7 +144,7 @@ However, if interpreted as a factual claim about reputation, it may still be act
 
             Text(summary)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
     }
 }

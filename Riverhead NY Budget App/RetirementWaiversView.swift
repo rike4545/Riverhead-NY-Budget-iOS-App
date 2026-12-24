@@ -17,9 +17,10 @@ struct RetirementWaiversView: View {
                 VStack(alignment: .leading, spacing: 10) {
                     Text("Retirement Waivers (NY)")
                         .font(.headline)
+                        .accessibilityAddTraits(.isHeader)
                     Text("SeeThroughNY publishes a waiver database for retirees under 65 who applied for or received permission to earn above a salary threshold while collecting a pension.")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 .padding(.vertical, 6)
             }
@@ -57,7 +58,7 @@ struct RetirementWaiversView: View {
             Section("Notes") {
                 Text("This app is not an official legal or pension authority. Use source documents and agency guidance for final determinations.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
             }
         }
         .navigationTitle("Retirement Waivers")
@@ -70,7 +71,7 @@ struct RetirementWaiversView: View {
                 .font(.system(size: 6))
                 .accessibilityHidden(true)
                 .padding(.top, 6)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Text(text)
                 .font(.subheadline)
         }

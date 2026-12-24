@@ -185,7 +185,7 @@ struct Budget2027SpendingReductionView: View {
 
                     Text("Your selected package, out of \(grandFullTotal, format: .currency(code: "USD")) available.")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
 
                     coverageBar
                 }
@@ -230,12 +230,12 @@ struct Budget2027SpendingReductionView: View {
                 DisclosureGroup("About this package & scope") {
                     Text("Union wage growth ($907.9K of modeled PBA/SOA/CSEA pressure) is the single largest driver in the 2027 model, but it's contractually locked and cannot be treated as a spending-reduction lever without a successor labor agreement — it stays on the pressure side of the budget, not here. Every dollar below is traceable to either a named formula input or an actual 2025→2026 account-level change in the Town's own 2026 Budget Supplement.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .padding(.vertical, 4)
 
                     Text("PBA and SOA’s 2023–2026 contracts expire 12/31/2026 (CSEA is locked through a ratified 2026–2029 agreement). They did not go to arbitration: on November 17, 2026 the Board approved 2027–2030 stipulations for both, 3.75% a year plus $500 in 2027 (Resolutions 2026-1020 and 2026-1021). The PBA/SOA rates above are the September model’s placeholders, kept as they were.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .padding(.vertical, 4)
                 }
                 .font(.subheadline.weight(.semibold))
@@ -290,7 +290,7 @@ struct Budget2027SpendingReductionView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text(CloseTheGap2027.unionBreakdownNote)
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
 
                 ForEach(CloseTheGap2027.unionBreakdown) { group in
@@ -311,11 +311,11 @@ struct Budget2027SpendingReductionView: View {
                         }
                         Text("\(group.payrollSharePct.formatted())% of payroll\(group.term.map { " · \($0)" } ?? "")")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                             .fixedSize(horizontal: false, vertical: true)
                         Text(group.source)
                             .font(.caption2)
-                            .foregroundStyle(.tertiary)
+                            .foregroundStyle(.muted)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     .padding(.vertical, 3)
@@ -323,7 +323,7 @@ struct Budget2027SpendingReductionView: View {
 
                 Text(CloseTheGap2027.unionBreakdownEstimateNote)
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
 
                 Divider()
@@ -332,16 +332,16 @@ struct Budget2027SpendingReductionView: View {
                     .font(.subheadline.weight(.semibold))
                 Text("New York lets a municipality exclude the part of a pension contribution-rate rise above 2 percentage points. For SFY 2026-27 only the police system clears that bar: PFRS rose \(CloseTheGap2027.PensionExclusion.pfrsRateIncreasePts.formatted()) points (\(CloseTheGap2027.PensionExclusion.pfrsExcessPts.formatted()) over the threshold), while ERS rose \(CloseTheGap2027.PensionExclusion.ersRateIncreasePts.formatted()) points and earns no exclusion. That is worth about \(CloseTheGap2027.PensionExclusion.totalEstimate, format: .currency(code: "USD").precision(.fractionLength(0))) of headroom against the gap above.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(CloseTheGap2027.PensionExclusion.source)
                     .font(.caption2)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
 
                 Text(CloseTheGap2027.capGapCaveat)
                     .font(.caption2)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.vertical, 4)
@@ -355,21 +355,23 @@ struct Budget2027SpendingReductionView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("What happened")
                     .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
                 Text(CloseTheGap2027.Outcome.summary)
                     .font(.footnote)
                     .fixedSize(horizontal: false, vertical: true)
                 Text("Everything below is this app’s September model, kept as it was made before the Tentative: a projection from recent cost trends and contract raises, not a Town figure and not what happened.")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
 
                 Divider()
 
                 Text("The September model’s two “gaps”")
                     .font(.headline)
+                    .accessibilityAddTraits(.isHeader)
                 Text("There are two numbers. The payroll-pressure gap (\(payrollPressureGap, format: .currency(code: "USD").precision(.fractionLength(0)))) is the recurring cost of standing still. The larger one was how far the model’s 2027 levy ran past a flat 2% increase: about \(capGap, format: .currency(code: "USD").precision(.fractionLength(0))) (a ~\(CloseTheGap2027.predictedLevyPct.formatted())% levy against a ~\(Int(CloseTheGap2027.capBasePct))% line).")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
 
                 Divider()
@@ -378,7 +380,7 @@ struct Budget2027SpendingReductionView: View {
                     .font(.subheadline.weight(.semibold))
                 Text("The unanimous retirement incentive plus only the firmest line trims — nothing volatile, no fund-balance raid, no override — already sum to roughly the whole gap:")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
 
                 gapTile("Retirement incentive", "\(CloseTheGap2027.RetirementIncentive.projectedSavingsLow.formatted(.currency(code: "USD").precision(.fractionLength(0))))–\(CloseTheGap2027.RetirementIncentive.projectedSavingsHigh.formatted(.currency(code: "USD").precision(.fractionLength(0))))", "Town projection · adopted 5–0", RiverheadTheme.brandMint)
@@ -396,7 +398,7 @@ struct Budget2027SpendingReductionView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("The Town Board unanimously approved three voluntary retirement incentives on July 7, 2026 (\(CloseTheGap2027.RetirementIncentive.resolutions)). In July the Town projected \(CloseTheGap2027.RetirementIncentive.projectedSavingsLow, format: .currency(code: "USD").precision(.fractionLength(0)))–\(CloseTheGap2027.RetirementIncentive.projectedSavingsHigh, format: .currency(code: "USD").precision(.fractionLength(0))) in savings over \(CloseTheGap2027.RetirementIncentive.savingsWindow).")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
                 ForEach(CloseTheGap2027.RetirementIncentive.eligible) { u in
                     HStack(alignment: .firstTextBaseline) {
@@ -405,13 +407,13 @@ struct Budget2027SpendingReductionView: View {
                         Spacer(minLength: 8)
                         Text(u.benefit)
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.muted)
                             .multilineTextAlignment(.trailing)
                     }
                 }
                 Text(CloseTheGap2027.RetirementIncentive.note)
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.vertical, 4)
@@ -426,12 +428,12 @@ struct Budget2027SpendingReductionView: View {
                 VStack(alignment: .leading, spacing: 10) {
                     Text("Closing the gap had to pass a divided board: a Democratic Supervisor with a four-member Republican Council majority. Under NY Town Law the Supervisor prepares the tentative budget and the Council adopts it, so a durable plan needs both. These levers are ordered by how well each survives that split — least partisan first.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                     ForEach(Array(CloseTheGap2027.paths.enumerated()), id: \.element.id) { idx, p in
                         VStack(alignment: .leading, spacing: 4) {
                             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                                Text("\(idx + 1)").font(.caption.weight(.black)).foregroundStyle(.secondary)
+                                Text("\(idx + 1)").font(.caption.weight(.black)).foregroundStyle(.muted)
                                 Text(p.name).font(.subheadline.weight(.semibold))
                                 Spacer(minLength: 6)
                             }
@@ -441,7 +443,7 @@ struct Budget2027SpendingReductionView: View {
                                 .background(standingTint(p.standing).opacity(0.16), in: Capsule())
                                 .foregroundStyle(standingTint(p.standing))
                             Text("Closes: \(p.closes)").font(.caption.weight(.semibold)).foregroundStyle(RiverheadTheme.brandMint)
-                            Text(p.politics).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                            Text(p.politics).font(.caption).foregroundStyle(.muted).fixedSize(horizontal: false, vertical: true)
                         }
                         .padding(.vertical, 4)
                     }
@@ -452,7 +454,7 @@ struct Budget2027SpendingReductionView: View {
                         .padding(.top, 2)
                     Text("Board composition from the November 2025 results; budget roles per NY Town Law §§104–106. Cap-override mechanics per General Municipal Law §3-c (a 60% vote of the governing body).")
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                 }
                 .padding(.vertical, 4)
             }
@@ -464,8 +466,8 @@ struct Budget2027SpendingReductionView: View {
     private func gapTile(_ label: String, _ value: String, _ note: String, _ tint: Color) -> some View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
-                Text(label).font(.caption.weight(.semibold)).foregroundStyle(.secondary)
-                Text(note).font(.caption2).foregroundStyle(.secondary)
+                Text(label).font(.caption.weight(.semibold)).foregroundStyle(.muted)
+                Text(note).font(.caption2).foregroundStyle(.muted)
             }
             Spacer(minLength: 8)
             Text(value).font(.headline.weight(.bold)).foregroundStyle(tint)
@@ -501,7 +503,7 @@ struct Budget2027SpendingReductionView: View {
 
             Text("\(rawGapCoverage.formatted(.percent.precision(.fractionLength(0)))) of the \(payrollPressureGap, format: .currency(code: "USD").precision(.fractionLength(0))) modeled 2027 payroll-pressure gap\(rawGapCoverage >= 1 ? " — fully covered" : "") — the smaller of the two gaps; the ~$2.32M cap-piercing gap above, from the September model, was the one that would have bound. The adopted levy came in under the 2% line.")
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
         }
     }
 
@@ -511,7 +513,7 @@ struct Budget2027SpendingReductionView: View {
             case "firm": return ("FIRM", RiverheadTheme.brandMint)
             case "moderate": return ("MODERATE", RiverheadTheme.brandGold)
             case "volatile": return ("VOLATILE", RiverheadTheme.brandCoral)
-            default: return (c.uppercased(), .secondary)
+            default: return (c.uppercased(), .muted)
             }
         }()
         return Text(label)
@@ -526,7 +528,7 @@ struct Budget2027SpendingReductionView: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title)
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.muted)
             Text(value, format: .currency(code: "USD"))
                 .font(.headline.weight(.bold))
                 .foregroundStyle(tint)
@@ -561,7 +563,7 @@ struct Budget2027SpendingReductionView: View {
         } label: {
             HStack(alignment: .top, spacing: 10) {
                 Image(systemName: selected ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(selected ? RiverheadTheme.brandMint : .secondary)
+                    .foregroundStyle(selected ? RiverheadTheme.brandMint : .muted)
                     .font(.title3)
                     .padding(.top, 2)
 
@@ -576,17 +578,16 @@ struct Budget2027SpendingReductionView: View {
                         Spacer(minLength: 12)
                         Text(item.amount, format: .currency(code: "USD"))
                             .font(.subheadline.weight(.bold))
-                            .foregroundStyle(selected ? RiverheadTheme.brandMint : .secondary)
+                            .foregroundStyle(selected ? RiverheadTheme.brandMint : .muted)
                     }
                     Text(item.source)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                     Text(item.rationale)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.muted)
                         .italic()
                 }
-                .opacity(selected ? 1.0 : 0.55)
             }
             .padding(.vertical, 4)
         }

@@ -217,7 +217,7 @@ struct CommunityPreservationFundView: View {
                     Spacer()
                     Text(CommunityPreservationFundData.debtOutstanding2025, format: .currency(code: "USD"))
                         .fontWeight(.semibold)
-                        .foregroundStyle(.green)
+                        .foregroundStyle(.inkGreen)
                 }
                 .font(.footnote)
 
@@ -256,7 +256,7 @@ struct CommunityPreservationFundView: View {
                     Spacer()
                     Text("~\(currencyText(CommunityPreservationFundData.payoffInterestSaved))")
                         .fontWeight(.semibold)
-                        .foregroundStyle(.green)
+                        .foregroundStyle(.inkGreen)
                 }
                 .font(.footnote)
 

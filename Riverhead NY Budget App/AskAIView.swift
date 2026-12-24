@@ -73,6 +73,7 @@ struct AskAIView: View {
                 Text("Resident Budget Assistant")
                     .font(.title3.weight(.bold))
                     .foregroundStyle(RiverheadTheme.textPrimary)
+                    .accessibilityAddTraits(.isHeader)
 
                 Text("Ask grounded questions about Riverhead's budget, fund balance, tax pressure, debt, and hearing strategy in plain English.")
                     .font(.subheadline)
@@ -194,6 +195,7 @@ struct AskAIView: View {
                 Text("Try asking")
                     .font(.headline)
                     .foregroundStyle(RiverheadTheme.textPrimary)
+                    .accessibilityAddTraits(.isHeader)
 
                 ForEach(prompts, id: \.self) { prompt in
                     Button {
@@ -226,6 +228,7 @@ struct AskAIView: View {
                 Text("Conversation")
                     .font(.headline)
                     .foregroundStyle(RiverheadTheme.textPrimary)
+                    .accessibilityAddTraits(.isHeader)
 
                 if messages.isEmpty {
                     ContentUnavailableView(
@@ -272,6 +275,7 @@ struct AskAIView: View {
                 Text("Ask a question")
                     .font(.headline)
                     .foregroundStyle(RiverheadTheme.textPrimary)
+                    .accessibilityAddTraits(.isHeader)
 
                 TextEditor(text: $draft)
                     .frame(minHeight: 120)
@@ -293,7 +297,7 @@ struct AskAIView: View {
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
-                .tint(RiverheadTheme.brandSky)
+                .tint(RiverheadTheme.buttonFill)
                 .disabled(!canSend)
                 .accessibilityInputLabels(["Ask Riverhead AI", "Ask AI", "Send question"])
 
@@ -327,7 +331,7 @@ struct AskAIView: View {
             saveKey()
         }
         .buttonStyle(.borderedProminent)
-        .tint(RiverheadTheme.accent)
+        .tint(RiverheadTheme.buttonFill)
         .disabled(apiKeyDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
         .accessibilityInputLabels([storedAPIKey == nil ? "Save key" : "Update key", "OpenAI key"])
 

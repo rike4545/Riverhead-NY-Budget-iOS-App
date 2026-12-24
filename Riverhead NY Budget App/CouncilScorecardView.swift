@@ -1783,7 +1783,7 @@ struct CouncilScorecardView: View {
 
             Section("\(campaignFilingEndYear) Election Cycle") {
                 if let nextElection = member.nextElection {
-                    let days = Calendar.current.dateComponents([.day], from: Date(), to: nextElection).day ?? 0
+                    let days = OfficeTerms.daysUntil(nextElection)
                     Label(
                         days > 0 ? "\(days) day\(days == 1 ? "" : "s") to next election" : (days == 0 ? "Election is today" : "Election has passed"),
                         systemImage: "calendar.badge.clock"
@@ -3819,7 +3819,7 @@ struct CouncilScorecardView: View {
 
         var electionClause = ""
         if let nextElection = member.nextElection {
-            let days = Calendar.current.dateComponents([.day], from: Date(), to: nextElection).day ?? 0
+            let days = OfficeTerms.daysUntil(nextElection)
             if days > 0 {
                 electionClause = ", with \(days) day\(days == 1 ? "" : "s") until the election"
             } else if days == 0 {

@@ -119,4 +119,12 @@ struct OfficeTerms: Decodable, Sendable {
         calendar.timeZone = TimeZone(identifier: "America/New_York") ?? .current
         return calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts.count > 2 ? parts[2] : 1, hour: 12))
     }
+
+    /// Whole days from today to a day such as an election: 1 all through the day before it, 0 on the day, negative after.
+    /// It counts calendar days in Riverhead. Counting from the current time instead would lose a day every afternoon.
+    static func daysUntil(_ day: Date, from now: Date = Date()) -> Int {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "America/New_York") ?? .current
+        return calendar.dateComponents([.day], from: calendar.startOfDay(for: now), to: calendar.startOfDay(for: day)).day ?? 0
+    }
 }

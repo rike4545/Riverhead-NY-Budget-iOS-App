@@ -131,10 +131,11 @@ website's menu on every pull request; [PARITY.md](PARITY.md) explains how.
   has at least 4.5 to 1 contrast in light and dark mode. Each slider tells VoiceOver
   its name and amount, section titles are headings, and a button that shows a choice
   says when it is picked. See [Working for everyone](#working-for-everyone).
-- **Seven more website pages** in All topics: the WoodSpring Suites rezoning, a
+- **Eight more website pages** in All topics: the WoodSpring Suites rezoning, a
   three-year outlook for the Town budget, Social Security and Riverhead, seven
   years of capital spending, vacant homes in Riverhead, whether the Town's website is
-  accessible, and the accessibility of our own.
+  accessible, the accessibility of our own, and the National Weather Service's warnings
+  and forecast for Riverhead.
 - **The website's look and its nine topics.** Home now opens with the Town itself,
   your Town tax and the latest from Town Hall. Cards are flat, and each topic has
   its colour.
@@ -173,7 +174,9 @@ local government websites and apps. It is not a government app, so the rule does
 bind it. Text grows with your iPhone's text size, movement stops when Reduce Motion is
 on, and the app turns with the phone. `ReadableColorsTests` measures every colour used
 for words, in both modes. No one has gone through the app with VoiceOver yet, and that
-is the test that counts.
+is the test that counts. If something doesn't work for you, tell us from
+[the support page](https://rb98.xyz/index.html#support), with a short form or an email.
+The app links to it in Settings, under Accessibility, and on More.
 
 ---
 

@@ -75,4 +75,9 @@ struct ReadableColorsTests {
             #expect(onFill.contrast(with: resolve(color, style)) >= 4.5, "onFill on \(name)")
         }
     }
+
+    /// Where a person says that something doesn't work for them. The web view opens only https pages.
+    @Test func accessibilityHelpOpensTheSupportPage() {
+        #expect(accessibilityHelpURL.absoluteString == "https://rb98.xyz/index.html#support")
+    }
 }

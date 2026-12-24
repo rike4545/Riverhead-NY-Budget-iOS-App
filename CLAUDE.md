@@ -53,6 +53,7 @@ there: push to a draft PR and read the checks. `make drift` and
 - Accessibility (WCAG 2.1 AA): words, symbols and charts use `RiverheadTheme`'s
   colours, `.muted` in place of `.secondary`, and `.inkGreen`, `.inkOrange`, `.inkRed`
   and the rest in place of `.green`, `.orange` and `.red`, which are too pale to read.
+  Never fade words with `.opacity`: at 80% the green falls below 4.5 to 1.
   Words on such a fill are `RiverheadTheme.onFill`, and a prominent button's tint is
   `.buttonFill`. `ReadableColorsTests` measures them; add a new colour there. A `Slider`
   has an `accessibilityLabel` and an `accessibilityValue`, a section title has

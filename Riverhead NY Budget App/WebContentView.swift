@@ -12,6 +12,21 @@
 import SwiftUI
 import WebKit
 
+/// Where to report an accessibility problem: a short form or an email, with no account. The website and the Android app use the
+/// same page.
+let accessibilityHelpURL = URL(string: "https://rb98.xyz/index.html#support")!
+
+/// A row that opens it inside the app.
+struct AccessibilityHelpLink: View {
+    var body: some View {
+        NavigationLink {
+            WebContentView(url: accessibilityHelpURL, title: "Accessibility help")
+        } label: {
+            Label("Tell us if something doesn’t work for you", systemImage: "accessibility")
+        }
+    }
+}
+
 struct WebContentView: View {
     let url: URL
     var title: String? = nil

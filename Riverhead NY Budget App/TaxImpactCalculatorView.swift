@@ -247,7 +247,7 @@ struct TaxImpactCalculatorView: View {
                     Text("\(monthlyImpact >= 0 ? "+" : "")\(monthlyImpact, format: .currency(code: "USD").precision(.fractionLength(2))) / month")
                 }
                 .font(.subheadline)
-                .foregroundStyle(annualImpact > 0 ? .inkRed.opacity(0.8) : .inkGreen.opacity(0.8))
+                .foregroundStyle(annualImpact > 0 ? .inkRed : (annualImpact < 0 ? .inkGreen : RiverheadTheme.textSecondary))
 
                 Divider().opacity(0.25)
 

@@ -105,7 +105,7 @@
    "startDateTime": "2026-12-15T14:00:00Z",
    "type": "Town Board Meeting",
    "agendaPublished": true,
-   "itemsSource": "published-agenda",
+   "itemsSource": "published-agenda+official-calendar",
    "docket": [
     {
      "seq": 1,
@@ -379,6 +379,7 @@
     }
    ],
    "hearings": [
+    "Amend Chapter 241- Landmarks and Historic Districts",
     "Amend Chapter 241 Art.IV - Landmarks and Historic"
    ]
   }
@@ -390,9 +391,17 @@
    "startDateTime": "2027-01-05T14:00:00Z",
    "type": "Town Board Meeting",
    "agendaPublished": false,
-   "itemsSource": null,
+   "itemsSource": "official-calendar",
    "docket": [],
-   "hearings": []
+   "hearings": [
+    "Riverhead Polish Independent Club, Change of Zone RA40 to VC",
+    "Special Permit 54 West Main Street",
+    "Silverback Holdings, LLC - Change of Zone RA40 to VC",
+    "Water Main Extension -Town Square Playground",
+    "Water Main Extension -127 East Main Street",
+    "Amend Chapter 289,Art.IV \"Parking, Standing and Stopping\"",
+    "Amend Chapter 289- Art.1- \"Vehicles, Traffic and Parking Regulations\" Terminology"
+   ]
   },
   {
    "slug": "2027-01-20",
@@ -400,9 +409,12 @@
    "startDateTime": "2027-01-20T18:00:00Z",
    "type": "Town Board Meeting",
    "agendaPublished": false,
-   "itemsSource": null,
+   "itemsSource": "official-calendar",
    "docket": [],
-   "hearings": []
+   "hearings": [
+    "Amend Chapter 255 - Parades, Assemblies and Special Events",
+    "Amend Chapter 301- Art.XLV \"Supplementary Use Regulations\""
+   ]
   },
   {
    "slug": "2027-02-02",

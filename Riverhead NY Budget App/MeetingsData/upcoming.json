@@ -4,35 +4,99 @@
   "url": "https://www.townofriverheadny.gov/129/Agendas-Minutes"
  },
  "scheduleSource": {
-  "title": "Town of Riverhead Town Board Meeting Schedule",
-  "url": "https://townofriverheadny.gov/282/Town-Board-Meeting-Schedule"
+  "title": "Resolution 2026-1063, adopted December 1, 2026 (page 148 of the agenda packet)",
+  "url": "https://riverheadny.portal.civicclerk.com/event/6445/files/agenda/12648"
  },
- "generatedAt": "2026-12-24",
+ "generatedAt": "2026-12-25",
  "officialScheduleDates": [
-  "2026-01-06",
-  "2026-01-21",
-  "2026-02-03",
-  "2026-02-18",
-  "2026-03-03",
-  "2026-03-17",
-  "2026-04-07",
-  "2026-04-21",
-  "2026-05-05",
-  "2026-05-20",
-  "2026-06-02",
-  "2026-06-16",
-  "2026-07-07",
-  "2026-07-21",
-  "2026-08-04",
-  "2026-08-18",
-  "2026-09-01",
-  "2026-09-15",
-  "2026-10-06",
-  "2026-10-20",
-  "2026-11-05",
-  "2026-11-17",
-  "2026-12-01",
-  "2026-12-15"
+  "2027-01-05",
+  "2027-01-20",
+  "2027-02-02",
+  "2027-02-17",
+  "2027-03-02",
+  "2027-03-16",
+  "2027-04-06",
+  "2027-04-20",
+  "2027-05-04",
+  "2027-05-19",
+  "2027-06-02",
+  "2027-06-15",
+  "2027-07-07",
+  "2027-07-20",
+  "2027-08-03",
+  "2027-08-17",
+  "2027-09-08",
+  "2027-09-21",
+  "2027-10-05",
+  "2027-10-19",
+  "2027-11-04",
+  "2027-11-16",
+  "2027-12-07",
+  "2027-12-21"
+ ],
+ "officialSchedules": [
+  {
+   "year": 2026,
+   "starts": [
+    "2026-01-06T14:00",
+    "2026-01-21T18:00",
+    "2026-02-03T14:00",
+    "2026-02-18T18:00",
+    "2026-03-03T14:00",
+    "2026-03-17T18:00",
+    "2026-04-07T14:00",
+    "2026-04-21T18:00",
+    "2026-05-05T14:00",
+    "2026-05-20T18:00",
+    "2026-06-02T14:00",
+    "2026-06-16T18:00",
+    "2026-07-07T14:00",
+    "2026-07-21T14:00",
+    "2026-08-04T14:00",
+    "2026-08-18T18:00",
+    "2026-09-01T14:00",
+    "2026-09-15T18:00",
+    "2026-10-06T14:00",
+    "2026-10-20T18:00",
+    "2026-11-05T14:00",
+    "2026-11-17T18:00",
+    "2026-12-01T14:00",
+    "2026-12-15T14:00"
+   ],
+   "title": "Town of Riverhead Town Board Meeting Schedule",
+   "url": "https://www.townofriverheadny.gov/282/Town-Board-Meeting-Schedule"
+  },
+  {
+   "year": 2027,
+   "starts": [
+    "2027-01-05T14:00",
+    "2027-01-20T18:00",
+    "2027-02-02T14:00",
+    "2027-02-17T18:00",
+    "2027-03-02T14:00",
+    "2027-03-16T18:00",
+    "2027-04-06T14:00",
+    "2027-04-20T18:00",
+    "2027-05-04T14:00",
+    "2027-05-19T18:00",
+    "2027-06-02T14:00",
+    "2027-06-15T18:00",
+    "2027-07-07T14:00",
+    "2027-07-20T14:00",
+    "2027-08-03T14:00",
+    "2027-08-17T18:00",
+    "2027-09-08T14:00",
+    "2027-09-21T18:00",
+    "2027-10-05T14:00",
+    "2027-10-19T18:00",
+    "2027-11-04T14:00",
+    "2027-11-16T18:00",
+    "2027-12-07T14:00",
+    "2027-12-21T14:00"
+   ],
+   "title": "Resolution 2026-1063, adopted December 1, 2026 (page 148 of the agenda packet)",
+   "url": "https://riverheadny.portal.civicclerk.com/event/6445/files/agenda/12648"
+  }
  ],
  "recent": [
   {
@@ -319,5 +383,246 @@
    ]
   }
  ],
- "meetings": []
+ "meetings": [
+  {
+   "slug": "2027-01-05",
+   "date": "2027-01-05",
+   "startDateTime": "2027-01-05T14:00:00Z",
+   "type": "Town Board Meeting",
+   "agendaPublished": false,
+   "itemsSource": null,
+   "docket": [],
+   "hearings": []
+  },
+  {
+   "slug": "2027-01-20",
+   "date": "2027-01-20",
+   "startDateTime": "2027-01-20T18:00:00Z",
+   "type": "Town Board Meeting",
+   "agendaPublished": false,
+   "itemsSource": null,
+   "docket": [],
+   "hearings": []
+  },
+  {
+   "slug": "2027-02-02",
+   "date": "2027-02-02",
+   "startDateTime": "2027-02-02T14:00:00Z",
+   "type": "Town Board Meeting",
+   "agendaPublished": false,
+   "itemsSource": null,
+   "docket": [],
+   "hearings": []
+  },
+  {
+   "slug": "2027-02-17",
+   "date": "2027-02-17",
+   "startDateTime": "2027-02-17T18:00:00Z",
+   "type": "Town Board Meeting",
+   "agendaPublished": false,
+   "itemsSource": null,
+   "docket": [],
+   "hearings": []
+  },
+  {
+   "slug": "2027-03-02",
+   "date": "2027-03-02",
+   "startDateTime": "2027-03-02T14:00:00Z",
+   "type": "Town Board Meeting",
+   "agendaPublished": false,
+   "itemsSource": null,
+   "docket": [],
+   "hearings": []
+  },
+  {
+   "slug": "2027-03-16",
+   "date": "2027-03-16",
+   "startDateTime": "2027-03-16T18:00:00Z",
+   "type": "Town Board Meeting",
+   "agendaPublished": false,
+   "itemsSource": null,
+   "docket": [],
+   "hearings": []
+  },
+  {
+   "slug": "2027-04-06",
+   "date": "2027-04-06",
+   "startDateTime": "2027-04-06T14:00:00Z",
+   "type": "Town Board Meeting",
+   "agendaPublished": false,
+   "itemsSource": null,
+   "docket": [],
+   "hearings": []
+  },
+  {
+   "slug": "2027-04-20",
+   "date": "2027-04-20",
+   "startDateTime": "2027-04-20T18:00:00Z",
+   "type": "Town Board Meeting",
+   "agendaPublished": false,
+   "itemsSource": null,
+   "docket": [],
+   "hearings": []
+  },
+  {
+   "slug": "2027-05-04",
+   "date": "2027-05-04",
+   "startDateTime": "2027-05-04T14:00:00Z",
+   "type": "Town Board Meeting",
+   "agendaPublished": false,
+   "itemsSource": null,
+   "docket": [],
+   "hearings": []
+  },
+  {
+   "slug": "2027-05-19",
+   "date": "2027-05-19",
+   "startDateTime": "2027-05-19T18:00:00Z",
+   "type": "Town Board Meeting",
+   "agendaPublished": false,
+   "itemsSource": null,
+   "docket": [],
+   "hearings": []
+  },
+  {
+   "slug": "2027-06-02",
+   "date": "2027-06-02",
+   "startDateTime": "2027-06-02T14:00:00Z",
+   "type": "Town Board Meeting",
+   "agendaPublished": false,
+   "itemsSource": null,
+   "docket": [],
+   "hearings": []
+  },
+  {
+   "slug": "2027-06-15",
+   "date": "2027-06-15",
+   "startDateTime": "2027-06-15T18:00:00Z",
+   "type": "Town Board Meeting",
+   "agendaPublished": false,
+   "itemsSource": null,
+   "docket": [],
+   "hearings": []
+  },
+  {
+   "slug": "2027-07-07",
+   "date": "2027-07-07",
+   "startDateTime": "2027-07-07T14:00:00Z",
+   "type": "Town Board Meeting",
+   "agendaPublished": false,
+   "itemsSource": null,
+   "docket": [],
+   "hearings": []
+  },
+  {
+   "slug": "2027-07-20",
+   "date": "2027-07-20",
+   "startDateTime": "2027-07-20T14:00:00Z",
+   "type": "Town Board Meeting",
+   "agendaPublished": false,
+   "itemsSource": null,
+   "docket": [],
+   "hearings": []
+  },
+  {
+   "slug": "2027-08-03",
+   "date": "2027-08-03",
+   "startDateTime": "2027-08-03T14:00:00Z",
+   "type": "Town Board Meeting",
+   "agendaPublished": false,
+   "itemsSource": null,
+   "docket": [],
+   "hearings": []
+  },
+  {
+   "slug": "2027-08-17",
+   "date": "2027-08-17",
+   "startDateTime": "2027-08-17T18:00:00Z",
+   "type": "Town Board Meeting",
+   "agendaPublished": false,
+   "itemsSource": null,
+   "docket": [],
+   "hearings": []
+  },
+  {
+   "slug": "2027-09-08",
+   "date": "2027-09-08",
+   "startDateTime": "2027-09-08T14:00:00Z",
+   "type": "Town Board Meeting",
+   "agendaPublished": false,
+   "itemsSource": null,
+   "docket": [],
+   "hearings": []
+  },
+  {
+   "slug": "2027-09-21",
+   "date": "2027-09-21",
+   "startDateTime": "2027-09-21T18:00:00Z",
+   "type": "Town Board Meeting",
+   "agendaPublished": false,
+   "itemsSource": null,
+   "docket": [],
+   "hearings": []
+  },
+  {
+   "slug": "2027-10-05",
+   "date": "2027-10-05",
+   "startDateTime": "2027-10-05T14:00:00Z",
+   "type": "Town Board Meeting",
+   "agendaPublished": false,
+   "itemsSource": null,
+   "docket": [],
+   "hearings": []
+  },
+  {
+   "slug": "2027-10-19",
+   "date": "2027-10-19",
+   "startDateTime": "2027-10-19T18:00:00Z",
+   "type": "Town Board Meeting",
+   "agendaPublished": false,
+   "itemsSource": null,
+   "docket": [],
+   "hearings": []
+  },
+  {
+   "slug": "2027-11-04",
+   "date": "2027-11-04",
+   "startDateTime": "2027-11-04T14:00:00Z",
+   "type": "Town Board Meeting",
+   "agendaPublished": false,
+   "itemsSource": null,
+   "docket": [],
+   "hearings": []
+  },
+  {
+   "slug": "2027-11-16",
+   "date": "2027-11-16",
+   "startDateTime": "2027-11-16T18:00:00Z",
+   "type": "Town Board Meeting",
+   "agendaPublished": false,
+   "itemsSource": null,
+   "docket": [],
+   "hearings": []
+  },
+  {
+   "slug": "2027-12-07",
+   "date": "2027-12-07",
+   "startDateTime": "2027-12-07T14:00:00Z",
+   "type": "Town Board Meeting",
+   "agendaPublished": false,
+   "itemsSource": null,
+   "docket": [],
+   "hearings": []
+  },
+  {
+   "slug": "2027-12-21",
+   "date": "2027-12-21",
+   "startDateTime": "2027-12-21T14:00:00Z",
+   "type": "Town Board Meeting",
+   "agendaPublished": false,
+   "itemsSource": null,
+   "docket": [],
+   "hearings": []
+  }
+ ]
 }

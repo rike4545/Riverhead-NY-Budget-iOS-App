@@ -241,7 +241,10 @@ struct TownBoardVotesView: View {
             }
             Text("A meeting being held, its minutes being published, and an individual vote record being published are three separate states. Listed items come only from a published agenda packet or an official Town public-hearing notice — this app does not infer agenda items.")
             if let scheduleSource = schedule?.scheduleSource, let url = scheduleSource.link {
-                Link("Official Board meeting schedule ↗", destination: url)
+                // The source's own name: for a year the Town's schedule page does
+                // not show yet, it is a resolution and its page in a long packet.
+                Link("\(scheduleSource.title) ↗", destination: url)
+                    .multilineTextAlignment(.leading)
                     .font(.caption2.weight(.bold))
                     .foregroundStyle(midGreen)
                     .padding(.top, 1)

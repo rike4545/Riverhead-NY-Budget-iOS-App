@@ -251,7 +251,8 @@ enum BudgetLiveParityCatalog {
             .init(title: "EPCAL at Calverton", path: "/epcal/", systemImage: "airplane", detail: "Where the failed sale of the Town’s Calverton land and the lawsuit stand, what the land earns and costs, and what to weigh next."),
             .init(title: "New Justice Court at 200 Howell", path: "/justice-court/", systemImage: "building.columns.fill", detail: "The plan to turn the former Town Hall into the Justice Court, its $6.5 million bond, and the grants that could help."),
             .init(title: "The former armory and the YMCA", path: "/armory/", systemImage: "shield.lefthalf.filled", detail: "The State law signed in December 2026 that lets the Town lease the former armory to the YMCA, and the Town’s letter of intent."),
-            .init(title: "WoodSpring Suites rezoning", path: "/woodspring-hotel/", systemImage: "bed.double.fill", detail: "Why most of the Town Board resists an extended-stay hotel by Tanger, and what the record shows.")
+            .init(title: "WoodSpring Suites rezoning", path: "/woodspring-hotel/", systemImage: "bed.double.fill", detail: "Why most of the Town Board resists an extended-stay hotel by Tanger, and what the record shows."),
+            .init(title: "Roads that could flash flood", path: "/flash-flood-roads/", systemImage: "cloud.heavyrain.fill", detail: "The roads that flood in heavy rain, which of them run beside farms, and what it would cost to catch the water.")
         ]),
         .init(title: "Plans and housing", routes: [
             .init(title: "Comprehensive Plan tracker", path: "/comprehensive-plan/", systemImage: "map.circle.fill", detail: "Which 2024 Comprehensive Plan recommendations the Town Board has adopted, and which show no action."),

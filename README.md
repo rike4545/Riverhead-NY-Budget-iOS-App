@@ -131,11 +131,11 @@ website's menu on every pull request; [PARITY.md](PARITY.md) explains how.
   has at least 4.5 to 1 contrast in light and dark mode. Each slider tells VoiceOver
   its name and amount, section titles are headings, and a button that shows a choice
   says when it is picked. See [Working for everyone](#working-for-everyone).
-- **Eight more website pages** in All topics: the WoodSpring Suites rezoning, a
+- **Nine more website pages** in All topics: the WoodSpring Suites rezoning, a
   three-year outlook for the Town budget, Social Security and Riverhead, seven
   years of capital spending, vacant homes in Riverhead, whether the Town's website is
-  accessible, the accessibility of our own, and the National Weather Service's warnings
-  and forecast for Riverhead.
+  accessible, the accessibility of our own, the National Weather Service's warnings
+  and forecast for Riverhead, and the roads that could flash flood.
 - **The website's look and its nine topics.** Home now opens with the Town itself,
   your Town tax and the latest from Town Hall. Cards are flat, and each topic has
   its colour.

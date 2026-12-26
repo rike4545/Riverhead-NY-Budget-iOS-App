@@ -21,8 +21,11 @@ struct RiverheadBudgetHubView: View {
     @AppStorage("Riverhead.budgetMode")
     private var modeRaw: String = BudgetAudienceMode.resident.rawValue
 
-    @State private var section: BudgetSection = .overview
+    @State private var section: BudgetSection
 
+    init(section: BudgetSection = .overview) {
+        _section = State(initialValue: section)
+    }
 
     private var mode: BudgetAudienceMode {
         BudgetAudienceMode(rawValue: modeRaw) ?? .resident

@@ -1,0 +1,85 @@
+name: Screens
+
+# Draws every screen of the app, top to bottom, in light and dark, and keeps the pictures for a week, so a person can look
+# at all of them without a phone. Run it by hand from the Actions tab, on any branch.
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Screens to draw, separated by commas (names are in ScreenGalleryTests.swift), or blank for all"
+        required: false
+  push:
+    branches: [claude/match-web-views]
+    paths: ["**/*.swift", ".github/workflows/screens.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: screens-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PROJECT: Riverhead NY Budget App.xcodeproj
+  SCHEME: Riverhead NY Budget App
+
+jobs:
+  draw:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Select and warm up Xcode
+        run: bash .github/scripts/select-xcode.sh
+
+      - uses: actions/cache@v5
+        with:
+          path: packages
+          key: packages-${{ hashFiles('**/Package.resolved', '**/project.pbxproj') }}
+          restore-keys: packages-
+
+      - name: Pick a simulator, and start it while the app builds
+        id: dest
+        run: |
+          set -euo pipefail
+          udid="$(bash .github/scripts/pick-destination.sh "$PROJECT" "$SCHEME")"
+          echo "udid=$udid" >> "$GITHUB_OUTPUT"
+          nohup bash .github/scripts/boot-simulator.sh "$udid" > boot.log 2>&1 &
+
+      - name: Build
+        run: |
+          set -euo pipefail
+          xcodebuild build-for-testing -project "$PROJECT" -scheme "$SCHEME" \
+            -destination "id=${{ steps.dest.outputs.udid }}" -clonedSourcePackagesDirPath packages \
+            -derivedDataPath built CODE_SIGNING_ALLOWED=NO -quiet 2>&1 | tee build.log
+
+      - name: Draw the screens
+        env:
+          TEST_RUNNER_SCREENS_DIR: ${{ github.workspace }}/screens
+          TEST_RUNNER_SCREENS_ONLY: ${{ inputs.only }}
+        run: |
+          set -euo pipefail
+          bash .github/scripts/boot-simulator.sh "${{ steps.dest.outputs.udid }}"
+          [ -n "${TEST_RUNNER_SCREENS_ONLY:-}" ] || unset TEST_RUNNER_SCREENS_ONLY
+          xcodebuild test-without-building -project "$PROJECT" -scheme "$SCHEME" \
+            -destination "id=${{ steps.dest.outputs.udid }}" -clonedSourcePackagesDirPath packages \
+            -derivedDataPath built -only-testing:"Riverhead NY Budget AppTests/ScreenGalleryTests" \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee draw.log | tail -40
+
+      - name: Say what went wrong
+        if: failure()
+        run: |
+          for log in build.log draw.log; do
+            [ -f "$log" ] && bash .github/scripts/summarise.sh "$log" "$log" >> "$GITHUB_STEP_SUMMARY" || true
+          done
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screens
+          path: |
+            screens
+            build.log
+            draw.log
+          retention-days: 7

@@ -18,7 +18,11 @@ struct OvertimeStaffingView: View {
     private let check = OvertimeStaffing.individualCheck
 
     var body: some View {
-        List {
+        PageList(
+            "Overtime and staffing",
+            topic: .pay,
+            intro: "How many full jobs’ worth of overtime the police work, rank by rank, from the Town’s payroll records."
+        ) {
             framingSection
             noIndividualProblemSection
             if flagged.isEmpty {
@@ -29,9 +33,6 @@ struct OvertimeStaffingView: View {
             allRanksSection
             caveatsSection
         }
-        .listStyle(.insetGrouped)
-        .navigationTitle("Overtime & Staffing")
-        .navigationBarTitleDisplayMode(.inline)
     }
 
     private var framingSection: some View {
@@ -63,7 +64,7 @@ struct OvertimeStaffingView: View {
                 Text(trend.title).font(.headline)
                 Spacer()
                 Text("\(trend.latest.headcount) on payroll")
-                    .font(.caption).foregroundStyle(.muted)
+                    .font(.footnote).foregroundStyle(.muted)
             }
 
             HStack(spacing: 14) {
@@ -76,7 +77,7 @@ struct OvertimeStaffingView: View {
             let maxFte = max(trend.years.map(\.fteCovered).max() ?? 1, 1)
             ForEach(trend.years) { y in
                 HStack(spacing: 8) {
-                    Text(String(y.year)).font(.caption2).foregroundStyle(.muted).frame(width: 34, alignment: .leading)
+                    Text(String(y.year)).font(.footnote).foregroundStyle(.muted).frame(width: 34, alignment: .leading)
                     GeometryReader { geo in
                         RoundedRectangle(cornerRadius: 3)
                             .fill(RiverheadTheme.accent)
@@ -85,7 +86,7 @@ struct OvertimeStaffingView: View {
                     }
                     .frame(height: 14)
                     Text(String(format: "%.1f", y.fteCovered))
-                        .font(.caption2.weight(.semibold)).monospacedDigit()
+                        .font(.footnote.weight(.semibold)).monospacedDigit()
                         .frame(width: 32, alignment: .trailing)
                 }
             }
@@ -116,9 +117,9 @@ struct OvertimeStaffingView: View {
     private var caveatsSection: some View {
         Section {
             ForEach(OvertimeStaffing.caveats, id: \.self) { c in
-                Label(c, systemImage: "info.circle").font(.caption).foregroundStyle(.muted)
+                Label(c, systemImage: "info.circle").font(.footnote).foregroundStyle(.muted)
             }
-            Text(OvertimeStaffing.sourceNote).font(.caption2).foregroundStyle(.muted)
+            Text(OvertimeStaffing.sourceNote).font(.footnote).foregroundStyle(.muted)
         } header: {
             Label("A question to cost out, not a conclusion", systemImage: "questionmark.folder")
         }
@@ -126,7 +127,7 @@ struct OvertimeStaffingView: View {
 
     private func stat(_ label: String, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 1) {
-            Text(label.uppercased()).font(.caption2.weight(.bold)).foregroundStyle(.muted)
+            Text(label).font(.footnote.weight(.bold)).foregroundStyle(.muted)
             Text(value).font(.subheadline.weight(.semibold)).monospacedDigit()
         }
         .frame(maxWidth: .infinity, alignment: .leading)

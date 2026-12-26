@@ -30,27 +30,19 @@ public struct FundDetailView: View {
     // MARK: Body
 
     public var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                header
+        PageScroll(displayTitle, topic: .finances, intro: "This fund’s budget, tax levy and savings, from the Town’s adopted budget books.") {
                 kpiGrid
                 trendsCard
                 policyCard
                 detailsCard
                 departmentsCard
-            }
-            .padding(.vertical, 12)
-            .padding(.horizontal)
         }
-        .background(RiverheadTheme.Surface.page.ignoresSafeArea())
-        .navigationTitle(displayTitle)
-        .navigationBarTitleDisplayMode(.inline)
         .task { await warmUpIfNeeded() }
         .overlay(alignment: .top) {
             if isWarmingData {
                 ProgressView("Loading data…")
                     .padding(10)
-                    .background(.thinMaterial, in: Capsule())
+                    .background(RiverheadTheme.Surface.card, in: Capsule())
                     .padding(.top, 6)
             }
         }
@@ -58,19 +50,6 @@ public struct FundDetailView: View {
     }
 
     // MARK: Header
-
-    private var header: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(displayTitle)
-                .font(.largeTitle.bold())
-                .lineLimit(2)
-                .minimumScaleFactor(0.85)
-
-            Text("Key figures and recent trends")
-                .foregroundStyle(.muted)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-    }
 
     /// Use the canonical "CODE • Name" if we can; avoid double-prefixing the code.
     private var displayTitle: String {
@@ -147,7 +126,7 @@ public struct FundDetailView: View {
     private func kpiCard(title: String, value: String, chip: String?) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
-                .font(.caption)
+                .font(.footnote)
                 .foregroundStyle(.muted)
                 .lineLimit(1)
                 .minimumScaleFactor(0.85)
@@ -215,10 +194,10 @@ public struct FundDetailView: View {
 
             HStack(spacing: 12) {
                 legendDot()
-                Text("Levy").font(.caption)
+                Text("Levy").font(.footnote)
                 legendDot(secondary: true)
                 Text("Appropriations")
-                    .font(.caption)
+                    .font(.footnote)
                     .foregroundStyle(.muted)
                 Spacer()
             }
@@ -280,7 +259,7 @@ public struct FundDetailView: View {
                     .accessibilityAddTraits(.isHeader)
 
                 Text("Target is at least 15% of appropriations.")
-                    .font(.caption)
+                    .font(.footnote)
                     .foregroundStyle(.muted)
 
                 if let p = clampedProgress {
@@ -362,7 +341,7 @@ public struct FundDetailView: View {
                     .accessibilityAddTraits(.isHeader)
                 Spacer()
                 Text("\(departments.count)")
-                    .font(.caption.weight(.semibold))
+                    .font(.footnote.weight(.semibold))
                     .foregroundStyle(.muted)
             }
 
@@ -376,7 +355,7 @@ public struct FundDetailView: View {
             } else {
                 if let note = BudgetLines.sourceNote, departments.first?.year == BudgetLines.adoptedYear {
                     Text(note)
-                        .font(.caption)
+                        .font(.footnote)
                         .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -574,7 +553,7 @@ private struct DepartmentLinkRow: View {
                     .multilineTextAlignment(.leading)
 
                 Text("\(department.fundCode) function \(department.functionCode) • \(department.accounts.count) sub-accounts")
-                    .font(.caption)
+                    .font(.footnote)
                     .foregroundStyle(.muted)
             }
 
@@ -587,7 +566,7 @@ private struct DepartmentLinkRow: View {
                     .foregroundStyle(RiverheadTheme.textPrimary)
 
                 Image(systemName: "chevron.right")
-                    .font(.caption.weight(.semibold))
+                    .font(.footnote.weight(.semibold))
                     .foregroundStyle(.muted)
             }
         }
@@ -672,7 +651,7 @@ private struct SubAccountLinkRow: View {
             }
 
             Text(account.accountNumber)
-                .font(.caption)
+                .font(.footnote)
                 .foregroundStyle(.muted)
                 .textSelection(.enabled)
         }

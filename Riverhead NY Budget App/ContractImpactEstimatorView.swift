@@ -35,7 +35,11 @@ public struct ContractImpactEstimatorView: View {
     }
 
     public var body: some View {
-        List {
+        PageList(
+            "Contract cost estimator",
+            topic: .pay,
+            intro: "What a raise would cost the Town over several years, group by group. Change any number to test it."
+        ) {
             Section("Scope") {
                 Stepper("Start Year: \(startYear)", value: $startYear, in: 2000...2100)
                 Stepper("End Year: \(endYear)", value: $endYear, in: 2000...2100)
@@ -145,7 +149,6 @@ public struct ContractImpactEstimatorView: View {
                     .foregroundStyle(.muted)
             }
         }
-        .navigationTitle("Contract Impact Estimator")
     }
 }
 

@@ -56,13 +56,12 @@ struct Budget2027LabView: View {
     }
 
     var body: some View {
-        ZStack {
-            RiverheadTheme.backgroundGradient
-                .ignoresSafeArea()
-
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    header
+        PageScroll(
+            "2027 budget lab",
+            topic: .budget,
+            intro: "This app’s September 2026 model of the 2027 budget, department by department, beside what the Town Board adopted.",
+            plain: PlainEnglish("This is a model, not the Town’s budget. It starts from the 2026 Adopted Budget and lets you change taxes, pay and savings.")
+        ) {
                     ModelVsAdoptedCard()
                     presetPicker
                     panelPicker
@@ -84,51 +83,12 @@ struct Budget2027LabView: View {
                     case .sources:
                         sourceTrail
                     }
-                }
-                .padding(.horizontal, horizontalSizeClass == .compact ? 12 : 16)
-                .padding(.vertical, 18)
-            }
         }
-        .navigationTitle("2027 Budget Lab")
-        .navigationBarTitleDisplayMode(.inline)
         .onChange(of: selectedPreset) { _, preset in
             applyPreset(preset)
         }
     }
 
-    private var header: some View {
-        LabCard {
-            VStack(alignment: .leading, spacing: 12) {
-                HStack(alignment: .top, spacing: 12) {
-                    Image(systemName: "slider.horizontal.below.sun.max.fill")
-                        .font(.title2)
-                        .foregroundStyle(RiverheadTheme.brandGold)
-                        .frame(width: 36, height: 36)
-                        .background(Circle().fill(Color.white.opacity(0.18)))
-
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("2027 Budget Lab")
-                            .font(.system(.title2, design: .rounded).weight(.bold))
-                            .foregroundStyle(.white)
-                            .accessibilityAddTraits(.isHeader)
-
-                        Text("Build a 2027 scenario from the 2026 Adopted Budget, check the tax impact, and inspect department pressure. The Board adopted the actual 2027 budget on November 17, 2026: $120,854,219 across all funds. This lab is a model, not that budget.")
-                            .font(.subheadline)
-                            .foregroundStyle(.white.opacity(0.9))
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
-
-                HStack(spacing: 8) {
-                    labBadge("Interactive", icon: "hand.tap.fill")
-                    labBadge("Plain English", icon: "text.bubble.fill")
-                    labBadge("Source Aware", icon: "doc.text.magnifyingglass")
-                }
-            }
-        } background: {
-            RiverheadTheme.headerGradient
-        }
-    }
 
     private var presetPicker: some View {
         LabCard(title: "Scenario Presets", subtitle: "Start with a public-policy posture, then adjust the details.") {
@@ -310,7 +270,7 @@ struct Budget2027LabView: View {
                     .foregroundStyle(preset.tint)
                     .annotation(position: .top) {
                         Text(taxChange(for: preset).currencyText)
-                            .font(.caption2)
+                            .font(.footnote)
                             .foregroundStyle(.muted)
                     }
                 }
@@ -393,7 +353,7 @@ struct Budget2027LabView: View {
                                 .foregroundStyle(.muted)
                                 .fixedSize(horizontal: false, vertical: true)
                             Text(item.question)
-                                .font(.caption.weight(.semibold))
+                                .font(.footnote.weight(.semibold))
                                 .foregroundStyle(RiverheadTheme.brandNavy)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
@@ -426,7 +386,7 @@ struct Budget2027LabView: View {
                             .fixedSize(horizontal: false, vertical: true)
                     } icon: {
                         Text("\(index + 1)")
-                            .font(.caption.weight(.bold))
+                            .font(.footnote.weight(.bold))
                             .foregroundStyle(.white)
                             .frame(width: 24, height: 24)
                             .background(Circle().fill(RiverheadTheme.navyFill))
@@ -470,7 +430,7 @@ struct Budget2027LabView: View {
                                     .font(.subheadline.weight(.semibold))
                                 Spacer()
                                 Text(source.confidence)
-                                    .font(.caption2.weight(.bold))
+                                    .font(.footnote.weight(.bold))
                                     .padding(.horizontal, 7)
                                     .padding(.vertical, 3)
                                     .background(Capsule().fill(source.tint.opacity(0.16)))
@@ -551,13 +511,13 @@ struct Budget2027LabView: View {
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text(title)
-                        .font(.caption.weight(.semibold))
+                        .font(.footnote.weight(.semibold))
                         .foregroundStyle(.muted)
                     Text(value)
                         .font(.title3.weight(.bold))
                         .minimumScaleFactor(0.72)
                     Text(detail)
-                        .font(.caption)
+                        .font(.footnote)
                         .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -590,7 +550,7 @@ struct Budget2027LabView: View {
                 .tint(RiverheadTheme.brandSky)
 
             Text(note)
-                .font(.caption)
+                .font(.footnote)
                 .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -602,7 +562,7 @@ struct Budget2027LabView: View {
                 Text(title)
                     .font(.subheadline.weight(.semibold))
                 Text(amount.currencyText)
-                    .font(.caption)
+                    .font(.footnote)
                     .foregroundStyle(.muted)
             }
         }
@@ -615,7 +575,7 @@ struct Budget2027LabView: View {
                 Text("\(title): \(Int(value.wrappedValue))")
                     .font(.subheadline.weight(.semibold))
                 Text((Double(Int(value.wrappedValue)) * amountPerUnit).currencyText)
-                    .font(.caption)
+                    .font(.footnote)
                     .foregroundStyle(.muted)
             }
         }
@@ -624,7 +584,7 @@ struct Budget2027LabView: View {
     private func miniResult(_ title: String, value: String, tint: Color) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title)
-                .font(.caption)
+                .font(.footnote)
                 .foregroundStyle(.muted)
             Text(value)
                 .font(.headline.weight(.bold))
@@ -655,7 +615,7 @@ struct Budget2027LabView: View {
                 }
 
                 Text(detail)
-                    .font(.caption)
+                    .font(.footnote)
                     .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -665,7 +625,7 @@ struct Budget2027LabView: View {
     private func skillLine(_ title: String, _ detail: String) -> some View {
         VStack(alignment: .leading, spacing: 3) {
             Text(title)
-                .font(.caption.weight(.bold))
+                .font(.footnote.weight(.bold))
                 .foregroundStyle(RiverheadTheme.brandNavy)
             Text(detail)
                 .font(.footnote)
@@ -686,7 +646,7 @@ struct Budget2027LabView: View {
                         .font(.subheadline.weight(.semibold))
                     Spacer()
                     Text(item.amount.currencyText)
-                        .font(.caption.weight(.bold))
+                        .font(.footnote.weight(.bold))
                         .foregroundStyle(item.tint)
                 }
 
@@ -711,17 +671,17 @@ struct Budget2027LabView: View {
                         .font(.subheadline.weight(.semibold))
                     Spacer()
                     Text(item.amount.currencyText)
-                        .font(.caption.weight(.bold))
+                        .font(.footnote.weight(.bold))
                         .foregroundStyle(item.kind.tint)
                 }
 
                 Text(item.kind.title)
-                    .font(.caption)
+                    .font(.footnote)
                     .foregroundStyle(.muted)
 
                 if !item.note.isEmpty {
                     Text(item.note)
-                        .font(.caption)
+                        .font(.footnote)
                         .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -762,7 +722,7 @@ struct Budget2027LabView: View {
                         .fixedSize(horizontal: false, vertical: true)
 
                     Text(item.question)
-                        .font(.caption.weight(.semibold))
+                        .font(.footnote.weight(.semibold))
                         .foregroundStyle(RiverheadTheme.brandNavy)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -774,7 +734,7 @@ struct Budget2027LabView: View {
 
     private func labBadge(_ text: String, icon: String) -> some View {
         Label(text, systemImage: icon)
-            .font(.caption2.weight(.bold))
+            .font(.footnote.weight(.bold))
             .foregroundStyle(.white)
             .padding(.horizontal, 8)
             .padding(.vertical, 5)

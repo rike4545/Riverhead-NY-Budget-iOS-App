@@ -44,19 +44,17 @@ struct AskAIView: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                heroCard
+        PageScroll(
+            "Ask AI",
+            topic: .help,
+            intro: "Ask a question about the budget in your own words. Answers come from this app’s figures.",
+            plain: PlainEnglish("An answer can be wrong. Check a figure against the page or record it names before you repeat it.")
+        ) {
                 suggestedPromptsCard
                 conversationCard
                 composerCard
                 liveAISetupDisclosure
-            }
-            .padding(16)
         }
-        .background(RiverheadTheme.Surface.page.ignoresSafeArea())
-        .navigationTitle("Ask AI")
-        .navigationBarTitleDisplayMode(.inline)
         .task {
             loadStoredKey()
         }
@@ -67,27 +65,6 @@ struct AskAIView: View {
         })
     }
 
-    private var heroCard: some View {
-        card {
-            VStack(alignment: .leading, spacing: 10) {
-                Text("Resident Budget Assistant")
-                    .font(.title3.weight(.bold))
-                    .foregroundStyle(RiverheadTheme.textPrimary)
-                    .accessibilityAddTraits(.isHeader)
-
-                Text("Ask grounded questions about Riverhead's budget, fund balance, tax pressure, debt, and hearing strategy in plain English.")
-                    .font(.subheadline)
-                    .foregroundStyle(RiverheadTheme.textSecondary)
-
-                aiModeStatus
-
-                Label("Unofficial explainer. Always verify final answers with Town staff, official notices, and adopted budget documents.", systemImage: "info.circle")
-                    .font(.footnote)
-                    .foregroundStyle(RiverheadTheme.textSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
-    }
 
     private var aiModeStatus: some View {
         HStack(alignment: .top, spacing: 10) {
@@ -98,13 +75,13 @@ struct AskAIView: View {
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(hasLiveAIKey ? "Live AI mode available" : "Local demo mode")
-                    .font(.caption.weight(.semibold))
+                    .font(.footnote.weight(.semibold))
                     .foregroundStyle(RiverheadTheme.textPrimary)
 
                 Text(hasLiveAIKey
                      ? "Questions can use the configured OpenAI key, with answers still framed as unofficial."
                      : "No key is needed. The assistant will answer from built-in app values and show its source trail.")
-                    .font(.caption)
+                    .font(.footnote)
                     .foregroundStyle(RiverheadTheme.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -134,7 +111,7 @@ struct AskAIView: View {
                             .foregroundStyle(RiverheadTheme.textPrimary)
 
                         Text(hasLiveAIKey ? "A live key is available." : "Optional. Local demo answers work without this.")
-                            .font(.caption)
+                            .font(.footnote)
                             .foregroundStyle(RiverheadTheme.textSecondary)
                     }
                 }
@@ -154,7 +131,7 @@ struct AskAIView: View {
                 .foregroundStyle(RiverheadTheme.textSecondary)
 
             Label("Without a key, the assistant uses a local demo answer based on values already loaded in the app.", systemImage: "wand.and.stars")
-                .font(.caption)
+                .font(.footnote)
                 .foregroundStyle(RiverheadTheme.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -175,7 +152,7 @@ struct AskAIView: View {
             Text(storedAPIKey == nil
                  ? "No saved key detected."
                  : "Saved key detected. Live answers are available.")
-                .font(.caption)
+                .font(.footnote)
                 .foregroundStyle(RiverheadTheme.textSecondary)
         }
     }
@@ -304,7 +281,7 @@ struct AskAIView: View {
                 Text(hasLiveAIKey
                      ? "Live answers use the configured key and should still be verified against official sources."
                      : "Demo answers do not call a network service. They use app-loaded budget values and a source trail.")
-                    .font(.caption2)
+                    .font(.footnote)
                     .foregroundStyle(RiverheadTheme.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -358,7 +335,7 @@ struct AskAIView: View {
     private func messageBubble(_ message: RiverheadAIMessage) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(message.role == .user ? "You" : "Riverhead AI")
-                .font(.caption.weight(.semibold))
+                .font(.footnote.weight(.semibold))
                 .foregroundStyle(message.role == .user ? RiverheadTheme.brandSky : RiverheadTheme.brandNavy)
 
             Text(message.text)

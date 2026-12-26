@@ -25,7 +25,11 @@ struct FundDetailExplorerView: View {
     @AppStorage("rb_fund_favorites_v1") private var favoritesCSV: String = ""
 
     var body: some View {
-        List {
+        PageList(
+            "Every fund",
+            topic: .finances,
+            intro: "Pick a fund to see its budget, its tax levy and its savings, year by year."
+        ) {
             Section {
                 Toggle("Favorites only", isOn: $showFavoritesOnly)
             }
@@ -62,15 +66,9 @@ struct FundDetailExplorerView: View {
             }
         }
         .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .automatic), prompt: "Search funds")
-        .navigationTitle("Fund Detail Explorer")
-        .navigationBarTitleDisplayMode(.inline)
         .task {
             await warmUpIfNeeded()
         }
-        .background(
-            (scheme == .dark ? Color.black : RiverheadTheme.Surface.page)
-                .ignoresSafeArea()
-        )
     }
 
     // MARK: - Filtering
@@ -161,7 +159,7 @@ private struct FundExplorerRow: View {
                     snapshot(label: "Levy \(BudgetStages.currentYear.map(String.init) ?? "2027")", value: levy2026)
                     snapshot(label: "App \(BudgetStages.currentYear.map(String.init) ?? "2027")", value: app2026)
                 }
-                .font(.caption)
+                .font(.footnote)
                 .foregroundStyle(.muted)
             }
 
@@ -182,9 +180,9 @@ private struct FundExplorerRow: View {
     @ViewBuilder
     private func snapshot(label: String, value: Double?) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(label).font(.caption2).foregroundStyle(.muted)
+            Text(label).font(.footnote).foregroundStyle(.muted)
             Text(valueString(value))
-                .font(.caption.monospacedDigit())
+                .font(.footnote.monospacedDigit())
                 .foregroundStyle(RiverheadTheme.textSecondary)
         }
     }

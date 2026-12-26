@@ -48,7 +48,11 @@ struct ContractScheduleIncreaseView: View {
     }
 
     var body: some View {
-        List {
+        PageList(
+            "Contract raises, person by person",
+            topic: .pay,
+            intro: "What the unions’ contracts add to each salary on the 2026 payroll, carried forward to the year you pick."
+        ) {
             Section {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Contract Increase Snapshot")
@@ -112,12 +116,12 @@ struct ContractScheduleIncreaseView: View {
                             Text(item.department)
                                 .font(.subheadline)
                             Text("Rows: \(item.count)")
-                                .font(.caption)
+                                .font(.footnote)
                                 .foregroundStyle(.muted)
                         }
                         Spacer()
                         Text(model.displayName(for: item.group))
-                            .font(.caption.weight(.semibold))
+                            .font(.footnote.weight(.semibold))
                             .padding(.horizontal, 8)
                             .padding(.vertical, 4)
                             .background(Color.primary.opacity(0.08))
@@ -133,7 +137,7 @@ struct ContractScheduleIncreaseView: View {
                             .foregroundStyle(.muted)
                         if !model.sourceLabel.isEmpty {
                             Text("Data source: \(model.sourceLabel)")
-                                .font(.caption)
+                                .font(.footnote)
                                 .foregroundStyle(.muted)
                         }
                     }
@@ -157,7 +161,7 @@ struct ContractScheduleIncreaseView: View {
                                 Spacer(minLength: 8)
 
                                 Text(estimate.status.badgeLabel)
-                                    .font(.caption2.weight(.bold))
+                                    .font(.footnote.weight(.bold))
                                     .padding(.horizontal, 8)
                                     .padding(.vertical, 4)
                                     .background(estimate.status.color.opacity(0.14))
@@ -185,17 +189,17 @@ struct ContractScheduleIncreaseView: View {
                                         .font(.subheadline.weight(.semibold))
                                         .foregroundStyle(estimate.increaseAmount > 0 ? .inkOrange : .muted)
                                     Text("Projected \(selectedYear): \(model.currency(estimate.projectedAmount))")
-                                        .font(.caption)
+                                        .font(.footnote)
                                         .foregroundStyle(.muted)
                                     Text(estimate.methodLabel)
-                                        .font(.caption2)
+                                        .font(.footnote)
                                         .foregroundStyle(.muted)
                                 }
                             }
 
                             if let note = estimate.note {
                                 Text(note)
-                                    .font(.caption2)
+                                    .font(.footnote)
                                     .foregroundStyle(.muted)
                             }
                         }
@@ -204,8 +208,6 @@ struct ContractScheduleIncreaseView: View {
                 }
             }
         }
-        .navigationTitle("Contract Increases")
-        .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $searchText, prompt: "Search name/title/dept/schedule")
         .task {
             model.loadFromBundle()
@@ -220,7 +222,7 @@ struct ContractScheduleIncreaseView: View {
     private func projectionMetric(_ label: String, value: String, accent: Color = .primary) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(label)
-                .font(.caption)
+                .font(.footnote)
                 .foregroundStyle(.muted)
             Text(value)
                 .font(.subheadline.weight(.semibold))
@@ -230,7 +232,7 @@ struct ContractScheduleIncreaseView: View {
 
     private func statusPill(_ label: String, count: Int, color: Color) -> some View {
         Text("\(label): \(count)")
-            .font(.caption2.weight(.semibold))
+            .font(.footnote.weight(.semibold))
             .padding(.horizontal, 8)
             .padding(.vertical, 5)
             .background(color.opacity(0.14))
@@ -262,7 +264,7 @@ private struct DepartmentUnionMapEditor: View {
                             Text(dept)
                                 .font(.subheadline)
                             Text("Auto: \(model.displayName(for: model.defaultGroup(forDepartment: dept)))")
-                                .font(.caption)
+                                .font(.footnote)
                                 .foregroundStyle(.muted)
                         }
 

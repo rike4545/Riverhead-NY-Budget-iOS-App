@@ -4,13 +4,8 @@
 //
 //  Compile-safe app entrypoint.
 //  Injects:
-//    - RBCivicToolkitStore as EnvironmentObject (ObservableObject)
 //    - RBSixSigmaStore as EnvironmentObject (ObservableObject)
 //    - RBBudgetStore via Observation environment (if your store is @Observable)
-//
-//  NOTE ON YOUR COMPILER ERROR:
-//  If you previously wrote `$civicStore.ensureTownSquareProjectPresent()` anywhere,
-//  remove the `$` - `$civicStore` is a Binding/projection and cannot call methods.
 //
 //  Swift 6 - iOS 17+
 //
@@ -37,8 +32,6 @@ private final class RiverheadAppDelegate: NSObject, UIApplicationDelegate {
 struct Riverhead_NYApp: App {
     @UIApplicationDelegateAdaptor(RiverheadAppDelegate.self) private var appDelegate
 
-    @StateObject private var civicStore = RBCivicToolkitStore()
-
     // Needed for SixSigmaProcessImprovementShiftView (@EnvironmentObject RBSixSigmaStore)
     @StateObject private var sixSigmaStore = RBSixSigmaStore()
 
@@ -49,7 +42,6 @@ struct Riverhead_NYApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
-                .environmentObject(civicStore)
                 .environmentObject(sixSigmaStore)
                 .environment(budgetStore)
                 .task {

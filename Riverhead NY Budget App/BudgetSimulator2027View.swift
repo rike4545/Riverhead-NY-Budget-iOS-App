@@ -615,9 +615,15 @@ struct BudgetSimulator2027View: View {
 
     var body: some View {
         @Bindable var sim = sim
-        ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
-                heroCard
+        PageScroll(
+            "2027 budget simulator",
+            topic: .budget,
+            intro: "This app’s September 2026 model of the 2027 budget. Change pay, savings and taxes and see whether the plan still balances.",
+            plain: PlainEnglish(
+                "This is a model, not the Town’s budget. The Town Board adopted the real one on November 17, 2026: **$120,854,219** across all funds.",
+                tips: [("Recurring first", "a cost that comes back every year needs income that does too. Savings can cover a cost only once.")]
+            )
+        ) {
                 flowNavigatorCard
 
                 switch sim.activeStage {
@@ -639,13 +645,7 @@ struct BudgetSimulator2027View: View {
                     departmentLensCard
                     hearingPromptsCard
                 }
-            }
-            .padding(.horizontal, pageHorizontalPadding)
-            .padding(.vertical, isCompactPhoneLayout ? 16 : 20)
         }
-        .background(RiverheadTheme.backgroundGradient.ignoresSafeArea())
-        .navigationTitle("2027 Simulator")
-        .navigationBarTitleDisplayMode(.inline)
         .onChange(of: sim.reserveTargetPercent) { _, newValue in
             let updatedRoom = max(store.estimatedFundBalance - (store.modelBaseAppropriations * (newValue / 100)), 0)
             sim.oneTimeDeployment = min(sim.oneTimeDeployment, updatedRoom)
@@ -655,48 +655,6 @@ struct BudgetSimulator2027View: View {
         }
     }
 
-    private var heroCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            ViewThatFits(in: .horizontal) {
-                HStack(alignment: .top) {
-                    heroHeaderText
-                    Spacer(minLength: 12)
-                    bestPlanBadge
-                }
-
-                VStack(alignment: .leading, spacing: 10) {
-                    heroHeaderText
-                    bestPlanBadge
-                }
-            }
-
-            VStack(alignment: .leading, spacing: 6) {
-                compactBullet("Default package keeps Building and Code Enforcement in the plan while carrying modeled labor pressure.")
-                compactBullet("Best-plan logic: recurring balance first, elected raises off, reserves only for one-time needs.")
-            }
-
-            LazyVGrid(columns: heroMetricColumns, spacing: 10) {
-                heroStat("Recurring", recurringBalance.formatted(.currency(code: "USD")), recurringBalance >= 0 ? .inkGreen : .inkOrange)
-                heroStat("Reserve", String(format: "%.1f%%", endingReservePercent), RiverheadTheme.brandSky)
-                heroStat("Tax / $100K", sampleTownTaxChangePer100k.formatted(.currency(code: "USD")), RiverheadTheme.gold)
-            }
-
-            LazyVGrid(columns: heroPillColumns, alignment: .leading, spacing: 8) {
-                simulatorPill("Recurring first", systemImage: "arrow.triangle.branch")
-                simulatorPill("Reserve discipline", systemImage: "banknote")
-                simulatorPill("OSC-aligned", systemImage: "checkmark.shield")
-                simulatorPill("Tax sensitivity", systemImage: "percent")
-            }
-        }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(RiverheadTheme.cardBackground)
-        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .stroke(RiverheadTheme.softBorder, lineWidth: 1)
-        )
-    }
 
     private var heroHeaderText: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -712,7 +670,7 @@ struct BudgetSimulator2027View: View {
 
     private var bestPlanBadge: some View {
         Text("BEST PLAN")
-            .font(.caption.weight(.black))
+            .font(.footnote.weight(.black))
             .tracking(0.8)
             .foregroundStyle(RiverheadTheme.primaryBlue)
             .padding(.horizontal, 10)
@@ -723,8 +681,8 @@ struct BudgetSimulator2027View: View {
 
     private func heroStat(_ title: String, _ value: String, _ tint: Color) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title.uppercased())
-                .font(.caption2.weight(.bold))
+            Text(title)
+                .font(.footnote.weight(.bold))
                 .foregroundStyle(.muted)
                 .tracking(0.6)
 
@@ -980,7 +938,7 @@ struct BudgetSimulator2027View: View {
 
             VStack(alignment: .leading, spacing: 8) {
                 Text("Police OT As A Real Offset Lever")
-                    .font(.caption.weight(.semibold))
+                    .font(.footnote.weight(.semibold))
                     .foregroundStyle(.primary)
 
                 Text("The strongest near-term offset to revisit is Police Uniform OT. The 2024 actual was \(Budget2027TaxCapOffsetModel.policeUniformOTActual2024.formatted(.currency(code: "USD"))) against a \(Budget2027TaxCapOffsetModel.policeUniformOTBudget2024.formatted(.currency(code: "USD"))) budget, a \(Budget2027TaxCapOffsetModel.policeUniformOTVariance.formatted(.currency(code: "USD"))) overrun, while the adopted 2026 line remains at \(Budget2027TaxCapOffsetModel.policeUniformOTAdopted2026.formatted(.currency(code: "USD"))).")
@@ -1026,17 +984,17 @@ struct BudgetSimulator2027View: View {
 
             VStack(alignment: .leading, spacing: 8) {
                 Text("Recurring Offsets To Counter The Risk")
-                    .font(.caption.weight(.semibold))
+                    .font(.footnote.weight(.semibold))
                     .foregroundStyle(.primary)
 
                 ForEach(Budget2027TaxCapOffsetModel.offsets) { offset in
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
                         Text(offset.title)
-                            .font(.caption)
+                            .font(.footnote)
                             .foregroundStyle(.muted)
                         Spacer(minLength: 8)
                         Text(offset.amount.formatted(.currency(code: "USD")))
-                            .font(.caption.weight(.semibold))
+                            .font(.footnote.weight(.semibold))
                             .monospacedDigit()
                             .foregroundStyle(offset.isStretch ? RiverheadTheme.brandGold : .inkGreen)
                     }
@@ -1420,7 +1378,7 @@ struct BudgetSimulator2027View: View {
                             Text(item.account)
                                 .font(.footnote.weight(.semibold))
                             Text("\(item.fundFunction) • \(item.change.formatted(.currency(code: "USD")))")
-                                .font(.caption)
+                                .font(.footnote)
                                 .foregroundStyle(.muted)
                         }
                     }
@@ -1483,13 +1441,13 @@ struct BudgetSimulator2027View: View {
     private func departmentLensMetricCard(title: String, value: String, detail: String) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(title)
-                .font(.caption.weight(.semibold))
+                .font(.footnote.weight(.semibold))
                 .foregroundStyle(.muted)
             Text(value)
                 .font(.title3.weight(.bold))
                 .foregroundStyle(RiverheadTheme.textPrimary)
             Text(detail)
-                .font(.caption)
+                .font(.footnote)
                 .foregroundStyle(.muted)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -1515,14 +1473,14 @@ struct BudgetSimulator2027View: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(RiverheadTheme.textPrimary)
                 Text(subtitle)
-                    .font(.caption)
+                    .font(.footnote)
                     .foregroundStyle(.muted)
             }
 
             Spacer()
 
             Image(systemName: "chevron.right")
-                .font(.caption.weight(.semibold))
+                .font(.footnote.weight(.semibold))
                 .foregroundStyle(.muted)
         }
         .padding(12)
@@ -1559,7 +1517,7 @@ struct BudgetSimulator2027View: View {
     private func simulatorMetric(_ title: String, value: String, tint: Color) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
-                .font(.caption)
+                .font(.footnote)
                 .foregroundStyle(.muted)
             Text(value)
                 .font(.headline)
@@ -1730,7 +1688,7 @@ struct BudgetSimulator2027View: View {
 
     private func simulatorPill(_ text: String, systemImage: String) -> some View {
         Label(text, systemImage: systemImage)
-            .font(.caption.weight(.semibold))
+            .font(.footnote.weight(.semibold))
             .foregroundStyle(RiverheadTheme.primaryBlue)
             .padding(.horizontal, 10)
             .padding(.vertical, 8)
@@ -1741,7 +1699,7 @@ struct BudgetSimulator2027View: View {
 
     private func statusBadge(_ status: BudgetSimulationStatus) -> some View {
         Label(status.title, systemImage: status.icon)
-            .font(.caption.weight(.semibold))
+            .font(.footnote.weight(.semibold))
             .foregroundStyle(status.color)
             .padding(.horizontal, 10)
             .padding(.vertical, 8)
@@ -1900,7 +1858,7 @@ struct BudgetSimulator2027View: View {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(leadingLabel)
-                        .font(.caption)
+                        .font(.footnote)
                         .foregroundStyle(.muted)
                     Text(leadingValue.formatted(.currency(code: "USD")))
                         .font(.footnote.weight(.semibold))
@@ -1909,7 +1867,7 @@ struct BudgetSimulator2027View: View {
                 Spacer()
                 VStack(alignment: .trailing, spacing: 2) {
                     Text(trailingLabel)
-                        .font(.caption)
+                        .font(.footnote)
                         .foregroundStyle(.muted)
                     Text(trailingValue.formatted(.currency(code: "USD")))
                         .font(.footnote.weight(.semibold))
@@ -1950,7 +1908,7 @@ struct BudgetSimulator2027View: View {
             Spacer()
 
             Text(indicator.status.title)
-                .font(.caption.weight(.semibold))
+                .font(.footnote.weight(.semibold))
                 .foregroundStyle(indicator.status.color)
                 .padding(.horizontal, 8)
                 .padding(.vertical, 6)
@@ -1969,12 +1927,12 @@ struct BudgetSimulator2027View: View {
                     Text(snapshot.title)
                         .font(.subheadline.weight(.semibold))
                     Text(snapshot.subtitle)
-                        .font(.caption)
+                        .font(.footnote)
                         .foregroundStyle(.muted)
                 }
                 Spacer()
                 Text(snapshot.status.title)
-                    .font(.caption.weight(.semibold))
+                    .font(.footnote.weight(.semibold))
                     .foregroundStyle(snapshot.status.color)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 6)
@@ -1985,42 +1943,42 @@ struct BudgetSimulator2027View: View {
             if let appropriations = snapshot.appropriations {
                 HStack {
                     Text("Latest appropriations in app")
-                        .font(.caption)
+                        .font(.footnote)
                         .foregroundStyle(.muted)
                     Spacer()
                     Text(appropriations.formatted(.currency(code: "USD")))
-                        .font(.caption.weight(.semibold))
+                        .font(.footnote.weight(.semibold))
                         .monospacedDigit()
                 }
             }
 
             HStack {
                 Text("Assigned 2027 pressure")
-                    .font(.caption)
+                    .font(.footnote)
                     .foregroundStyle(.muted)
                 Spacer()
                 Text(snapshot.assignedPressure.formatted(.currency(code: "USD")))
-                    .font(.caption.weight(.semibold))
+                    .font(.footnote.weight(.semibold))
                     .monospacedDigit()
             }
 
             HStack {
                 Text("Assigned shared support")
-                    .font(.caption)
+                    .font(.footnote)
                     .foregroundStyle(.muted)
                 Spacer()
                 Text(snapshot.assignedSupport.formatted(.currency(code: "USD")))
-                    .font(.caption.weight(.semibold))
+                    .font(.footnote.weight(.semibold))
                     .monospacedDigit()
             }
 
             HStack {
                 Text("Shared-package gap")
-                    .font(.caption)
+                    .font(.footnote)
                     .foregroundStyle(.muted)
                 Spacer()
                 Text(snapshot.sharedGap.formatted(.currency(code: "USD")))
-                    .font(.caption.weight(.semibold))
+                    .font(.footnote.weight(.semibold))
                     .monospacedDigit()
                     .foregroundStyle(snapshot.sharedGap >= 0 ? .inkGreen : .inkOrange)
             }

@@ -5,7 +5,6 @@
 //  Root tab container. Referenced by RootView.
 //  All stores flow in from Riverhead_NYApp via environment injection:
 //    - RBBudgetStore         (@Observable  → .environment)
-//    - RBCivicToolkitStore   (ObservableObject → .environmentObject)
 //    - RBSixSigmaStore       (ObservableObject → .environmentObject)
 //
 //  Swift 5 language mode • iOS 26+
@@ -209,7 +208,6 @@ struct MainTabView: View {
 
 #Preview {
     MainTabView()
-        .environmentObject(RBCivicToolkitStore())
         .environmentObject(RBSixSigmaStore())
         .environment(RBBudgetStore())
 }

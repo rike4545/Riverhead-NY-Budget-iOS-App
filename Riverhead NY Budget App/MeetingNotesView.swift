@@ -86,7 +86,7 @@ struct MeetingNotesView: View {
                         .frame(minHeight: 44)
                 }
             }
-            PageLinks("Before the meeting", paths: ["/meetings/", "/open-meetings/", "/know-your-rights/", "/records/"])
+            PageLinks("Before the meeting", paths: ["/meetings/", "/open-meetings/", "/records/"])
         }
         .toolbar {
             ToolbarItemGroup(placement: .keyboard) {

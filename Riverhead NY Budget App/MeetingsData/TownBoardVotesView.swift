@@ -46,28 +46,11 @@ struct TownBoardVotesView: View {
     private let midAmber  = Color(red: 0.706, green: 0.400, blue: 0.055)   // #B4660E
 
     var body: some View {
-        List {
-            Section {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("Town Board Votes")
-                        .font(.title3.weight(.bold))
-                        .foregroundStyle(RiverheadTheme.textPrimary)
-                        .accessibilityAddTraits(.isHeader)
-                    Text("Every Town Board meeting, resolution, and roll-call vote, straight from the Town's own published minutes.")
-                        .font(.footnote)
-                        .foregroundStyle(.muted)
-                        .fixedSize(horizontal: false, vertical: true)
-
-                    Label(
-                        isRefreshing ? "Checking the canonical meeting record…" : "Canonical web record · bundled offline fallback",
-                        systemImage: isRefreshing ? "arrow.triangle.2.circlepath" : "checkmark.seal.fill"
-                    )
-                    .font(.caption2.weight(.semibold))
-                    .foregroundStyle(.muted)
-                }
-                .padding(.vertical, 4)
-                .listRowBackground(Color.clear)
-            }
+        PageList(
+            "Every meeting and vote",
+            topic: .board,
+            intro: "Each Town Board meeting, resolution and roll-call vote, from the Town’s published minutes."
+        ) {
 
             if let held = awaitingVoteRecord {
                 awaitingVoteRecordSection(held)
@@ -80,7 +63,7 @@ struct TownBoardVotesView: View {
             if let totals = index?.totals {
                 Section {
                     Text("\(totals.meetings) meetings · \(totals.votes) votes · \(totals.contested) contested · \(totals.failed) failed · \(totals.tabled) tabled")
-                        .font(.caption)
+                        .font(.footnote)
                         .foregroundStyle(.muted)
                         .listRowBackground(Color.clear)
                 }
@@ -106,11 +89,6 @@ struct TownBoardVotesView: View {
                 Text("Most votes are unanimous — the ones worth a second look are flagged contested, failed, or tabled. Tap any meeting for the full roll call.")
             }
         }
-        .listStyle(.insetGrouped)
-        .scrollContentBackground(.hidden)
-        .background(RiverheadTheme.backgroundGradient.ignoresSafeArea())
-        .navigationTitle("Town Board Votes")
-        .navigationBarTitleDisplayMode(.inline)
         .task {
             await refreshCanonicalData()
         }
@@ -147,13 +125,13 @@ struct TownBoardVotesView: View {
                         .foregroundStyle(deepGreen)
                         .accessibilityAddTraits(.isHeader)
                     Text("show up before the vote, not after")
-                        .font(.caption.weight(.semibold))
+                        .font(.footnote.weight(.semibold))
                         .foregroundStyle(midGreen)
                 }
 
                 VStack(alignment: .leading, spacing: 5) {
                     Text("NEXT MEETING")
-                        .font(.caption2.weight(.bold))
+                        .font(.footnote.weight(.bold))
                         .foregroundStyle(midGreen)
                     Text(RBMeetingsData.formatMeeting(next.startDateTime))
                         .font(.title3.weight(.heavy))
@@ -161,22 +139,22 @@ struct TownBoardVotesView: View {
                         .fixedSize(horizontal: false, vertical: true)
 
                     if !next.hearings.isEmpty {
-                        Text("\(Text("Officially noticed public hearings: ").font(.caption.weight(.bold)))\(Text(next.hearings.joined(separator: " · ")).font(.caption))")
+                        Text("\(Text("Officially noticed public hearings: ").font(.footnote.weight(.bold)))\(Text(next.hearings.joined(separator: " · ")).font(.footnote))")
                             .foregroundStyle(RiverheadTheme.textPrimary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
 
                     if !next.docket.isEmpty {
                         Text("\(next.docket.count) published resolution\(next.docket.count == 1 ? "" : "s"):")
-                            .font(.caption.weight(.semibold))
+                            .font(.footnote.weight(.semibold))
                             .foregroundStyle(midGreen)
                         ForEach(next.docket.prefix(12)) { r in
-                            Text("\(Text("\(r.number)  ").font(.caption.weight(.bold)).foregroundColor(RiverheadTheme.brandBlue))\(Text(r.title).font(.caption).foregroundColor(RiverheadTheme.textPrimary))")
+                            Text("\(Text("\(r.number)  ").font(.footnote.weight(.bold)).foregroundColor(RiverheadTheme.brandBlue))\(Text(r.title).font(.footnote).foregroundColor(RiverheadTheme.textPrimary))")
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                         if next.docket.count > 12 {
                             Text("…and \(next.docket.count - 12) more")
-                                .font(.caption2)
+                                .font(.footnote)
                                 .foregroundStyle(.muted)
                         }
                     }
@@ -188,21 +166,21 @@ struct TownBoardVotesView: View {
                     // planning around our guess.
                     if next.publishedItemCount == 0 {
                         Text("No agenda items are published yet in the Town sources this app indexes. It does not fill this space with inferred or expected items.")
-                            .font(.caption)
+                            .font(.footnote)
                             .foregroundStyle(.muted)
                             .fixedSize(horizontal: false, vertical: true)
                     }
 
                     if let itemsSource = next.itemsSourceLabel {
                         Text("Item source: \(itemsSource).")
-                            .font(.caption2)
+                            .font(.footnote)
                             .foregroundStyle(.muted)
                             .padding(.top, 2)
                     }
 
                     Link("Official agendas & meeting info ↗",
                          destination: URL(string: "https://www.townofriverheadny.gov/129/Agendas-Minutes")!)
-                        .font(.caption.weight(.bold))
+                        .font(.footnote.weight(.bold))
                         .foregroundStyle(midGreen)
                         .padding(.top, 2)
                 }
@@ -210,11 +188,11 @@ struct TownBoardVotesView: View {
                 if !rest.isEmpty {
                     Divider()
                     Text("LATER OFFICIAL DATES")
-                        .font(.caption2.weight(.bold))
+                        .font(.footnote.weight(.bold))
                         .foregroundStyle(midGreen)
                     ForEach(rest.prefix(8)) { m in
                         Text("\(RBMeetingsData.formatMeeting(m.startDateTime))\(Text(publishedItemsNote(m)).foregroundColor(.muted))")
-                            .font(.caption)
+                            .font(.footnote)
                             .foregroundStyle(deepGreen)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -245,12 +223,12 @@ struct TownBoardVotesView: View {
                 // not show yet, it is a resolution and its page in a long packet.
                 Link("\(scheduleSource.title) ↗", destination: url)
                     .multilineTextAlignment(.leading)
-                    .font(.caption2.weight(.bold))
+                    .font(.footnote.weight(.bold))
                     .foregroundStyle(midGreen)
                     .padding(.top, 1)
             }
         }
-        .font(.caption2)
+        .font(.footnote)
         .foregroundStyle(.muted)
         .fixedSize(horizontal: false, vertical: true)
         .padding(.top, 2)
@@ -266,7 +244,7 @@ struct TownBoardVotesView: View {
         Section {
             VStack(alignment: .leading, spacing: 8) {
                 Text("LATEST MEETING · HELD")
-                    .font(.caption2.weight(.bold))
+                    .font(.footnote.weight(.bold))
                     .foregroundStyle(midAmber)
 
                 Text(RBMeetingsData.formatMeeting(held.startDateTime))
@@ -275,12 +253,12 @@ struct TownBoardVotesView: View {
                     .fixedSize(horizontal: false, vertical: true)
 
                 Text("This meeting has been held. No official Town source stating the individual vote results has been published yet, and this app will not infer those votes from the agenda, the resolution titles, or the video.")
-                    .font(.caption)
+                    .font(.footnote)
                     .foregroundStyle(RiverheadTheme.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
 
                 if !held.hearings.isEmpty {
-                    Text("\(Text("Public hearings held: ").font(.caption.weight(.bold)))\(Text(held.hearings.joined(separator: " · ")).font(.caption))")
+                    Text("\(Text("Public hearings held: ").font(.footnote.weight(.bold)))\(Text(held.hearings.joined(separator: " · ")).font(.footnote))")
                         .foregroundStyle(RiverheadTheme.textPrimary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -290,7 +268,7 @@ struct TownBoardVotesView: View {
                         MeetingDetailView(slug: row.slug, date: row.date)
                     } label: {
                         Text("Open the agenda on record →")
-                            .font(.caption.weight(.bold))
+                            .font(.footnote.weight(.bold))
                             .foregroundStyle(midAmber)
                     }
                     .buttonStyle(.plain)
@@ -328,31 +306,31 @@ private struct MeetingRow: View {
                 Spacer(minLength: 8)
                 if meeting.isPreliminary {
                     Text("agenda")
-                        .font(.caption2.weight(.semibold))
+                        .font(.footnote.weight(.semibold))
                         .foregroundStyle(RiverheadTheme.brandBlue)
                 } else {
                     Text("\(meeting.total) votes")
-                        .font(.caption)
+                        .font(.footnote)
                         .foregroundStyle(.muted)
                 }
             }
             Text(meeting.type)
-                .font(.caption)
+                .font(.footnote)
                 .foregroundStyle(.muted)
 
             if meeting.isPreliminary {
                 Text("Minutes not posted yet — \(meeting.docketCount ?? 0) resolutions on the agenda")
-                    .font(.caption2.weight(.semibold))
+                    .font(.footnote.weight(.semibold))
                     .foregroundStyle(RiverheadTheme.brandBlue)
             } else {
                 let flags = flagText
                 if flags.isEmpty {
                     Text("All unanimous")
-                        .font(.caption2.weight(.semibold))
+                        .font(.footnote.weight(.semibold))
                         .foregroundStyle(RiverheadTheme.brandTeal)
                 } else {
                     Text(flags)
-                        .font(.caption2.weight(.semibold))
+                        .font(.footnote.weight(.semibold))
                         .foregroundStyle(RiverheadTheme.brandCoral)
                 }
             }

@@ -33,8 +33,8 @@ struct BudgetLiveSection: Identifiable, Hashable, Sendable {
 }
 
 enum BudgetLiveParityCatalog {
-    /// Pages with a screen written for the app, for their searches and calculators. Each needs its case in
-    /// `parityDestination(for:)`.
+    /// Pages that have something written for the app: a search or a calculator of their own. The page itself is still drawn
+    /// from the website's page data, and `parityDestination(for:)` puts the app's part at the top of it.
     static let nativePaths: Set<String> = [
         "/tax-bill/",
         "/payroll/",
@@ -362,22 +362,22 @@ func parityDestination(for route: BudgetLiveRoute) -> some View {
     switch route.path {
     case "/tax-bill/":
         NativeTaxBillParityView()
-    case "/payroll/":
-        NativePayrollParityView()
     case "/search/":
         NativeUnifiedSearchView()
+    case "/payroll/":
+        PayrollPage()
     case "/meetings/":
-        TownBoardVotesView()
+        MeetingsPage()
     case "/funds/":
-        FundDetailExplorerView()
+        FundsPage()
     case "/programs/":
-        NativeProgramBudgetView()
+        ProgramsPage()
     case "/compare/":
-        NativeBudgetCompareView()
+        ComparePage()
     case "/workforce-by-title/":
-        WorkforceByTitleView()
+        WorkforcePage()
     case "/outliers/":
-        NativeOutlierWatchView()
+        OutliersPage()
     case _ where BudgetLiveParityCatalog.isDrawn(route):
         WebPageScreen(BudgetLiveParityCatalog.dataName(route.path), prompt: searchPrompts[route.path])
     default:
@@ -401,245 +401,48 @@ struct SitePage: View {
     var body: some View { parityDestination(for: BudgetLiveParityCatalog.route(at: path)) }
 }
 
-/// The nine topics, and a search across every page in them.
+/// Every page, topic by topic, and a search across their names.
 @MainActor
 struct BudgetLiveParityView: View {
-    @State private var searchText = ""
-
-    private var query: String {
-        searchText.trimmingCharacters(in: .whitespacesAndNewlines)
-    }
+    @State private var query = ""
 
     var body: some View {
-        List {
-            if query.isEmpty {
-                topics
-            } else {
-                results
-            }
-        }
-        .listStyle(.insetGrouped)
-        .scrollContentBackground(.hidden)
-        .background(RiverheadTheme.Surface.page.ignoresSafeArea())
-        .navigationTitle("All topics")
-        .navigationBarTitleDisplayMode(.inline)
-        .searchable(text: $searchText, prompt: "Find a page")
-    }
-
-    @ViewBuilder
-    private var topics: some View {
-        Section {
-            ForEach(BudgetLiveTopic.allCases) { topic in
-                NavigationLink {
-                    BudgetLiveTopicView(topic: topic)
-                } label: {
-                    topicRow(topic)
-                }
-            }
-        }
-
-        Section {
-            NavigationLink {
-                parityDestination(for: BudgetLiveParityCatalog.search)
-            } label: {
-                BudgetLiveRouteRow(route: BudgetLiveParityCatalog.search, topic: .help)
-            }
-        } footer: {
-            Text("The field above finds a page by its name. This searches the records themselves.")
-        }
-    }
-
-    @ViewBuilder
-    private var results: some View {
         let matches = BudgetLiveParityCatalog.pages(matching: query)
-
-        ForEach(matches) { match in
-            Section {
-                ForEach(match.routes) { route in
-                    routeLink(route, topic: match.topic)
+        PageScroll(
+            "Every page",
+            topic: .help,
+            intro: "All \(BudgetLiveParityCatalog.routeCount) pages, topic by topic. The box above finds a page by its name. To search the records themselves, use [Search all records](\(WebPage.site)/search/).",
+            showsTopic: false
+        ) {
+            if query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                ForEach(BudgetLiveTopic.allCases) { TopicPagesCard(topic: $0) }
+            } else if matches.isEmpty {
+                ContentUnavailableView.search(text: query)
+            } else {
+                ForEach(matches) { match in
+                    HubCard(match.topic.title) {
+                        ForEach(match.routes) { HubPage($0.path) }
+                    }
                 }
-            } header: {
-                sectionHeader(match.topic.title, topic: match.topic)
             }
         }
-
-        if matches.isEmpty {
-            ContentUnavailableView.search(text: query)
-        }
-    }
-
-    private func topicRow(_ topic: BudgetLiveTopic) -> some View {
-        let count = BudgetLiveParityCatalog.routes(in: topic).count
-
-        return HStack(spacing: 12) {
-            BudgetLiveTopicIcon(systemImage: topic.systemImage, topic: topic)
-
-            VStack(alignment: .leading, spacing: 2) {
-                Text(topic.title)
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(RiverheadTheme.textPrimary)
-                Text(topic.hint)
-                    .font(.footnote)
-                    .foregroundStyle(RiverheadTheme.textSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-
-            Spacer(minLength: 8)
-
-            Text("\(count)")
-                .font(.subheadline)
-                .foregroundStyle(RiverheadTheme.textSecondary)
-                .monospacedDigit()
-        }
-        .padding(.vertical, 4)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(topic.title)
-        .accessibilityValue("\(count) pages. \(topic.hint).")
+        .searchable(text: $query, prompt: "Find a page")
     }
 }
 
-/// One topic: its pages under the website's headings.
+/// One topic: its sections, as the website lists them.
 @MainActor
 struct BudgetLiveTopicView: View {
     let topic: BudgetLiveTopic
 
     var body: some View {
-        List {
-            Section {
-                heading
-                    .listRowInsets(EdgeInsets())
-                    .listRowBackground(Color.clear)
-            }
-
+        PageScroll(topic.title, topic: topic, intro: topic.hint + ".", showsTopic: false) {
             ForEach(BudgetLiveParityCatalog.sections(in: topic)) { section in
-                Section {
-                    ForEach(section.routes) { route in
-                        routeLink(route, topic: topic)
-                    }
-                } header: {
-                    sectionHeader(section.title, topic: topic)
+                HubCard(section.title) {
+                    ForEach(section.routes) { HubPage($0.path) }
                 }
             }
         }
-        .listStyle(.insetGrouped)
-        .scrollContentBackground(.hidden)
-        .background(RiverheadTheme.Surface.page.ignoresSafeArea())
-        .navigationTitle(topic.title)
-        .navigationBarTitleDisplayMode(.inline)
-    }
-
-    /// The website's page header at phone size: the topic's colour, with the
-    /// Town's outline behind the words.
-    private var heading: some View {
-        let shape = RoundedRectangle(cornerRadius: RiverheadTheme.Radius.card, style: .continuous)
-
-        return VStack(alignment: .leading, spacing: 4) {
-            Label(topic.title, systemImage: topic.systemImage)
-                .font(.title2.weight(.bold))
-                .foregroundStyle(topic.colors.ink)
-            Text(topic.hint + ".")
-                .font(.subheadline)
-                .foregroundStyle(topic.colors.ink)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .padding(18)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(alignment: .trailing) {
-            TownShape.outline
-                .fill(topic.colors.line.opacity(0.55))
-                .aspectRatio(TownShape.outline.aspectRatio, contentMode: .fit)
-                .frame(maxWidth: 190)
-                .offset(x: 26)
-                .accessibilityHidden(true)
-        }
-        .background(topic.colors.band)
-        .clipShape(shape)
-        .overlay(shape.strokeBorder(topic.colors.line, lineWidth: 1))
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isHeader)
-    }
-}
-
-/// A topic on the home screen: a tile in its own colour that opens its pages.
-struct BudgetLiveTopicTile: View {
-    let title: String
-    let hint: String
-    let systemImage: String
-    let colors: BudgetLiveTopic.Colors
-
-    var body: some View {
-        let shape = RoundedRectangle(cornerRadius: RiverheadTheme.Radius.card, style: .continuous)
-
-        return VStack(alignment: .leading, spacing: 6) {
-            Image(systemName: systemImage)
-                .font(.title3.weight(.semibold))
-                .foregroundStyle(colors.mark)
-                .frame(height: 24)
-                .accessibilityHidden(true)
-            Text(title)
-                .font(.headline)
-                .foregroundStyle(colors.ink)
-            Text(hint)
-                .font(.footnote)
-                .foregroundStyle(colors.ink)
-        }
-        .multilineTextAlignment(.leading)
-        .fixedSize(horizontal: false, vertical: true)
-        .padding(14)
-        .frame(maxWidth: .infinity, minHeight: 124, maxHeight: .infinity, alignment: .topLeading)
-        .background(colors.band, in: shape)
-        .overlay(shape.strokeBorder(colors.line, lineWidth: 1))
-        .contentShape(shape)
-        .accessibilityElement(children: .combine)
-    }
-}
-
-@MainActor
-private func routeLink(_ route: BudgetLiveRoute, topic: BudgetLiveTopic) -> some View {
-    NavigationLink {
-        parityDestination(for: route)
-    } label: {
-        BudgetLiveRouteRow(route: route, topic: topic)
-    }
-}
-
-/// A list's heading in the topic's colour, as written: grouped lists would
-/// otherwise set it in capitals on older systems.
-@MainActor
-private func sectionHeader(_ title: String, topic: BudgetLiveTopic) -> some View {
-    Text(title)
-        .font(.subheadline.weight(.bold))
-        .foregroundStyle(topic.colors.ink)
-        .textCase(nil)
-}
-
-private struct BudgetLiveRouteRow: View {
-    let route: BudgetLiveRoute
-    let topic: BudgetLiveTopic
-
-    var body: some View {
-        HStack(alignment: .top, spacing: 12) {
-            BudgetLiveTopicIcon(systemImage: route.systemImage, topic: topic)
-
-            VStack(alignment: .leading, spacing: 3) {
-                Text(route.title)
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(RiverheadTheme.textPrimary)
-                Text(route.detail)
-                    .font(.footnote)
-                    .foregroundStyle(RiverheadTheme.textSecondary)
-            }
-            .fixedSize(horizontal: false, vertical: true)
-        }
-        .padding(.vertical, 4)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(route.title)
-        .accessibilityValue(route.detail)
-        .accessibilityHint(
-            BudgetLiveParityCatalog.isNative(route)
-            ? "Opens in the app."
-            : "Opens the page from the website, inside the app."
-        )
     }
 }
 

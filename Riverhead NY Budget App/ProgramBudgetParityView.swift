@@ -262,8 +262,6 @@ struct NativeProgramBudgetView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
-        .navigationTitle("Program Budget")
-        .navigationBarTitleDisplayMode(.inline)
         .task { await loadIfNeeded() }
         .refreshable {
             guard !useWebFallback else { return }
@@ -272,14 +270,18 @@ struct NativeProgramBudgetView: View {
     }
 
     private func nativeContent(_ document: ProgramBudgetParityDocument) -> some View {
-        ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
+        PageScroll(
+            "Spending by service",
+            topic: .spending,
+            introWords: AttributedString("The Town’s budget regrouped into what it does: each service with its pay, benefits and other costs, and how much of it fees pay for."),
+            isLong: true
+        ) {
                 if isShowingBundledCopy {
                     Label(
                         "Offline copy shipped with the app. Pull to refresh for the published figures.",
                         systemImage: "wifi.slash"
                     )
-                    .font(.caption)
+                    .font(.footnote)
                     .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
                 }
@@ -301,10 +303,7 @@ struct NativeProgramBudgetView: View {
                 limitationCard(document)
                 methodCard(document)
                 sourceCard(document)
-            }
-            .padding(16)
         }
-        .background(RiverheadTheme.Surface.page.ignoresSafeArea())
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Link(destination: ProgramBudgetParityClient.livePageURL) {
@@ -384,7 +383,7 @@ struct NativeProgramBudgetView: View {
                 .accessibilityAddTraits(.isHeader)
 
             Text("Department appropriations plus pension, health insurance, payroll taxes, and other allocated benefits\(newerAdoptedYear(document).map { ", in the \(String($0.year)) Adopted Budget" } ?? "").")
-                .font(.caption)
+                .font(.footnote)
                 .foregroundStyle(.muted)
 
             Chart(chartRows(document), id: \.name) { program in
@@ -395,7 +394,7 @@ struct NativeProgramBudgetView: View {
                 .foregroundStyle(RiverheadTheme.accent.gradient)
                 .annotation(position: .trailing) {
                     Text(moneyShortProgram(program.fullCost))
-                        .font(.caption2.monospacedDigit())
+                        .font(.footnote.monospacedDigit())
                         .foregroundStyle(.muted)
                 }
             }
@@ -431,12 +430,12 @@ struct NativeProgramBudgetView: View {
                         .font(.headline)
                         .foregroundStyle(RiverheadTheme.textPrimary)
                     Text("NY function \(program.key)000s • \(program.departments.count) departments")
-                        .font(.caption2.weight(.semibold))
+                        .font(.footnote.weight(.semibold))
                         .foregroundStyle(.muted)
                 }
                 Spacer(minLength: 10)
                 Image(systemName: "chevron.right")
-                    .font(.caption.weight(.bold))
+                    .font(.footnote.weight(.bold))
                     .foregroundStyle(.muted)
             }
 
@@ -454,7 +453,7 @@ struct NativeProgramBudgetView: View {
                 ProgressView(value: min(max(program.recoveryPct / 100, 0), 1))
                     .tint(RiverheadTheme.brandTeal)
                 Text("\(String(format: "%.0f", program.recoveryPct))% recovered from service/user revenue • \(moneyProgram(program.netPerResident)) net per resident")
-                    .font(.caption2)
+                    .font(.footnote)
                     .foregroundStyle(.muted)
             }
         }
@@ -485,7 +484,7 @@ struct NativeProgramBudgetView: View {
                 }
                 Text(verbatim: "Households and income: \(document.census.source.title)")
             }
-            .font(.caption2)
+            .font(.footnote)
             .foregroundStyle(.muted)
             .fixedSize(horizontal: false, vertical: true)
         }
@@ -511,7 +510,7 @@ struct NativeProgramBudgetView: View {
                             .font(.subheadline.weight(.semibold))
                         if year.isProposed {
                             Text("proposed")
-                                .font(.caption2.weight(.semibold))
+                                .font(.footnote.weight(.semibold))
                                 .padding(.horizontal, 6)
                                 .padding(.vertical, 2)
                                 .background(RiverheadTheme.brandGold.opacity(0.18), in: Capsule())
@@ -589,13 +588,13 @@ struct NativeProgramBudgetView: View {
             ForEach(Array(document.method.enumerated()), id: \.element.id) { index, item in
                 DisclosureGroup {
                     Text(item.body)
-                        .font(.caption)
+                        .font(.footnote)
                         .foregroundStyle(.muted)
                         .padding(.top, 5)
                 } label: {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
                         Text("\(index + 1)")
-                            .font(.caption.monospacedDigit().bold())
+                            .font(.footnote.monospacedDigit().bold())
                             .foregroundStyle(RiverheadTheme.accent)
                         Text(item.title)
                             .font(.subheadline.weight(.semibold))
@@ -612,19 +611,19 @@ struct NativeProgramBudgetView: View {
     private func sourceCard(_ document: ProgramBudgetParityDocument) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Label("Canonical source", systemImage: "checkmark.seal.fill")
-                .font(.caption.weight(.bold))
+                .font(.footnote.weight(.bold))
                 .foregroundStyle(RiverheadTheme.accent)
             Text(document.source.title)
-                .font(.caption.weight(.semibold))
+                .font(.footnote.weight(.semibold))
             Text(document.source.detail)
-                .font(.caption)
+                .font(.footnote)
                 .foregroundStyle(.muted)
             Text("Payroll headcount year: \(document.payrollYear) • Contract schema v\(document.schemaVersion)")
-                .font(.caption2)
+                .font(.footnote)
                 .foregroundStyle(.muted)
             if !document.diagnostics.unmappedPayrollDepartments.isEmpty {
                 Text("Data diagnostic: \(document.diagnostics.unmappedPayrollDepartments.count) payroll departments are not mapped to a program.")
-                    .font(.caption2.weight(.semibold))
+                    .font(.footnote.weight(.semibold))
                     .foregroundStyle(.inkOrange)
             }
         }
@@ -633,8 +632,8 @@ struct NativeProgramBudgetView: View {
 
     private func programStat(_ label: String, _ value: String, _ note: String) -> some View {
         VStack(alignment: .leading, spacing: 3) {
-            Text(label.uppercased())
-                .font(.caption2.weight(.bold))
+            Text(label)
+                .font(.footnote.weight(.bold))
                 .foregroundStyle(.muted)
             Text(value)
                 .font(.headline.monospacedDigit())
@@ -642,7 +641,7 @@ struct NativeProgramBudgetView: View {
                 .minimumScaleFactor(0.75)
                 .lineLimit(1)
             Text(note)
-                .font(.caption2)
+                .font(.footnote)
                 .foregroundStyle(.muted)
         }
         .frame(maxWidth: .infinity, minHeight: 72, alignment: .leading)
@@ -653,10 +652,10 @@ struct NativeProgramBudgetView: View {
     private func compactValue(_ label: String, _ value: Double) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(label)
-                .font(.caption2)
+                .font(.footnote)
                 .foregroundStyle(.muted)
             Text(moneyShortProgram(value))
-                .font(.caption.monospacedDigit().weight(.bold))
+                .font(.footnote.monospacedDigit().weight(.bold))
                 .foregroundStyle(RiverheadTheme.textPrimary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -672,7 +671,7 @@ struct NativeProgramBudgetView: View {
                 .foregroundStyle(RiverheadTheme.textPrimary)
                 .multilineTextAlignment(.trailing)
         }
-        .font(.caption)
+        .font(.footnote)
     }
 
     private func recovery(_ document: ProgramBudgetParityDocument) -> Double {
@@ -751,12 +750,12 @@ private struct ProgramBudgetDetailView: View {
                             Text(department.name)
                                 .font(.subheadline.weight(.semibold))
                             Text("\(department.fund) • function \(department.code)")
-                                .font(.caption2)
+                                .font(.footnote)
                                 .foregroundStyle(.muted)
                         }
                         Spacer(minLength: 10)
                         Text(moneyShortProgram(department.amount))
-                            .font(.caption.monospacedDigit().weight(.semibold))
+                            .font(.footnote.monospacedDigit().weight(.semibold))
                     }
                 }
             }

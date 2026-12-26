@@ -25,7 +25,6 @@ struct RHDepartment: Identifiable {
     let systemImage: String
 
     /// Optional: show a contextual budget tool link for relevant departments.
-    let showsContractImpactTool: Bool
 }
 
 // MARK: - View
@@ -33,8 +32,6 @@ struct RHDepartment: Identifiable {
 @MainActor
 struct DepartmentsView: View {
     @Environment(\.openURL) private var openURL
-
-    @State private var showContractImpactEstimator = false
 
     private let departments: [RHDepartment] = [
         RHDepartment(
@@ -44,11 +41,9 @@ struct DepartmentsView: View {
             phoneDial: "6317273200",
             website: URL(string: "https://www.townofriverheadny.gov/"),
             email: nil,
-            systemImage: "person.2.circle",
-            showsContractImpactTool: false
+            systemImage: "person.2.circle"
         ),
 
-        // ✅ New: Finance/Budget entry (logical home for the estimator link)
         RHDepartment(
             name: "Budget & Finance",
             summary: "Budget questions, financial reports, and fiscal administration.",
@@ -56,8 +51,7 @@ struct DepartmentsView: View {
             phoneDial: "6317273200",
             website: URL(string: "https://www.townofriverheadny.gov/"),
             email: nil,
-            systemImage: "chart.pie.fill",
-            showsContractImpactTool: true
+            systemImage: "chart.pie.fill"
         ),
 
         RHDepartment(
@@ -67,8 +61,7 @@ struct DepartmentsView: View {
             phoneDial: "6317273200",
             website: URL(string: "https://www.townofriverheadny.gov/Directory.aspx?DID=9"),
             email: nil,
-            systemImage: "doc.text.fill",
-            showsContractImpactTool: false
+            systemImage: "doc.text.fill"
         ),
         RHDepartment(
             name: "Tax Receiver",
@@ -77,8 +70,7 @@ struct DepartmentsView: View {
             phoneDial: "6317273200",
             website: URL(string: "https://www.townofriverheadny.gov/Directory.aspx?DID=19"),
             email: nil,
-            systemImage: "dollarsign.circle.fill",
-            showsContractImpactTool: false
+            systemImage: "dollarsign.circle.fill"
         ),
         RHDepartment(
             name: "Building & Code Enforcement",
@@ -87,8 +79,7 @@ struct DepartmentsView: View {
             phoneDial: "6317273200",
             website: URL(string: "https://www.townofriverheadny.gov/Directory.aspx?DID=7"),
             email: nil,
-            systemImage: "hammer.fill",
-            showsContractImpactTool: false
+            systemImage: "hammer.fill"
         ),
         RHDepartment(
             name: "Planning Department",
@@ -97,8 +88,7 @@ struct DepartmentsView: View {
             phoneDial: "6317273200",
             website: URL(string: "https://www.townofriverheadny.gov/Directory.aspx?DID=13"),
             email: nil,
-            systemImage: "map.fill",
-            showsContractImpactTool: false
+            systemImage: "map.fill"
         ),
         RHDepartment(
             name: "Highway Department",
@@ -107,8 +97,7 @@ struct DepartmentsView: View {
             phoneDial: "6317273200",
             website: URL(string: "https://www.townofriverheadny.gov/Directory.aspx?DID=21"),
             email: nil,
-            systemImage: "car.fill",
-            showsContractImpactTool: false
+            systemImage: "car.fill"
         ),
         RHDepartment(
             name: "Sanitation / Garbage",
@@ -117,8 +106,7 @@ struct DepartmentsView: View {
             phoneDial: "6317273200",
             website: URL(string: "https://www.townofriverheadny.gov/220/Sanitation"),
             email: nil,
-            systemImage: "trash.fill",
-            showsContractImpactTool: false
+            systemImage: "trash.fill"
         ),
         RHDepartment(
             name: "Parks & Recreation",
@@ -127,8 +115,7 @@ struct DepartmentsView: View {
             phoneDial: "6317273200",
             website: URL(string: "https://www.townofriverheadny.gov/203/Parks-Recreation"),
             email: nil,
-            systemImage: "figure.walk",
-            showsContractImpactTool: false
+            systemImage: "figure.walk"
         ),
         RHDepartment(
             name: "Police Department",
@@ -137,119 +124,55 @@ struct DepartmentsView: View {
             phoneDial: "6317274500",
             website: URL(string: "https://www.townofriverheadny.gov/165/Police-Department"),
             email: nil,
-            systemImage: "shield.lefthalf.fill",
-            showsContractImpactTool: false
+            systemImage: "shield.lefthalf.fill"
         )
     ]
 
     var body: some View {
-        NavigationStack {
-            List {
-                Section {
-                    ForEach(departments) { dept in
-                        departmentRow(dept)
-                    }
-                } footer: {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("This is an unofficial community helper.")
-                        Text("For the most current and official information, please use the Town of Riverhead directory.")
-                    }
-                    .font(.footnote)
-                    .foregroundStyle(.muted)
-                    .padding(.top, 4)
-                }
-            }
-            .listStyle(.insetGrouped)
-            .navigationTitle("Town Departments")
-            .navigationBarTitleDisplayMode(.inline)
-            .sheet(isPresented: $showContractImpactEstimator) {
-                NavigationStack {
-                    ContractImpactEstimatorView()
-                        .toolbar {
-                            ToolbarItem(placement: .topBarTrailing) {
-                                Button("Done") { showContractImpactEstimator = false }
-                            }
+        PageScroll("Town departments", topic: .board, intro: "The office to call for each kind of question, with its phone number and its page on the Town’s website.") {
+            ForEach(departments) { dept in
+                PageCard {
+                    HStack(alignment: .top, spacing: 12) {
+                        BudgetLiveTopicIcon(systemImage: dept.systemImage, topic: .board)
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(dept.name)
+                                .font(.headline)
+                                .foregroundStyle(RiverheadTheme.title)
+                                .accessibilityAddTraits(.isHeader)
+                            Text(dept.summary)
+                                .font(.subheadline)
+                                .foregroundStyle(RiverheadTheme.textBody)
                         }
+                        .fixedSize(horizontal: false, vertical: true)
+                    }
+                    HStack(spacing: 10) {
+                        if let dial = dept.phoneDial, let url = URL(string: "tel://\(dial)"), let number = dept.phoneDisplay {
+                            action(number, symbol: "phone.fill", spoken: "Call \(dept.name), \(number)") { openURL(url) }
+                        }
+                        if let website = dept.website {
+                            action("Website", symbol: "safari", spoken: "\(dept.name) on the Town’s website") { openURL(website) }
+                        }
+                    }
                 }
             }
+            SourceNote("From the Town’s own directory. Check it there before you go: [townofriverheadny.gov](https://www.townofriverheadny.gov/Directory.aspx).")
         }
     }
 
-    // MARK: - Row
-
-    @ViewBuilder
-    private func departmentRow(_ dept: RHDepartment) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .top, spacing: 12) {
-                Image(systemName: dept.systemImage)
-                    .font(.system(size: 24))
-                    .frame(width: 36, height: 36)
-                    .padding(8)
-                    .background(.secondary.opacity(0.15))
-                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-                    .accessibilityHidden(true)
-
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(dept.name)
-                        .font(.headline)
-                        .foregroundStyle(.primary)
-                        .accessibilityAddTraits(.isHeader)
-
-                    Text(dept.summary)
-                        .font(.subheadline)
-                        .foregroundStyle(.muted)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-
-            HStack(spacing: 8) {
-                if let dial = dept.phoneDial,
-                   let url = URL(string: "tel://\(dial)"),
-                   let display = dept.phoneDisplay {
-                    Button { openURL(url) } label: {
-                        Label(display, systemImage: "phone.fill")
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.7)
-                    }
-                    .buttonStyle(.bordered)
-                }
-
-                if let website = dept.website {
-                    Button { openURL(website) } label: {
-                        Label("Website", systemImage: "safari")
-                            .lineLimit(1)
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .tint(RiverheadTheme.buttonFill)
-                }
-
-                if let email = dept.email,
-                   let url = URL(string: "mailto:\(email)") {
-                    Button { openURL(url) } label: {
-                        Label("Email", systemImage: "envelope.fill")
-                            .lineLimit(1)
-                    }
-                    .buttonStyle(.bordered)
-                }
-            }
-            .font(.footnote)
-            .accessibilityElement(children: .combine)
-
-            // ✅ Contextual placement: only under Budget & Finance
-            if dept.showsContractImpactTool {
-                Button {
-                    showContractImpactEstimator = true
-                } label: {
-                    Label("Open Contract Impact Estimator", systemImage: "chart.line.uptrend.xyaxis")
-                        .font(.footnote.weight(.semibold))
-                }
-                .buttonStyle(.borderless)
-                .padding(.top, 2)
-                .accessibilityHint("Opens a budgeting tool to estimate the impact of labor contracts.")
-            }
+    private func action(_ title: String, symbol: String, spoken: String, perform: @escaping () -> Void) -> some View {
+        Button(action: perform) {
+            Label(title, systemImage: symbol)
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(RiverheadTheme.link)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .padding(.horizontal, 12)
+                .frame(minHeight: 38)
+                .background(RiverheadTheme.insetFill, in: Capsule())
+                .overlay(Capsule().strokeBorder(RiverheadTheme.infoLine, lineWidth: 1))
         }
-        .padding(.vertical, 8)
-        .contentShape(Rectangle())
+        .buttonStyle(.plain)
+        .accessibilityLabel(spoken)
     }
 }
 

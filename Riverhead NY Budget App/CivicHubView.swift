@@ -20,7 +20,6 @@ struct CivicHubView: View {
             HubCard("Take part") {
                 HubLink("Meeting notes", "Write down your questions before a meeting, then share them or keep them on this device.", symbol: "square.and.pencil", topic: .board) { MeetingNotesView() }
                 HubPage("/open-meetings/")
-                HubPage("/know-your-rights/")
                 HubPage("/records/")
                 HubPage("/resolution-builder/")
                 HubPage("/run-for-office/")

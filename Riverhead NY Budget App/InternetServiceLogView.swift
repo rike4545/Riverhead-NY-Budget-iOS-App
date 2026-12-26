@@ -1,107 +1,15 @@
 //
-//  CostOfLivingToolkitsView.swift
+//  InternetServiceLogView.swift
 //  Riverhead NY Budget App
 //
-//  FIX + IMPROVEMENT:
-//  - Resolves missing BroadbandToolkitView/logStore/showAddLog by providing a complete, self-contained broadband toolkit.
-//  - Reframes "Broadband issue" around the Optimum franchise agreement and enabling more competitors (e.g., Verizon),
-//    while still supporting resident-facing service/outage logs and a bill calculator.
-//  - Persistence is local JSON in Application Support (safe/offline).
-//
-//  Swift 6 • iOS 17+
+//  A reader's own log of internet service: outages, slow speeds, price rises and franchise questions, with a sum of the
+//  monthly bill. Everything typed here stays on the device.
 //
 
-import SwiftUI
 import Combine
+import SwiftUI
 
-@MainActor
-public struct CostOfLivingToolkitsView: View {
-
-    enum Tab: String, CaseIterable, Identifiable {
-        case energy = "Energy"
-        case broadband = "Broadband & Competition"
-        var id: String { rawValue }
-    }
-
-    @State private var tab: Tab = .energy
-
-    public init() {}
-
-    public var body: some View {
-        VStack(spacing: 12) {
-            Picker("Toolkit", selection: $tab) {
-                ForEach(Tab.allCases) { t in
-                    Text(t.rawValue).tag(t)
-                }
-            }
-            .pickerStyle(.segmented)
-            .padding(.horizontal)
-
-            Group {
-                switch tab {
-                case .energy:
-                    EnergyToolkitView()
-                case .broadband:
-                    BroadbandToolkitView()
-                }
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-        }
-        .navigationTitle("Cost‑of‑Living")
-        .navigationBarTitleDisplayMode(.inline)
-    }
-}
-
-// MARK: - Energy Toolkit (lightweight checklist)
-
-private struct EnergyToolkitView: View {
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
-
-                GroupBox {
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text("Energy checklist")
-                            .font(.headline)
-                            .accessibilityAddTraits(.isHeader)
-
-                        ChecklistRow("Audit big loads", "HVAC, electric water heaters, pool pumps, space heaters.")
-                        ChecklistRow("Time shifting", "Run heavy loads off‑peak if your plan supports it.")
-                        ChecklistRow("Weatherization", "Seals, insulation, attic hatches, door sweeps.")
-                        ChecklistRow("Appliances", "Replace worst offenders first, not everything.")
-                        ChecklistRow("Bill sanity check", "Look for supply vs delivery changes and one‑time fees.")
-                    }
-                    .padding(.vertical, 2)
-                }
-
-                GroupBox {
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text("Municipal levers (examples)")
-                            .font(.headline)
-                            .accessibilityAddTraits(.isHeader)
-                        Bullet("Energy performance contracts (EPC) for public buildings.")
-                        Bullet("Competitive supply procurement / aggregation (where applicable).")
-                        Bullet("Streetlight conversions & smart controls.")
-                        Bullet("Solar + storage for critical sites (shelters, pump stations).")
-                    }
-                    .padding(.vertical, 2)
-                }
-
-                Text("Note: This section is a planning aid. Confirm programs, tariffs, and eligibility with official sources.")
-                    .font(.footnote)
-                    .foregroundStyle(.muted)
-                    .padding(.horizontal, 2)
-
-                Spacer(minLength: 16)
-            }
-            .padding()
-        }
-    }
-}
-
-// MARK: - Broadband Toolkit (competition policy + service log + bill calc)
-
-private struct BroadbandToolkitView: View {
+struct InternetServiceLogView: View {
 
     @StateObject private var logStore = BroadbandLogStore()
 
@@ -121,21 +29,11 @@ private struct BroadbandToolkitView: View {
     }
 
     var body: some View {
-        List {
-
-            // POLICY-FIRST framing
-            Section {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Broadband & Competition")
-                        .font(.title3.weight(.semibold))
-                        .accessibilityAddTraits(.isHeader)
-
-                    Text("Track the Optimum franchise conversation and the practical steps that enable more competitors (for example, Verizon), while still logging resident‑level service problems.")
-                        .font(.footnote)
-                        .foregroundStyle(.muted)
-                }
-                .padding(.vertical, 4)
-            }
+        PageList(
+            "Internet service log",
+            topic: .taxes,
+            intro: "Keep a dated record of outages, slow service and price rises, to show the company or the Town. It stays on this device."
+        ) {
 
             // Filters
             Section {
@@ -645,7 +543,7 @@ private struct BroadbandLogRow: View {
                     .font(.subheadline.weight(.semibold))
                 Spacer(minLength: 10)
                 Text(entry.scope.rawValue)
-                    .font(.caption2.weight(.semibold))
+                    .font(.footnote.weight(.semibold))
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
                     .background(Capsule().fill(entry.scope == .policy ? Color.inkBlue.opacity(0.15) : Color.inkOrange.opacity(0.15)))
@@ -654,16 +552,16 @@ private struct BroadbandLogRow: View {
 
             HStack(spacing: 8) {
                 Text(entry.provider)
-                    .font(.caption)
+                    .font(.footnote)
                     .foregroundStyle(.muted)
                 if !entry.neighborhood.isEmpty {
                     Text("• \(entry.neighborhood)")
-                        .font(.caption)
+                        .font(.footnote)
                         .foregroundStyle(.muted)
                 }
                 Spacer()
                 Text(entry.date, format: .dateTime.year().month().day())
-                    .font(.caption2)
+                    .font(.footnote)
                     .foregroundStyle(.muted)
             }
 
@@ -678,12 +576,12 @@ private struct BroadbandLogRow: View {
                 HStack(spacing: 12) {
                     if let d = entry.measuredDownMbps {
                         Text("Down \(d, specifier: "%.0f") Mbps")
-                            .font(.caption2)
+                            .font(.footnote)
                             .foregroundStyle(.muted)
                     }
                     if let u = entry.measuredUpMbps {
                         Text("Up \(u, specifier: "%.0f") Mbps")
-                            .font(.caption2)
+                            .font(.footnote)
                             .foregroundStyle(.muted)
                     }
                     Spacer()
@@ -692,7 +590,7 @@ private struct BroadbandLogRow: View {
 
             HStack {
                 Text(entry.resolved ? "Resolved" : "Open")
-                    .font(.caption2.weight(.semibold))
+                    .font(.footnote.weight(.semibold))
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
                     .background(Capsule().fill(entry.resolved ? Color.inkGreen.opacity(0.18) : Color.gray.opacity(0.14)))
@@ -703,7 +601,7 @@ private struct BroadbandLogRow: View {
                 Button(entry.resolved ? "Mark open" : "Mark resolved") {
                     toggleResolved()
                 }
-                .font(.caption)
+                .font(.footnote)
                 .buttonStyle(.borderless)
             }
         }
@@ -712,51 +610,6 @@ private struct BroadbandLogRow: View {
 }
 
 // MARK: - Small UI Helpers
-
-private struct ChecklistRow: View {
-    let title: String
-    let detail: String
-    @State private var done: Bool = false
-
-    init(_ title: String, _ detail: String) {
-        self.title = title
-        self.detail = detail
-    }
-
-    var body: some View {
-        Button {
-            done.toggle()
-        } label: {
-            HStack(alignment: .top, spacing: 10) {
-                Image(systemName: done ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(done ? .inkGreen : .muted)
-                    .font(.title3)
-
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(title).font(.subheadline.weight(.semibold))
-                    Text(detail).font(.footnote).foregroundStyle(.muted)
-                }
-
-                Spacer()
-            }
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-    }
-}
-
-private struct Bullet: View {
-    let text: String
-    init(_ text: String) { self.text = text }
-    var body: some View {
-        HStack(alignment: .top, spacing: 8) {
-            Text("•")
-            Text(text).fixedSize(horizontal: false, vertical: true)
-        }
-        .font(.footnote)
-        .foregroundStyle(.muted)
-    }
-}
 
 private struct FactRow: View {
     let title: String
@@ -795,6 +648,6 @@ private struct AmountField: View {
 
 #Preview {
     NavigationStack {
-        CostOfLivingToolkitsView()
+        InternetServiceLogView()
     }
 }

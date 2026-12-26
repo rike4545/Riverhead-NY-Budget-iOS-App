@@ -165,16 +165,17 @@ struct NativeBudgetCompareView: View {
     var body: some View {
         Group {
             if let document {
-                ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 14) {
+                PageScroll(
+                    "Compare two budgets",
+                    topic: .finances,
+                    introWords: AttributedString("Pick two years to see what each fund was given in each adopted budget, and which changed the most."),
+                    isLong: true
+                ) {
                         summaryCard(document)
                         controlsCard(document)
                         comparisonRows(document)
                         sourceCard(document)
-                    }
-                    .padding(16)
                 }
-                .background(RiverheadTheme.Surface.page.ignoresSafeArea())
             } else if isLoading {
                 ProgressView("Loading budget history…")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -186,8 +187,6 @@ struct NativeBudgetCompareView: View {
                 )
             }
         }
-        .navigationTitle("Budget Compare")
-        .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $searchText, prompt: "Search funds")
         .task { await loadIfNeeded() }
         .refreshable { await load(force: true) }
@@ -251,7 +250,7 @@ struct NativeBudgetCompareView: View {
     private func yearPicker(_ label: String, selection: Binding<Int>, years: [Int]) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(label)
-                .font(.caption.weight(.semibold))
+                .font(.footnote.weight(.semibold))
                 .foregroundStyle(.muted)
             Picker(label, selection: selection) {
                 ForEach(years, id: \.self) { year in
@@ -274,7 +273,7 @@ struct NativeBudgetCompareView: View {
                     .accessibilityAddTraits(.isHeader)
                 Spacer()
                 Text("\(rows.count) shown")
-                    .font(.caption)
+                    .font(.footnote)
                     .foregroundStyle(.muted)
             }
 
@@ -311,7 +310,7 @@ struct NativeBudgetCompareView: View {
                 Spacer(minLength: 8)
 
                 Image(systemName: "chevron.right")
-                    .font(.caption.weight(.semibold))
+                    .font(.footnote.weight(.semibold))
                     .foregroundStyle(.muted)
             }
 
@@ -321,10 +320,10 @@ struct NativeBudgetCompareView: View {
                 Spacer(minLength: 4)
                 VStack(alignment: .trailing, spacing: 2) {
                     Text(row.delta.map(signedMoney) ?? "—")
-                        .font(.caption.monospacedDigit().weight(.bold))
+                        .font(.footnote.monospacedDigit().weight(.bold))
                         .foregroundStyle(deltaColor(row.delta))
                     Text(row.percent.map(signedPercent) ?? "—")
-                        .font(.caption2.monospacedDigit())
+                        .font(.footnote.monospacedDigit())
                         .foregroundStyle(.muted)
                 }
             }
@@ -336,10 +335,10 @@ struct NativeBudgetCompareView: View {
     private func valueBlock(label: String, value: Double?) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(label)
-                .font(.caption2)
+                .font(.footnote)
                 .foregroundStyle(.muted)
             Text(value.map(moneyShort) ?? "—")
-                .font(.caption.monospacedDigit().weight(.semibold))
+                .font(.footnote.monospacedDigit().weight(.semibold))
                 .foregroundStyle(RiverheadTheme.textPrimary)
         }
     }
@@ -347,15 +346,15 @@ struct NativeBudgetCompareView: View {
     private func sourceCard(_ document: BudgetHistoryParityDocument) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Label("Source", systemImage: "checkmark.seal.fill")
-                .font(.caption.weight(.bold))
+                .font(.footnote.weight(.bold))
                 .foregroundStyle(RiverheadTheme.accent)
             Text(document.source.title)
-                .font(.caption.weight(.semibold))
+                .font(.footnote.weight(.semibold))
             Text(document.note)
-                .font(.caption)
+                .font(.footnote)
                 .foregroundStyle(.muted)
             Text("The native view reads the same normalized JSON consumed by the web app. Pull to refresh for the newest published version.")
-                .font(.caption2)
+                .font(.footnote)
                 .foregroundStyle(.muted)
         }
         .parityCard()
@@ -500,259 +499,6 @@ struct NativeBudgetCompareView: View {
         return (delta / from) * 100
     }
 }
-
-// MARK: - General Fund long-run history
-
-@MainActor
-struct NativeGeneralFundHistoryView: View {
-    @State private var document: GeneralFundParityDocument?
-    @State private var isLoading = false
-    @State private var loadError: String?
-    @State private var didLoad = false
-
-    var body: some View {
-        Group {
-            if let document {
-                ScrollView {
-                    LazyVStack(alignment: .leading, spacing: 14) {
-                        generalFundSummary(document)
-                        generalFundChart(document)
-                        generalFundRows(document)
-                        generalFundSource(document)
-                    }
-                    .padding(16)
-                }
-                .background(RiverheadTheme.Surface.page.ignoresSafeArea())
-            } else if isLoading {
-                ProgressView("Loading General Fund history…")
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else {
-                ContentUnavailableView(
-                    "General Fund history unavailable",
-                    systemImage: "chart.line.uptrend.xyaxis",
-                    description: Text(loadError ?? "The canonical General Fund dataset could not be loaded.")
-                )
-            }
-        }
-        .navigationTitle("General Fund")
-        .navigationBarTitleDisplayMode(.inline)
-        .task { await loadIfNeeded() }
-        .refreshable { await load(force: true) }
-    }
-
-    private func generalFundSummary(_ document: GeneralFundParityDocument) -> some View {
-        let rows = document.rows
-        let first = rows.first
-        let last = rows.last
-
-        return VStack(alignment: .leading, spacing: 12) {
-            Text("General Fund — 20-Year History")
-                .font(.title2.bold())
-                .foregroundStyle(RiverheadTheme.textPrimary)
-                .accessibilityAddTraits(.isHeader)
-
-            Text("Adopted spending, tax levy, estimated revenues, and reserve use from the Town's principal operating fund.")
-                .font(.subheadline)
-                .foregroundStyle(.muted)
-
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 145), spacing: 10)], spacing: 10) {
-                parityStat("Appropriations \(document.growth.firstYear)", first?.appropriations.map(money) ?? "—")
-                parityStat("Appropriations \(document.growth.lastYear)", last?.appropriations.map(money) ?? "—")
-                parityStat("Appropriations Growth", document.growth.appropriationsChangePct.map { "+\(String(format: "%.1f", $0))%" } ?? "—")
-                parityStat("Tax Levy Growth", document.growth.taxLevyChangePct.map { "+\(String(format: "%.1f", $0))%" } ?? "—")
-            }
-        }
-        .parityCard()
-    }
-
-    private func generalFundChart(_ document: GeneralFundParityDocument) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("General Fund, \(document.growth.firstYear)–\(document.growth.lastYear)")
-                .font(.headline)
-                .accessibilityAddTraits(.isHeader)
-
-            Text("Where the tax-levy line climbs faster than appropriations, a larger share of the budget is being carried by property taxes rather than fees, aid, and other revenue.")
-                .font(.caption)
-                .foregroundStyle(.muted)
-
-            Chart {
-                ForEach(document.rows) { row in
-                    if let value = row.appropriations {
-                        LineMark(x: .value("Year", row.year), y: .value("Appropriations", value))
-                            .foregroundStyle(RiverheadTheme.accent)
-                            .interpolationMethod(.monotone)
-                    }
-                    if let value = row.taxLevy {
-                        LineMark(x: .value("Year", row.year), y: .value("Tax Levy", value))
-                            .foregroundStyle(RiverheadTheme.brandGold)
-                            .interpolationMethod(.monotone)
-                    }
-                    if let value = row.estimatedRevenues {
-                        LineMark(x: .value("Year", row.year), y: .value("Estimated Revenues", value))
-                            .foregroundStyle(RiverheadTheme.brandTeal)
-                            .interpolationMethod(.monotone)
-                    }
-                }
-            }
-            .chartYAxis {
-                AxisMarks(position: .leading) { value in
-                    AxisGridLine()
-                    AxisTick()
-                    AxisValueLabel {
-                        if let number = value.as(Double.self) {
-                            Text(moneyShort(number))
-                        }
-                    }
-                }
-            }
-            .frame(height: 290)
-
-            HStack(spacing: 14) {
-                parityLegend(RiverheadTheme.accent, "Appropriations")
-                parityLegend(RiverheadTheme.brandGold, "Tax levy")
-                parityLegend(RiverheadTheme.brandTeal, "Revenues")
-            }
-        }
-        .parityCard()
-    }
-
-    private func generalFundRows(_ document: GeneralFundParityDocument) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("Year-by-year detail")
-                .font(.headline)
-                .accessibilityAddTraits(.isHeader)
-
-            ForEach(Array(document.rows.enumerated()), id: \.element.id) { index, row in
-                DisclosureGroup {
-                    VStack(spacing: 7) {
-                        parityKeyValue("Estimated revenues", row.estimatedRevenues.map(money) ?? "—")
-                        parityKeyValue("Fund balance used", row.appropriatedFundBalance.map(money) ?? "—")
-                        parityKeyValue("Source", row.source)
-                        parityKeyValue("Status", row.status)
-                    }
-                    .padding(.top, 8)
-                } label: {
-                    HStack(alignment: .firstTextBaseline, spacing: 10) {
-                        Text(String(row.year))
-                            .font(.subheadline.bold())
-                            .frame(width: 46, alignment: .leading)
-
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Appropriations \(row.appropriations.map(moneyShort) ?? "—")")
-                                .font(.caption.weight(.semibold))
-                            Text("Tax levy \(row.taxLevy.map(moneyShort) ?? "—")")
-                                .font(.caption)
-                                .foregroundStyle(.muted)
-                        }
-
-                        Spacer()
-
-                        Text(levyYoYText(rows: document.rows, index: index))
-                            .font(.caption.monospacedDigit().weight(.semibold))
-                            .foregroundStyle(levyYoYColor(rows: document.rows, index: index))
-                    }
-                }
-
-                if index != document.rows.indices.last {
-                    Divider().opacity(0.35)
-                }
-            }
-        }
-        .parityCard()
-    }
-
-    private func generalFundSource(_ document: GeneralFundParityDocument) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Label("Source", systemImage: "doc.text.magnifyingglass")
-                .font(.caption.weight(.bold))
-                .foregroundStyle(RiverheadTheme.accent)
-            Text(document.source.title)
-                .font(.caption.weight(.semibold))
-            Text(document.note)
-                .font(.caption)
-                .foregroundStyle(.muted)
-            Text("These are adopted budget figures, not year-end actuals. Gap years reflect years not exposed in the current parsed web dataset.")
-                .font(.caption2)
-                .foregroundStyle(.muted)
-        }
-        .parityCard()
-    }
-
-    private func parityStat(_ label: String, _ value: String) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(label.uppercased())
-                .font(.caption2.weight(.bold))
-                .foregroundStyle(.muted)
-            Text(value)
-                .font(.headline.monospacedDigit())
-                .foregroundStyle(RiverheadTheme.textPrimary)
-                .minimumScaleFactor(0.75)
-                .lineLimit(1)
-        }
-        .frame(maxWidth: .infinity, minHeight: 58, alignment: .leading)
-        .padding(10)
-        .background(RiverheadTheme.accent.opacity(0.06), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-    }
-
-    private func parityLegend(_ color: Color, _ label: String) -> some View {
-        HStack(spacing: 5) {
-            Circle().fill(color).frame(width: 8, height: 8)
-            Text(label).font(.caption2)
-        }
-        .foregroundStyle(.muted)
-    }
-
-    private func parityKeyValue(_ key: String, _ value: String) -> some View {
-        HStack(alignment: .top) {
-            Text(key)
-                .foregroundStyle(.muted)
-            Spacer(minLength: 12)
-            Text(value)
-                .multilineTextAlignment(.trailing)
-                .foregroundStyle(RiverheadTheme.textPrimary)
-        }
-        .font(.caption)
-    }
-
-    private func levyYoYText(rows: [GeneralFundParityDocument.Row], index: Int) -> String {
-        guard index > 0,
-              let current = rows[index].taxLevy,
-              let previous = rows[index - 1].taxLevy,
-              abs(previous) > 0.001 else { return "—" }
-        return signedPercent(((current - previous) / previous) * 100)
-    }
-
-    private func levyYoYColor(rows: [GeneralFundParityDocument.Row], index: Int) -> Color {
-        guard index > 0,
-              let current = rows[index].taxLevy,
-              let previous = rows[index - 1].taxLevy else { return .muted }
-        return current > previous ? .inkOrange : (current < previous ? .inkGreen : .muted)
-    }
-
-    private func loadIfNeeded() async {
-        guard !didLoad else { return }
-        await load(force: false)
-    }
-
-    private func load(force: Bool) async {
-        if isLoading { return }
-        if didLoad && !force { return }
-
-        isLoading = true
-        loadError = nil
-
-        do {
-            document = try await BudgetHistoryParityClient.loadGeneralFund()
-            didLoad = true
-        } catch {
-            loadError = error.localizedDescription
-        }
-
-        isLoading = false
-    }
-}
-
-// MARK: - Shared native parity styling / formatting
 
 private extension View {
     func parityCard() -> some View {

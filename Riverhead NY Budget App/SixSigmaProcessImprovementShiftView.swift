@@ -27,148 +27,81 @@ struct SixSigmaProcessImprovementShiftView: View {
 
     @EnvironmentObject private var store: RBSixSigmaStore
 
-    @State private var searchText: String = ""
     @State private var selectedPhase: RBSixSigmaPhase? = nil
     @State private var showingCreate = false
 
     var body: some View {
-        NavigationStack {
-            ZStack {
-                background
-
-                ScrollView {
-                    LazyVStack(spacing: 14) {
-                        headerCard
-                        projectsHeaderRow
-
-                        if filteredProjects.isEmpty {
-                            RBSS_EmptyStateView(
-                                title: "No projects found",
-                                message: "Try changing the phase filter or search."
-                            )
-                            .padding(.top, 6)
-                        } else {
-                            ForEach(filteredProjects, id: \.id) { project in
-                                NavigationLink {
-                                    RBSS_ProjectDetailView(projectID: project.id)
-                                } label: {
-                                    RBSS_ProjectCard(
-                                        project: project,
-                                        progress: dmaicProgress(for: project),
-                                        symbolName: safePhaseSymbol(project.phase)
-                                    )
-                                }
-                                .buttonStyle(.plain)
-                                .contextMenu {
-                                    Button {
-                                        selectedPhase = project.phase
-                                    } label: {
-                                        Label(
-                                            "Filter to \(project.phase.title)",
-                                            systemImage: safePhaseSymbol(project.phase)
-                                        )
-                                    }
-
-                                    Button(role: .destructive) {
-                                        store.deleteProject(id: project.id)
-                                    } label: {
-                                        Label("Delete", systemImage: "trash")
-                                    }
-                                }
-                                .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                                    Button(role: .destructive) {
-                                        store.deleteProject(id: project.id)
-                                    } label: {
-                                        Label("Delete", systemImage: "trash")
-                                    }
-                                }
-                                .padding(.horizontal, 16)
-                            }
-                            .padding(.bottom, 18)
+        PageScroll(
+            "Improvement projects",
+            topic: .spending,
+            intro: "Track one thing you want to fix, from the problem to a result that lasts. Your projects stay on this device.",
+            plain: PlainEnglish(
+                "Five steps, in order: say what the problem is, measure it, find the cause, try a fix, and keep checking that it holds.",
+                tips: [("Start with a number", "how often, how long or how much, before you change anything. Without it, nobody can tell whether the fix worked.")]
+            )
+        ) {
+            if !store.projects.isEmpty {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        step("All (\(store.projects.count))", phase: nil)
+                        ForEach(RBSixSigmaPhase.allCases, id: \.self) { phase in
+                            step("\(phase.title) (\(store.projects.filter { $0.phase == phase }.count))", phase: phase)
                         }
                     }
-                    .padding(.top, 12)
                 }
             }
-            .navigationTitle("Six Sigma")
-            .navigationBarTitleDisplayMode(.inline)
-            .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .automatic))
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        showingCreate = true
+            if shown.isEmpty {
+                PageCard {
+                    Text(store.projects.isEmpty ? "No projects yet. Add one with the button below." : "No project is at this step.")
+                        .font(.subheadline)
+                        .foregroundStyle(RiverheadTheme.textBody)
+                }
+            } else {
+                ForEach(shown, id: \.id) { project in
+                    NavigationLink {
+                        RBSS_ProjectDetailView(projectID: project.id)
                     } label: {
-                        Image(systemName: "plus")
-                            .accessibilityLabel("Add Project")
+                        RBSS_ProjectCard(project: project, progress: dmaicProgress(for: project), symbolName: safePhaseSymbol(project.phase))
+                    }
+                    .buttonStyle(.plain)
+                    .contextMenu {
+                        Button("Delete", systemImage: "trash", role: .destructive) { store.deleteProject(id: project.id) }
                     }
                 }
             }
-            .sheet(isPresented: $showingCreate) {
-                RBSS_ProjectEditorSheet(mode: .create) { newProject in
-                    store.addProject(newProject)
-                }
+            Button {
+                showingCreate = true
+            } label: {
+                Label("Add a project", systemImage: "plus").frame(maxWidth: .infinity, minHeight: 30)
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(RiverheadTheme.buttonFill)
+        }
+        .sheet(isPresented: $showingCreate) {
+            RBSS_ProjectEditorSheet(mode: .create) { newProject in
+                store.addProject(newProject)
             }
         }
     }
 
-    private var background: some View {
-        RiverheadTheme.background.ignoresSafeArea()
-    }
-
-    private var headerCard: some View {
-        RBSS_HeaderCard(
-            projectCount: store.projects.count,
-            countsByPhase: countsByPhase(store.projects),
-            selectedPhase: $selectedPhase,
-            safeSymbol: safePhaseSymbol,
-            inProgressCount: inProgressCount(from: store.projects)
-        )
-        .padding(.horizontal, 16)
-    }
-
-    private var projectsHeaderRow: some View {
-        HStack {
-            Text("Projects")
-                .font(.title3.weight(.semibold))
-                .accessibilityAddTraits(.isHeader)
-            Spacer()
-            RBSS_Pill(text: "\(filteredProjects.count)", icon: "number")
-                .foregroundStyle(.muted)
+    private func step(_ title: String, phase: RBSixSigmaPhase?) -> some View {
+        let isChosen = selectedPhase == phase
+        return Button { selectedPhase = phase } label: {
+            Text(title)
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(isChosen ? RiverheadTheme.onFill : RiverheadTheme.link)
+                .padding(.horizontal, 12)
+                .frame(minHeight: 36)
+                .background(isChosen ? RiverheadTheme.accent : RiverheadTheme.Surface.card, in: Capsule())
+                .overlay(Capsule().strokeBorder(RiverheadTheme.softBorder, lineWidth: 1))
         }
-        .padding(.horizontal, 18)
-        .padding(.top, 4)
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isChosen ? .isSelected : [])
     }
 
-    private var filteredProjects: [RBSixSigmaProject] {
-        let phaseFiltered: [RBSixSigmaProject] = {
-            guard let phase = selectedPhase else { return store.projects }
-            return store.projects.filter { $0.phase == phase }
-        }()
-
-        let q = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !q.isEmpty else { return phaseFiltered.sorted { $0.updatedAt > $1.updatedAt } }
-
-        let lower = q.lowercased()
-        return phaseFiltered
-            .filter {
-                $0.title.lowercased().contains(lower) ||
-                $0.owner.lowercased().contains(lower) ||
-                $0.department.lowercased().contains(lower) ||
-                $0.problemStatement.lowercased().contains(lower) ||
-                $0.goalStatement.lowercased().contains(lower)
-            }
-            .sorted { $0.updatedAt > $1.updatedAt }
-    }
-
-    private func countsByPhase(_ projects: [RBSixSigmaProject]) -> [RBSixSigmaPhase: Int] {
-        var dict: [RBSixSigmaPhase: Int] = [:]
-        for p in projects { dict[p.phase, default: 0] += 1 }
-        return dict
-    }
-
-    private func inProgressCount(from projects: [RBSixSigmaProject]) -> Int {
-        let phases: Set<RBSixSigmaPhase> = [.define, .measure, .analyze, .improve]
-        return projects.reduce(0) { $0 + (phases.contains($1.phase) ? 1 : 0) }
+    /// The projects at the chosen step, the latest first.
+    private var shown: [RBSixSigmaProject] {
+        store.projects.filter { selectedPhase == nil || $0.phase == selectedPhase }.sorted { $0.updatedAt > $1.updatedAt }
     }
 
     private func dmaicProgress(for project: RBSixSigmaProject) -> Double {
@@ -190,155 +123,6 @@ struct SixSigmaProcessImprovementShiftView: View {
         }
     }
 }
-
-// MARK: - Header
-
-private struct RBSS_HeaderCard: View {
-
-    let projectCount: Int
-    let countsByPhase: [RBSixSigmaPhase: Int]
-    @Binding var selectedPhase: RBSixSigmaPhase?
-
-    let safeSymbol: (RBSixSigmaPhase) -> String
-    let inProgressCount: Int
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-
-            HStack(spacing: 12) {
-                ZStack {
-                    RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .fill(Color.primary.opacity(0.06))
-                        .frame(width: 44, height: 44)
-
-                    Image(systemName: "arrow.triangle.2.circlepath")
-                        .font(.system(size: 18, weight: .semibold))
-                        .symbolRenderingMode(.hierarchical)
-                }
-
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("DMAIC Tracker")
-                        .font(.headline.weight(.semibold))
-                        .accessibilityAddTraits(.isHeader)
-                    Text("Define • Measure • Analyze • Improve • Control")
-                        .font(.subheadline)
-                        .foregroundStyle(.muted)
-                }
-
-                Spacer()
-            }
-
-            HStack(spacing: 10) {
-                stat(title: "Projects", value: "\(projectCount)", icon: "folder")
-                stat(title: "In Progress", value: "\(inProgressCount)", icon: "clock")
-                stat(title: "Control", value: "\(countsByPhase[.control] ?? 0)", icon: safeSymbol(.control))
-            }
-
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 10) {
-                    phaseChip(title: "All", icon: "line.3.horizontal.decrease.circle", isSelected: selectedPhase == nil) {
-                        selectedPhase = nil
-                    }
-
-                    ForEach(RBSixSigmaPhase.allCases, id: \.self) { phase in
-                        let count = countsByPhase[phase] ?? 0
-                        phaseChip(
-                            title: phase.title,
-                            icon: safeSymbol(phase),
-                            count: count,
-                            isSelected: selectedPhase == phase
-                        ) {
-                            selectedPhase = phase
-                        }
-                    }
-                }
-                .padding(.vertical, 2)
-            }
-
-            HStack(alignment: .top, spacing: 10) {
-                Image(systemName: "lightbulb")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.muted)
-
-                Text("Tip: Add a baseline + target early. It keeps progress measurable and helps explain tradeoffs.")
-                    .font(.subheadline)
-                    .foregroundStyle(.muted)
-
-                Spacer(minLength: 0)
-            }
-            .padding(12)
-            .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-        }
-        .padding(16)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .stroke(Color.primary.opacity(0.06), lineWidth: 1)
-        )
-    }
-
-    private func stat(title: String, value: String, icon: String) -> some View {
-        HStack(spacing: 8) {
-            Image(systemName: icon)
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.muted)
-
-            VStack(alignment: .leading, spacing: 1) {
-                Text(title)
-                    .font(.caption)
-                    .foregroundStyle(.muted)
-                Text(value)
-                    .font(.subheadline.weight(.semibold))
-            }
-        }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 10)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-    }
-
-    private func phaseChip(
-        title: String,
-        icon: String,
-        count: Int? = nil,
-        isSelected: Bool,
-        action: @escaping () -> Void
-    ) -> some View {
-        Button(action: action) {
-            HStack(spacing: 8) {
-                Image(systemName: icon)
-                    .font(.caption.weight(.semibold))
-                    .symbolRenderingMode(.hierarchical)
-
-                Text(title)
-                    .font(.caption.weight(.semibold))
-                    .lineLimit(1)
-                    .fixedSize(horizontal: true, vertical: false)
-
-                if let count {
-                    Text("\(count)")
-                        .font(.caption2.weight(.semibold))
-                        .padding(.horizontal, 7)
-                        .padding(.vertical, 4)
-                        .background(Color.primary.opacity(isSelected ? 0.20 : 0.08), in: Capsule())
-                        .foregroundStyle(isSelected ? Color.primary : Color.muted)
-                }
-            }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 10)
-            .background(isSelected ? Color.accentColor.opacity(0.18) : Color.primary.opacity(0.06), in: Capsule())
-            .overlay(
-                Capsule()
-                    .stroke(isSelected ? Color.accentColor.opacity(0.35) : Color.primary.opacity(0.08), lineWidth: 1)
-            )
-            .foregroundStyle(isSelected ? Color.primary : Color.muted)
-        }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
-    }
-}
-
-// MARK: - Project Card
 
 private struct RBSS_ProjectCard: View {
 
@@ -385,28 +169,23 @@ private struct RBSS_ProjectCard: View {
             HStack {
                 if !project.owner.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                     Label(project.owner, systemImage: "person")
-                        .font(.caption)
+                        .font(.footnote)
                         .foregroundStyle(.muted)
                         .lineLimit(1)
                 } else {
                     Label("Unassigned", systemImage: "person")
-                        .font(.caption)
+                        .font(.footnote)
                         .foregroundStyle(.muted)
                 }
 
                 Spacer()
 
                 Text("Updated \(project.updatedAt, style: .date)")
-                    .font(.caption)
+                    .font(.footnote)
                     .foregroundStyle(.muted)
             }
         }
-        .padding(16)
-        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .stroke(Color.primary.opacity(0.06), lineWidth: 1)
-        )
+        .riverheadCard(padding: 16)
     }
 
     private func clamp01(_ v: Double) -> Double { min(1, max(0, v)) }
@@ -416,57 +195,34 @@ private struct RBSS_ProjectCard: View {
 
 @MainActor
 private struct RBSS_ProjectDetailView: View {
-
     @EnvironmentObject private var store: RBSixSigmaStore
     let projectID: UUID
 
     var body: some View {
-        let project = store.projects.first(where: { $0.id == projectID })
-
-        ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
-                if let p = project {
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text(p.title)
-                            .font(.title3.weight(.semibold))
-
-                        HStack(spacing: 8) {
-                            RBSS_Pill(text: p.phase.title, icon: "tag")
-                            if !p.department.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                                RBSS_Pill(text: p.department, icon: "building.2")
-                            }
-                            if !p.owner.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                                RBSS_Pill(text: p.owner, icon: "person")
-                            }
-                        }
-
-                        Text("Updated \(p.updatedAt, style: .date)")
-                            .font(.caption)
-                            .foregroundStyle(.muted)
-                    }
-                    .padding(16)
-                    .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 22, style: .continuous)
-                            .stroke(Color.primary.opacity(0.06), lineWidth: 1)
-                    )
-
-                    RBSS_TextBlock(title: "Problem", text: p.problemStatement)
-                    RBSS_TextBlock(title: "Goal", text: p.goalStatement)
-                    RBSS_TextBlock(title: "Scope In", text: p.scopeIn)
-                    RBSS_TextBlock(title: "Scope Out", text: p.scopeOut)
-
-                } else {
-                    RBSS_EmptyStateView(title: "Project not found", message: "It may have been deleted.")
-                }
+        if let project = store.projects.first(where: { $0.id == projectID }) {
+            PageScroll(project.title, topic: .spending, intro: [project.phase.title, project.department, project.owner].filter { !$0.isEmpty }.joined(separator: ", ")) {
+                block("The problem", project.problemStatement)
+                block("The goal", project.goalStatement)
+                block("Included", project.scopeIn)
+                block("Left out", project.scopeOut)
+                SourceNote("Updated \(project.updatedAt.formatted(date: .long, time: .omitted)).")
             }
-            .padding(.horizontal, 16)
-            .padding(.top, 12)
-            .padding(.bottom, 20)
+        } else {
+            ContentUnavailableView("Project not found", systemImage: "questionmark.folder", description: Text("It may have been deleted."))
         }
-        .background(Color(.systemGroupedBackground))
-        .navigationTitle("Project")
-        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    @ViewBuilder
+    private func block(_ title: String, _ text: String) -> some View {
+        if !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            PageCard(title: title) {
+                Text(text)
+                    .font(.callout)
+                    .foregroundStyle(RiverheadTheme.textBody)
+                    .textSelection(.enabled)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
     }
 }
 
@@ -552,8 +308,8 @@ private struct RBSS_Pill: View {
 
     var body: some View {
         HStack(spacing: 6) {
-            Image(systemName: icon).font(.caption2.weight(.semibold))
-            Text(text).font(.caption.weight(.semibold)).lineLimit(1)
+            Image(systemName: icon).font(.footnote.weight(.semibold))
+            Text(text).font(.footnote.weight(.semibold)).lineLimit(1)
         }
         .padding(.horizontal, 10)
         .padding(.vertical, 7)
@@ -562,25 +318,6 @@ private struct RBSS_Pill: View {
     }
 }
 
-private struct RBSS_TextBlock: View {
-    let title: String
-    let text: String
-
-    var body: some View {
-        if !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            VStack(alignment: .leading, spacing: 6) {
-                Text(title).font(.subheadline.weight(.semibold))
-                Text(text).foregroundStyle(.muted).textSelection(.enabled)
-            }
-            .padding(16)
-            .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .stroke(Color.primary.opacity(0.06), lineWidth: 1)
-            )
-        }
-    }
-}
 
 private struct RBSS_FormTextEditor: View {
     let title: String
@@ -588,7 +325,7 @@ private struct RBSS_FormTextEditor: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title).font(.caption.weight(.semibold)).foregroundStyle(.muted)
+            Text(title).font(.footnote.weight(.semibold)).foregroundStyle(.muted)
             TextEditor(text: $text)
                 .frame(minHeight: 80)
         }
@@ -596,37 +333,10 @@ private struct RBSS_FormTextEditor: View {
     }
 }
 
-private struct RBSS_EmptyStateView: View {
-    let title: String
-    let message: String
-
-    var body: some View {
-        VStack(spacing: 10) {
-            Image(systemName: "magnifyingglass")
-                .font(.system(size: 28, weight: .semibold))
-                .foregroundStyle(.muted)
-            Text(title).font(.headline.weight(.semibold))
-            Text(message).font(.subheadline).foregroundStyle(.muted).multilineTextAlignment(.center)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(22)
-        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .stroke(Color.primary.opacity(0.06), lineWidth: 1)
-        )
-        .padding(.horizontal, 16)
-    }
-}
 
 #Preview {
     NavigationStack {
         SixSigmaProcessImprovementShiftView()
     }
-    .environmentObject(
-        RBSixSigmaStore(
-            backend: RBSixSigmaStore.Backend.inMemory,
-            seedIfEmpty: true
-        )
-    )
+    .environmentObject(RBSixSigmaStore(backend: .inMemory))
 }

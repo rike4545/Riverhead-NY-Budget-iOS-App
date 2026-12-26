@@ -164,6 +164,8 @@ struct WebBlocks: View {
             }
         case .source(let status, let text):
             WebSource(status: status, text: text)
+        case .strips(let rows):
+            WebStrips(rows: rows, colors: context.topic.colors)
         case .plain(let box):
             WebPlainBox(box: PlainEnglish(box), isInCard: isInCard)
         case .unknown:
@@ -647,6 +649,53 @@ struct WebTableView: View {
         }
         .joined(separator: ", ")
         .replacingOccurrences(of: "\n", with: " ")
+    }
+}
+
+/// A row of bars a year, one bar for each meeting: short for there, taller for part of it, and tallest for missed.
+private struct WebStrips: View {
+    let rows: [WebStrip]
+    let colors: BudgetLiveTopic.Colors
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            ForEach(rows.indices, id: \.self) { index in
+                let row = rows[index]
+                HStack(alignment: .bottom, spacing: 10) {
+                    if let label = row.label {
+                        Text(label)
+                            .font(.footnote.weight(.semibold))
+                            .frame(width: 36, alignment: .leading)
+                    }
+                    VStack(alignment: .leading, spacing: 3) {
+                        bars(Array(row.marks))
+                        if row.label != nil { words(row) }
+                    }
+                    if row.label == nil { words(row) }
+                }
+                .accessibilityElement(children: .combine)
+            }
+        }
+    }
+
+    private func words(_ row: WebStrip) -> some View {
+        Text("\(row.text)\(row.note.map { ": \($0)" } ?? "")")
+            .font(.footnote)
+            .foregroundStyle(RiverheadTheme.textBody)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func bars(_ marks: [Character]) -> some View {
+        HStack(alignment: .bottom, spacing: 2) {
+            ForEach(marks.indices, id: \.self) { index in
+                RoundedRectangle(cornerRadius: 1.5, style: .continuous)
+                    .fill(marks[index] == "2" ? RiverheadTheme.title : marks[index] == "1" ? colors.mark : marks[index] == "0" ? colors.line : .clear)
+                    .frame(maxWidth: 7)
+                    .frame(height: marks[index] == "2" ? 20 : marks[index] == "1" ? 13 : 7)
+            }
+        }
+        .frame(height: 20, alignment: .bottom)
+        .accessibilityHidden(true)
     }
 }
 

@@ -19,7 +19,11 @@ struct NewsAndEventsView: View {
     private let agendasURL = URL(string: "https://www.townofriverheadny.gov/agendacenter")! // Official Agenda Center
 
     var body: some View {
-        List {
+        PageList(
+            "News and events",
+            topic: .board,
+            intro: "The Town’s own notices, calendar and meeting papers. They open inside the app."
+        ) {
             Section {
                 NavigationLink {
                     WebContentView(url: newsFlashURL, title: "News Flash")
@@ -44,8 +48,6 @@ struct NewsAndEventsView: View {
                 Text("These links open the Town’s official website pages inside the app.")
             }
         }
-        .navigationTitle("News & Events")
-        .navigationBarTitleDisplayMode(.inline)
     }
 
     @ViewBuilder

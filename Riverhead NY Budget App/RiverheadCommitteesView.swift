@@ -39,31 +39,31 @@ public struct RiverheadCommitteesView: View {
     public init() {}
 
     public var body: some View {
-        NavigationStack {
-            Group {
-                switch store.state {
-                case .idle, .loading:
-                    loadingView
-                case .failed(let message):
-                    errorView(message: message)
-                case .loaded(let committees):
-                    listView(committees: committees)
+        Group {
+            switch store.state {
+            case .idle, .loading:
+                loadingView
+                    .navigationTitle("Town committees")
+            case .failed(let message):
+                errorView(message: message)
+                    .navigationTitle("Town committees")
+            case .loaded(let committees):
+                listView(committees: committees)
+            }
+        }
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    Task { await store.refresh(forceNetwork: true) }
+                } label: {
+                    Image(systemName: "arrow.clockwise")
                 }
+                .accessibilityLabel("Refresh")
             }
-            .navigationTitle("Riverhead Committees")
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        Task { await store.refresh(forceNetwork: true) }
-                    } label: {
-                        Image(systemName: "arrow.clockwise")
-                    }
-                    .accessibilityLabel("Refresh")
-                }
-            }
-            .task {
-                await store.refresh(forceNetwork: false)
-            }
+        }
+        .task {
+            await store.refresh(forceNetwork: false)
         }
     }
 
@@ -102,7 +102,7 @@ public struct RiverheadCommitteesView: View {
             .filter { showOnlyWithVacancies ? ($0.vacancies ?? 0) > 0 : true }
             .sorted(by: sort.sorter)
 
-        return List {
+        return PageList("Town committees", topic: .board, intro: "Who sits on Riverhead’s boards, committees and councils, read from the Town’s website.") {
             Section {
                 controlsView(total: committees.count, shown: filtered.count)
             }
@@ -119,15 +119,15 @@ public struct RiverheadCommitteesView: View {
 
             Section {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Data source: Town of Riverhead website.")
+                    Text("From the Town of Riverhead’s website.")
                         .font(.footnote)
                         .foregroundStyle(.muted)
-                    Text("Vacancies/terms appear only when published on the source page (best-effort scrape).")
+                    Text("Vacancies and terms are shown only where the Town’s page gives them, and this reading of it can miss some.")
                         .font(.footnote)
                         .foregroundStyle(.muted)
 
                     if let last = store.lastUpdated {
-                        Text("Fetched: \(last.formatted(date: .abbreviated, time: .shortened))")
+                        Text("Read \(last.formatted(date: .abbreviated, time: .shortened))")
                             .font(.footnote)
                             .foregroundStyle(.muted)
                     }

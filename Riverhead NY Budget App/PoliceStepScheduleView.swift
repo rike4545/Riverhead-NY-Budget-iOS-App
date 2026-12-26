@@ -21,7 +21,11 @@ struct PoliceStepScheduleView: View {
     @State private var changeYear: Int = 2027
 
     var body: some View {
-        List {
+        PageList(
+            "Police pay steps",
+            topic: .pay,
+            intro: "How police pay rises with each year of service, and what the contracts for 2027 to 2030 add."
+        ) {
             ledeSection
             proposedContractsSection
             stepChangesSection
@@ -35,9 +39,6 @@ struct PoliceStepScheduleView: View {
             academyRuleSection
             sourceSection
         }
-        .listStyle(.insetGrouped)
-        .navigationTitle("Police Pay Steps")
-        .navigationBarTitleDisplayMode(.inline)
     }
 
     // MARK: - Lede
@@ -63,7 +64,7 @@ struct PoliceStepScheduleView: View {
         Section {
             VStack(alignment: .leading, spacing: 8) {
                 Text(PoliceContracts2027.statusLabel)
-                    .font(.caption.weight(.bold))
+                    .font(.footnote.weight(.bold))
                     .foregroundStyle(RiverheadTheme.brandCoral)
                 Text("On \(PoliceContracts2027.meetingDate) the Town Board \(PoliceContracts2027.adopted == true ? "approved" : "is asked to approve") new contracts with the two police unions: officers and detectives (PBA), and sergeants and lieutenants (SOA). The Town has published the pay tables, but not the rest of the contracts.")
                     .font(.subheadline)
@@ -88,12 +89,12 @@ struct PoliceStepScheduleView: View {
                     .fixedSize(horizontal: false, vertical: true)
                 ForEach([2027, 2028, 2029, 2030], id: \.self) { year in
                     HStack {
-                        Text(String(year)).font(.caption.weight(.semibold))
+                        Text(String(year)).font(.footnote.weight(.semibold))
                         Spacer()
                         Text("Police: \(year == 2027 ? "3.75% and $500" : "3.75%")")
-                            .font(.caption)
+                            .font(.footnote)
                         Text("CSEA: \(cseaLabel(year))")
-                            .font(.caption)
+                            .font(.footnote)
                             .foregroundStyle(.muted)
                     }
                     .accessibilityElement(children: .combine)
@@ -148,7 +149,7 @@ struct PoliceStepScheduleView: View {
                                 .font(.footnote.weight(.bold))
                                 .monospacedDigit()
                             Text("+\(c.change.formatted(.currency(code: "USD").precision(.fractionLength(2)))) (\((c.pct * 100).formatted(.number.precision(.fractionLength(2))))%)")
-                                .font(.caption2)
+                                .font(.footnote)
                                 .foregroundStyle(RiverheadTheme.brandCoral)
                                 .monospacedDigit()
                         }
@@ -179,7 +180,7 @@ struct PoliceStepScheduleView: View {
                         .monospacedDigit()
                     if i > 0 {
                         Text("+\((PoliceContracts2027.k9.rates[i] - PoliceContracts2027.k9.rates[i - 1]).formatted(.currency(code: "USD").precision(.fractionLength(2))))")
-                            .font(.caption2)
+                            .font(.footnote)
                             .foregroundStyle(RiverheadTheme.brandCoral)
                             .monospacedDigit()
                     }
@@ -196,7 +197,7 @@ struct PoliceStepScheduleView: View {
                             .font(.footnote)
                     }
                     Text("At \(PoliceContracts2027.k9.rates[1].formatted(.currency(code: "USD").precision(.fractionLength(0)))) each in 2027, the K-9 amount for \(officers.count) officer\(officers.count == 1 ? "" : "s") comes to \((PoliceContracts2027.k9.rates[1] * Double(officers.count)).formatted(.currency(code: "USD").precision(.fractionLength(0)))), if the unit keeps the same handlers.")
-                        .font(.caption)
+                        .font(.footnote)
                         .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -219,11 +220,11 @@ struct PoliceStepScheduleView: View {
                     .font(.subheadline)
                     .fixedSize(horizontal: false, vertical: true)
                 Text("This term is not in the agenda packet, which printed only the pay tables. It was reported by RiverheadLOCAL: \u{201C}\(PoliceContracts2027.longevityQuote)\u{201D}")
-                    .font(.caption)
+                    .font(.footnote)
                     .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
                 Link("Read the RiverheadLOCAL report", destination: PoliceContracts2027.longevityURL)
-                    .font(.caption.weight(.semibold))
+                    .font(.footnote.weight(.semibold))
             }
             .padding(.vertical, 2)
 
@@ -248,20 +249,20 @@ struct PoliceStepScheduleView: View {
                         Text(person.name)
                             .font(.footnote.weight(.semibold))
                         Text("\(person.title.replacingOccurrences(of: "  ", with: " ")) · \(person.union) · hired \(person.hireDate.formatted(date: .abbreviated, time: .omitted)) · 25 years on \(person.reaches25.formatted(date: .abbreviated, time: .omitted))")
-                            .font(.caption2)
+                            .font(.footnote)
                             .foregroundStyle(.muted)
                             .fixedSize(horizontal: false, vertical: true)
                         if person.baseRows.isEmpty {
                             Text("This title is not on either salary schedule, so no amount is shown.")
-                                .font(.caption2)
+                                .font(.footnote)
                                 .foregroundStyle(.muted)
                         } else {
                             HStack(spacing: 10) {
                                 ForEach([2028, 2029, 2030], id: \.self) { year in
                                     VStack(alignment: .leading, spacing: 1) {
-                                        Text(String(year)).font(.caption2).foregroundStyle(.muted)
+                                        Text(String(year)).font(.footnote).foregroundStyle(.muted)
                                         Text(person.amount(in: year).map(rangeText) ?? (person.reachesDuring(year) ? "from \(person.reaches25.formatted(.dateTime.month(.abbreviated).day()))" : "—"))
-                                            .font(.caption.weight(.semibold))
+                                            .font(.footnote.weight(.semibold))
                                             .monospacedDigit()
                                     }
                                 }
@@ -269,7 +270,7 @@ struct PoliceStepScheduleView: View {
                         }
                         if person.longevityPaid2025 > 0 {
                             Text("Longevity paid in 2025 under the current contract: \(Self.money(person.longevityPaid2025)).")
-                                .font(.caption2)
+                                .font(.footnote)
                                 .foregroundStyle(.muted)
                         }
                     }
@@ -314,20 +315,20 @@ struct PoliceStepScheduleView: View {
                 .font(.footnote.weight(.semibold))
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text(row.rates[0], format: .currency(code: "USD").precision(.fractionLength(0)))
-                    .font(.caption)
+                    .font(.footnote)
                     .foregroundStyle(.muted)
                     .monospacedDigit()
                 Image(systemName: "arrow.right")
-                    .font(.caption2)
+                    .font(.footnote)
                     .foregroundStyle(.muted)
                     .accessibilityHidden(true)
                 Text(row.rates[4], format: .currency(code: "USD").precision(.fractionLength(0)))
-                    .font(.caption.weight(.bold))
+                    .font(.footnote.weight(.bold))
                     .foregroundStyle(RiverheadTheme.brandNavy)
                     .monospacedDigit()
                 Spacer(minLength: 6)
                 Text("+\(Self.money(row.rates[4] - row.rates[0]))")
-                    .font(.caption.weight(.heavy))
+                    .font(.footnote.weight(.heavy))
                     .foregroundStyle(RiverheadTheme.brandCoral)
                     .monospacedDigit()
             }
@@ -409,7 +410,7 @@ struct PoliceStepScheduleView: View {
                     .monospacedDigit()
             }
             Text("Officers hired before 12/3/2012 reach the same top dollar figure a full year sooner — their schedule has no separate 6th-year step. The rest of that legacy ladder isn't reproduced in the contract text, because no one hired before 12/3/2012 is still climbing it 13+ years later; every such officer is already at or near the top.")
-                .font(.caption)
+                .font(.footnote)
                 .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         } header: {
@@ -453,29 +454,29 @@ struct PoliceStepScheduleView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(alignment: .firstTextBaseline) {
                         Text("\(ex.fromStep) → \(ex.toStep)")
-                            .font(.caption.weight(.semibold))
+                            .font(.footnote.weight(.semibold))
                             .foregroundStyle(RiverheadTheme.brandNavy)
                             .fixedSize(horizontal: false, vertical: true)
                         Spacer(minLength: 8)
                         Text("\(ex.officerCount)")
-                            .font(.caption2.weight(.heavy))
+                            .font(.footnote.weight(.heavy))
                             .foregroundStyle(.muted)
                     }
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
                         Text(ex.actual2025, format: .currency(code: "USD").precision(.fractionLength(0)))
-                            .font(.caption)
+                            .font(.footnote)
                             .foregroundStyle(.muted)
                             .monospacedDigit()
                         Image(systemName: "arrow.right")
-                            .font(.caption2)
+                            .font(.footnote)
                             .foregroundStyle(.muted)
                         Text(ex.actual2026, format: .currency(code: "USD").precision(.fractionLength(0)))
-                            .font(.caption.weight(.bold))
+                            .font(.footnote.weight(.bold))
                             .foregroundStyle(RiverheadTheme.brandNavy)
                             .monospacedDigit()
                         Spacer(minLength: 6)
                         Text("+\(ex.raise, format: .currency(code: "USD").precision(.fractionLength(0)))")
-                            .font(.caption.weight(.heavy))
+                            .font(.footnote.weight(.heavy))
                             .foregroundStyle(RiverheadTheme.brandCoral)
                             .monospacedDigit()
                     }
@@ -484,7 +485,7 @@ struct PoliceStepScheduleView: View {
             }
 
             Text("Every group's actual 2026 pay equals the contract's next-step 2026 rate plus a flat $2,550 that isn't itemized in Article XXXVI's base table — likely a holiday-pay or similar stipend the Board's authorized listing folds into “annual salary.” Not confirmed against contract text beyond Article XXXVI and Appendix B.")
-                .font(.caption2)
+                .font(.footnote)
                 .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
         } header: {
@@ -513,9 +514,9 @@ struct PoliceStepScheduleView: View {
         Section {
             VStack(alignment: .leading, spacing: 3) {
                 Text(PBAStepSchedule.sourceTitle)
-                    .font(.caption.weight(.semibold))
+                    .font(.footnote.weight(.semibold))
                 Text(PBAStepSchedule.sourceNote)
-                    .font(.caption2)
+                    .font(.footnote)
                     .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -523,9 +524,9 @@ struct PoliceStepScheduleView: View {
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(PBAStepSchedule.realRaiseSourceTitle)
-                    .font(.caption.weight(.semibold))
+                    .font(.footnote.weight(.semibold))
                 Text(PBAStepSchedule.realRaiseSourceNote)
-                    .font(.caption2)
+                    .font(.footnote)
                     .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }

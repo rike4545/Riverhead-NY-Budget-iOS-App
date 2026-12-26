@@ -28,7 +28,6 @@ struct RootView: View {
 
 #Preview {
     RootView()
-        .environmentObject(RBCivicToolkitStore())
         .environmentObject(RBSixSigmaStore())
         .environment(RBBudgetStore())
 }

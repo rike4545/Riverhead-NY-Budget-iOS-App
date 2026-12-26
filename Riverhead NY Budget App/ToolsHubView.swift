@@ -24,9 +24,9 @@ struct ToolsHubView: View {
                 HubPage("/outliers/")
                 HubPage("/contracts/")
                 HubPage("/glossary/")
-                HubLink("The 2027 budget, line by line", "Every account line: what was spent, what was asked for and what was adopted.", symbol: "list.bullet.rectangle.fill", topic: .budget) { BudgetSupplementExplorerView() }
+                HubLink("The 2027 budget, line by line", "Every account line: what was spent, what was asked for and what was adopted.", symbol: "list.bullet.rectangle.fill", topic: .budget) { SupplementLineExplorerView() }
                 HubLink("Town Code", "Search Riverhead’s laws on eCode360.", symbol: "books.vertical.fill", topic: .board) { ECode360ScrapeView() }
-                HubLink("Map of Town projects", "Where the Town’s building projects are.", symbol: "map.fill", topic: .land) { RBCapitalProjectsMapView() }
+                HubPage("/capital-spending/")
             }
             HubCard("Work something out") {
                 HubPage("/tax-bill/")
@@ -49,13 +49,12 @@ struct ToolsHubView: View {
             HubCard("Money in politics") {
                 HubPage("/campaign-finance/")
                 HubPage("/donation-map/")
-                HubLink("The $1,000 rule", "How gifts are added up under the Town’s ethics code, and what to look for in a filing.", symbol: "checkmark.shield.fill", topic: .elections) { RiverheadCampaignContributionsView() }
             }
             HubCard("Plan and write") {
                 HubLink("Ask AI", "Questions about the budget, answered from this app’s figures.", symbol: "sparkles", topic: .help) { AskAIView() }
                 HubLink("Meeting notes", "Your questions for a Town Board meeting.", symbol: "square.and.pencil", topic: .board) { MeetingNotesView() }
                 HubPage("/fiscal-impact-helper/")
-                HubLink("Energy and internet costs", "Checklists for a lower bill, and a list of internet service problems.", symbol: "bolt.fill", topic: .taxes) { CostOfLivingToolkitsView() }
+                HubLink("Internet service log", "A dated record of outages, slow service and price rises.", symbol: "wifi.exclamationmark", topic: .taxes) { InternetServiceLogView() }
                 HubLink("Improvement projects", "Track a fix from the problem to the result, in five steps.", symbol: "checklist", topic: .spending) { SixSigmaProcessImprovementShiftView() }
             }
         }

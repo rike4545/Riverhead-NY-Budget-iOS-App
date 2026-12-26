@@ -47,16 +47,14 @@ final class RBSixSigmaStore: ObservableObject {
     // MARK: - Private
 
     private let backend: Backend
-    private let seedIfEmpty: Bool
 
     private var pendingSaveTask: Task<Void, Never>?
     private var isLoadedOnce = false
 
     // MARK: - Init
 
-    init(backend: Backend = Backend.fileSystem, seedIfEmpty: Bool = true) {
+    init(backend: Backend = Backend.fileSystem) {
         self.backend = backend
-        self.seedIfEmpty = seedIfEmpty
         load()
     }
 
@@ -67,9 +65,6 @@ final class RBSixSigmaStore: ObservableObject {
             loadState = .loaded
             isLoadedOnce = true
             lastLoadedAt = Date()
-            if seedIfEmpty, projects.isEmpty {
-                projects = Self.seedProjects()
-            }
             return
         }
 
@@ -88,11 +83,6 @@ final class RBSixSigmaStore: ObservableObject {
                     self.loadState = .loaded
                     self.lastLoadedAt = Date()
                     self.isLoadedOnce = true
-
-                    if self.seedIfEmpty, self.projects.isEmpty {
-                        self.projects = Self.seedProjects()
-                        self.scheduleSave()
-                    }
                 }
             } catch {
                 let ns = error as NSError
@@ -105,10 +95,6 @@ final class RBSixSigmaStore: ObservableObject {
 
                     if isMissingFile {
                         self.loadState = .loaded
-                        if self.seedIfEmpty {
-                            self.projects = Self.seedProjects()
-                            self.scheduleSave()
-                        }
                     } else {
                         self.loadState = .failed(error.localizedDescription)
                     }
@@ -242,42 +228,5 @@ final class RBSixSigmaStore: ObservableObject {
     private var fileURL: URL {
         RBAppDirectories.applicationSupportDirectory(appFolder: "RiverheadNY")
             .appendingPathComponent("rb_sixsigma_projects.json", isDirectory: false)
-    }
-
-    // MARK: - Seed
-
-    private static func seedProjects() -> [RBSixSigmaProject] {
-        let now = Date()
-        return [
-            RBSixSigmaProject(
-                title: "Reduce peak electricity demand",
-                owner: "Town Admin",
-                department: "Facilities",
-                createdAt: now,
-                updatedAt: now,
-                problemStatement: "Monthly demand peaks are driving avoidable energy charges and volatility.",
-                goalStatement: "Reduce peak demand by 10–15% without reducing services.",
-                scopeIn: "Town Hall + key facilities; operating schedule; basic controls",
-                scopeOut: "Major capital rebuilds",
-                phase: .define,
-                metrics: [
-                    RBSixSigmaMetric(name: "Peak kW", unit: "kW"),
-                    RBSixSigmaMetric(name: "kWh / month", unit: "kWh")
-                ]
-            ),
-            RBSixSigmaProject(
-                title: "Shorten permit processing cycle time",
-                owner: "Planning",
-                department: "Planning / Building",
-                createdAt: now,
-                updatedAt: now,
-                problemStatement: "Permit cycle times are inconsistent, creating uncertainty for residents and businesses.",
-                goalStatement: "Cut average cycle time by 20% while maintaining quality/compliance.",
-                scopeIn: "Intake → review → decision workflow",
-                scopeOut: "Policy changes outside department control",
-                phase: .define,
-                metrics: [RBSixSigmaMetric(name: "Avg cycle time", unit: "days")]
-            )
-        ]
     }
 }

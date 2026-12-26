@@ -375,8 +375,13 @@ struct NativeUnifiedSearchView: View {
     ]
 
     var body: some View {
-        ScrollView {
-            LazyVStack(alignment: .leading, spacing: 14) {
+        PageScroll(
+            "Search all records",
+            topic: .help,
+            introWords: AttributedString("Budget lines, employee pay, authorized salaries, Town Board votes and the pages of Town documents, in one box."),
+            isLong: true,
+            showsTopic: false
+        ) {
                 Picker("Search mode", selection: $mode) {
                     ForEach(RiverheadSearchMode.allCases) { mode in
                         Text(mode.rawValue).tag(mode)
@@ -391,12 +396,7 @@ struct NativeUnifiedSearchView: View {
                 } else {
                     askContent
                 }
-            }
-            .padding(16)
         }
-        .background(RiverheadTheme.Surface.page.ignoresSafeArea())
-        .navigationTitle("Search")
-        .navigationBarTitleDisplayMode(.inline)
         .task {
             apiKey = OpenAIKeychain.loadAPIKey() ?? ""
             await loadCoreIfNeeded()
@@ -484,7 +484,7 @@ struct NativeUnifiedSearchView: View {
                     .foregroundStyle(.muted)
                 if let manifest {
                     Text("\(manifest.total.formatted()) indexed records • schema v\(manifest.version)")
-                        .font(.caption)
+                        .font(.footnote)
                         .foregroundStyle(.muted)
                 }
             }
@@ -506,7 +506,7 @@ struct NativeUnifiedSearchView: View {
                 Spacer()
                 if !selectedTypes.isEmpty {
                     Button("Clear") { selectedTypes.removeAll() }
-                        .font(.caption)
+                        .font(.footnote)
                 }
             }
 
@@ -522,7 +522,7 @@ struct NativeUnifiedSearchView: View {
                             }
                         } label: {
                             Label(type.label, systemImage: type.systemImage)
-                                .font(.caption.weight(.semibold))
+                                .font(.footnote.weight(.semibold))
                                 .padding(.horizontal, 9)
                                 .padding(.vertical, 6)
                                 .foregroundStyle(selected ? RiverheadTheme.onFill : RiverheadTheme.textPrimary)
@@ -580,13 +580,13 @@ struct NativeUnifiedSearchView: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Label(entry.t.label, systemImage: entry.t.systemImage)
-                    .font(.caption2.weight(.bold))
+                    .font(.footnote.weight(.bold))
                     // The words and the symbol carry the kind; the website stopped tinting kinds in status colours too.
                     .foregroundStyle(RiverheadTheme.textSecondary)
                 Spacer()
                 if let value = entry.v {
                     Text(value.formatted(.currency(code: "USD").precision(.fractionLength(0))))
-                        .font(.caption.monospacedDigit().weight(.bold))
+                        .font(.footnote.monospacedDigit().weight(.bold))
                         .foregroundStyle(RiverheadTheme.textPrimary)
                 }
             }
@@ -597,12 +597,12 @@ struct NativeUnifiedSearchView: View {
                 .multilineTextAlignment(.leading)
 
             Text(searchSnippet(entry.x, terms: RiverheadSearchScorer.findTerms(query)))
-                .font(.caption)
+                .font(.footnote)
                 .foregroundStyle(.muted)
                 .lineLimit(4)
 
             Text(entry.u)
-                .font(.caption2.monospaced())
+                .font(.footnote.monospaced())
                 .foregroundStyle(.muted)
                 .lineLimit(1)
         }
@@ -621,7 +621,7 @@ struct NativeUnifiedSearchView: View {
                     keyDraft = ""
                     showKeyPanel.toggle()
                 }
-                .font(.caption.weight(.semibold))
+                .font(.footnote.weight(.semibold))
             }
 
             Text("The question is answered only from records retrieved from the same search index shown in Find Records. The source records stay visible below the answer.")
@@ -653,7 +653,7 @@ struct NativeUnifiedSearchView: View {
                         }
                     }
                     Text("Stored only in this device's Keychain. The key is sent directly to OpenAI when you ask a question.")
-                        .font(.caption2)
+                        .font(.footnote)
                         .foregroundStyle(.muted)
                 }
             }
@@ -673,7 +673,7 @@ struct NativeUnifiedSearchView: View {
 
             if let aiError {
                 Label(aiError, systemImage: "exclamationmark.triangle.fill")
-                    .font(.caption)
+                    .font(.footnote)
                     .foregroundStyle(.inkOrange)
             }
         }
@@ -720,7 +720,7 @@ struct NativeUnifiedSearchView: View {
     private func aiSourceRow(number: Int, entry: RiverheadSearchEntry) -> some View {
         HStack(alignment: .top, spacing: 9) {
             Text("\(number)")
-                .font(.caption.monospacedDigit().bold())
+                .font(.footnote.monospacedDigit().bold())
                 .foregroundStyle(RiverheadTheme.onFill)
                 .frame(width: 24, height: 24)
                 .background(RiverheadTheme.accent, in: Circle())
@@ -730,7 +730,7 @@ struct NativeUnifiedSearchView: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(RiverheadTheme.textPrimary)
                 Text(entry.x)
-                    .font(.caption)
+                    .font(.footnote)
                     .foregroundStyle(.muted)
                     .lineLimit(3)
             }

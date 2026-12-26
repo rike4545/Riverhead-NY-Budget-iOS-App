@@ -10,7 +10,11 @@ struct ECode360ScrapeView: View {
     @State private var reloadID = UUID()
 
     var body: some View {
-        List {
+        PageList(
+            "Town Code",
+            topic: .board,
+            intro: "Riverhead’s laws, chapter by chapter, from eCode360, which publishes them for the Town."
+        ) {
             Section("Source") {
                 Link(destination: sourceURL) {
                     Label("Open eCode360 source page", systemImage: "link")
@@ -61,8 +65,6 @@ struct ECode360ScrapeView: View {
                 }
             }
         }
-        .navigationTitle("Town Code (eCode360)")
-        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {

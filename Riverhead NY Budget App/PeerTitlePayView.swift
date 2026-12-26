@@ -103,7 +103,11 @@ struct PeerTitlePayView: View {
     private let groups = ["All", "Elected", "Police", "Civilian"]
 
     var body: some View {
-        List {
+        PageList(
+            "The same job in other towns",
+            topic: .pay,
+            intro: "Riverhead’s salaries, job by job, beside Southampton’s and Southold’s."
+        ) {
             if let doc {
                 answerSection(doc)
                 Section {
@@ -120,9 +124,6 @@ struct PeerTitlePayView: View {
                                        description: Text("The app's bundled peer-title-pay.json is missing. The next data sync adds it."))
             }
         }
-        .listStyle(.insetGrouped)
-        .navigationTitle("Same Job, Other Towns")
-        .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $query, prompt: "Search a job title")
     }
 
@@ -189,7 +190,7 @@ struct PeerTitlePayView: View {
             Text(PeerTitlePayDocument.towns.compactMap { town in
                 t.towns[town]?.current.map { "\(town) \(money($0.median))" }
             }.joined(separator: " · "))
-                .font(.caption2)
+                .font(.footnote)
                 .foregroundStyle(.muted)
                 .monospacedDigit()
         }
@@ -198,17 +199,17 @@ struct PeerTitlePayView: View {
 
     private func methodSection(_ doc: PeerTitlePayDocument) -> some View {
         Section("How this is worked out") {
-            Text(doc.method).font(.caption)
+            Text(doc.method).font(.footnote)
             ForEach(doc.caveats, id: \.self) { c in
-                Label(c, systemImage: "info.circle").font(.caption)
+                Label(c, systemImage: "info.circle").font(.footnote)
             }
             ForEach(doc.sources) { s in
                 if let u = s.url, let url = URL(string: u) {
                     Link(destination: url) {
-                        Label("\(s.title)", systemImage: "doc.text").font(.caption)
+                        Label("\(s.title)", systemImage: "doc.text").font(.footnote)
                     }
                 } else {
-                    Label(s.title, systemImage: "doc.text").font(.caption)
+                    Label(s.title, systemImage: "doc.text").font(.footnote)
                 }
             }
         }
@@ -270,7 +271,7 @@ struct PeerTitlePayDetailView: View {
                                     Text(money(p.stat.median)).font(.footnote.weight(.semibold)).monospacedDigit()
                                 }
                                 Text(detailLine(p.stat))
-                                    .font(.caption2)
+                                    .font(.footnote)
                                     .foregroundStyle(.muted)
                                     .monospacedDigit()
                             }
@@ -288,7 +289,7 @@ struct PeerTitlePayDetailView: View {
                             }
                             .accessibilityElement(children: .combine)
                             Text("\(signedPct(nominal)) before inflation; New York-area prices rose \(pct(inflation(s.year, c.year))) over the same years.")
-                                .font(.caption2)
+                                .font(.footnote)
                                 .foregroundStyle(.muted)
                         }
                     }
@@ -296,7 +297,7 @@ struct PeerTitlePayDetailView: View {
             }
             Section {
                 Text("A median moves with who holds the title, how many are new and how many senior, as well as with the pay scale. Salaries only: no benefits, overtime, longevity or stipends.")
-                    .font(.caption)
+                    .font(.footnote)
                     .foregroundStyle(.muted)
             }
         }

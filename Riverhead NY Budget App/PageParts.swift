@@ -205,6 +205,8 @@ struct FigureTable: View {
                         Text(value)
                             .monospacedDigit()
                             .fontWeight(line.isTotal ? .bold : .regular)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
                     }
                 }
                 .font(.subheadline)
@@ -246,6 +248,7 @@ struct PageLinkLabel: View {
                 .foregroundStyle(.muted)
                 .accessibilityHidden(true)
         }
+        .padding(.vertical, 8)
         .frame(minHeight: 44)
         .contentShape(Rectangle())
     }

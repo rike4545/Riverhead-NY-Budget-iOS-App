@@ -102,7 +102,11 @@ struct SupplementLineExplorerView: View {
     }
 
     var body: some View {
-        List {
+        PageList(
+            "The budget, line by line",
+            topic: .budget,
+            intro: "Every spending line in the Budget Supplement: what was spent, what was asked for and what was adopted."
+        ) {
             Section {
                 Picker("Fund", selection: $fundFilter) {
                     ForEach(funds, id: \.self) { Text($0).tag($0) }
@@ -126,14 +130,12 @@ struct SupplementLineExplorerView: View {
                 }
                 if filtered.count > 300 {
                     Text("Showing the first 300. Narrow with search or filters.")
-                        .font(.caption)
+                        .font(.footnote)
                         .foregroundStyle(.muted)
                 }
             }
         }
         .searchable(text: $query, prompt: "Search account name or code")
-        .navigationTitle("Line-Item Ledger")
-        .navigationBarTitleDisplayMode(.inline)
     }
 
     private func lineRow(_ line: LedgerRow) -> some View {
@@ -146,7 +148,7 @@ struct SupplementLineExplorerView: View {
                 controlBadge(line.control)
             }
             Text("\(line.fund) · \(line.account)")
-                .font(.caption2)
+                .font(.footnote)
                 .foregroundStyle(.muted)
 
             HStack(spacing: 0) {
@@ -162,7 +164,7 @@ struct SupplementLineExplorerView: View {
                     "\(over ? "+" : "")\(ob.formatted(.currency(code: "USD").precision(.fractionLength(0)))) vs run-rate",
                     systemImage: over ? "arrow.up.right" : "arrow.down.right"
                 )
-                .font(.caption.weight(.semibold))
+                .font(.footnote.weight(.semibold))
                 .foregroundStyle(over ? RiverheadTheme.brandCoral : RiverheadTheme.brandMint)
             }
         }
@@ -171,9 +173,9 @@ struct SupplementLineExplorerView: View {
 
     private func col(_ label: String, _ value: Double?, tint: Color = .primary) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(label).font(.caption2).foregroundStyle(.muted)
+            Text(label).font(.footnote).foregroundStyle(.muted)
             Text(value.map { $0.formatted(.currency(code: "USD").notation(.compactName).precision(.fractionLength(0...1))) } ?? "—")
-                .font(.caption.weight(.semibold))
+                .font(.footnote.weight(.semibold))
                 .foregroundStyle(tint)
                 .minimumScaleFactor(0.7)
                 .lineLimit(1)
@@ -187,11 +189,11 @@ struct SupplementLineExplorerView: View {
             case "controllable": return ("CONTROLLABLE", RiverheadTheme.brandSky)
             case "personnel": return ("PERSONNEL", RiverheadTheme.brandNavy)
             case "mandated": return ("MANDATED", .muted)
-            default: return (c.uppercased(), .muted)
+            default: return (c, .muted)
             }
         }()
         return Text(label)
-            .font(.caption2.weight(.bold))
+            .font(.footnote.weight(.bold))
             .padding(.horizontal, 6).padding(.vertical, 2)
             .background(tint.opacity(0.15), in: Capsule())
             .foregroundStyle(tint)

@@ -138,6 +138,8 @@ struct PageBand: View {
     let intro: AttributedString
     /// How far the first card lies over the band.
     var overlap: CGFloat = 0
+    /// Whether it links to the topic's pages. A topic's own page does not.
+    var showsTopic = true
 
     private var colors: BudgetLiveTopic.Colors { topic.colors }
 
@@ -153,7 +155,7 @@ struct PageBand: View {
                 .foregroundStyle(RiverheadTheme.textSub)
             HStack(alignment: .bottom, spacing: 12) {
                 VStack(alignment: .leading, spacing: 10) {
-                    TopicChip(topic: topic)
+                    if showsTopic { TopicChip(topic: topic) }
                     Text("Independent, unofficial project")
                         .font(.footnote)
                         .foregroundStyle(RiverheadTheme.textSub)
@@ -216,10 +218,11 @@ private struct PageTop: View {
     let topic: BudgetLiveTopic
     let intro: AttributedString
     let plain: PlainEnglish?
+    var showsTopic = true
 
     var body: some View {
         VStack(spacing: 0) {
-            PageBand(title: title, topic: topic, intro: intro, overlap: plain == nil ? 0 : Self.overlap)
+            PageBand(title: title, topic: topic, intro: intro, overlap: plain == nil ? 0 : Self.overlap, showsTopic: showsTopic)
             if let plain {
                 PlainEnglishCard(plain: plain, topic: topic)
                     .padding(.horizontal, 16)
@@ -239,20 +242,22 @@ struct PageScroll<Content: View>: View {
     private let plain: PlainEnglish?
     private let spacing: CGFloat
     private let isLong: Bool
+    private let showsTopic: Bool
     private let content: Content
 
-    init(_ title: String, topic: BudgetLiveTopic, intro: String, plain: PlainEnglish? = nil, spacing: CGFloat = 16, @ViewBuilder content: () -> Content) {
-        self.init(title, topic: topic, introWords: markdown(intro), plain: plain, spacing: spacing, content: content)
+    init(_ title: String, topic: BudgetLiveTopic, intro: String, plain: PlainEnglish? = nil, spacing: CGFloat = 16, showsTopic: Bool = true, @ViewBuilder content: () -> Content) {
+        self.init(title, topic: topic, introWords: markdown(intro), plain: plain, spacing: spacing, showsTopic: showsTopic, content: content)
     }
 
     /// A long page draws its cards as they come onto the screen.
-    init(_ title: String, topic: BudgetLiveTopic, introWords: AttributedString, plain: PlainEnglish? = nil, spacing: CGFloat = 16, isLong: Bool = false, @ViewBuilder content: () -> Content) {
+    init(_ title: String, topic: BudgetLiveTopic, introWords: AttributedString, plain: PlainEnglish? = nil, spacing: CGFloat = 16, isLong: Bool = false, showsTopic: Bool = true, @ViewBuilder content: () -> Content) {
         self.title = title
         self.topic = topic
         self.intro = introWords
         self.plain = plain
         self.spacing = spacing
         self.isLong = isLong
+        self.showsTopic = showsTopic
         self.content = content()
     }
 
@@ -269,7 +274,7 @@ struct PageScroll<Content: View>: View {
 
     @ViewBuilder
     private var cards: some View {
-        PageTop(title: title, topic: topic, intro: intro, plain: plain)
+        PageTop(title: title, topic: topic, intro: intro, plain: plain, showsTopic: showsTopic)
         Group { content }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 16)
@@ -428,8 +433,8 @@ struct FigureTile: View {
                 .font(.title2.bold())
                 .monospacedDigit()
                 .foregroundStyle(RiverheadTheme.title)
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
+                .lineLimit(2)
+                .minimumScaleFactor(0.7)
             Text(label)
                 .font(.subheadline)
                 .foregroundStyle(RiverheadTheme.textBody)

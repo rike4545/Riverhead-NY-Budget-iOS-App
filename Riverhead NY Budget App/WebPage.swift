@@ -130,6 +130,7 @@ indirect enum WebBlock: Decodable, Sendable {
     case quote([WebBlock])
     case links([WebLink])
     case source(status: String, text: WebText)
+    case strips([WebStrip])
     case plain(WebPlain)
     /// A kind of piece this version of the app does not know. It is left out.
     case unknown
@@ -157,6 +158,7 @@ indirect enum WebBlock: Decodable, Sendable {
         case "quote": self = .quote(try box.decode([WebBlock].self, forKey: .blocks))
         case "links": self = .links(try box.decode([WebLink].self, forKey: .links))
         case "source": self = .source(status: try box.decode(String.self, forKey: .status), text: try box.decode(WebText.self, forKey: .text))
+        case "strips": self = .strips(try box.decode([WebStrip].self, forKey: .rows))
         case "plain": self = .plain(try WebPlain(from: decoder))
         default: self = .unknown
         }
@@ -181,6 +183,14 @@ struct WebFact: Decodable, Sendable {
     let value: WebText
     let width: Double?
     let color: String?
+}
+
+/// A row of small bars, one for each meeting of a year: 0 for there, 1 for part of it, 2 for missed.
+struct WebStrip: Decodable, Sendable {
+    let label: String?
+    let text: String
+    let note: String?
+    let marks: String
 }
 
 struct WebLink: Decodable, Sendable {
@@ -328,6 +338,7 @@ extension WebBlock {
         case .quote(let blocks): blocks.map(\.said).joined(separator: " ")
         case .more(let title, let fact, let blocks): "\(title) \(fact?.plain ?? "") \(blocks.map(\.said).joined(separator: " "))"
         case .chart(let chart): chart.title
+        case .strips(let rows): rows.map { "\($0.label ?? "") \($0.text) \($0.note ?? "")" }.joined(separator: " ")
         case .links(let links): links.map { "\($0.title) \($0.detail ?? "")" }.joined(separator: " ")
         case .plain(let box): "\(box.title) \(box.blocks.map(\.said).joined(separator: " "))"
         case .unknown: ""

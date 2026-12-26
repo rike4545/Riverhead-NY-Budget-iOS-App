@@ -23,12 +23,11 @@ struct FunnySidenoteView: View {
     ]
 
     var body: some View {
-        List {
-            Section {
-                header
-                    .listRowInsets(EdgeInsets(top: 12, leading: 16, bottom: 8, trailing: 16))
-                    .listRowBackground(Color.clear)
-            }
+        PageList(
+            "A lighter note",
+            topic: .help,
+            intro: "Two short local videos, for a break from the spreadsheets."
+        ) {
 
             Section("Videos") {
                 ForEach(videos) { video in
@@ -40,13 +39,6 @@ struct FunnySidenoteView: View {
                 }
             }
         }
-        .listStyle(.insetGrouped)
-        .scrollContentBackground(.hidden)
-        .background(RiverheadTheme.backgroundGradient.ignoresSafeArea())
-        .contentMargins(.bottom, 18, for: .scrollContent)
-        .tint(RiverheadTheme.accent)
-        .navigationTitle("Funny Sidenote")
-        .navigationBarTitleDisplayMode(.inline)
     }
 
     private var header: some View {
@@ -103,7 +95,7 @@ private struct FunnySidenoteVideoRow: View {
             Spacer()
 
             Image(systemName: "chevron.right")
-                .font(.caption)
+                .font(.footnote)
                 .foregroundStyle(RiverheadTheme.brandTeal.opacity(0.7))
         }
         .padding(.vertical, 10)

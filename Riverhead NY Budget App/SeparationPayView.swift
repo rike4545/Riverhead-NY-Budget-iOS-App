@@ -21,7 +21,11 @@ struct SeparationPayView: View {
     private let summary = SeparationPay.summary
 
     var body: some View {
-        List {
+        PageList(
+            "Separation pay",
+            topic: .pay,
+            intro: "What the Town owes employees for unused leave, and what it has paid people in the year they left."
+        ) {
             framingSection
             liabilitySection
             cashSection
@@ -29,9 +33,6 @@ struct SeparationPayView: View {
             whyNowSection
             caveatsSection
         }
-        .listStyle(.insetGrouped)
-        .navigationTitle("Separation Pay")
-        .navigationBarTitleDisplayMode(.inline)
     }
 
     private var framingSection: some View {
@@ -52,7 +53,7 @@ struct SeparationPayView: View {
             let maxAmt = SeparationPay.liability.map(\.amount).max() ?? 1
             ForEach(SeparationPay.liability) { y in
                 HStack(spacing: 8) {
-                    Text(y.asOf).font(.caption2).foregroundStyle(.muted).frame(width: 108, alignment: .leading)
+                    Text(y.asOf).font(.footnote).foregroundStyle(.muted).frame(width: 108, alignment: .leading)
                     GeometryReader { geo in
                         RoundedRectangle(cornerRadius: 3)
                             .fill(Color.inkRed.opacity(0.75))
@@ -61,15 +62,15 @@ struct SeparationPayView: View {
                     }
                     .frame(height: 16)
                     Text(money(y.amount))
-                        .font(.caption2.weight(.bold)).monospacedDigit()
+                        .font(.footnote.weight(.bold)).monospacedDigit()
                         .frame(width: 84, alignment: .trailing)
                 }
             }
 
             Text("Read this before quoting the jump: \(SeparationPay.gasb101Note)")
-                .font(.caption).foregroundStyle(.muted)
+                .font(.footnote).foregroundStyle(.muted)
             Text("Source: \(SeparationPay.liabilitySource)")
-                .font(.caption2).foregroundStyle(.muted)
+                .font(.footnote).foregroundStyle(.muted)
         } header: {
             Label("What the Town says it owes", systemImage: "doc.text.magnifyingglass")
         }
@@ -101,7 +102,7 @@ struct SeparationPayView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(SeparationPay.label(g.group)).font(.footnote.weight(.semibold))
                     Text("\(g.separations) separations · \(money(g.excessOverCareerAverage)) above career average · median year \(money(g.medianFinalYearResidual))")
-                        .font(.caption2).foregroundStyle(.muted)
+                        .font(.footnote).foregroundStyle(.muted)
                 }
                 .padding(.vertical, 1)
             }
@@ -123,10 +124,10 @@ struct SeparationPayView: View {
     private var caveatsSection: some View {
         Section {
             ForEach(SeparationPay.caveats, id: \.self) { c in
-                Label(c, systemImage: "info.circle").font(.caption).foregroundStyle(.muted)
+                Label(c, systemImage: "info.circle").font(.footnote).foregroundStyle(.muted)
             }
             Text("What's missing: \(SeparationPay.whatWouldSettleIt)")
-                .font(.caption).foregroundStyle(.muted)
+                .font(.footnote).foregroundStyle(.muted)
         } header: {
             Label("The limits of this analysis", systemImage: "exclamationmark.triangle")
         }
@@ -134,7 +135,7 @@ struct SeparationPayView: View {
 
     private func stat(_ label: String, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 1) {
-            Text(label.uppercased()).font(.caption2.weight(.bold)).foregroundStyle(.muted)
+            Text(label).font(.footnote.weight(.bold)).foregroundStyle(.muted)
             Text(value).font(.subheadline.weight(.semibold)).monospacedDigit()
         }
         .frame(maxWidth: .infinity, alignment: .leading)

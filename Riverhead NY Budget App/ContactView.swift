@@ -30,56 +30,29 @@ struct ContactView: View {
     )
 
     var body: some View {
-        List {
-            Section {
+        PageScroll("Contact Town Hall", topic: .help, intro: "Town Hall is at 4 West Second Street, Riverhead, NY 11901.") {
+            PageCard {
                 Map(position: $cameraPosition, interactionModes: [.all]) {
                     Marker("Riverhead Town Hall", coordinate: townHallCoordinate)
                         .tint(.inkRed)
                 }
                 .frame(height: 220)
-                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-            } header: {
-                Text("Town Hall")
-            } footer: {
-                Text("Town of Riverhead • 4 West Second Street • Riverhead, NY 11901")
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                Button { openURL(phoneURL) } label: { PageLinkLabel(title: "Call Town Hall", detail: "631-727-3200", symbol: "phone.fill") }
+                    .buttonStyle(.plain)
+                Divider()
+                Button { openInMaps() } label: { PageLinkLabel(title: "Directions", detail: "In Apple Maps", symbol: "map.fill") }
+                    .buttonStyle(.plain)
             }
-
-            Section("Contact") {
-                Button {
-                    openURL(phoneURL)
-                } label: {
-                    Label("Call Town Hall", systemImage: "phone.fill")
-                }
-
-                Button {
-                    openInMaps()
-                } label: {
-                    Label("Open in Maps", systemImage: "map.fill")
-                }
-
-                NavigationLink {
-                    WebContentView(url: contactURL, title: "Contact")
-                } label: {
-                    Label("Contact Page", systemImage: "link")
-                }
-
-                NavigationLink {
-                    WebContentView(url: directoryURL, title: "Staff Directory")
-                } label: {
-                    Label("Staff Directory", systemImage: "person.2.fill")
-                }
+            HubCard("On the Town’s website") {
+                HubSite("Contact page", "Office hours and how to reach each office.", symbol: "building.columns.fill", address: contactURL.absoluteString)
+                HubSite("Staff directory", "People and phone numbers, by department.", symbol: "person.2.fill", address: directoryURL.absoluteString)
+                HubLink("Departments", "The office to call for each kind of question.", symbol: "building.2.fill", topic: .board) { DepartmentsView() }
             }
-
-            Section("Feedback") {
-                NavigationLink {
-                    ContactComposerView()
-                } label: {
-                    Label("Send App Feedback", systemImage: "envelope.fill")
-                }
+            HubCard("About this app") {
+                HubSite("Send feedback", "Tell the developer what works and what doesn’t. The Town does not see it.", symbol: "square.and.pencil", address: "https://qualtricsxmm8q5gxrhq.qualtrics.com/jfe/form/SV_1TvkCrIKgaEYHPM")
             }
         }
-        .navigationTitle("Contact")
-        .navigationBarTitleDisplayMode(.inline)
     }
 
     private func openInMaps() {
@@ -93,33 +66,3 @@ struct ContactView: View {
 
 }
 
-// MARK: - Simple feedback composer
-
-private struct ContactComposerView: View {
-    @Environment(\.dismiss) private var dismiss
-    @State private var message = ""
-
-    var body: some View {
-        Form {
-            Section("Message") {
-                TextEditor(text: $message)
-                    .frame(minHeight: 160)
-            }
-
-            Section {
-                Button("Copy to Clipboard") {
-                    UIPasteboard.general.string = message
-                }
-            } footer: {
-                Text("This view copies your feedback message so you can paste it into an email or form. If you prefer, use the Contact Page link to reach the Town directly.")
-            }
-        }
-        .navigationTitle("Feedback")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button("Done") { dismiss() }
-            }
-        }
-    }
-}

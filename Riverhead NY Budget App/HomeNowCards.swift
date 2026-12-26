@@ -289,7 +289,7 @@ struct HomeTownTaxCard: View {
                 HStack(spacing: 4) {
                     Text("Estimate your own home")
                     Image(systemName: "chevron.right")
-                        .font(.caption.weight(.bold))
+                        .font(.footnote.weight(.bold))
                         .accessibilityHidden(true)
                 }
                 .font(.subheadline.weight(.semibold))
@@ -465,7 +465,7 @@ struct HomeTownHallCard: View {
         HStack(spacing: 4) {
             Text(text)
             Image(systemName: systemImage)
-                .font(.caption.weight(.bold))
+                .font(.footnote.weight(.bold))
                 .accessibilityHidden(true)
         }
         .font(.subheadline.weight(.semibold))
@@ -498,7 +498,7 @@ private struct HomeCalendarLeaf: View {
             if let leaf = isoDay.flatMap(homeLeaf) {
                 VStack(spacing: 0) {
                     Text(leaf.month)
-                        .font(.caption.weight(.bold))
+                        .font(.footnote.weight(.bold))
                         .foregroundStyle(colors.ink)
                         .frame(maxWidth: .infinity, minHeight: 20)
                         .background(colors.band)

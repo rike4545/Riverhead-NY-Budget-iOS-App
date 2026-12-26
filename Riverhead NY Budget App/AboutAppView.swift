@@ -1,16 +1,8 @@
 //
 //  AboutAppView.swift
-//  Riverhead NY
+//  Riverhead NY Budget App
 //
-//  Created by Bryan on 11/22/25.
-//
-
-
-//
-//  AboutAppView.swift
-//  Riverhead NY Helper
-//
-//  Explicit “unofficial helper” explanation.
+//  What the app is, what it is not, and who it speaks for.
 //
 
 import SwiftUI
@@ -18,85 +10,48 @@ import SwiftUI
 @MainActor
 struct AboutAppView: View {
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                Text("About This App")
-                    .font(.title.bold())
-                    .foregroundColor(RiverheadTheme.primaryBlue)
-                    .accessibilityAddTraits(.isHeader)
-
-                Text("Use this app to share, analyze, and compare public data from governmental entities throughout New York, with a particular focus on the Town of Riverhead.")
-                    .font(.body)
-
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("What this app does")
-                        .font(.headline)
-                        .accessibilityAddTraits(.isHeader)
-
-                    bullet("Organizes public budget, tax, campaign-finance, procurement, project, payroll, pension, contract, and civic oversight information into easier-to-read views.")
-                    bullet("Links back to official government sources, public records, and other transparency tools so residents can check the underlying material.")
-                    bullet("Helps residents compare trends, share context, and prepare better questions before meetings, hearings, and elections.")
-                }
-
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("What this app does NOT do")
-                        .font(.headline)
-                        .accessibilityAddTraits(.isHeader)
-
-                    bullet("It does not replace any official communication channels of the Town of Riverhead.")
-                    bullet("It does not provide legal, financial, or emergency advice.")
-                    bullet("It does not modify or control any information hosted by the Town, New York State, campaign-finance portals, or third-party transparency sites.")
-                    bullet("It cannot guarantee that source data is accurate, complete, current, or interpreted the same way an official agency would interpret it.")
-                }
-
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("No campaign or candidate affiliation")
-                        .font(.headline)
-                        .accessibilityAddTraits(.isHeader)
-
-                    HStack(alignment: .top, spacing: 10) {
-                        Image(systemName: "hand.raised.fill")
-                            .font(.title3)
-                            .foregroundStyle(RiverheadTheme.primaryBlue)
-                        Text("This app is not endorsed by, financed by, affiliated with, or produced on behalf of any political campaign, candidate, political party, political action committee, or elected official. It is an independent, community-built civic tool. No candidate or campaign has paid for, directed, or approved any content in this app.")
-                            .font(.subheadline)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    .padding(12)
-                    .background(
-                        RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .fill(RiverheadTheme.primaryBlue.opacity(0.07))
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .strokeBorder(RiverheadTheme.primaryBlue.opacity(0.18), lineWidth: 1)
-                    )
-                }
-
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Unofficial research tool, not an official app")
-                        .font(.headline)
-                        .accessibilityAddTraits(.isHeader)
-
-                    Text("The information in this app comes from official government sources and public transparency resources, but the developer cannot guarantee data accuracy or completeness. This app is not produced by, affiliated with, or endorsed by the Town of Riverhead, its officials, or its departments. All logos, names, and website content remain the property of their respective owners. For official information or assistance, always rely on the original agency source or direct contact with the responsible government office.")
-                        .font(.footnote)
-                        .foregroundColor(.muted)
-                }
-
-                Spacer(minLength: 20)
+        PageScroll(
+            "About this app",
+            topic: .help,
+            intro: "Riverhead’s Town budget, taxes, pay and Town Board votes, from public records, for residents to read, compare and share.",
+            plain: PlainEnglish(
+                "This is an **independent, unofficial** guide. The Town of Riverhead does not run, approve or endorse it, and neither does any official or department.",
+                tips: [("The same pages as the website", "the app’s pages come from [Riverhead Budget Live](\(WebPage.site)/), and each important figure links to the record it came from.")]
+            )
+        ) {
+            PageCard(title: "What it does") {
+                point("Puts budget, tax, campaign-finance, contract, payroll and pension records into pages that are easier to read.")
+                point("Links to the Town’s, the State’s and other public records, so you can check them yourself.")
+                point("Helps you compare years and prepare a question for a meeting, a hearing or an election.")
             }
-            .padding()
+            PageCard(title: "What it does not do") {
+                point("It does not replace any official notice or office of the Town of Riverhead.")
+                point("It does not give legal, financial or emergency advice.")
+                point("It does not change or control anything the Town, New York State or another site publishes.")
+                point("It cannot guarantee that a record is accurate, complete or current, or that an agency would read it the same way.")
+            }
+            PageCard(title: "No campaign, no candidate") {
+                words("This app is not endorsed by, financed by, affiliated with, or produced on behalf of any political campaign, candidate, political party, political action committee, or elected official. No candidate or campaign has paid for, directed, or approved any content in this app.")
+            }
+            SourceNote("Logos, names and website content belong to their owners. For anything official, rely on the agency that holds the record or the government office responsible.")
         }
-        .background(RiverheadTheme.background)
-        .navigationTitle("About This App")
-        .navigationBarTitleDisplayMode(.inline)
     }
 
-    private func bullet(_ text: String) -> some View {
-        HStack(alignment: .top, spacing: 8) {
-            Text("•")
-            Text(text)
-        }
-        .font(.subheadline)
+    private func words(_ text: String) -> some View {
+        Text(text)
+            .font(.subheadline)
+            .foregroundStyle(RiverheadTheme.textBody)
+            .fixedSize(horizontal: false, vertical: true)
     }
+
+    private func point(_ text: String) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Text("•").foregroundStyle(.muted).accessibilityHidden(true)
+            words(text)
+        }
+    }
+}
+
+#Preview {
+    NavigationStack { AboutAppView() }
 }

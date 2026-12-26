@@ -33,8 +33,8 @@ struct ScreenGalleryTests {
         Screen(name: name) { ownStack ? AnyView(view()) : AnyView(NavigationStack { view() }) }
     }
 
-    private static func page(_ name: String) -> Screen {
-        screen("Page-\(name)") { WebPageScreen(name) }
+    private static func page(_ route: BudgetLiveRoute) -> Screen {
+        screen("Page-\(BudgetLiveParityCatalog.dataName(route.path))") { parityDestination(for: route) }
     }
 
     private static let screens: [Screen] = [
@@ -48,23 +48,22 @@ struct ScreenGalleryTests {
         screen("Web-AllTopics") { BudgetLiveParityView() },
         screen("Web-Topic") { BudgetLiveTopicView(topic: .finances) },
         screen("Web-TaxBill") { NativeTaxBillParityView() },
-        screen("Web-Payroll") { NativePayrollParityView() },
+        screen("Web-PayrollExplorer") { NativePayrollExplorerView() },
+        screen("Web-AuthorizedSalary") { NativeAuthorizedSalaryView() },
+        screen("Web-SalaryRaises") { NativeSalaryRaisesView() },
         screen("Web-Search") { NativeUnifiedSearchView() },
         screen("Web-Meetings") { TownBoardVotesView() },
         screen("Web-MeetingDetail") { MeetingDetailView(slug: "2026-12-15", date: "2026-12-15") },
         screen("Web-Funds") { FundDetailExplorerView() },
         screen("Web-Programs") { NativeProgramBudgetView() },
         screen("Web-Compare") { NativeBudgetCompareView() },
-        screen("Web-GeneralFund") { NativeGeneralFundHistoryView() },
         screen("Web-WorkforceByTitle") { WorkforceByTitleView() },
         screen("Web-Outliers") { NativeOutlierWatchView() },
         // Budget screens
         screen("Budget2027LabView") { Budget2027LabView() },
         screen("BudgetSimulator2027View") { BudgetSimulator2027View() },
-        screen("BudgetSupplementExplorerView") { BudgetSupplementExplorerView() },
         screen("SupplementLineExplorerView") { SupplementLineExplorerView() },
         screen("FundDetailView") { FundDetailView(fund: "General Fund") },
-        // Taxes, savings and debt
         // Pay and staff
         screen("ContractImpactEstimatorView") { ContractImpactEstimatorView() },
         screen("ContractScheduleIncreaseView") { ContractScheduleIncreaseView() },
@@ -73,16 +72,11 @@ struct ScreenGalleryTests {
         screen("PoliceStepScheduleView") { PoliceStepScheduleView() },
         screen("PurchasingPowerView") { PurchasingPowerView() },
         screen("PeerTitlePayView") { PeerTitlePayView() },
-        // The Board, elections and money in them
-        screen("RiverheadCampaignContributionsView") { RiverheadCampaignContributionsView() },
-        screen("RiverheadCommitteesView", ownStack: true) { RiverheadCommitteesView() },
-        // Land and projects
-        screen("RBCapitalProjectsMapView", ownStack: true) { RBCapitalProjectsMapView() },
         // Civic tools and help
+        screen("RiverheadCommitteesView", ownStack: true) { RiverheadCommitteesView() },
         screen("SavedScenariosView") { SavedScenariosView() },
         screen("TrustPrivacyView") { TrustPrivacyView() },
         screen("SixSigmaProcessImprovementShiftView", ownStack: true) { SixSigmaProcessImprovementShiftView() },
-        screen("CostOfLivingToolkitsView") { CostOfLivingToolkitsView() },
         screen("DepartmentsView", ownStack: true) { DepartmentsView() },
         screen("ECode360ScrapeView") { ECode360ScrapeView() },
         screen("NewsAndEventsView") { NewsAndEventsView() },
@@ -95,8 +89,8 @@ struct ScreenGalleryTests {
         screen("MeetingNotesView") { MeetingNotesView() },
         screen("OffersView") { OffersView() }
     ]
-        // The website's pages, drawn from its page data
-        + BudgetLiveParityCatalog.orderedRoutes.filter(BudgetLiveParityCatalog.isDrawn).map { page(BudgetLiveParityCatalog.dataName($0.path)) }
+        // The website's pages, drawn from its page data, with the app's own tools on the ones that have them
+        + BudgetLiveParityCatalog.orderedRoutes.filter { !BudgetLiveParityCatalog.livePaths.contains($0.path) }.map(page)
 
     @Test(.enabled(if: folder != nil, "Set SCREENS_DIR to draw the screens."), .timeLimit(.minutes(30)))
     func drawEveryScreen() async throws {
@@ -122,7 +116,7 @@ struct ScreenGalleryTests {
         let budget = RBBudgetStore()
         budget.refreshFromLoadedData()
         let host = UIHostingController(rootView: AnyView(
-            screen.make().environment(budget).environmentObject(RBCivicToolkitStore()).environmentObject(RBSixSigmaStore())
+            screen.make().environment(budget).environmentObject(RBSixSigmaStore())
                 .tint(RiverheadTheme.accent)
         ))
         let window = UIWindow(windowScene: scene)

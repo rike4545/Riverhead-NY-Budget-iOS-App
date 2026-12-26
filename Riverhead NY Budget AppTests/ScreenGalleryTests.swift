@@ -219,15 +219,38 @@ struct ScreenGalleryTests {
         for (style, suffix) in [(UIUserInterfaceStyle.light, "light"), (.dark, "dark")] {
             window.overrideUserInterfaceStyle = style
             try? await Task.sleep(for: .milliseconds(500))
-            let format = UIGraphicsImageRendererFormat()
-            format.scale = 2
-            let picture = UIGraphicsImageRenderer(bounds: host.view.bounds, format: format).jpegData(withCompressionQuality: 0.82) { _ in
-                host.view.drawHierarchy(in: host.view.bounds, afterScreenUpdates: true)
-            }
-            try? picture.write(to: out.appendingPathComponent("\(screen.name)-\(suffix).jpg"))
+            let (picture, way) = Self.picture(of: host.view)
+            print("PICTURE \(screen.name)-\(suffix) \(Int(host.view.bounds.height)) \(way)")
+            try? picture.jpegData(compressionQuality: 0.82)?.write(to: out.appendingPathComponent("\(screen.name)-\(suffix).jpg"))
         }
         window.isHidden = true
         window.rootViewController = nil
+    }
+
+    /// The view as a picture. The system's own snapshot is the truest, and it comes out blank for a view much taller than the
+    /// screen, so a tall one is taken a screenful at a time, and what is still blank is drawn from its layers.
+    private static func picture(of view: UIView) -> (UIImage, String) {
+        let bounds = view.bounds, format = UIGraphicsImageRendererFormat()
+        format.scale = 2
+        format.opaque = true
+        let whole = UIGraphicsImageRenderer(bounds: bounds, format: format).image { _ in
+            view.drawHierarchy(in: bounds, afterScreenUpdates: true)
+        }
+        if !isBlank(whole) { return (whole, "snapshot") }
+        let layers = UIGraphicsImageRenderer(bounds: bounds, format: format).image { drawing in
+            view.layer.render(in: drawing.cgContext)
+        }
+        return (layers, isBlank(layers) ? "blank" : "layers")
+    }
+
+    /// Whether a picture is all one colour.
+    private static func isBlank(_ image: UIImage) -> Bool {
+        let side = 24
+        var pixels = [UInt8](repeating: 0, count: side * side)
+        guard let picture = image.cgImage,
+              let small = CGContext(data: &pixels, width: side, height: side, bitsPerComponent: 8, bytesPerRow: side, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue) else { return true }
+        small.draw(picture, in: CGRect(x: 0, y: 0, width: side, height: side))
+        return (pixels.max() ?? 0) - (pixels.min() ?? 0) < 3
     }
 
     /// How tall the screen's own scrolling content is, with the bars above and below it.

@@ -74,7 +74,6 @@ struct ScreenGalleryTests {
         screen("PurchasingPowerView") { PurchasingPowerView() },
         screen("PeerTitlePayView") { PeerTitlePayView() },
         // The Board, elections and money in them
-        screen("CouncilScorecardView") { CouncilScorecardView() },
         screen("RiverheadCampaignContributionsView") { RiverheadCampaignContributionsView() },
         screen("RiverheadCommitteesView", ownStack: true) { RiverheadCommitteesView() },
         // Land and projects

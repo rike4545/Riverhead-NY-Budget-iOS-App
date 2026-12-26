@@ -437,31 +437,39 @@ private struct WebFacts: View {
                 if let width = row.width {
                     BarRow(label: row.name.plain, value: row.value.plain, share: width / 100, color: RiverheadTheme.Series.named(row.color))
                 } else {
-                    WebPair(name: Text(row.name.words), value: Text(row.value.words))
+                    WebPair(name: Text(row.name.words), value: row.value)
                 }
             }
         }
     }
 }
 
-/// A name and what it is worth: on one line when both fit, and one over the other when they do not.
+/// A name and what it is worth: side by side when the figure is short, and one over the other when it is not.
 private struct WebPair: View {
     let name: Text
-    let value: Text
+    let value: WebText
+
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(alignment: .firstTextBaseline, spacing: 14) {
-                name.foregroundStyle(RiverheadTheme.textBody)
-                Spacer(minLength: 0)
-                value.fontWeight(.semibold).monospacedDigit()
+        Group {
+            if value.plain.count <= 18, !typeSize.isAccessibilitySize {
+                HStack(alignment: .firstTextBaseline, spacing: 14) {
+                    name.foregroundStyle(RiverheadTheme.textBody)
+                    Spacer(minLength: 0)
+                    Text(value.words)
+                        .fontWeight(.semibold)
+                        .monospacedDigit()
+                        .multilineTextAlignment(.trailing)
+                        .fixedSize()
+                }
+            } else {
+                VStack(alignment: .leading, spacing: 2) {
+                    name.foregroundStyle(RiverheadTheme.textBody)
+                    Text(value.words).fontWeight(.semibold)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .lineLimit(1)
-            VStack(alignment: .leading, spacing: 2) {
-                name.foregroundStyle(RiverheadTheme.textBody)
-                value.fontWeight(.semibold)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .font(.subheadline)
         .foregroundStyle(.primary)
@@ -599,7 +607,7 @@ struct WebTableView: View {
                     if name.isEmpty {
                         WebWords(text: cell, isNote: false)
                     } else {
-                        WebPair(name: Text(name.replacingOccurrences(of: "\n", with: " ")), value: Text(cell.words))
+                        WebPair(name: Text(name.replacingOccurrences(of: "\n", with: " ")), value: cell)
                     }
                 }
             }

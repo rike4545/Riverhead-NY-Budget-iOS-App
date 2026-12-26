@@ -9,7 +9,7 @@ on:
         description: "Screens to draw, separated by commas (names are in ScreenGalleryTests.swift), or blank for all"
         required: false
   push:
-    branches: [claude/match-web-views]
+    branches: [claude/match-web-views, claude/match-web-views-build]
     paths: ["**/*.swift", ".github/workflows/screens.yml"]
 
 permissions:
@@ -61,6 +61,8 @@ jobs:
         run: |
           set -euo pipefail
           bash .github/scripts/boot-simulator.sh "${{ steps.dest.outputs.udid }}"
+          # On a push, a line "Screens: Page-reserves,HomeView" in the commit's message names the ones to draw.
+          [ -n "${TEST_RUNNER_SCREENS_ONLY:-}" ] || export TEST_RUNNER_SCREENS_ONLY="$(git log -1 --format=%B | sed -n 's/^Screens: //p')"
           [ -n "${TEST_RUNNER_SCREENS_ONLY:-}" ] || unset TEST_RUNNER_SCREENS_ONLY
           xcodebuild test-without-building -project "$PROJECT" -scheme "$SCHEME" \
             -destination "id=${{ steps.dest.outputs.udid }}" -clonedSourcePackagesDirPath packages \

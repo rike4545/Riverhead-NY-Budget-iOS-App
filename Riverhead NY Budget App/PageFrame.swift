@@ -29,6 +29,15 @@ extension RiverheadTheme {
     static let infoFill: Color = web(0xEEF6FF, 0x1D3448)
     static let infoLine: Color = web(0xBCD9F5, 0x355D7D)
     static let infoInk: Color = web(0x1F3A52, 0xC7E2F7)
+    /// A box that warns, one with good news and one with bad: `--rbl-warn-…`, `--rbl-success-…` and `--rbl-danger-…`.
+    static let warnFill: Color = web(0xFFF8E6, 0x382F1B)
+    static let warnLine: Color = web(0xD8B45A, 0x80652D)
+    static let goodFill: Color = web(0xF0FDF4, 0x18352B)
+    static let goodLine: Color = web(0xBBF7D0, 0x2F684D)
+    static let badFill: Color = web(0xFEF2F2, 0x3A2025)
+    static let badLine: Color = web(0xFECACA, 0x71343D)
+    /// The empty part of a bar: `--rbl-track`.
+    static let track: Color = web(0xE2E8F0, 0x35485B)
 
     /// The website's chart colours, in its order: `--rbl-series-…`. They are for bars, lines and areas, never for words.
     enum Series {
@@ -39,6 +48,21 @@ extension RiverheadTheme {
         static let violet: Color = RiverheadTheme.web(0xC2508F, 0xED8FC0)
         static let slate: Color = RiverheadTheme.web(0x64748B, 0xA9B8C8)
         static let all: [Color] = [blue, teal, gold, indigo, violet, slate]
+
+        /// A colour by the name the website's page data gives it: "series-teal", "danger".
+        static func named(_ name: String?) -> Color {
+            switch name {
+            case "series-teal": teal
+            case "series-gold": gold
+            case "series-indigo": indigo
+            case "series-violet": violet
+            case "series-slate": slate
+            case "danger": .inkRed
+            case "success": .inkGreen
+            case "warn": .inkOrange
+            default: blue
+            }
+        }
     }
 }
 
@@ -50,20 +74,29 @@ func markdown(_ text: String) -> AttributedString {
 
 // MARK: - In plain English
 
-/// What a page says in a sentence or two, and what its words mean. The answer and the tips can hold Markdown.
+/// What a page says in a sentence or two, and what its words mean. The app's own can hold Markdown.
 struct PlainEnglish {
     struct Tip: Identifiable {
         let label: String
-        let text: String
+        let text: AttributedString
         var id: String { label }
     }
 
-    let answer: String
+    let title: String
+    let answer: [AttributedString]
     let tips: [Tip]
 
     init(_ answer: String, tips: [(label: String, text: String)] = []) {
-        self.answer = answer
-        self.tips = tips.map { Tip(label: $0.label, text: $0.text) }
+        title = "In plain English"
+        self.answer = [markdown(answer)]
+        self.tips = tips.map { Tip(label: $0.label, text: markdown($0.text)) }
+    }
+
+    /// The box on one of the website's pages.
+    init(_ box: WebPlain) {
+        title = box.title
+        answer = box.blocks.compactMap { if case .text(let text, _) = $0 { text.words } else { nil } }
+        tips = (box.tips ?? []).map { Tip(label: $0.label, text: $0.text.words) }
     }
 }
 
@@ -74,16 +107,18 @@ struct PlainEnglishCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 5) {
-                Text("In plain English")
+                Text(plain.title)
                     .font(.headline)
                     .foregroundStyle(topic.colors.ink)
                     .accessibilityAddTraits(.isHeader)
-                Text(markdown(plain.answer))
-                    .font(.body)
-                    .foregroundStyle(.primary)
+                ForEach(plain.answer.indices, id: \.self) { index in
+                    Text(plain.answer[index])
+                        .font(.body)
+                        .foregroundStyle(.primary)
+                }
             }
             ForEach(plain.tips) { tip in
-                Text("\(Text("\(tip.label):").bold().foregroundStyle(RiverheadTheme.title)) \(Text(markdown(tip.text)))")
+                Text("\(Text("\(tip.label):").bold().foregroundStyle(RiverheadTheme.title)) \(Text(tip.text))")
                     .font(.subheadline)
                     .foregroundStyle(RiverheadTheme.textBody)
             }
@@ -100,7 +135,7 @@ struct PlainEnglishCard: View {
 struct PageBand: View {
     let title: String
     let topic: BudgetLiveTopic
-    let intro: String
+    let intro: AttributedString
     /// How far the first card lies over the band.
     var overlap: CGFloat = 0
 
@@ -112,8 +147,9 @@ struct PageBand: View {
                 .font(.largeTitle.bold())
                 .foregroundStyle(RiverheadTheme.title)
                 .accessibilityAddTraits(.isHeader)
-            Text(markdown(intro))
+            Text(intro)
                 .font(.callout)
+                .tint(RiverheadTheme.link)
                 .foregroundStyle(RiverheadTheme.textSub)
             HStack(alignment: .bottom, spacing: 12) {
                 VStack(alignment: .leading, spacing: 10) {
@@ -178,7 +214,7 @@ private struct PageTop: View {
 
     let title: String
     let topic: BudgetLiveTopic
-    let intro: String
+    let intro: AttributedString
     let plain: PlainEnglish?
 
     var body: some View {
@@ -199,31 +235,45 @@ private struct PageTop: View {
 struct PageScroll<Content: View>: View {
     private let title: String
     private let topic: BudgetLiveTopic
-    private let intro: String
+    private let intro: AttributedString
     private let plain: PlainEnglish?
     private let spacing: CGFloat
+    private let isLong: Bool
     private let content: Content
 
     init(_ title: String, topic: BudgetLiveTopic, intro: String, plain: PlainEnglish? = nil, spacing: CGFloat = 16, @ViewBuilder content: () -> Content) {
+        self.init(title, topic: topic, introWords: markdown(intro), plain: plain, spacing: spacing, content: content)
+    }
+
+    /// A long page draws its cards as they come onto the screen.
+    init(_ title: String, topic: BudgetLiveTopic, introWords: AttributedString, plain: PlainEnglish? = nil, spacing: CGFloat = 16, isLong: Bool = false, @ViewBuilder content: () -> Content) {
         self.title = title
         self.topic = topic
-        self.intro = intro
+        self.intro = introWords
         self.plain = plain
         self.spacing = spacing
+        self.isLong = isLong
         self.content = content()
     }
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 16) {
-                PageTop(title: title, topic: topic, intro: intro, plain: plain)
-                VStack(alignment: .leading, spacing: spacing) { content }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, 16)
-                    .padding(.bottom, 24)
+            if isLong {
+                LazyVStack(alignment: .leading, spacing: spacing) { cards }
+            } else {
+                VStack(alignment: .leading, spacing: spacing) { cards }
             }
         }
         .modifier(PageChrome(title: title))
+    }
+
+    @ViewBuilder
+    private var cards: some View {
+        PageTop(title: title, topic: topic, intro: intro, plain: plain)
+        Group { content }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 16)
+        Color.clear.frame(height: 8).accessibilityHidden(true)
     }
 }
 
@@ -231,14 +281,14 @@ struct PageScroll<Content: View>: View {
 struct PageList<Content: View>: View {
     private let title: String
     private let topic: BudgetLiveTopic
-    private let intro: String
+    private let intro: AttributedString
     private let plain: PlainEnglish?
     private let content: Content
 
     init(_ title: String, topic: BudgetLiveTopic, intro: String, plain: PlainEnglish? = nil, @ViewBuilder content: () -> Content) {
         self.title = title
         self.topic = topic
-        self.intro = intro
+        self.intro = markdown(intro)
         self.plain = plain
         self.content = content()
     }
@@ -265,10 +315,12 @@ struct PageList<Content: View>: View {
     }
 }
 
-/// The page's colour, and its title in the navigation bar once the band's has scrolled away.
+/// The page's colour, its title in the navigation bar once the band's has scrolled away, and links to the website's pages
+/// that open as the app opens them.
 private struct PageChrome: ViewModifier {
     let title: String
     @State private var isPastTitle = false
+    @State private var linked: BudgetLiveRoute?
 
     func body(content: Content) -> some View {
         content
@@ -278,6 +330,12 @@ private struct PageChrome: ViewModifier {
             }
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
+            .environment(\.openURL, OpenURLAction { url in
+                guard let route = BudgetLiveParityCatalog.route(to: url) else { return .systemAction }
+                linked = route
+                return .handled
+            })
+            .navigationDestination(item: $linked) { parityDestination(for: $0) }
             .toolbar {
                 ToolbarItem(placement: .principal) {
                     if isPastTitle {

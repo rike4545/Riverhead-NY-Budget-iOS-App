@@ -82,6 +82,18 @@ enum BudgetLiveParityCatalog {
         Set(orderedRoutes.map(\.path)).count == orderedRoutes.count
     }
 
+    /// The page a link on the website leads to, or nothing when it leads somewhere else. A page that is not in the menu, such
+    /// as one fund's, opens live under its own address.
+    static func route(to url: URL) -> BudgetLiveRoute? {
+        let address = url.absoluteString
+        guard address.hasPrefix(WebPage.site + "/") else { return nil }
+        let place = address.dropFirst(WebPage.site.count).prefix { $0 != "#" && $0 != "?" }
+        // A file, such as a data download, is not a page.
+        guard place.hasSuffix("/") else { return nil }
+        let path = String(place)
+        return orderedRoutes.first { $0.path == path } ?? BudgetLiveRoute(title: "Riverhead Budget Live", path: path, systemImage: "globe", detail: "")
+    }
+
     static func isNative(_ route: BudgetLiveRoute) -> Bool {
         nativePaths.contains(route.path)
     }

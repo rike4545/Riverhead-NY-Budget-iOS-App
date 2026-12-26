@@ -33,6 +33,10 @@ struct ScreenGalleryTests {
         Screen(name: name) { ownStack ? AnyView(view()) : AnyView(NavigationStack { view() }) }
     }
 
+    private static func page(_ name: String) -> Screen {
+        screen("Page-\(name)") { WebPageScreen(name) }
+    }
+
     private static let screens: [Screen] = [
         // The five tabs
         screen("Tab1-Home") { HomeView() },
@@ -70,6 +74,12 @@ struct ScreenGalleryTests {
         screen("Web-WorkforceByTitle") { WorkforceByTitleView() },
         screen("Web-BoardElections") { NativeBoardElectionsParityView() },
         screen("Web-Outliers") { NativeOutlierWatchView() },
+        // The website's pages that are drawn from its page data
+        page("tax-cap"), page("capital-debt"), page("reserves"), page("credit-rating"), page("fiscal-history"), page("fund-balance-draws"),
+        page("annual-report"), page("spending-reduction-2027"), page("what-changed"), page("budget-accuracy"), page("contracts"), page("buyout"),
+        page("candidate-cost-benefit"), page("town-square"), page("community-preservation-fund"), page("guide"), page("sources"), page("evidence"),
+        page("data-quality"), page("accessibility"), page("road-spending"), page("town-history"), page("officials"), page("candidate-watch"),
+        page("board-elections"), page("tentative-2027"), page("predict-2027"), page("analytics"), page("gfoa"), page("answers"), page("accounting-basics"),
         // Budget screens
         screen("ExploreView", ownStack: true) { ExploreView() },
         screen("Budget2027ExecutiveWhiteboardView") { Budget2027ExecutiveWhiteboardView() },
@@ -198,11 +208,13 @@ struct ScreenGalleryTests {
         window.isHidden = false
         try? await Task.sleep(for: .seconds(4))
 
-        for _ in 0..<2 { // what a longer window shows can be longer still
-            window.frame.size.height = min(max(874, contentHeight(of: host.view)), 7000)
+        for _ in 0..<5 { // what a longer window shows can be longer still
+            let height = min(max(874, contentHeight(of: host.view)), 7000)
+            if window.frame.height == height { break }
+            window.frame.size.height = height
             host.view.setNeedsLayout()
             host.view.layoutIfNeeded()
-            try? await Task.sleep(for: .milliseconds(600))
+            try? await Task.sleep(for: .milliseconds(500))
         }
         for (style, suffix) in [(UIUserInterfaceStyle.light, "light"), (.dark, "dark")] {
             window.overrideUserInterfaceStyle = style

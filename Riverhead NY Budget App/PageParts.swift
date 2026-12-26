@@ -153,7 +153,7 @@ struct BarRow: View {
             }
             GeometryReader { box in
                 ZStack(alignment: .leading) {
-                    Capsule().fill(RiverheadTheme.web(0xE6EBF0, 0x243446))
+                    Capsule().fill(RiverheadTheme.track)
                     Capsule().fill(color).frame(width: max(share > 0 ? 3 : 0, box.size.width * min(1, max(0, share))))
                 }
             }
@@ -224,6 +224,7 @@ struct FigureTable: View {
 struct PageLinkLabel: View {
     let title: String
     var detail: String?
+    var symbol = "chevron.right"
 
     var body: some View {
         HStack(spacing: 10) {
@@ -240,7 +241,7 @@ struct PageLinkLabel: View {
             .multilineTextAlignment(.leading)
             .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
-            Image(systemName: "chevron.right")
+            Image(systemName: symbol)
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(.muted)
                 .accessibilityHidden(true)

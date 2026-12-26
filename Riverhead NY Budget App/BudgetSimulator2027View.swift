@@ -1429,22 +1429,22 @@ struct BudgetSimulator2027View: View {
 
             VStack(spacing: 10) {
                 NavigationLink {
-                    DepartmentExpenseExplorerView()
+                    SitePage("/programs/")
                 } label: {
                     budgetLensNavigationRow(
-                        title: "Open Department Expense Explorer",
-                        subtitle: "See staffing, salary base, adopted totals, and non-salary layers together.",
+                        title: "What each service costs",
+                        subtitle: "Pay, benefits and other costs for every Town service.",
                         icon: "building.columns.circle.fill",
                         tint: .inkBlue
                     )
                 }
 
                 NavigationLink {
-                    RebalancedSpendingView()
+                    SitePage("/spending-reduction-2027/")
                 } label: {
                     budgetLensNavigationRow(
-                        title: "Open Rebalanced Spending",
-                        subtitle: "See which FY26 accounts look heavy, lean, or worth closer monitoring.",
+                        title: "Where spending could be cut",
+                        subtitle: "The website’s list of possible 2027 reductions, line by line.",
                         icon: "arrow.left.arrow.right.circle.fill",
                         tint: .inkOrange
                     )

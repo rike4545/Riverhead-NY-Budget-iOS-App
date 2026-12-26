@@ -62,6 +62,10 @@ struct TaxBillParityDocument: Decodable, Sendable {
 /// The Town-wide rates per $1,000 of assessed value, for the newest adopted budget and the two years before it, and the tax
 /// they make on one property. Worked out as the website does it (web/lib/town-tax.ts and tax-bill.ts).
 struct TownTaxRates: Sendable {
+    /// What the State has a town use to turn one home's market value into an assessed value: the residential assessment
+    /// ratio on the 2025-26 rate sheet, as a percentage.
+    static let homeRatio = 7.44
+
     struct Year: Identifiable, Sendable {
         let year: Int
         let generalFund: Double
@@ -117,9 +121,8 @@ struct NativeTaxBillParityView: View {
     private let typical = TypicalTownTax.bundled
     /// What the whole 2026 roll is assessed at, as a percentage of market value.
     private let uniform = AssessmentRollSummary.bundled?.finalRoll.uniformPercent
-    /// What the State has a town use to turn one home's market value into an assessed value: the residential assessment
-    /// ratio on the 2025-26 rate sheet, until the website publishes a newer one.
-    @State private var homeRatio = 7.44
+    /// The State's residential ratio, until the website publishes a newer one.
+    @State private var homeRatio = TownTaxRates.homeRatio
 
     init() {
         _assessed = State(initialValue: TypicalTownTax.bundled?.assessed ?? 45_000)

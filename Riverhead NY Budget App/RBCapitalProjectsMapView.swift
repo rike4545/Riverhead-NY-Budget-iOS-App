@@ -641,16 +641,8 @@ private struct ProjectDetailSheet: View {
                             .font(.subheadline)
                     }
 
-                    Section("Town Square analysis") {
-                        NavigationLink("BAN + lease impact (calculator)") {
-                            TownSquareBANImpactView(accent: .inkIndigo)
-                        }
-                        NavigationLink("Q&E budget math") {
-                            RBTownSquareQEBudgetMathView()
-                        }
-                        NavigationLink("Sweetheart deal audit") {
-                            RBTownSquareSweetheartDealAuditView()
-                        }
+                    Section("The whole story") {
+                        NavigationLink("Town Square, on record") { SitePage("/town-square/") }
                     }
 
                     Section("Source documents") {

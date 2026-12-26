@@ -85,6 +85,24 @@ struct WebPage: Decodable, Sendable {
     }
 }
 
+/// The website's home page: what is new on it, and the fact each topic is introduced with.
+struct WebHome: Decodable, Sendable {
+    struct Fact: Decodable, Sendable {
+        let topic: String
+        let figure: String
+        let text: String
+        /// The page the fact comes from.
+        let title: String
+        let href: String
+        /// A bar for a figure that is a part of something, and a mark on it, as percentages.
+        let share: Double?
+        let mark: Double?
+    }
+
+    let fresh: [WebLink]
+    let facts: [Fact]
+}
+
 /// An "In plain English" box and the words it explains.
 struct WebPlain: Decodable, Sendable {
     struct Tip: Decodable, Sendable {
@@ -278,30 +296,122 @@ struct WebChart: Decodable, Sendable {
     let source: WebText?
 }
 
+// MARK: - Searching a page
+
+extension WebBlock {
+    /// A search, as the words to look for: small letters, no accents.
+    static func words(of query: String) -> [String] {
+        folded(query).split(whereSeparator: \.isWhitespace).map(String.init)
+    }
+
+    private static func folded(_ text: String) -> String {
+        text.replacingOccurrences(of: "’", with: "'").folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
+    }
+
+    private static func holds(_ text: String, _ words: [String]) -> Bool {
+        let text = folded(text)
+        return words.allSatisfy { text.contains($0) }
+    }
+
+    /// Everything it says.
+    private var said: String {
+        switch self {
+        case .heading(_, let text): text
+        case .text(let text, _): text.plain
+        case .source(_, let text): text.plain
+        case .list(let items, _): items.map(\.plain).joined(separator: " ")
+        case .items(let items, _): items.map { $0.map(\.said).joined(separator: " ") }.joined(separator: " ")
+        case .tiles(let tiles): tiles.map { "\($0.value) \($0.label) \($0.note?.plain ?? "")" }.joined(separator: " ")
+        case .facts(let rows): rows.map { "\($0.name.plain) \($0.value.plain)" }.joined(separator: " ")
+        case .table(let table): table.rows.map { $0.cells.map(\.plain).joined(separator: " ") }.joined(separator: " ")
+        case .card(_, _, let blocks): blocks.map(\.said).joined(separator: " ")
+        case .quote(let blocks): blocks.map(\.said).joined(separator: " ")
+        case .more(let title, let fact, let blocks): "\(title) \(fact?.plain ?? "") \(blocks.map(\.said).joined(separator: " "))"
+        case .chart(let chart): chart.title
+        case .links(let links): links.map { "\($0.title) \($0.detail ?? "")" }.joined(separator: " ")
+        case .plain(let box): "\(box.title) \(box.blocks.map(\.said).joined(separator: " "))"
+        case .unknown: ""
+        }
+    }
+
+    /// What is left of it in a search: a list keeps the entries that hold every word, and anything else stays or goes whole.
+    fileprivate func holding(_ words: [String]) -> WebBlock? {
+        switch self {
+        case .facts(let rows):
+            let found = rows.filter { Self.holds("\($0.name.plain) \($0.value.plain)", words) }
+            return found.isEmpty ? nil : .facts(found)
+        case .table(let table):
+            let found = table.rows.filter { Self.holds($0.cells.map(\.plain).joined(separator: " "), words) }
+            return found.isEmpty ? nil : .table(WebTable(title: table.title, columns: table.columns, rows: found))
+        case .list(let items, let isOrdered):
+            let found = items.filter { Self.holds($0.plain, words) }
+            return found.isEmpty ? nil : .list(found, isOrdered: isOrdered)
+        case .items(let items, let isOrdered):
+            let found = items.filter { Self.holds($0.map(\.said).joined(separator: " "), words) }
+            return found.isEmpty ? nil : .items(found, isOrdered: isOrdered)
+        case .card(let tone, _, let blocks):
+            let entries = blocks.filter { if case .card = $0 { true } else { false } }.count
+            if entries < 3 { return Self.holds(said, words) ? self : nil }
+            let found = blocks.holding(words)
+            return found.isEmpty ? nil : .card(tone: tone, isTool: false, blocks: found)
+        case .more(let title, _, let blocks):
+            // Opened, so that what was found can be seen.
+            guard Self.holds(said, words) else { return nil }
+            let found = blocks.holding(words)
+            return .card(tone: .plain, isTool: false, blocks: [.heading(level: 3, text: title)] + (found.isEmpty ? blocks : found))
+        default:
+            return Self.holds(said, words) ? self : nil
+        }
+    }
+}
+
+extension [WebBlock] {
+    /// The pieces that hold every word, each under the headings it was under.
+    func holding(_ words: [String]) -> [WebBlock] {
+        var kept: [WebBlock] = [], over: [(level: Int, heading: WebBlock)] = []
+        for block in self {
+            if case .heading(let level, _) = block {
+                over.removeAll { $0.level >= level }
+                over.append((level, block))
+            } else if let found = block.holding(words) {
+                kept += over.map(\.heading)
+                over = []
+                kept.append(found)
+            }
+        }
+        return kept
+    }
+}
+
 // MARK: - Getting a page
 
 /// The app's own copy of a page, and the website's newer one.
 enum WebPages {
-    static func bundled(_ name: String) async -> WebPage? {
+    static func bundled(_ name: String) async -> WebPage? { await copy(of: name) }
+    static func newest(_ name: String) async -> WebPage? { await download(name) }
+    static func bundledHome() async -> WebHome? { await copy(of: "home") }
+    static func newestHome() async -> WebHome? { await download("home") }
+
+    private static func copy<Page: Decodable & Sendable>(of name: String) async -> Page? {
         await Task.detached(priority: .userInitiated) {
             [saved(name), Bundle.main.url(forResource: "page-\(name)", withExtension: "json")]
                 .compactMap { $0 }
                 .lazy
                 .compactMap { try? Data(contentsOf: $0) }
-                .compactMap { try? JSONDecoder().decode(WebPage.self, from: $0) }
+                .compactMap { try? JSONDecoder().decode(Page.self, from: $0) }
                 .first
         }.value
     }
 
     /// The page on the website, when there is a connection and it differs from the last copy.
-    static func newest(_ name: String) async -> WebPage? {
+    private static func download<Page: Decodable & Sendable>(_ name: String) async -> Page? {
         guard let url = URL(string: "\(WebPage.site)/data/pages/\(name).json"),
               let (data, response) = try? await URLSession.shared.data(from: url),
               (response as? HTTPURLResponse)?.statusCode == 200 else { return nil }
         return await Task.detached(priority: .utility) {
             let copies = [saved(name), Bundle.main.url(forResource: "page-\(name)", withExtension: "json")].compactMap { $0 }
             if let last = copies.lazy.compactMap({ try? Data(contentsOf: $0) }).first, last == data { return nil }
-            guard let page = try? JSONDecoder().decode(WebPage.self, from: data) else { return nil }
+            guard let page = try? JSONDecoder().decode(Page.self, from: data) else { return nil }
             if let place = saved(name) {
                 try? FileManager.default.createDirectory(at: place.deletingLastPathComponent(), withIntermediateDirectories: true)
                 try? data.write(to: place, options: .atomic)

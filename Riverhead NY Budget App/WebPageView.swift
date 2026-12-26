@@ -12,40 +12,40 @@ import SwiftUI
 /// A screen that is one of the website's pages. `name` is the page's address without its slashes: "reserves".
 struct WebPageScreen<Top: View, Bottom: View>: View {
     private let name: String
+    private let prompt: String?
     private let tool: @MainActor (String) -> AnyView?
     private let top: Top
     private let bottom: Bottom
 
     @State private var page: WebPage?
     @State private var isMissing = false
+    @State private var query = ""
 
-    /// `tool` gets the heading over a part that needs controls, and returns the app's own. `top` comes before the page's
-    /// first piece and `bottom` after its last.
+    /// `prompt` adds a search of the page, for a long list. `tool` gets the heading over a part that needs controls, and
+    /// returns the app's own. `top` comes before the page's first piece and `bottom` after its last.
     init(
         _ name: String,
+        prompt: String? = nil,
         tool: @escaping @MainActor (String) -> AnyView? = { _ in nil },
         @ViewBuilder top: () -> Top = { EmptyView() },
         @ViewBuilder bottom: () -> Bottom = { EmptyView() }
     ) {
         self.name = name
+        self.prompt = prompt
         self.tool = tool
         self.top = top()
         self.bottom = bottom()
     }
 
-    private var route: BudgetLiveRoute {
-        BudgetLiveParityCatalog.orderedRoutes.first { $0.path == "/\(name)/" }
-            ?? BudgetLiveRoute(title: page?.title ?? "Riverhead Budget Live", path: "/\(name)/", systemImage: "globe", detail: "")
-    }
+    private var route: BudgetLiveRoute { BudgetLiveParityCatalog.route(at: "/\(name)/") }
 
     var body: some View {
         Group {
             if let page {
-                let topic = BudgetLiveTopic.allCases.first { $0.title == page.topic } ?? .help
-                PageScroll(page.title, topic: topic, introWords: page.intro.words, plain: page.plain.map { PlainEnglish($0) }, isLong: true) {
-                    top
-                    WebBlocks(blocks: page.blocks, context: WebPageContext(route: route, topic: topic, tool: tool))
-                    bottom
+                if let prompt {
+                    drawn(page).searchable(text: $query, prompt: prompt)
+                } else {
+                    drawn(page)
                 }
             } else if isMissing {
                 WebContentView(url: route.url, title: route.title)
@@ -63,12 +63,30 @@ struct WebPageScreen<Top: View, Bottom: View>: View {
             if page == nil { isMissing = true }
         }
     }
+
+    private func drawn(_ page: WebPage) -> some View {
+        let topic = BudgetLiveTopic.allCases.first { $0.title == page.topic } ?? .help
+        let context = WebPageContext(route: route, topic: topic, isSearchable: prompt != nil, tool: tool)
+        let words = WebBlock.words(of: query)
+        let blocks = words.isEmpty ? page.blocks : page.blocks.holding(words)
+        return PageScroll(page.title, topic: topic, introWords: page.intro.words, plain: words.isEmpty ? page.plain.map { PlainEnglish($0) } : nil, isLong: true) {
+            if words.isEmpty { top }
+            if blocks.isEmpty {
+                ContentUnavailableView.search(text: query)
+            } else {
+                WebBlocks(blocks: blocks, context: context)
+            }
+            if words.isEmpty { bottom }
+        }
+    }
 }
 
 /// The page a piece is on: for its colours, and for the parts only the website can do.
 struct WebPageContext {
     let route: BudgetLiveRoute
     let topic: BudgetLiveTopic
+    /// The app searches this page itself, so the website's own search box and filters are left out of it.
+    let isSearchable: Bool
     let tool: @MainActor (String) -> AnyView?
 }
 
@@ -123,7 +141,7 @@ struct WebBlocks: View {
                 WebCard(tone: .plain, isInCard: false) { WebTableView(table: table) }
             }
         case .card(let tone, let isTool, let inside):
-            if isTool {
+            if isTool, !context.isSearchable {
                 WebToolCard(name: Self.name(of: inside) ?? heading(before: index), inside: inside, context: context, isInCard: isInCard)
             } else {
                 WebCard(tone: tone, isInCard: isInCard) { WebBlocks(blocks: inside, context: context, isInCard: true) }
@@ -463,10 +481,17 @@ private struct WebPair: View {
                         .multilineTextAlignment(.trailing)
                         .fixedSize()
                 }
-            } else {
+            } else if value.plain.count <= 60 {
                 VStack(alignment: .leading, spacing: 2) {
                     name.foregroundStyle(RiverheadTheme.textBody)
                     Text(value.words).fontWeight(.semibold)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            } else {
+                // A term and its meaning.
+                VStack(alignment: .leading, spacing: 3) {
+                    name.bold().foregroundStyle(RiverheadTheme.title)
+                    Text(value.words).foregroundStyle(RiverheadTheme.textBody)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }

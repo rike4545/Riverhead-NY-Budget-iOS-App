@@ -278,3 +278,151 @@ struct PageLinks: View {
         }
     }
 }
+
+// MARK: - Lists of screens
+
+/// A line in a list of screens: its icon in its topic's colour, its name and what it is for. A hairline parts it from the
+/// line above.
+struct HubRow: View {
+    let title: String
+    let detail: String
+    let symbol: String
+    let topic: BudgetLiveTopic
+    var opensOutside = false
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 12) {
+            BudgetLiveTopicIcon(systemImage: symbol, topic: topic)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(title)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(RiverheadTheme.title)
+                Text(detail)
+                    .font(.footnote)
+                    .foregroundStyle(RiverheadTheme.textBody)
+            }
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+            Image(systemName: opensOutside ? "arrow.up.right" : "chevron.right")
+                .font(.caption.weight(.bold))
+                .foregroundStyle(.muted)
+                .padding(.top, 12)
+                .accessibilityHidden(true)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+        .contentShape(Rectangle())
+        .overlay(alignment: .top) {
+            Rectangle()
+                .fill(RiverheadTheme.softBorder)
+                .frame(height: 1)
+                .padding(.leading, 66)
+                .accessibilityHidden(true)
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// One of the app's own screens in such a list.
+struct HubLink<Destination: View>: View {
+    private let row: HubRow
+    private let destination: () -> Destination
+
+    init(_ title: String, _ detail: String, symbol: String, topic: BudgetLiveTopic, @ViewBuilder destination: @escaping () -> Destination) {
+        row = HubRow(title: title, detail: detail, symbol: symbol, topic: topic)
+        self.destination = destination
+    }
+
+    var body: some View {
+        NavigationLink { destination() } label: { row }
+            .buttonStyle(.plain)
+    }
+}
+
+/// One of the website's pages in such a list, with the name, words and icon it has in the menu.
+struct HubPage: View {
+    private let route: BudgetLiveRoute
+    private let topic: BudgetLiveTopic
+
+    init(_ path: String) {
+        route = BudgetLiveParityCatalog.route(at: path)
+        topic = BudgetLiveParityCatalog.topic(of: path)
+    }
+
+    var body: some View {
+        HubLink(route.title, route.detail, symbol: route.systemImage, topic: topic) { parityDestination(for: route) }
+    }
+}
+
+/// A page of somebody else's website in such a list. It opens inside the app.
+struct HubSite: View {
+    let title: String
+    let detail: String
+    let symbol: String
+    let address: String
+
+    init(_ title: String, _ detail: String, symbol: String, address: String) {
+        self.title = title
+        self.detail = detail
+        self.symbol = symbol
+        self.address = address
+    }
+
+    var body: some View {
+        if let url = URL(string: address) {
+            HubLink(title, detail, symbol: symbol, topic: .help) { WebContentView(url: url, title: title) }
+        }
+    }
+}
+
+/// A headed card of such lines.
+struct HubCard<Rows: View>: View {
+    private let title: String
+    private let detail: String?
+    private let rows: Rows
+
+    init(_ title: String, detail: String? = nil, @ViewBuilder rows: () -> Rows) {
+        self.title = title
+        self.detail = detail
+        self.rows = rows()
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            PageHeading(title, detail: detail)
+            VStack(spacing: 0) { rows }
+                .padding(.top, -1) // the first line's hairline falls outside the card
+                .clipped()
+                .riverheadCard(padding: 0)
+        }
+    }
+}
+
+/// The website's pages on a topic, under their headings, in one card.
+struct TopicPagesCard: View {
+    let topic: BudgetLiveTopic
+
+    var body: some View {
+        PageCard(title: topic.title, subtitle: topic.hint + ".") {
+            ForEach(BudgetLiveParityCatalog.sections(in: topic)) { section in
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(section.title)
+                        .font(.subheadline.bold())
+                        .foregroundStyle(topic.colors.ink)
+                        .accessibilityAddTraits(.isHeader)
+                        .padding(.bottom, 2)
+                    ForEach(section.routes) { route in
+                        NavigationLink {
+                            parityDestination(for: route)
+                        } label: {
+                            PageLinkLabel(title: route.title)
+                        }
+                        .buttonStyle(.plain)
+                        if route.id != section.routes.last?.id { Divider() }
+                    }
+                }
+            }
+        }
+    }
+}

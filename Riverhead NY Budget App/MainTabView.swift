@@ -92,18 +92,12 @@ struct MainTabView: View {
                             ToolbarItem(placement: .topBarTrailing) {
                                 Menu {
                                     NavigationLink {
-                                        WebContentView(
-                                            url: Budget2027Status.url,
-                                            title: Budget2027Status.pageTitle
-                                        )
+                                        SitePage("/tentative-2027/")
                                     } label: {
                                         Label("The 2027 budget", systemImage: "doc.text")
                                     }
                                     NavigationLink {
-                                        WebContentView(
-                                            url: URL(string: "https://rike4545.github.io/Riverhead-NY-Budget-Web-App/predict-2027/")!,
-                                            title: "2027 Prediction"
-                                        )
+                                        SitePage("/predict-2027/")
                                     } label: {
                                         Label("2027 Prediction", systemImage: "chart.line.uptrend.xyaxis.circle.fill")
                                     }
@@ -122,14 +116,14 @@ struct MainTabView: View {
 
             Tab(AppTab.discover.title, systemImage: AppTab.discover.systemImage, value: AppTab.discover) {
                 NavigationStack {
-                    CivicImprovementsHubView()
+                    CivicHubView()
                         .pinnedBanner(screen: "Civic")
                 }
             }
 
             Tab(AppTab.toolkits.title, systemImage: AppTab.toolkits.systemImage, value: AppTab.toolkits) {
                 NavigationStack {
-                    CivicToolkitsHubView()
+                    ToolsHubView()
                         .pinnedBanner(screen: "Tools")
                 }
             }

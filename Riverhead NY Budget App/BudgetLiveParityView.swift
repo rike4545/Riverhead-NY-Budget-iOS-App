@@ -33,26 +33,51 @@ struct BudgetLiveSection: Identifiable, Hashable, Sendable {
 }
 
 enum BudgetLiveParityCatalog {
-    /// Routes that open a native SwiftUI screen. Each also needs its case in
-    /// `parityDestination(for:)`; the rest open the live page.
+    /// Pages with a screen written for the app, for their searches and calculators. Each needs its case in
+    /// `parityDestination(for:)`.
     static let nativePaths: Set<String> = [
         "/tax-bill/",
         "/payroll/",
-        "/road-spending/",
-        "/town-history/",
-        "/officials/",
-        "/candidate-watch/",
-        "/tax-cap/",
         "/search/",
         "/meetings/",
         "/funds/",
         "/programs/",
         "/compare/",
-        "/general-fund/",
         "/workforce-by-title/",
-        "/board-elections/",
         "/outliers/"
     ]
+
+    /// Pages that open live, on the website, because they are a tool or change by the minute: a map, a form, the weather.
+    /// Every other page is drawn from the website's page data (WebPage.swift).
+    static let livePaths: Set<String> = [
+        "/budget-changes/",
+        "/budget-flow/",
+        "/budget-reconciliation/",
+        "/campaign-finance/",
+        "/department-efficiency/",
+        "/donation-map/",
+        "/election-map/",
+        "/fiscal-impact/",
+        "/fiscal-impact-helper/",
+        "/records/",
+        "/resolution-builder/",
+        "/weather/",
+        "/workforce-by-title/#organization"
+    ]
+
+    /// The name of a page's data: "reserves" for "/reserves/".
+    static func dataName(_ path: String) -> String {
+        path.trimmingCharacters(in: CharacterSet(charactersIn: "/")).replacingOccurrences(of: "/", with: "-")
+    }
+
+    static func isDrawn(_ route: BudgetLiveRoute) -> Bool {
+        !nativePaths.contains(route.path) && !livePaths.contains(route.path) && orderedRoutes.contains(route)
+    }
+
+    /// The page at an address in the menu.
+    static func route(at path: String) -> BudgetLiveRoute {
+        orderedRoutes.first { $0.path == path } ?? BudgetLiveRoute(title: "Riverhead Budget Live", path: path, systemImage: "globe", detail: "")
+    }
 
     /// The website keeps its search outside the topics, and so does the app.
     static let search = BudgetLiveRoute(title: "Search all records", path: "/search/", systemImage: "magnifyingglass", detail: "Search budget lines, pay, votes and the pages of Town documents.")
@@ -82,6 +107,11 @@ enum BudgetLiveParityCatalog {
         Set(orderedRoutes.map(\.path)).count == orderedRoutes.count
     }
 
+    /// The topic a page is listed under. The search and anything outside the menu count as help.
+    static func topic(of path: String) -> BudgetLiveTopic {
+        BudgetLiveTopic.allCases.first { topic in routes(in: topic).contains { $0.path == path } } ?? .help
+    }
+
     /// The page a link on the website leads to, or nothing when it leads somewhere else. A page that is not in the menu, such
     /// as one fund's, opens live under its own address.
     static func route(to url: URL) -> BudgetLiveRoute? {
@@ -91,11 +121,11 @@ enum BudgetLiveParityCatalog {
         // A file, such as a data download, is not a page.
         guard place.hasSuffix("/") else { return nil }
         let path = String(place)
-        return orderedRoutes.first { $0.path == path } ?? BudgetLiveRoute(title: "Riverhead Budget Live", path: path, systemImage: "globe", detail: "")
+        return route(at: path)
     }
 
     static func isNative(_ route: BudgetLiveRoute) -> Bool {
-        nativePaths.contains(route.path)
+        nativePaths.contains(route.path) || isDrawn(route)
     }
 
     /// One topic's pages that match a search.
@@ -332,16 +362,6 @@ func parityDestination(for route: BudgetLiveRoute) -> some View {
     switch route.path {
     case "/tax-bill/":
         NativeTaxBillParityView()
-    case "/road-spending/":
-        NativeRoadSpendingParityView()
-    case "/town-history/":
-        NativeTownHistoryParityView()
-    case "/officials/":
-        NativeOfficialsParityView()
-    case "/candidate-watch/":
-        NativeCandidateWatchParityView()
-    case "/tax-cap/":
-        NativeTaxCapParityView()
     case "/payroll/":
         NativePayrollParityView()
     case "/search/":
@@ -354,17 +374,31 @@ func parityDestination(for route: BudgetLiveRoute) -> some View {
         NativeProgramBudgetView()
     case "/compare/":
         NativeBudgetCompareView()
-    case "/general-fund/":
-        NativeGeneralFundHistoryView()
     case "/workforce-by-title/":
         WorkforceByTitleView()
-    case "/board-elections/":
-        NativeBoardElectionsParityView()
     case "/outliers/":
         NativeOutlierWatchView()
+    case _ where BudgetLiveParityCatalog.isDrawn(route):
+        WebPageScreen(BudgetLiveParityCatalog.dataName(route.path), prompt: searchPrompts[route.path])
     default:
         WebContentView(url: route.url, title: route.title)
     }
+}
+
+/// The long lists among the pages, which can be searched.
+private let searchPrompts = [
+    "/glossary/": "Find a term",
+    "/sources/": "Find a source",
+    "/contracts/": "Find a company, a service or a resolution"
+]
+
+/// One of the website's pages, by its address: `SitePage("/reserves/")`.
+struct SitePage: View {
+    private let path: String
+
+    init(_ path: String) { self.path = path }
+
+    var body: some View { parityDestination(for: BudgetLiveParityCatalog.route(at: path)) }
 }
 
 /// The nine topics, and a search across every page in them.

@@ -405,9 +405,9 @@ struct Budget2027LabView: View {
                 }
 
                 NavigationLink {
-                    BudgetAccuracyWatchlistView()
+                    SitePage("/budget-accuracy/")
                 } label: {
-                    Label("Open full accuracy watch list", systemImage: "exclamationmark.triangle.fill")
+                    Label("Budget accuracy, line by line", systemImage: "exclamationmark.triangle.fill")
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
@@ -444,9 +444,9 @@ struct Budget2027LabView: View {
                 }
 
                 NavigationLink {
-                    BudgetExplainersView()
+                    SitePage("/glossary/")
                 } label: {
-                    Label("Open budget explainers", systemImage: "text.book.closed.fill")
+                    Label("What the budget words mean", systemImage: "text.book.closed.fill")
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.bordered)
@@ -490,7 +490,7 @@ struct Budget2027LabView: View {
                 }
 
                 NavigationLink {
-                    HistoricalTabView()
+                    SitePage("/downloads/")
                 } label: {
                     Label("Browse source documents", systemImage: "folder.fill")
                         .frame(maxWidth: .infinity)

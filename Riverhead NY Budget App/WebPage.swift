@@ -40,8 +40,12 @@ struct WebText: Decodable, Hashable, Sendable {
     }
 
     init(_ text: String) {
-        words = AttributedString(text)
-        plain = text
+        self.init(AttributedString(text))
+    }
+
+    private init(_ words: AttributedString) {
+        self.words = words
+        plain = String(words.characters)
     }
 
     init(from decoder: any Decoder) throws {
@@ -60,8 +64,7 @@ struct WebText: Decodable, Hashable, Sendable {
             if let href = run.href, let url = WebPage.url(href) { part.link = url }
             built += part
         }
-        words = built
-        plain = String(built.characters)
+        self.init(built)
     }
 }
 

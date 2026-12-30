@@ -77,10 +77,10 @@ enum PBAStepSchedule {
     /// authorized-salary listings, grouped by identical before/after dollar
     /// pairs and matched to the step each group is moving from. Verified: every
     /// group's actual 2026 pay equals (the contract step schedule's next-step
-    /// 2026 rate) plus a flat $2,550 that isn't itemized in Article XXXVI's base
-    /// table — likely a holiday-pay or similar stipend the Board's authorized
-    /// listing folds into "annual salary" but the base step schedule doesn't.
-    /// Not confirmed against contract text beyond Article XXXVI/Appendix B.
+    /// 2026 rate) plus $2,550: the pay for wearing body cameras, from the
+    /// agreement the Board approved on August 5, 2025 (Resolution 2025-674,
+    /// packet page 255). It put $2,000 into base pay for 2025, which got the
+    /// 2.5% raise for 2026 with the rest, and $500 more for 2026.
     struct RealRaiseExample: Identifiable {
         let fromStep: String
         let toStep: String

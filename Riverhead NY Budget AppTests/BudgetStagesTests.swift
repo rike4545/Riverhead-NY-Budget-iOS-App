@@ -177,16 +177,75 @@ struct PoliceContracts2027DetailTests {
     }
 }
 
-struct PurchasingPowerTests {
+/// The app's copy of the website's /pay-and-inflation/. The figures move with each new month of prices, so these work
+/// them out from the two bundled files rather than naming them.
+struct PayAndInflationTests {
+    private func bundled() throws -> (PayAndInflation, [PayAndInflation.Line]) {
+        let data = try #require(PayAndInflation.bundled)
+        return (data, data.jobLines)
+    }
 
-    @Test func bundledFileLoadsAndAddsUp() throws {
-        let doc = try #require(PurchasingPowerDocument.bundled)
-        let s = doc.summary
-        #expect(s.ahead + s.even + s.behind == s.people)
-        #expect(doc.wageFloor.hourly == 17.0)
-        #expect(!doc.sameTitle.isEmpty)
-        // Every person's 2026 point is their 2026 salary.
-        #expect(doc.people.allSatisfy { $0.series.last?.salary == $0.salary })
+    @Test func bundledFilesLoadAndAddUp() throws {
+        let (data, lines) = try bundled()
+        #expect(data.start == 2019 && data.now == 2026)
+        for tally in [data.jobs, data.people, data.moved, data.stayed] {
+            #expect(tally.less + tally.even + tally.more == tally.count)
+        }
+        // Every person is on one job line and one line of their own.
+        #expect(lines.reduce(0) { $0 + $1.people.count } == data.personLines.count)
+        #expect(data.personLines.count == data.listNow.salaries)
+        #expect(data.all.jobs == data.jobs.count && data.all.jobs == data.byKind.values.reduce(0) { $0 + $1.jobs })
+        #expect(data.bars.count == 14 && data.bars.map(\.change) == data.bars.map(\.change).sorted())
+        #expect(Set(data.levels.map(\.series)).count == 4 && data.levels.filter { $0.year == 2019 }.allSatisfy { abs($0.level - 100) < 0.001 })
+        // A row with nothing to compare says why.
+        #expect((lines + data.personLines).allSatisfy { $0.change != nil || $0.note != nil })
+    }
+
+    @Test func payComesFromTheTownsLists() throws {
+        let (data, lines) = try bundled()
+        func line(_ title: String, _ step: String? = nil) throws -> PayAndInflation.Line {
+            try #require(lines.first { $0.title == title && $0.step == step })
+        }
+        // January 3, 2019 and January 6, 2026 lists.
+        let council = try line("Council member")
+        #expect(council.then == 48_955 && council.pay == 50_558 && council.people.count == 4)
+        let officer = try line("Police Officer", "Top step")
+        #expect(officer.then == 124_727.29 && officer.pay == 152_900.66)
+        let sergeant = try line("Police Sergeant")
+        #expect(sergeant.then == 147_002.24 && sergeant.pay == 187_647.21)
+        // Today's dollars are the earlier pay times the rise in prices, and nothing else.
+        let change = try #require(officer.change)
+        #expect(abs(change - (152_900.66 / (124_727.29 * data.worth(2019)) - 1)) < 1e-9)
+        #expect(data.worth(2019) > 1.25 && data.worth(2026) == 1)
+        // The office's salary, not what the Supervisor chose to take of it.
+        #expect(data.supervisor.office == 118_919)
+    }
+
+    @Test func aPersonsOwnPayRunsToTheirSalaryToday() throws {
+        let (data, _) = try bundled()
+        for person in data.personLines where person.then != nil {
+            #expect(person.own.first?.pay == person.then && person.own.first?.year == person.year, "\(person.people[0])")
+            #expect(person.own.last?.pay == person.pay && person.own.last?.year == 2026, "\(person.people[0])")
+        }
+    }
+
+    @Test func breakEvenRatesComeFromTheContracts() throws {
+        let (_, lines) = try bundled()
+        let civilian = lines.filter { $0.kind == .civilian && $0.then != nil }.flatMap { line in line.people.map { _ in line.pay } }.sorted()
+        #expect(civilian[civilian.count / 2] == 67_624.90)
+        // 2.5% plus $1,000, 3% plus $500, then 3.5%; and the top step's rate for 2030 in the approved schedule.
+        #expect(abs(PayAndInflationView.civilianBreakEven - 0.0373) < 0.0001)
+        #expect(abs(PayAndInflationView.policeBreakEven - 0.0383) < 0.0001)
+    }
+
+    @Test func searchFindsAJobOrAName() throws {
+        let (data, lines) = try bundled()
+        #expect(PayAndInflation.lines(lines, matching: "receiver of", kind: nil, side: nil).map(\.title) == ["Receiver of Taxes"])
+        let someone = data.personLines[40].people[0]
+        #expect(PayAndInflation.lines(data.personLines, matching: someone, kind: nil, side: nil).contains { $0.people == [someone] })
+        let elected = PayAndInflation.lines(lines, matching: "", kind: .elected, side: .less)
+        #expect(!elected.isEmpty && elected.allSatisfy { $0.kind == .elected && ($0.change ?? 0) < -0.02 })
+        #expect(PayAndInflation.lines(lines, matching: "zzzz", kind: nil, side: nil).isEmpty)
     }
 }
 

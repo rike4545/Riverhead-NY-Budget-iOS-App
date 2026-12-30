@@ -483,7 +483,7 @@ struct PoliceStepScheduleView: View {
                 .padding(.vertical, 3)
             }
 
-            Text("Every group's actual 2026 pay equals the contract's next-step 2026 rate plus a flat $2,550 that isn't itemized in Article XXXVI's base table — likely a holiday-pay or similar stipend the Board's authorized listing folds into “annual salary.” Not confirmed against contract text beyond Article XXXVI and Appendix B.")
+            Text("Every group’s 2026 pay is the contract’s next-step rate plus $2,550, the pay for wearing body cameras. An agreement the Board approved on August 5, 2025 (Resolution 2025-674) put $2,000 into base pay for 2025 and $500 more for 2026. The $2,000 also got the 2.5% raise for 2026.")
                 .font(.caption2)
                 .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)

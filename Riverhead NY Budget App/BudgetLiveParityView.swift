@@ -38,6 +38,7 @@ enum BudgetLiveParityCatalog {
     static let nativePaths: Set<String> = [
         "/tax-bill/",
         "/payroll/",
+        "/pay-and-inflation/",
         "/road-spending/",
         "/town-history/",
         "/officials/",
@@ -209,16 +210,19 @@ enum BudgetLiveParityCatalog {
         .init(title: "Pay", routes: [
             .init(title: "Employee pay and overtime", path: "/payroll/", systemImage: "person.text.rectangle.fill", detail: "What employees were paid since 2018, the salaries the Board authorized, and the raises between them."),
             .init(title: "Top earners and overtime", path: "/top-earners/", systemImage: "chart.bar.xaxis", detail: "How many people the Town paid $100,000 and $200,000 or more, how Riverhead compares with Newsday’s 2025 count of Long Island’s towns and cities, and what makes up its police pay."),
+            .init(title: "Pay and inflation", path: "/pay-and-inflation/", systemImage: "cart.fill", detail: "Every salary beside what the same job paid in 2019, in today’s dollars: which jobs buy less now, and whether the Town is saving money."),
             .init(title: "Management pay and benefits", path: "/management-compensation/", systemImage: "person.crop.rectangle.badge.plus", detail: "Four appointed positions moved to fully employer-paid health premiums, and the 2026 raises that followed for two of them."),
-            .init(title: "Supervisor’s office pay compared", path: "/supervisor-office-pay/", systemImage: "person.2.fill", detail: "The 2026 salaries of the Supervisor’s office beside Southampton, Southold, Smithtown, Huntington and Brookhaven."),
-            .init(title: "Elected officials and pensions", path: "/officials/", systemImage: "person.crop.rectangle.stack.fill", detail: "The elected officials in office now, and which of them also collect a State pension.")
+            .init(title: "Supervisor’s office pay compared", path: "/supervisor-office-pay/", systemImage: "person.2.fill", detail: "The 2026 salaries of the Supervisor’s office beside Southampton, Southold, Smithtown, Huntington and Brookhaven.")
         ]),
-        .init(title: "Jobs and benefits", routes: [
-            .init(title: "Town jobs and staffing", path: "/workforce-by-title/", systemImage: "person.3.sequence.fill", detail: "How many employees hold each job title and work in each department, 2022 to 2025."),
-            .init(title: "Organization chart", path: "/workforce-by-title/#organization", systemImage: "chart.bar.doc.horizontal.fill", detail: "How the Town is organized, from the offices residents elect to every department."),
-            .init(title: "Information and budget officers", path: "/information-and-budget-officers/", systemImage: "person.2.wave.2.fill", detail: "What the two jobs do for residents, how East Hampton and Brookhaven fill them, and why both are open here."),
+        .init(title: "Benefits", routes: [
+            .init(title: "Elected officials and pensions", path: "/officials/", systemImage: "person.crop.rectangle.stack.fill", detail: "The elected officials in office now, and which of them also collect a State pension."),
             .init(title: "Fringe benefits", path: "/fringe-benefits/", systemImage: "gift.fill", detail: "The yearly Town-paid allowance elected officials and a few managers get on top of salary."),
             .init(title: "2026 retirement buyout", path: "/buyout/", systemImage: "person.badge.minus", detail: "The 2026 retirement incentive: who was eligible, how many took it, and what it saves.")
+        ]),
+        .init(title: "Jobs", routes: [
+            .init(title: "Town jobs and staffing", path: "/workforce-by-title/", systemImage: "person.3.sequence.fill", detail: "How many employees hold each job title and work in each department, 2022 to 2025."),
+            .init(title: "Organization chart", path: "/workforce-by-title/#organization", systemImage: "chart.bar.doc.horizontal.fill", detail: "How the Town is organized, from the offices residents elect to every department."),
+            .init(title: "Information and budget officers", path: "/information-and-budget-officers/", systemImage: "person.2.wave.2.fill", detail: "What the two jobs do for residents, how East Hampton and Brookhaven fill them, and why both are open here.")
         ])
     ]
 
@@ -336,6 +340,8 @@ func parityDestination(for route: BudgetLiveRoute) -> some View {
         NativeTaxCapParityView()
     case "/payroll/":
         NativePayrollParityView()
+    case "/pay-and-inflation/":
+        PayAndInflationView()
     case "/search/":
         NativeUnifiedSearchView()
     case "/meetings/":

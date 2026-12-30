@@ -4,7 +4,7 @@ import Testing
 
 struct BudgetLiveParityCatalogTests {
     @Test func routeCatalogMatchesCurrentWebNavigation() {
-        #expect(BudgetLiveParityCatalog.routeCount == 113)
+        #expect(BudgetLiveParityCatalog.routeCount == 114)
         #expect(BudgetLiveParityCatalog.orderedRoutes.map(\.path).contains("/fiscal-history/"))
         #expect(BudgetLiveParityCatalog.hasUniquePaths)
         #expect(BudgetLiveParityCatalog.orderedRoutes.map(\.path).contains("/programs/"))
@@ -67,6 +67,7 @@ struct BudgetLiveParityCatalogTests {
         #expect(BudgetLiveParityCatalog.nativePaths.contains("/candidate-watch/"))
         #expect(BudgetLiveParityCatalog.nativePaths.contains("/tax-cap/"))
         #expect(BudgetLiveParityCatalog.nativePaths.contains("/payroll/"))
+        #expect(BudgetLiveParityCatalog.nativePaths.contains("/pay-and-inflation/"))
         #expect(BudgetLiveParityCatalog.nativePaths.contains("/search/"))
         #expect(BudgetLiveParityCatalog.nativePaths.contains("/meetings/"))
         #expect(BudgetLiveParityCatalog.nativePaths.contains("/funds/"))
@@ -83,7 +84,7 @@ struct BudgetLiveParityCatalogTests {
         // to them, which is how /board-elections/ went untested. This fails on
         // the next route, which is the point: it forces the list to be updated
         // rather than quietly drifting behind the Set it is meant to mirror.
-        #expect(BudgetLiveParityCatalog.nativePaths.count == 16)
+        #expect(BudgetLiveParityCatalog.nativePaths.count == 17)
     }
 
     /// A path can be marked native and still fall through parityDestination to

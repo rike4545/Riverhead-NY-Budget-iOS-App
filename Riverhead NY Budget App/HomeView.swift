@@ -61,6 +61,7 @@ struct HomeView: View {
                         VStack(spacing: 24) {
                             goalsSection
                             moreToolsSection
+                            NativeAdCard(slot: "Home")
                         }
                         .frame(maxWidth: .infinity, alignment: .top)
 
@@ -85,6 +86,7 @@ struct HomeView: View {
                     topicsSection
                     goalsSection
                     moreToolsSection
+                    NativeAdCard(slot: "Home")
                     servicesSection
                     resourcesSection
                     disclaimerSection
@@ -94,6 +96,7 @@ struct HomeView: View {
             }
         }
         .background(RiverheadTheme.Surface.page.ignoresSafeArea())
+        .claimsNativeAd("Home")
     }
 
     // MARK: - Hero

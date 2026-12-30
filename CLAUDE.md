@@ -69,12 +69,13 @@ there: push to a draft PR and read the checks. `make drift` and
 
 ## Ads
 
-- Banners only: one fixed 320x50 banner (`AdSizeBanner`) pinned to the bottom of each
+- Banners: one fixed 320x50 banner (`AdSizeBanner`) pinned to the bottom of each
   tab's root screen with `.pinnedBanner(screen:)` (`Ads/AdBannerView.swift`).
   Never on the TabView, so pushed detail screens and web pages carry no ad.
   Keep the size fixed, not adaptive: an adaptive banner can draw wider and
   taller than the strip it's given, which overflowed the screen.
-  No native, interstitial, rewarded or app-open ads.
+- One native card on Home (`Ads/NativeAds.swift`), marked "Ad", shown only once it
+  has loaded. No interstitial, rewarded or app-open ads.
 - `AdsManager` runs Google's UMP consent flow, then the ATT prompt, then
   starts the SDK; no ad is requested before UMP allows it. Debug builds use
   Google's test banner unit. App ID and unit IDs are pinned by

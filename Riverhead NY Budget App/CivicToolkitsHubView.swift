@@ -241,7 +241,7 @@ struct CivicToolkitsHubView: View {
             Section {
                 toolRow(
                     title: "Capital Projects Map",
-                    subtitle: "See where Town capital projects are located and what's planned in your area.",
+                    subtitle: "The downtown Town Square on a map, and what the Town has spent on its capital projects.",
                     symbol: "map.fill",
                     tint: RiverheadTheme.brandTeal
                 ) { RBCapitalProjectsMapView() }
@@ -281,7 +281,7 @@ struct CivicToolkitsHubView: View {
 
                 toolRow(
                     title: "Efficiency Analysis",
-                    subtitle: "Apply process-improvement thinking to Town operations and service delivery.",
+                    subtitle: "A worksheet for your own idea to make a Town service faster or cheaper.",
                     symbol: "arrow.triangle.2.circlepath.circle.fill",
                     tint: .inkPurple
                 ) { SixSigmaProcessImprovementShiftView() }

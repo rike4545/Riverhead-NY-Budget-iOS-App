@@ -4,25 +4,25 @@
 //
 //  Resident-facing calculator:
 //   • Estimate Town property tax from assessed value, exemptions, and rate
-//   • Simple “receipt” showing where dollars go (illustrative shares)
+//   • Where the tax goes, by fund, and what the General Fund pays for (TownTaxReceipt)
 //   • Educational tax cap + TBGF explainer with links to NYS guidance
 //   • Context card: your bill as a tiny slice of the Town-wide levy
 //
+//  The calculators start from published figures: the median home on the assessment
+//  roll, the adopted rates and levy, and the State's tax-cap factors.
+//
 
 import SwiftUI
-import Observation
 
 @MainActor
 struct MyTaxesView: View {
-    @Environment(RBBudgetStore.self) private var store   // Observation style
-
     // Persisted inputs
-    @AppStorage("tax_assessed_value")   private var assessedValue: Double = 450_000
+    @AppStorage(SavedAssessedValue.key) private var assessedValue: Double = AssessmentRollSummary.typicalAssessed
     @AppStorage("tax_exemptions")       private var exemptions: Double = 0
-    @AppStorage("tax_rate_per_1000")    private var ratePerThousand: Double = BudgetStages.current?.townWide?.fundRates?["A01"]?.rate ?? 62.71
-    @AppStorage("cap_prior_year_levy")  private var priorYearLevy: Double = 10_000_000
-    @AppStorage("cap_cpi_percent")      private var cpiPercent: Double = 2.00
-    @AppStorage("cap_tbgf")             private var tbgf: Double = 1.0072
+    @AppStorage("tax_rate_per_1000")    private var ratePerThousand: Double = BudgetStages.current?.townWide?.rate ?? 72.487
+    @AppStorage("cap_prior_year_levy")  private var priorYearLevy: Double = RiverheadTaxCap2027.priorYearLevy
+    @AppStorage("cap_cpi_percent")      private var cpiPercent: Double = RiverheadTaxCap2027.allowableGrowthPercent
+    @AppStorage("cap_tbgf")             private var tbgf: Double = RiverheadTaxCap2027.taxBaseGrowthFactor
 
     @FocusState private var fieldFocus: Field?
     private enum Field { case assessed, exemptions, rate, levy, cpi, tbgf }
@@ -74,34 +74,27 @@ struct MyTaxesView: View {
         )
     }
 
-    private var rateSourceLabel: String {
+    private var rateSourceLabel: String { rateSource.label }
+
+    private var rateSource: RBPropertyTaxRateSource {
         RBPropertyTaxRateSource.classify(
             rate: ratePerThousand,
             generalTownRate: receiverGeneralTownRate,
             highwayRate: receiverHighwayRate,
             streetLightingRate: receiverStreetLightingRate
         )
-        .label
     }
 
-    // MARK: - “Receipt” shares (illustrative only)
+    // MARK: - Where the tax goes
 
-    private var illustrativeShares: [(label: String, weight: Double)] {
-        [
-            ("Police", 0.325),
-            ("Highway / Public Works", 0.245),
-            ("General Government", 0.150),
-            ("Parks & Recreation", 0.070),
-            ("Planning & Code", 0.055),
-            ("Debt Service", 0.090),
-            ("Other", 0.065)
-        ]
-    }
-
-    private var breakdown: [(label: String, percent: Double, dollars: Double)] {
-        illustrativeShares
-            .map { (label, w) in (label, w * 100.0, w * annualTax) }
-            .sorted { $0.dollars > $1.dollars }
+    /// The estimate's town-wide funds, each at its adopted rate. Empty for a typed-in rate.
+    private var fundParts: [TownTaxReceipt.FundPart] {
+        TownTaxReceipt.fundParts(
+            for: rateSource,
+            general: receiverGeneralTownRate,
+            highway: receiverHighwayRate,
+            streetLighting: receiverStreetLightingRate
+        )
     }
 
     // MARK: - Tax cap math (simplified demo)
@@ -110,43 +103,21 @@ struct MyTaxesView: View {
     private var illustrativeLevyLimit: Double { taxCapEstimate.illustrativeLevyLimit }
     private var levyChangeAmount: Double { taxCapEstimate.levyChangeAmount }
 
-    // MARK: - Budget context: your slice of the levy (uses 2026 Adopted where possible)
+    // MARK: - Your part of the levy
 
-    private var generalFundContext: (fundLabel: String, levyYear: Int, levy: Double, shareFraction: Double)? {
-        guard annualTax > 0 else { return nil }
-
-        // Try to find the General Fund in the store
-        let maybeKey = store.funds.first {
-            $0.localizedCaseInsensitiveContains("general fund")
-            || $0.hasPrefix("A01")
+    /// The levy the chosen rate raises across the Town, from the newest adopted budget. A
+    /// rate the reader typed in is set beside the whole town-wide levy.
+    private var levyContext: (name: String, levy: Double)? {
+        guard let budget = BudgetStages.current else { return nil }
+        let general = budget.funds["A01"]?.levy ?? 0
+        let highway = budget.funds["DA1"]?.levy ?? 0
+        let context: (name: String, levy: Double)
+        switch rateSource {
+        case .generalTown: context = ("General Fund levy", general)
+        case .generalTownAndHighway: context = ("General and Highway levy", general + highway)
+        case .totalTownWide, .custom: context = ("town-wide levy", budget.townWide?.levy ?? 0)
         }
-
-        guard let key = maybeKey else { return nil }
-
-        // 1) The newest adopted budget's General Fund levy (budget-stages.json), else the store's series.
-        var levyValue: Double? = BudgetStages.current?.generalFund?.levy
-        if levyValue == nil {
-            let series = store.valueSeries(for: key, metric: .taxLevy)
-            levyValue = series.first(where: { $0.year == contextLevyYear })?.value
-        }
-
-        // 2) Last resort, only when the newest year is 2026: the CSV-parsed 2026 Adopted Budget.
-        if (levyValue == nil || levyValue ?? 0 <= 0) && contextLevyYear == 2026 {
-            let summaries = Riverhead2026BudgetShift.fundSummaries()
-            if let summary = summaries.first(where: {
-                $0.fundCode.compare("A01", options: .caseInsensitive) == .orderedSame
-                || $0.fundName.localizedCaseInsensitiveContains("general")
-            }), let levyDec = summary.taxLevy2026 {
-                levyValue = (levyDec as NSDecimalNumber).doubleValue
-            }
-        }
-
-        guard let levy2026 = levyValue, levy2026 > 0 else { return nil }
-
-        let rawShare = annualTax / levy2026
-        let clampedShare = max(0, min(rawShare, 1)) // cap at 100% for sanity
-
-        return (fundLabel: key, levyYear: contextLevyYear, levy: levy2026, shareFraction: clampedShare)
+        return context.levy > 0 ? context : nil
     }
 
     // MARK: - Body
@@ -158,9 +129,7 @@ struct MyTaxesView: View {
                     header
                     inputsCard
                     resultsCard
-                    if generalFundContext != nil {
-                        budgetContextCard
-                    }
+                    budgetContextCard
                     receiverReferenceCard
                     receiptCard
                     taxCapCard
@@ -225,9 +194,9 @@ struct MyTaxesView: View {
                 Spacer()
                     Button {
                         withMotionAnimation {
-                            assessedValue = 450_000
+                            assessedValue = AssessmentRollSummary.typicalAssessed
                             exemptions = 0
-                            ratePerThousand = receiverGeneralTownRate
+                            ratePerThousand = receiverTotalTownWideRate
                         }
                     } label: {
                         Label("Reset", systemImage: "arrow.counterclockwise")
@@ -248,7 +217,9 @@ struct MyTaxesView: View {
                     TextField(
                         "Rate",
                         value: $ratePerThousand,
-                        format: .number.precision(.fractionLength(2))
+                        // The budget prints rates to three places. Rounding one here would
+                        // turn it into a typed-in rate as soon as the field is touched.
+                        format: .number.precision(.fractionLength(3))
                     )
                     .keyboardType(.decimalPad)
                     .textFieldStyle(.roundedBorder)
@@ -279,7 +250,7 @@ struct MyTaxesView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
 
-            Text("Tip: Assessed value and rate vary by year and property class. For an exact bill, refer to your assessment roll and the adopted tax rates.")
+            Text("Use the assessed value printed on your tax bill, not what the home would sell for. In Riverhead it is a small number, usually $20,000 to $100,000. This starts at \(homeDollars(AssessmentRollSummary.typicalAssessed)), the median one-family home on the \(String(AssessmentRollSummary.rollYear)) final roll.")
                 .font(.caption)
                 .foregroundStyle(.muted)
         }
@@ -317,69 +288,52 @@ struct MyTaxesView: View {
         .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(borderColor))
     }
 
-    /// Context vs. Town-wide General Fund levy (prefers 2026 Adopted data).
+    /// The estimate beside the levy its rate raises across the Town.
+    @ViewBuilder
     private var budgetContextCard: some View {
-        guard let ctx = generalFundContext else { return AnyView(EmptyView()) }
+        if let context = levyContext {
+            let share = min(max(annualTax / context.levy, 0), 1)
 
-        let currencyCode = Locale.current.currency?.identifier ?? "USD"
-        let sharePct = ctx.shareFraction * 100
-
-        return AnyView(
             VStack(alignment: .leading, spacing: 10) {
                 Label("How this fits into the budget", systemImage: "chart.pie")
                     .font(.headline)
 
-                Text("""
-                For context, here’s how your estimated bill compares to the total \(ctx.levyYear) **General Fund tax levy**.
-                """)
-                .font(.caption)
-                .foregroundStyle(.muted)
-
-                sourceChipStrip([
-                    ("Extracted levy", "tablecells", Color.accentColor),
-                    ("Your estimate", "person.crop.square", .inkOrange)
-                ])
+                Text("Your estimate beside the whole \(String(contextLevyYear)) \(context.name), from the adopted budget.")
+                    .font(.caption)
+                    .foregroundStyle(.muted)
 
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("\(ctx.levyYear) General Fund Levy")
+                        Text("\(String(contextLevyYear)) \(context.name)")
                             .font(.subheadline)
                             .foregroundStyle(.muted)
-                        Text(
-                            ctx.levy,
-                            format: .currency(code: currencyCode)
-                        )
-                        .font(.title3.weight(.semibold))
-                        .monospacedDigit()
+                        Text(homeDollars(context.levy))
+                            .font(.title3.weight(.semibold))
+                            .monospacedDigit()
                     }
 
                     Spacer()
 
                     VStack(alignment: .trailing, spacing: 4) {
-                        Text("Your Estimated Share")
+                        Text("Your estimated share")
                             .font(.subheadline)
                             .foregroundStyle(.muted)
-                        Text("\(sharePct, specifier: "%.3f")%")
+                        Text("\(share * 100, specifier: "%.4f")%")
                             .font(.title3.weight(.bold))
                             .monospacedDigit()
                     }
                 }
+                .accessibilityElement(children: .combine)
 
-                ProgressView(
-                    value: ctx.shareFraction,
-                    total: 1
-                )
-                .tint(.accentColor)
-                .accessibilityLabel("Your estimated share of the General Fund levy")
-
-                Text("This is a rough illustration using your inputs and the modelled \(ctx.levyYear) levy. Other funds, special districts, and charges may also appear on your actual bill.")
+                Text("An estimate from your inputs. Water, sewer, ambulance and other district charges are separate lines on your bill.")
                     .font(.caption2)
                     .foregroundStyle(.muted)
             }
             .padding()
+            .frame(maxWidth: .infinity, alignment: .leading)
             .background(cardBG, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(borderColor))
-        )
+        }
     }
 
     private var receiverReferenceCard: some View {
@@ -414,25 +368,61 @@ struct MyTaxesView: View {
         VStack(alignment: .leading, spacing: 12) {
             Label("Where your dollars go", systemImage: "chart.bar.doc.horizontal")
                 .font(.headline)
+                .accessibilityAddTraits(.isHeader)
 
             if annualTax <= 0 {
-                Text("Enter values above to see your personal breakdown.")
+                Text("Enter values above to see which funds your tax goes to.")
+                    .font(.subheadline)
+                    .foregroundStyle(.muted)
+            } else if fundParts.isEmpty {
+                Text("You typed in your own rate, so the adopted budget doesn’t say how it divides. Choose one of the rates above to see which funds it goes to.")
                     .font(.subheadline)
                     .foregroundStyle(.muted)
             } else {
                 VStack(spacing: 10) {
-                    ForEach(Array(breakdown.enumerated()), id: \.offset) { _, item in
-                        ReceiptRow(label: item.label,
-                                   percent: item.percent,
-                                   dollars: item.dollars)
+                    ForEach(fundParts) { part in
+                        ReceiptRow(
+                            label: part.name,
+                            share: part.share,
+                            amount: (part.share * annualTax).formatted(.currency(code: "USD"))
+                        )
                     }
                 }
                 .accessibilityElement(children: .contain)
+
+                Text("Each fund’s share is its own rate in the \(String(contextLevyYear)) Adopted Budget.")
+                    .font(.caption)
+                    .foregroundStyle(.muted)
             }
 
-            Text("Percentages are illustrative. Replace with adopted budget shares for accuracy.")
-                .font(.caption)
-                .foregroundStyle(.muted)
+            if let uses = TownTaxReceipt.generalFundUses, let general = BudgetStages.current?.generalFund {
+                Divider().padding(.vertical, 4)
+
+                Text("What the General Fund pays for")
+                    .font(.subheadline.weight(.semibold))
+                    .accessibilityAddTraits(.isHeader)
+
+                VStack(spacing: 10) {
+                    ForEach(uses) { use in
+                        ReceiptRow(
+                            label: use.name,
+                            share: use.share,
+                            amount: homeDollars(use.amount)
+                        )
+                    }
+                }
+                .accessibilityElement(children: .contain)
+
+                Text("Shares of the whole \(homeDollars(general.appropriations)) General Fund budget for \(String(contextLevyYear)). Your tax goes into that fund with State aid, fees and other money, so nobody can say which of these your own dollars paid for.")
+                    .font(.caption)
+                    .foregroundStyle(.muted)
+
+                if let source = BudgetLines.sourceNote {
+                    Text("Source: \(source)")
+                        .font(.caption2)
+                        .foregroundStyle(.muted)
+                }
+            }
         }
         .padding()
         .background(cardBG, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
@@ -480,12 +470,16 @@ struct MyTaxesView: View {
                         .textFieldStyle(.roundedBorder)
                         .focused($fieldFocus, equals: .tbgf)
 
-                        Text("Example TBGF: 1.0072")
+                        Text("Riverhead’s for 2027: 1.0077")
                             .font(.caption2)
                             .foregroundStyle(.muted)
                     }
                 }
             }
+
+            Text("Starts from published figures: the 2026 adopted levy, \(homeDollars(RiverheadTaxCap2027.priorYearLevy)); the State Comptroller’s 2% growth limit for 2027; and Riverhead’s growth factor from the State Tax Department.")
+                .font(.caption)
+                .foregroundStyle(.muted)
 
             let currencyCode = Locale.current.currency?.identifier ?? "USD"
 
@@ -602,7 +596,7 @@ struct MyTaxesView: View {
                 Text("Notes")
                     .font(.subheadline.weight(.semibold))
 
-                Text("• Official levy-limit calculations include PILOT adjustments, carryover, capital exclusions, certain pension/tort exclusions, and the 60% override. This demo omits those for clarity.")
+                Text("• Official levy-limit calculations include PILOT adjustments, carryover, capital exclusions, certain pension/tort exclusions, and the 60% override. This calculator leaves those out.")
                     .font(.caption)
                     .foregroundStyle(.muted)
 
@@ -752,18 +746,19 @@ private struct CurrencyField: View {
 
 private struct ReceiptRow: View {
     let label: String
-    let percent: Double
-    let dollars: Double
+    /// From 0 to 1.
+    let share: Double
+    let amount: String
+
+    private var percentText: String { String(format: "%.1f%%", share * 100) }
 
     var body: some View {
-        let currencyCode = Locale.current.currency?.identifier ?? "USD"
-
         VStack(alignment: .leading, spacing: 4) {
             HStack {
                 Text(label)
                     .font(.subheadline)
                 Spacer()
-                Text(String(format: "%.1f%%", percent))
+                Text(percentText)
                     .font(.caption)
                     .foregroundStyle(.muted)
                     .monospacedDigit()
@@ -772,7 +767,7 @@ private struct ReceiptRow: View {
             GeometryReader { geo in
                 let barWidth = max(
                     0,
-                    min(geo.size.width, geo.size.width * CGFloat(percent / 100.0))
+                    min(geo.size.width, geo.size.width * CGFloat(share))
                 )
 
                 ZStack(alignment: .leading) {
@@ -788,7 +783,7 @@ private struct ReceiptRow: View {
             .frame(height: 12)
 
             HStack {
-                Text(dollars, format: .currency(code: currencyCode))
+                Text(amount)
                     .font(.footnote.weight(.semibold))
                     .monospacedDigit()
                 Spacer()
@@ -797,7 +792,7 @@ private struct ReceiptRow: View {
         .padding(.vertical, 6)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(
-            Text("\(label) \(String(format: "%.1f", percent)) percent, \(dollars.formatted(.currency(code: currencyCode)))")
+            Text("\(label), \(percentText), \(amount)")
         )
     }
 }

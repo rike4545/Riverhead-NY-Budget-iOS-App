@@ -28,6 +28,7 @@ private final class RiverheadAppDelegate: NSObject, UIApplicationDelegate {
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil
     ) -> Bool {
         FirebaseBootstrap.configureIfAvailable()
+        SavedAssessedValue.dropOldStart()
         return true
     }
 }

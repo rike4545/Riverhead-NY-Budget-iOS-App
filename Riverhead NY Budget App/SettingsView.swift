@@ -18,9 +18,9 @@ struct SettingsView: View {
     @AppStorage("Riverhead.colorScheme")   private var colorSchemeRaw: String  = "system"
 
     // MARK: - My Property (shared with MyTaxesView)
-    @AppStorage("tax_assessed_value")  private var assessedValue: Double  = 450_000
+    @AppStorage(SavedAssessedValue.key) private var assessedValue: Double = AssessmentRollSummary.typicalAssessed
     @AppStorage("tax_exemptions")      private var exemptions: Double      = 0
-    @AppStorage("tax_rate_per_1000")   private var ratePerThousand: Double = BudgetStages.current?.townWide?.fundRates?["A01"]?.rate ?? 62.71
+    @AppStorage("tax_rate_per_1000")   private var ratePerThousand: Double = BudgetStages.current?.townWide?.rate ?? 72.487
 
 
     // MARK: - Cached data (Council Scorecard)
@@ -144,12 +144,12 @@ struct SettingsView: View {
                     Text("Assessed value")
                         .foregroundStyle(.muted)
                     Spacer()
-                    TextField("e.g. 450000", value: $assessedValue, format: .number)
+                    TextField("e.g. 46300", value: $assessedValue, format: .number)
                         .keyboardType(.decimalPad)
                         .multilineTextAlignment(.trailing)
                         .frame(width: 130)
                         .accessibilityLabel("Assessed value in dollars")
-                        .accessibilityHint("Enter your property's assessed value to calculate your estimated tax bill.")
+                        .accessibilityHint("Enter the assessed value printed on your tax bill, not the market value.")
                 }
             }
 
@@ -163,7 +163,7 @@ struct SettingsView: View {
                     .multilineTextAlignment(.trailing)
                     .frame(width: 130)
                     .accessibilityLabel("Exemptions amount in dollars")
-                    .accessibilityHint("Enter your total property tax exemption amount, such as STAR or veteran exemptions.")
+                    .accessibilityHint("Enter the assessed value your bill exempts from the Town tax, such as a veteran or senior exemption. Leave out STAR, which lowers school taxes only.")
             }
 
             // Tax rate
@@ -171,12 +171,12 @@ struct SettingsView: View {
                 Text("Town tax rate (per $1,000)")
                     .foregroundStyle(.muted)
                 Spacer()
-                TextField("e.g. 61.95", value: $ratePerThousand, format: .number)
+                TextField("e.g. 72.487", value: $ratePerThousand, format: .number)
                     .keyboardType(.decimalPad)
                     .multilineTextAlignment(.trailing)
                     .frame(width: 130)
                     .accessibilityLabel("Town tax rate per thousand dollars of assessed value")
-                    .accessibilityHint("The \(String(BudgetStages.currentYear ?? 2027)) adopted General Town rate is \(String(format: "%.2f", BudgetStages.current?.townWide?.fundRates?["A01"]?.rate ?? 62.71)) per thousand dollars.")
+                    .accessibilityHint("The \(String(BudgetStages.currentYear ?? 2027)) adopted town-wide rate is \(String(format: "%.3f", BudgetStages.current?.townWide?.rate ?? 72.487)) per thousand dollars.")
             }
 
             // Live estimate
@@ -195,7 +195,7 @@ struct SettingsView: View {
         } header: {
             Text("My Property")
         } footer: {
-            Text("These values are shared with the My Taxes screen. Changes here update estimates throughout the app. Always verify with your actual tax bill.")
+            Text("These values are shared with the My Taxes screen. Until you change it, the assessed value is the median one-family home’s on the \(String(AssessmentRollSummary.rollYear)) final roll. Always verify with your actual tax bill.")
         }
     }
 

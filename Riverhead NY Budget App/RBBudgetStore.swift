@@ -85,13 +85,13 @@ final class RBBudgetStore {
     // MARK: - NY Property Tax Cap (simplified inputs)
 
     /// Prior-year levy used as the base in the cap formula.
-    var priorYearLevy: Double = 10_000_000
+    var priorYearLevy: Double = RiverheadTaxCap2027.priorYearLevy
 
     /// CPI-U (percent). 2.00 = 2%.
-    var cpiPercent: Double = 2.00
+    var cpiPercent: Double = RiverheadTaxCap2027.allowableGrowthPercent
 
-    /// Tax Base Growth Factor (e.g. 1.0072).
-    var tbgf: Double = 1.0072
+    /// Tax Base Growth Factor: 1.0077 for Riverhead in 2027.
+    var tbgf: Double = RiverheadTaxCap2027.taxBaseGrowthFactor
 
     /// Unused cap “carryover” from prior year.
     var carryover: Double = 0.0

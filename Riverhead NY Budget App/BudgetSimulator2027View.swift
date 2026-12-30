@@ -1233,10 +1233,10 @@ struct BudgetSimulator2027View: View {
             sliderBlock(
                 title: "Sample assessment",
                 value: $sim.sampleAssessment,
-                range: 250_000...1_500_000,
-                step: 10_000,
+                range: AssessmentRollSummary.sliderRange,
+                step: AssessmentRollSummary.sliderStep,
                 display: sim.sampleAssessment.formatted(.currency(code: "USD")),
-                detail: "This only changes the example Town-tax impact line below."
+                detail: "This only changes the example Town-tax line below. It starts at the median one-family home’s assessed value, a small part of what the home would sell for."
             )
 
             Text("Best practice test: use one-time money for corrections, debt reduction, transition costs, or properly budgeted capital needs, not to hide recurring operating gaps. OSC's toolkit and financial-condition guidance similarly point local governments toward reserve discipline first, monthly or periodic variance review, and early corrective action when trend lines weaken. The Accounting and Reporting Manual also separates capital-project financing from operating funds, while OSC's Reserve Funds guide says boards should keep written plans, periodic reports, and clear public resolutions for reserve transfers. The tax-cap reserve bulletin is even tighter: if a levy is found to be above the legal limit, the excess must be reserved and carried into the next year as an offset, not treated as flexible cash.")

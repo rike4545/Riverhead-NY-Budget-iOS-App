@@ -48,6 +48,17 @@ struct AssessmentRollSummary: Decodable, Sendable {
               let data = try? Data(contentsOf: url) else { return nil }
         return try? JSONDecoder().decode(AssessmentRollSummary.self, from: data)
     }()
+
+    /// The median one-family home's assessed value, to the nearest $100: $46,300 on the
+    /// 2026 final roll. Every tax calculator starts here, as the website's do.
+    static let typicalAssessed: Double = bundled.flatMap {
+        TypicalTownTax.typicalAssessed(median: $0.oneFamilyHomes.median, uniformPercent: $0.finalRoll.uniformPercent)
+    } ?? 46_300
+
+    /// The range a calculator's assessed-value slider covers. Riverhead assesses at under 8%
+    /// of market value, so $300,000 is a property worth nearly $4 million.
+    static let sliderRange: ClosedRange<Double> = 10_000...300_000
+    static let sliderStep: Double = 100
 }
 
 /// A typical home's Town tax at the newest adopted budget's town-wide rates and at

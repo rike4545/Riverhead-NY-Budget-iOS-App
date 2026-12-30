@@ -120,7 +120,7 @@ struct Budget2027ExecutiveWhiteboardView: View {
                 whiteboardMetric(
                     "Sample tax change",
                     value: summary.sampleTaxChange.currencyText,
-                    note: "For a $450K assessed value at the 2026 Town rate, the model's starting point.",
+                    note: "For the median one-family home, assessed at \(homeDollars(AssessmentRollSummary.typicalAssessed)), at the 2026 Town rate, the model's starting point.",
                     tint: WhiteboardInk.blue,
                     icon: "house.and.flag"
                 )
@@ -565,7 +565,7 @@ private struct Budget2027WhiteboardSummary {
     }
 
     var sampleTaxChange: Double {
-        (450_000 / 1_000) * store.modelBaseRatePerThousand * (levyGrowthPercent / 100)
+        (AssessmentRollSummary.typicalAssessed / 1_000) * store.modelBaseRatePerThousand * (levyGrowthPercent / 100)
     }
 
     var totalStateMunicipalAid: Double {

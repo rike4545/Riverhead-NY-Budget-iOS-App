@@ -138,7 +138,7 @@ private enum CivicDestination: String, Codable, Hashable, CaseIterable {
         case .myTaxes: return "Estimate how Town budget choices may affect a household bill."
         case .history: return "Look back through budget documents, rates, and prior choices."
         case .fundBalance: return "Understand reserves, targets, one-time money, and fiscal cushion."
-        case .capitalProjects: return "Track capital projects, debt, grants, and Town Square exposure."
+        case .capitalProjects: return "The Town Square on a map, and what the Town has spent on capital projects."
         case .townSquare: return "Inspect Town Square terms, public costs, private benefits, and review questions."
         case .departmentExplorer: return "Drill into departments, spending pressure, and service tradeoffs."
         case .accuracyWatchlist: return "Track claims that still need source verification."
@@ -259,8 +259,11 @@ private struct SavedBudgetScenario: Identifiable, Codable, Hashable {
     var note: String
     var createdAt = Date()
 
+    /// The town-wide rate per $1,000 of assessed value in the newest adopted budget.
+    static let townRate: Double = BudgetStages.current?.townWide?.rate ?? 72.487
+
     var annualTownTaxChange: Double {
-        (assessment / 1_000) * (22.50 * levyChangePercent / 100)
+        (assessment / 1_000) * (Self.townRate * levyChangePercent / 100)
     }
 }
 
@@ -1144,7 +1147,7 @@ struct SavedScenariosView: View {
     @AppStorage("Riverhead.savedBudgetScenarios") private var savedRaw = ""
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var name = "2027 working scenario"
-    @State private var assessment = 450_000.0
+    @State private var assessment = AssessmentRollSummary.typicalAssessed
     @State private var levyChange = 2.0
     @State private var note = ""
 
@@ -1157,11 +1160,11 @@ struct SavedScenariosView: View {
 
     var body: some View {
         List {
-            Section("New Scenario") {
+            Section {
                 TextField("Name", text: $name)
                     .accessibilityLabel("Scenario name")
                 LabeledContent("Assessment", value: assessment.formatted(.currency(code: "USD").precision(.fractionLength(0))))
-                Slider(value: $assessment, in: 150_000...1_500_000, step: 25_000)
+                Slider(value: $assessment, in: AssessmentRollSummary.sliderRange, step: AssessmentRollSummary.sliderStep)
                     .accessibilityLabel("Assessment")
                     .accessibilityValue(assessment.formatted(.currency(code: "USD").precision(.fractionLength(0))))
                 LabeledContent("Levy change", value: levyChange.formatted(.number.precision(.fractionLength(1))) + "%")
@@ -1172,6 +1175,10 @@ struct SavedScenariosView: View {
                     .accessibilityLabel("Scenario note")
                 Button("Save Scenario", systemImage: "tray.and.arrow.down.fill") { saveScenario() }
                     .disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            } header: {
+                Text("New Scenario")
+            } footer: {
+                Text("Starts at the median one-family home’s assessed value. The tax change uses the \(String(BudgetStages.currentYear ?? 2027)) adopted town-wide rate, $\(String(format: "%.3f", SavedBudgetScenario.townRate)) per $1,000 of assessed value.")
             }
 
             Section("Saved") {

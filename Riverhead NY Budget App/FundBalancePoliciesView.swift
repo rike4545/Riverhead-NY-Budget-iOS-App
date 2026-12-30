@@ -18,7 +18,8 @@ import UIKit
 struct FundBalancePoliciesView: View {
     @Environment(RBBudgetStore.self) private var store
 
-    @State private var appropriationsBaseline: Double = 120_000_000
+    /// Starts at the General Fund in the newest adopted budget, the fund the Town's 15% floor is measured on.
+    @State private var appropriationsBaseline: Double = BudgetStages.current?.generalFund?.appropriations ?? 71_932_070
 
     @State private var gfPolicy: RBFundBalancePolicy = RiverheadFundBalancePolicyBook.general()
     @State private var otherPolicy: RBFundBalancePolicy = RiverheadFundBalancePolicyBook.otherOperating()
@@ -48,11 +49,6 @@ struct FundBalancePoliciesView: View {
                 }
                 .accessibilityLabel("Share policy what-if")
             }
-        }
-        .onAppear {
-            // If you have real appropriations totals in store later, wire them here.
-            // Keep this safe: don't crash if store data isn't loaded.
-            // Example: if store exposes a number, set it once.
         }
     }
 
@@ -92,7 +88,7 @@ struct FundBalancePoliciesView: View {
                 Slider(value: $appropriationsBaseline, in: 0...400_000_000, step: 1_000_000)
                     .accessibilityLabel("Appropriations baseline")
                     .accessibilityValue(appropriationsBaseline.formatted(.currency(code: "USD").precision(.fractionLength(0))))
-                Text("Used to translate policy % targets into dollar thresholds.")
+                Text("Starts at the \(String(BudgetStages.currentYear ?? 2027)) adopted General Fund budget. Used to turn the policy percentages into dollars.")
                     .font(.caption)
                     .foregroundStyle(RiverheadTheme.textSecondary.opacity(0.9))
             }

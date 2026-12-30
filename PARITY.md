@@ -54,7 +54,7 @@ PR #25 shipped.
 
 ## Native routes in the parity hub
 
-16 of the 110 entries render natively. This list is generated from
+16 of the 112 entries render natively. This list is generated from
 `BudgetLiveParityCatalog.nativePaths` and the `parityDestination` switch; it
 went twelve routes stale once, so update it in the same commit that adds a
 route.

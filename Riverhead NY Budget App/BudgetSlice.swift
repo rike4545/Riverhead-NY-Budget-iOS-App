@@ -87,16 +87,3 @@ public extension Array where Element == BudgetSlice {
         }
     }
 }
-
-// MARK: - Sample Data (optional)
-
-public enum BudgetSampleData {
-    public static let example: [BudgetSlice] = [
-        .init(label: "Real Property Taxes", amount: 46_250_000, category: .revenue),
-        .init(label: "Sales & Use Tax",     amount: 13_800_000, category: .revenue),
-        .init(label: "Police Department",   amount: -22_450_000, category: .expense),
-        .init(label: "Public Works",        amount: -12_900_000, category: .expense),
-        .init(label: "Debt Service",        amount: -4_250_000,  category: .debtService),
-        .init(label: "Fund Balance (Use)",  amount:  1_500_000,  category: .fundBalanceAdjustment, notes: "Use of unassigned")
-    ]
-}

@@ -27,10 +27,10 @@ fileprivate final class ExpertStore {
     // Quick taxes (default matches RBBudgetStore.ratePerThousand; overwritten by sync(from:) below)
     var ratePerThousand: Double = BudgetStages.current?.townWide?.rate ?? 72.487
 
-    // Tax cap inputs (illustrative)
-    var priorYearLevy: Double = 10_000_000
-    var cpiPercent: Double = 2.00
-    var tbgf: Double = 1.0072
+    // Tax cap inputs: the 2026 adopted levy and the State's two factors for 2027
+    var priorYearLevy: Double = RiverheadTaxCap2027.priorYearLevy
+    var cpiPercent: Double = RiverheadTaxCap2027.allowableGrowthPercent
+    var tbgf: Double = RiverheadTaxCap2027.taxBaseGrowthFactor
     var carryover: Double = 0
     var capitalExclusions: Double = 0
     var pilots: Double = 0
@@ -544,10 +544,10 @@ Residents are also organizing around the Long Island Science Center, arguing tha
     }
 }
 
-// MARK: - Tax Cap Panel (illustrative)
+// MARK: - Tax Cap Panel (simplified)
 fileprivate struct TaxCapPanel: View {
     @Bindable var store: ExpertStore
-    @State private var proposedLevy: Double = 10_500_000
+    @State private var proposedLevy: Double = RiverheadTaxCap2027.adoptedLevy
 
     private var levyLimit: Double {
         let cappedCPI = min(max(store.cpiPercent, 0.0), 2.0) / 100.0
@@ -571,9 +571,13 @@ fileprivate struct TaxCapPanel: View {
             VStack(alignment: .leading, spacing: 16) {
                 Card {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Inputs (illustrative)")
+                        Text("Inputs")
                             .font(.headline)
                             .accessibilityAddTraits(.isHeader)
+
+                        Text("Starts from published figures: the 2026 adopted levy, the State’s 2027 growth factors, and the levy the Board adopted for 2027.")
+                            .font(.footnote)
+                            .foregroundStyle(.muted)
 
                         moneyStepper("Prior-Year Levy", value: $store.priorYearLevy, step: 50_000)
                         numberStepper("CPI %", value: $store.cpiPercent, step: 0.10, fmt: Fmt.num2, suffix: "%")
@@ -602,16 +606,16 @@ fileprivate struct TaxCapPanel: View {
 
                         LabeledContent("Status") {
                             if needsOverride {
-                                Label("Override required", systemImage: "exclamationmark.triangle.fill")
+                                Label("Above this simplified limit", systemImage: "exclamationmark.triangle.fill")
                                     .foregroundStyle(.inkOrange)
                             } else {
-                                Label("Within cap", systemImage: "checkmark.seal.fill")
+                                Label("Below this simplified limit", systemImage: "checkmark.seal.fill")
                                     .foregroundStyle(.inkGreen)
                             }
                         }
 
                         if needsOverride {
-                            Text("Over cap by \(Fmt.currency.string(from: overAmount as NSNumber) ?? "—").")
+                            Text("Over by \(Fmt.currency.string(from: overAmount as NSNumber) ?? "—"). A levy over the official limit needs an override passed by 60% of the Board.")
                                 .foregroundStyle(.muted)
                         } else {
                             let pct = Fmt.percent1.string(from: headroomPercent as NSNumber) ?? "—"
@@ -722,7 +726,7 @@ fileprivate struct RatioBar: View {
 // MARK: - Quick Taxes Panel
 fileprivate struct QuickTaxesPanel: View {
     @Bindable var store: ExpertStore
-    @State private var assessedValue: Double = 450_000
+    @State private var assessedValue: Double = AssessmentRollSummary.typicalAssessed
     @State private var exemptions: Double = 0
 
     private var taxablePerThousand: Double {

@@ -61,6 +61,24 @@ enum RBPropertyTaxRateSource: Equatable {
     }
 }
 
+/// The assessed value My Taxes and Settings share, and a one-time correction to it.
+enum SavedAssessedValue {
+    static let key = "tax_assessed_value"
+    static let oldStart: Double = 450_000
+    private static let correctedKey = "tax_assessed_start_corrected"
+
+    /// The calculators used to start at an assessed value of $450,000, nearly ten times a
+    /// typical home's, and "Reset" saved it. Drop that value once, so a phone that still has
+    /// it starts from the typical home. Any other value was the reader's own, and stays.
+    static func dropOldStart(in defaults: UserDefaults = .standard) {
+        guard !defaults.bool(forKey: correctedKey) else { return }
+        if defaults.double(forKey: key) == oldStart {
+            defaults.removeObject(forKey: key)
+        }
+        defaults.set(true, forKey: correctedKey)
+    }
+}
+
 extension Double {
     func isApproximately(_ other: Double, tolerance: Double = 0.0001) -> Bool {
         abs(self - other) <= tolerance

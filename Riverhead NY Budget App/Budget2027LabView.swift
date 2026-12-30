@@ -15,7 +15,7 @@ struct Budget2027LabView: View {
     @State private var otherRecurringPressure = Budget2027LabModel.defaultOtherRecurringPressure
     @State private var reserveTargetPercent = Budget2027LabModel.defaultReserveTargetPercent
     @State private var oneTimeUse = 0.0
-    @State private var assessment = 450_000.0
+    @State private var assessment = AssessmentRollSummary.typicalAssessed
     @State private var buildingInvestment = true
     @State private var platformInvestment = true
     @State private var clerkInvestment = true
@@ -291,7 +291,7 @@ struct Budget2027LabView: View {
     private var taxImpact: some View {
         VStack(alignment: .leading, spacing: 14) {
             LabCard(title: "Personal Tax Impact", subtitle: "Estimate the Town portion of the change under this scenario.") {
-                sliderRow("Assessed value", value: $assessment, range: 100_000...1_500_000, step: 25_000, format: .currency, note: "Use taxable assessed value for a tighter estimate.")
+                sliderRow("Assessed value", value: $assessment, range: AssessmentRollSummary.sliderRange, step: AssessmentRollSummary.sliderStep, format: .currency, note: "Use the assessed value on your tax bill, not the market value. This starts at the median one-family home’s.")
 
                 LazyVGrid(columns: columns, spacing: 10) {
                     miniResult("Current Town estimate", value: scenario.currentTownTax.currencyText, tint: RiverheadTheme.brandSky)

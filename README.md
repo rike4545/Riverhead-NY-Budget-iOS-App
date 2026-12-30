@@ -84,9 +84,10 @@ viewed tools.
 - **Budget Watching:** Program Budget, Budget Explainers, Budget Policy Insights,
   Contract Cost Increases, Contract Cost Estimator, Department Spending Forecast
   and Snow Removal Overtime.
-- **Maps & Projects:** Capital Projects Map.
+- **Maps & Projects:** Capital Projects Map, with the downtown Town Square on it
+  and the website's pages on what the Town has spent.
 - **Town Information:** Town Departments, Channel 22, Cost of Living Guide, Public
-  Speech & Legal Risk, and Efficiency Analysis.
+  Speech & Legal Risk, and Efficiency Analysis, a worksheet for your own ideas.
 - **Broadband Tracker:** a list of broadband problems you keep on your own device.
 
 The grades on the scorecard are the app's own, not an official rating. You can
@@ -105,7 +106,7 @@ the developer, who may earn a credit or commission. They are not Town services.
 
 ## The website's pages, in the app
 
-**All topics** has all 110 entries in the website's menu (December 24, 2026),
+**All topics** has all 112 entries in the website's menu (December 30, 2026),
 sorted the same way. Sixteen open as native screens. Most of those read the
 website's own published data, and show the web page if they can't:
 

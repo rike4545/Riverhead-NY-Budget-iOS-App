@@ -22,7 +22,7 @@ final class Budget2027SimulatorState {
     var activeStage: BudgetFlowStage = .overview
     var reserveTargetPercent: Double = 28.8
     var oneTimeDeployment: Double = 0
-    var sampleAssessment: Double = 450_000
+    var sampleAssessment: Double = AssessmentRollSummary.typicalAssessed
 
     // MARK: - Pure computed (no store dependency)
 

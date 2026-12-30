@@ -91,6 +91,13 @@ there: push to a draft PR and read the checks. `make drift` and
 
 - Quote a figure from its record and cite it in the copy. Leave it blank rather
   than guess, and say why.
+- Never ship an example project, person, vendor or figure that a reader could
+  take for the Town's, even labelled "illustrative". A calculator starts from a
+  published figure (`AssessmentRollSummary.typicalAssessed`, `BudgetStages`,
+  `RiverheadTaxCap2027`), and a list with nothing on record starts empty and
+  says so. `OnRecordTests` checks the ones that were wrong.
+- Assessed value is not market value: Riverhead assesses at under 8% of it, so a
+  typical home is assessed at about $46,000.
 - Hard-coded figures go stale. When the Town publishes a newer record (an
   audit, a budget stage), search the Swift sources for the old figure and update
   every copy. Example: the 2025 audit (accepted September 1, 2026, Resolution

@@ -216,6 +216,7 @@ enum BudgetLiveParityCatalog {
         .init(title: "Jobs and benefits", routes: [
             .init(title: "Town jobs and staffing", path: "/workforce-by-title/", systemImage: "person.3.sequence.fill", detail: "How many employees hold each job title and work in each department, 2022 to 2025."),
             .init(title: "Organization chart", path: "/workforce-by-title/#organization", systemImage: "chart.bar.doc.horizontal.fill", detail: "How the Town is organized, from the offices residents elect to every department."),
+            .init(title: "Information and budget officers", path: "/information-and-budget-officers/", systemImage: "person.2.wave.2.fill", detail: "What the two jobs do for residents, how East Hampton and Brookhaven fill them, and why both are open here."),
             .init(title: "Fringe benefits", path: "/fringe-benefits/", systemImage: "gift.fill", detail: "The yearly Town-paid allowance elected officials and a few managers get on top of salary."),
             .init(title: "2026 retirement buyout", path: "/buyout/", systemImage: "person.badge.minus", detail: "The 2026 retirement incentive: who was eligible, how many took it, and what it saves.")
         ])

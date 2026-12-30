@@ -15,7 +15,7 @@ here disagrees with the website, the website's data and `web/lib/` are right.
   (`@testable import Riverhead_NY_Budget_App`).
 - `Riverhead NY Budget AppUITests/`: UI tests. They tap the tab titles "Home",
   "Budget", "Civic", "Tools" and "More"; don't rename them.
-- `BudgetLiveParityView.swift`: the catalog of every website page (112 entries
+- `BudgetLiveParityView.swift`: the catalog of every website page (113 entries
   as of December 30, 2026), in the website's nine topics. `BudgetLiveTopic.swift`
   holds each topic's colour and icon. `PARITY.md` records how it tracks the
   website.
@@ -66,6 +66,11 @@ there: push to a draft PR and read the checks. `make drift` and
   sync overwrites them from the website, whose `shared-data/manifest.json`
   lists them.
 - Commit messages and pull requests say what changed and why, in prose.
+- Before changing the wording of a string, check that no code reads data by it.
+  The salary CSV's columns are found by their exact headings ("Δ vs Prev Year"),
+  so a corrected spelling in the code alone empties the screen with no error.
+  Search the bundled files for the old text first. (2026-12-30, from the review
+  of #111.)
 
 ## Ads
 

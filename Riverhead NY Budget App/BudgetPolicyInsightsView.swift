@@ -342,7 +342,7 @@ private enum EnergyPolicyInsightsData {
             recommendedActions: [
                 "Explain the bill stack: Supply (energy) + Delivery (grid) + Adders (riders/taxes).",
                 "Teach peak reality: a few hot hours can drive outsized system costs.",
-                "Clarify what’s Town-local vs what’s set by utilities/state regulation."
+                "Clarify what’s Town-local vs. what’s set by utilities/state regulation."
             ],
             nextSteps: [
                 "Publish a 1-page Town explainer/FAQ residents can share.",

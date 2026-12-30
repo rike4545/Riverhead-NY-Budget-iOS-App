@@ -450,7 +450,7 @@ struct PurchasingPowerPersonView: View {
                             Text(String(p.year)).font(.footnote.weight(.semibold))
                             Spacer()
                             Text(money(p.salary)).font(.footnote).monospacedDigit()
-                            Text("vs \(money(p.parity))").font(.caption2).foregroundStyle(.muted).monospacedDigit()
+                            Text("vs. \(money(p.parity))").font(.caption2).foregroundStyle(.muted).monospacedDigit()
                         }
                         .accessibilityElement(children: .combine)
                     }

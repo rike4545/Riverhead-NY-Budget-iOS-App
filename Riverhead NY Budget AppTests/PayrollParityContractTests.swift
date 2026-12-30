@@ -18,6 +18,20 @@ struct PayrollParityContractTests {
         #expect(decoded.records.map(\.y).max() == 2025)
     }
 
+    /// The salary file's yearly changes are found by their exact column headings, "Δ vs Prev Year" and "% vs Prev Year".
+    /// A heading changed in the code alone would empty the year-over-year figures without an error.
+    @MainActor
+    @Test func salaryFileGivesYearOverYearChanges() throws {
+        let url = try #require(Bundle.main.url(
+            forResource: "salary_excerpt_2021_2026_app_ready_with_elected_officials_police_highway_2021_2026",
+            withExtension: "csv"
+        ))
+        let model = RBSalaryInsightsModel()
+        model.load(from: url)
+        #expect(model.errorMessage == nil)
+        #expect(model.rows.contains { $0.deltaPrevYear != nil && $0.pctPrevYear != nil })
+    }
+
     @Test func actualPayrollContractDecodesCompactWebSchema() throws {
         let json = #"""
         {"count":1,"records":[{"y":2025,"n":"Example Employee","d":"Police","t":"Police Officer","c":"PBA","u":"PBA","r":100000,"o":25000,"g":130000,"f":"00123","k":[1000,2000,0,0,2000],"i":""}]}

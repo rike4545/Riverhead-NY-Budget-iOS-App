@@ -261,7 +261,7 @@ struct RBTownSquareSweetheartDealAuditView: View {
         let cov = AuditEngine.coverage(inputs: inputs)
 
         return VStack(alignment: .leading, spacing: 12) {
-            Text("Cost coverage vs payments")
+            Text("Cost coverage vs. payments")
                 .font(.headline)
                 .accessibilityAddTraits(.isHeader)
 
@@ -285,13 +285,13 @@ struct RBTownSquareSweetheartDealAuditView: View {
                 metric("Payments in schedule", "\(cov.preMonths) months")
                 metric("Scheduled total", cov.preScheduledTotal.currency0)
                 metric("Annualized total", cov.preAnnualizedTotal.currency0)
-                metric("Schedule vs BAN total", cov.preScheduleVsBanRatio.percent0)
-                metric("Annualized vs BAN total", cov.preAnnualizedVsBanRatio.percent0)
+                metric("Schedule vs. BAN total", cov.preScheduleVsBanRatio.percent0)
+                metric("Annualized vs. BAN total", cov.preAnnualizedVsBanRatio.percent0)
 
                 if cov.preTimingGapMonths > 0 {
                     callout(
                         title: "Timing gap",
-                        detail: "BAN period begins \(cov.preTimingGapMonths) months before the lease schedule begins. If there were no other payments before the lease start, the schedule-matched totals can look short vs the BAN year total.",
+                        detail: "BAN period begins \(cov.preTimingGapMonths) months before the lease schedule begins. If there were no other payments before the lease start, the schedule-matched totals can look short vs. the BAN year total.",
                         severity: .warn
                     )
                 }
@@ -312,8 +312,8 @@ struct RBTownSquareSweetheartDealAuditView: View {
                 metric("Payments in schedule", "\(cov.extMonths) months")
                 metric("Scheduled total", cov.extScheduledTotal.currency0)
                 metric("Schedule-matched debt cost", cov.extScheduleMatchedDebtCost.currency0)
-                metric("Schedule vs schedule-matched debt", cov.extScheduleVsDebtRatio.percent0)
-                metric("Annualized vs annual debt service", cov.extAnnualizedVsDebtRatio.percent0)
+                metric("Schedule vs. schedule-matched debt", cov.extScheduleVsDebtRatio.percent0)
+                metric("Annualized vs. annual debt service", cov.extAnnualizedVsDebtRatio.percent0)
             }
 
             #if canImport(Charts)
@@ -750,13 +750,13 @@ private enum AuditEngine {
             out.append(.init(
                 severity: .flag,
                 title: "Pre-possession schedule may not cover the stated BAN year cost",
-                detail: "Scheduled pre-possession total \(cov.preScheduledTotal.currency0) vs BAN total \(cov.banTotal.currency0) → \(cov.preScheduleVsBanRatio.percent0) coverage. Could indicate a gap, ambiguity, or payments outside the stated range."
+                detail: "Scheduled pre-possession total \(cov.preScheduledTotal.currency0) vs. BAN total \(cov.banTotal.currency0) → \(cov.preScheduleVsBanRatio.percent0) coverage. Could indicate a gap, ambiguity, or payments outside the stated range."
             ))
         } else {
             out.append(.init(
                 severity: .info,
                 title: "Pre-possession lease roughly tracks BAN year cost (annualized view)",
-                detail: "Annualized pre lease \(cov.preAnnualizedTotal.currency0) vs BAN total \(cov.banTotal.currency0) → \(cov.preAnnualizedVsBanRatio.percent0) coverage (annualized)."
+                detail: "Annualized pre lease \(cov.preAnnualizedTotal.currency0) vs. BAN total \(cov.banTotal.currency0) → \(cov.preAnnualizedVsBanRatio.percent0) coverage (annualized)."
             ))
         }
 
@@ -783,13 +783,13 @@ private enum AuditEngine {
             out.append(.init(
                 severity: .flag,
                 title: "Extended lease may under-cover conversion debt (schedule-matched)",
-                detail: "Extended scheduled total \(cov.extScheduledTotal.currency0) vs schedule-matched conversion cost \(cov.extScheduleMatchedDebtCost.currency0) → \(cov.extScheduleVsDebtRatio.percent0)."
+                detail: "Extended scheduled total \(cov.extScheduledTotal.currency0) vs. schedule-matched conversion cost \(cov.extScheduleMatchedDebtCost.currency0) → \(cov.extScheduleVsDebtRatio.percent0)."
             ))
         } else {
             out.append(.init(
                 severity: .info,
                 title: "Extended lease roughly tracks modeled conversion cost",
-                detail: "Schedule-matched: \(cov.extScheduleVsDebtRatio.percent0) coverage. Annualized: \(cov.extAnnualizedVsDebtRatio.percent0) vs modeled annual debt service."
+                detail: "Schedule-matched: \(cov.extScheduleVsDebtRatio.percent0) coverage. Annualized: \(cov.extAnnualizedVsDebtRatio.percent0) vs. modeled annual debt service."
             ))
         }
 

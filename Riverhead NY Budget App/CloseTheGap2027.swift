@@ -106,7 +106,7 @@ enum CloseTheGap2027 {
         ),
     ]
 
-    static let unionBreakdownEstimateNote = "“Est.” marks the rates the September model used while PBA and SOA had no successor contract: each union’s own trailing average raise. On November 17, 2026 the Board approved 2027–2030 stipulations for PBA and SOA: 3.75% a year, plus $500 in 2027 (Resolutions 2026-1020 and 2026-1021). The adopted budget, not this model, is what happened."
+    static let unionBreakdownEstimateNote = "“Est.” marks the rates the September model used while PBA and SOA had no successor contract: each union’s own trailing average raise. On November 17, 2026, the Board approved 2027–2030 stipulations for PBA and SOA: 3.75% a year, plus $500 in 2027 (Resolutions 2026-1020 and 2026-1021). The adopted budget, not this model, is what happened."
 
     // MARK: - Pension exclusion from the tax cap
 

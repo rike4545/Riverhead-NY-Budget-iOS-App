@@ -79,7 +79,7 @@ struct RBSalaryInsightsView: View {
                 }
             }
 
-            Section("Top Increases vs Previous Year") {
+            Section("Top Increases vs. Previous Year") {
                 let y = (selectedYear ?? model.availableYears.last)
                 if let y, let prev = model.previousYear(of: y) {
                     let top = model.topIncreases(for: y, limit: 12)
@@ -249,7 +249,7 @@ private struct RBSalaryRowDetailView: View {
                 }
             }
 
-            Section("Change vs previous year") {
+            Section("Change vs. previous year") {
                 if let prev = row.prevComparableAnnual {
                     LabeledContent("Prev comparable", value: prev.currency)
                 } else {
@@ -504,7 +504,7 @@ struct RBSalaryRow: Identifiable, Hashable {
         }
         if let d = deltaPrevYear, let p = pctPrevYear {
             lines.append("")
-            lines.append("Δ vs prev year: \(d.currency) (\(p.percent))")
+            lines.append("Δ vs. prev year: \(d.currency) (\(p.percent))")
         }
         return lines.joined(separator: "\n")
     }

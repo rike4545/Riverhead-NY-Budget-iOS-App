@@ -71,7 +71,7 @@ enum BoardElectionsData {
 
     static let sources = "RiverheadLOCAL / Riverhead News-Review 2025 and 2023 election results · Suffolk County Board of Elections, Election Results (incl. 2019/2021/2025/2026 general-election Riverhead town pages) · U.S. Census Bureau, 2020 Census — Town of Riverhead."
 
-    static let priorElectionsNote = "Prior Riverhead town general-election results from the Suffolk County Board of Elections. Totals combine each candidate's party lines (e.g. Republican + Conservative). Turnout stayed near 39% in 2019 and 2021 and fell to about 32% in 2025 — the same low-participation pattern that decides who controls the Town's budget."
+    static let priorElectionsNote = "Prior Riverhead town general-election results from the Suffolk County Board of Elections. Totals combine each candidate's party lines (e.g., Republican + Conservative). Turnout stayed near 39% in 2019 and 2021 and fell to about 32% in 2025 — the same low-participation pattern that decides who controls the Town's budget."
 
     static let priorElections: [PriorElection] = [
         .init(year: 2026, turnoutNote: "Unofficial: 12,938 votes in the race.", races: [

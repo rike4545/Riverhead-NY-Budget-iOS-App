@@ -681,7 +681,7 @@ fileprivate enum BudgetRecommendations2027 {
         .init(
             title: "CPF debt retired early \u{2014} now finish the cash-receipt controls",
             impact: "Fairness",
-            detail: "This one has largely happened. On July 7, 2026 the Board adopted Resolution 2026-642 unanimously, retiring the remaining CPF land-preservation debt five years ahead of its 2030 maturity and saving roughly $660,000 in future interest. Worth being precise about where the money came from: about $7.2M of the CPF\u{2019}s own fund balance, on top of the $2.75M already budgeted for the year\u{2019}s debt service \u{2014} not General Fund surplus, which contributed only about $92,000 for the slice of the 2018 series tied to the General Fund. The CPF was left holding roughly $20.1M. What is NOT resolved is the other half of the picture: OSC\u{2019}s February 2024 CPF audit found disbursements and debt service proper and supported, but flagged collection logging and deposit timing. Retiring the debt did nothing about that, and it remains the live recommendation."
+            detail: "This one has largely happened. On July 7, 2026, the Board adopted Resolution 2026-642 unanimously, retiring the remaining CPF land-preservation debt five years ahead of its 2030 maturity and saving roughly $660,000 in future interest. Worth being precise about where the money came from: about $7.2M of the CPF\u{2019}s own fund balance, on top of the $2.75M already budgeted for the year\u{2019}s debt service \u{2014} not General Fund surplus, which contributed only about $92,000 for the slice of the 2018 series tied to the General Fund. The CPF was left holding roughly $20.1M. What is NOT resolved is the other half of the picture: OSC\u{2019}s February 2024 CPF audit found disbursements and debt service proper and supported, but flagged collection logging and deposit timing. Retiring the debt did nothing about that, and it remains the live recommendation."
         ),
         .init(
             title: "Create a Community Housing Fund Advisory Board",
@@ -784,7 +784,7 @@ fileprivate enum BudgetRecommendations2027 {
         .init(
             title: "CPF principal paydown \u{2014} completed July 2026",
             impact: "Fairness",
-            detail: "The Town borrowed about $70M against future 2% CPF receipts in the early 2000s and restructured that obligation through a 2016 refunding. That story is now closed: on July 7, 2026 the Board voted 5\u{2013}0 (Resolution 2026-642) to retire the remaining balance five years early, ahead of the 2030 final maturity, saving about $660,000 in interest. The paydown used roughly $7.2M of CPF fund balance plus the $2.75M already budgeted for the year, and about $92,000 of General Fund balance for the portion of the same bond series carried by the General Fund. Riverhead collected about $7M of CPF transfer-tax revenue in 2025, and the fund still held roughly $20.1M afterward."
+            detail: "The Town borrowed about $70M against future 2% CPF receipts in the early 2000s and restructured that obligation through a 2016 refunding. That story is now closed: on July 7, 2026, the Board voted 5\u{2013}0 (Resolution 2026-642) to retire the remaining balance five years early, ahead of the 2030 final maturity, saving about $660,000 in interest. The paydown used roughly $7.2M of CPF fund balance plus the $2.75M already budgeted for the year, and about $92,000 of General Fund balance for the portion of the same bond series carried by the General Fund. Riverhead collected about $7M of CPF transfer-tax revenue in 2025, and the fund still held roughly $20.1M afterward."
         ),
         .init(
             title: "Constitute a Community Housing Fund Advisory Board",
@@ -965,7 +965,7 @@ fileprivate enum BudgetRecommendations2027 {
         .init(
             title: "Adopt the 0.5% Peconic Bay Community Housing Fund",
             amount: 0,
-            detail: "Add the same 0.5% real estate transfer tax adopted by the other East End towns in 2023 to create a dedicated local housing fund, with a Community Housing Fund Advisory Board helping review priorities and public reporting. RiverheadLOCAL reported on March 5, 2026 that the four participating towns had already raised about $79.12M since 2023, but Riverhead did not adopt the tax, so this remains a policy option rather than a counted FY27 revenue line."
+            detail: "Add the same 0.5% real estate transfer tax adopted by the other East End towns in 2023 to create a dedicated local housing fund, with a Community Housing Fund Advisory Board helping review priorities and public reporting. RiverheadLOCAL reported on March 5, 2026, that the four participating towns had already raised about $79.12M since 2023, but Riverhead did not adopt the tax, so this remains a policy option rather than a counted FY27 revenue line."
         ),
         .init(
             title: "2.0% tax-cap levy increase",
@@ -1003,7 +1003,7 @@ fileprivate enum BudgetRecommendations2027 {
         .init(
             title: "Adopt the 0.5% Peconic Bay Community Housing Fund tax",
             amount: 0,
-            detail: "Model a dedicated housing revenue stream using the 0.5% transfer-tax framework adopted by the other East End towns in 2023, paired with a Community Housing Fund Advisory Board and public reporting structure. RiverheadLOCAL reported on March 5, 2026 that the four participating towns had raised about $79.12M since program launch, but Riverhead did not adopt the tax, so it is displayed here as an available policy lever rather than a quantified FY27 revenue line."
+            detail: "Model a dedicated housing revenue stream using the 0.5% transfer-tax framework adopted by the other East End towns in 2023, paired with a Community Housing Fund Advisory Board and public reporting structure. RiverheadLOCAL reported on March 5, 2026, that the four participating towns had raised about $79.12M since program launch, but Riverhead did not adopt the tax, so it is displayed here as an available policy lever rather than a quantified FY27 revenue line."
         ),
         .init(
             title: "2.0% levy increase within tax-cap framework",
@@ -2390,7 +2390,7 @@ fileprivate struct MyTaxesLabView: View {
                     Toggle("Inside a village", isOn: $inVillage)
 
                     HStack {
-                        Text("\(String(PropertyTaxEngine.rateYear)) levy change vs \(String(PropertyTaxEngine.rateYear - 1))")
+                        Text("\(String(PropertyTaxEngine.rateYear)) levy change vs. \(String(PropertyTaxEngine.rateYear - 1))")
                         Spacer()
                         Text("\(levyChangePercent, specifier: "%.2f")%")
                             .fontWeight(.semibold)
@@ -2423,7 +2423,7 @@ fileprivate struct MyTaxesLabView: View {
                         .foregroundStyle(RiverheadTheme.textSecondary)
 
                         HStack {
-                            Text("Change vs last year")
+                            Text("Change vs. last year")
                             Spacer()
                             let diff = estimate.currentBill - estimate.priorBill
                             let sign = diff >= 0 ? "+" : "–"
@@ -2447,7 +2447,7 @@ fileprivate struct MyTaxesLabView: View {
                 title: "What-if: different levy change?",
                 subtitle: mode == .resident
                     ? "See how your bill would change if the Town adopted a smaller or larger levy increase."
-                    : "Model alternative adoption scenarios — useful for comparing the cap limit vs a tax freeze vs a higher increase."
+                    : "Model alternative adoption scenarios — useful for comparing the cap limit vs. a tax freeze vs. a higher increase."
             ) {
                 VStack(alignment: .leading, spacing: 10) {
                     HStack {
@@ -2478,7 +2478,7 @@ fileprivate struct MyTaxesLabView: View {
                     }
 
                     HStack {
-                        Text("vs proposed scenario")
+                        Text("vs. proposed scenario")
                         Spacer()
                         let sign = diff >= 0 ? "+" : "–"
                         Text("\(sign)\(abs(diff), format: .currency(code: "USD"))")
@@ -2617,7 +2617,7 @@ fileprivate struct FundBalanceDashboardView: View {
                 number: 5,
                 title: "CPF debt paydown \u{2014} already done, and mostly not from this money",
                 amount: BudgetRecommendations2027.cpfAccelerationPayment,
-                detail: "This one is history rather than a proposal. On July 7, 2026 the Board adopted Resolution 2026-642 unanimously, retiring the remaining Community Preservation Fund land-preservation debt five years ahead of its 2030 maturity and saving about $660,000 in future interest. The money came almost entirely from the CPF's own fund balance \u{2014} about $7.2M on top of the $2.75M already budgeted for the year\u{2019}s debt service \u{2014} which is a separate fund and never part of the General Fund surplus shown above. Only about $92,000 of General Fund balance was needed, because a small slice of the same 2018 bond series is tied to the General Fund. The CPF was left holding roughly $20.1M."
+                detail: "This one is history rather than a proposal. On July 7, 2026, the Board adopted Resolution 2026-642 unanimously, retiring the remaining Community Preservation Fund land-preservation debt five years ahead of its 2030 maturity and saving about $660,000 in future interest. The money came almost entirely from the CPF's own fund balance \u{2014} about $7.2M on top of the $2.75M already budgeted for the year\u{2019}s debt service \u{2014} which is a separate fund and never part of the General Fund surplus shown above. Only about $92,000 of General Fund balance was needed, because a small slice of the same 2018 bond series is tied to the General Fund. The CPF was left holding roughly $20.1M."
             ),
             .init(
                 number: 6,
@@ -3887,7 +3887,7 @@ enum HearingNoteTemplate: String, CaseIterable, Identifiable {
         case .capital:
             return "Questions about specific equipment, facilities, or road projects…"
         case .fundBalance:
-            return "Thoughts on how much should be kept in savings vs used for tax relief…"
+            return "Thoughts on how much should be kept in savings vs. used for tax relief…"
         case .other:
             return "Any other comments or questions…"
         }
@@ -4391,7 +4391,7 @@ fileprivate struct HearingToolkitView: View {
                             summaryRow("SOA 2027 fallback at 2.5%", value: BudgetRecommendations2027.modeledSOAIncrease)
                             summaryRow("CSEA 2027 action", value: BudgetRecommendations2027.modeledCSEAIncrease)
                             summaryRow("Non-contract 2027 fallback at 2.5%", value: BudgetRecommendations2027.modeledExemptIncrease)
-                            Text("The PBA and SOA rates are this model's fallback. On November 17, 2026 the Board approved 3.75% a year for both, plus $500 in 2027 (Resolutions 2026-1020 and 2026-1021).")
+                            Text("The PBA and SOA rates are this model's fallback. On November 17, 2026, the Board approved 3.75% a year for both, plus $500 in 2027 (Resolutions 2026-1020 and 2026-1021).")
                                 .font(.caption2)
                                 .foregroundStyle(RiverheadTheme.textSecondary)
                                 .fixedSize(horizontal: false, vertical: true)

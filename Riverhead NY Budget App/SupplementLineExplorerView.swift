@@ -159,7 +159,7 @@ struct SupplementLineExplorerView: View {
             if let ob = line.overRunRate, abs(ob) >= 1 {
                 let over = ob > 0
                 Label(
-                    "\(over ? "+" : "")\(ob.formatted(.currency(code: "USD").precision(.fractionLength(0)))) vs run-rate",
+                    "\(over ? "+" : "")\(ob.formatted(.currency(code: "USD").precision(.fractionLength(0)))) vs. run-rate",
                     systemImage: over ? "arrow.up.right" : "arrow.down.right"
                 )
                 .font(.caption.weight(.semibold))

@@ -776,7 +776,7 @@ struct CouncilScorecardView: View {
                         note: "The committee from the 2023 race, now closed."
                     )
                 ],
-                campaignFilingNote: "Two committees share this name: a new one, and the one from the 2023 race. On December 23, 2026 the new one had reported nothing itemized yet.",
+                campaignFilingNote: "Two committees share this name: a new one, and the one from the 2023 race. On December 23, 2026, the new one had reported nothing itemized yet.",
                 campaignRaised: 17_579.75,
                 campaignDirectContributions: 15_579.75,
                 campaignTransfersIn: 2_000.00,
@@ -3604,7 +3604,7 @@ struct CouncilScorecardView: View {
                     .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
 
-                Text("Enforcement context: RiverheadLOCAL reported on July 18, 2025 that Riverhead Police seized suspected illegal fireworks at Scott's Pointe after a fire marshal alert. The article reported the matter was under investigation and that no charges had been filed at publication, so this should be shown as a compliance/watch item rather than a finding of guilt.")
+                Text("Enforcement context: RiverheadLOCAL reported on July 18, 2025, that Riverhead Police seized suspected illegal fireworks at Scott's Pointe after a fire marshal alert. The article reported the matter was under investigation and that no charges had been filed at publication, so this should be shown as a compliance/watch item rather than a finding of guilt.")
                     .font(.caption)
                     .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
@@ -3624,7 +3624,7 @@ struct CouncilScorecardView: View {
                     .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)
 
-                Text("Track-use context: RiverheadLOCAL argued on Apr. 20, 2026 that removing the go-karts-only covenant for auto drifting would change the environmental basis of the Town's prior SEQRA review. The opinion cites the track's location near a manmade lake in the aquifer, Town and DEC spill/runoff concerns, and online drifting videos involving Cody Scott, Eric Scott, Claudia Scott, and Grant Anderson.")
+                Text("Track-use context: RiverheadLOCAL argued on Apr. 20, 2026, that removing the go-karts-only covenant for auto drifting would change the environmental basis of the Town's prior SEQRA review. The opinion cites the track's location near a manmade lake in the aquifer, Town and DEC spill/runoff concerns, and online drifting videos involving Cody Scott, Eric Scott, Claudia Scott, and Grant Anderson.")
                     .font(.caption)
                     .foregroundStyle(.muted)
                     .fixedSize(horizontal: false, vertical: true)

@@ -174,7 +174,7 @@ struct RBTownSquareQEBudgetMathView: View {
 
             Divider().padding(.vertical, 2)
 
-            Toggle("Show comparator vs other reported land price", isOn: $showComparator)
+            Toggle("Show comparator vs. other reported land price", isOn: $showComparator)
                 .font(.subheadline)
 
             if showComparator {
@@ -188,7 +188,7 @@ struct RBTownSquareQEBudgetMathView: View {
                     let pct = safeRatio(abs(delta), model.landAcquisition)
 
                     HStack {
-                        Text("Δ vs Q&E land acquisition")
+                        Text("Δ vs. Q&E land acquisition")
                         Spacer()
                         Text(delta.signedCurrency2)
                             .font(.body.weight(.semibold))

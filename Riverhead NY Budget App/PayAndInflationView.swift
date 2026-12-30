@@ -76,7 +76,7 @@ struct PayAndInflationView: View {
                     .accessibilityAddTraits(.isHeader)
                 paragraph("**The jobs: mostly not.** Prices in the New York area are up \(percent(data.worth(data.start) - 1)) since \(plain(data.start)). Of the \(data.jobs.count) jobs that can be compared, \(data.jobs.less) pay less than they did once inflation is counted. Another \(data.jobs.even) are about even and \(data.jobs.more) pay more.")
                 paragraph("**The people: mostly yes.** Of \(data.people.count) people, \(data.people.more) can buy more than they could with their first salary on file, mostly because they moved up steps or were promoted.")
-                paragraph("**The Town: a saving on each job, but not on the total.** Pay that had kept up would cost about \(millions(data.all.saved)) more a year. The Town also has \(data.listNow.salaries - data.listThen.salaries) more salaries on its list than in \(plain(data.start)), and they cost more than it saved.")
+                paragraph("**The Town: a saving on each job, but not on the total.** Pay that had kept up would cost about \(millions(data.all.saved)) more a year. But the Town’s list has grown by \(data.listNow.salaries - data.listThen.salaries) salaries, so the whole list costs \(millions(data.listNow.pay - data.listThen.pay)) a year more than in \(plain(data.start)), after inflation.")
             }
             .padding(.vertical, 4)
         } footer: {
@@ -237,7 +237,7 @@ struct PayAndInflationView: View {
                         Spacer()
                         Text(line.change.map(signed) ?? "—")
                             .font(.subheadline.weight(.bold))
-                            .foregroundStyle(line.change.map(tint) ?? .muted)
+                            .foregroundStyle(line.change.map(sideColor) ?? .muted)
                             .monospacedDigit()
                             .accessibilityLabel(line.change.map(spoken) ?? "Not compared")
                     }
@@ -440,7 +440,8 @@ private func spoken(_ share: Double) -> String {
     return PayAndInflation.side(share) == .even ? "About even, \(amount)" : amount
 }
 
-private func tint(_ share: Double) -> Color {
+/// Not called `tint`: inside a view that name is SwiftUI's own modifier.
+private func sideColor(_ share: Double) -> Color {
     switch PayAndInflation.side(share) {
     case .less: RiverheadTheme.brandCoral
     case .even: .muted

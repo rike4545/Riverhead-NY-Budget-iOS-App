@@ -942,9 +942,6 @@ Practical takeaway:
 
         Task { @MainActor in
             await load()
-            if !isCompletelyEmpty, ensureTownHallEVChargingProjectPresent() {
-                scheduleSave()
-            }
         }
 
         // Seed only if still empty shortly after load
@@ -952,7 +949,6 @@ Practical takeaway:
             try? await Task.sleep(nanoseconds: 250_000_000)
             if isCompletelyEmpty {
                 seedStarterContent()
-                _ = ensureTownHallEVChargingProjectPresent()
                 scheduleSave()
             }
         }
@@ -1061,6 +1057,19 @@ Practical takeaway:
             facilities = try c.decodeIfPresent([Facility].self, forKey: .facilities) ?? []
             broadbandIssues = try c.decodeIfPresent([BroadbandIssue].self, forKey: .broadbandIssues) ?? []
         }
+
+        /// Takes out what earlier versions of the app saved here by themselves and showed as if
+        /// it were on record: an example capital project, an idea for charging stations at Town
+        /// Hall, and placeholder rows. Anything else in the file stays.
+        mutating func removeAppMadeEntries() {
+            capitalProjects.removeAll { project in
+                (project.name == "Example capital project" && project.fundingSource == "Example funding")
+                    || (project.notes ?? "").hasPrefix("Inserted by app to model a Town Hall public EV-charging concept.")
+            }
+            facilities.removeAll { $0.name == "Riverhead Town Hall (example)" }
+            meetingFeeds.removeAll { $0.url == "https://example.invalid/feed" }
+            highlights.removeAll { $0.title == "Add ‘What Changed’ highlights" }
+        }
     }
 
     func scheduleSave() {
@@ -1102,7 +1111,9 @@ Practical takeaway:
         guard let url = candidates.first(where: { FileManager.default.fileExists(atPath: $0.path) }) else { return }
         do {
             let data = try Data(contentsOf: url)
-            let snap = try JSONDecoder.rb.decode(Snapshot.self, from: data)
+            var snap = try JSONDecoder.rb.decode(Snapshot.self, from: data)
+            // Setting the lists below saves the file again, without these.
+            snap.removeAppMadeEntries()
 
             highlights = snap.highlights
             glossary = snap.glossary
@@ -1152,19 +1163,9 @@ Practical takeaway:
 
     // MARK: - Seed
 
+    /// What a new install starts with. Never seed an example project, place or figure:
+    /// a reader can't tell it from one on record.
     private func seedStarterContent() {
-        let year = Calendar.current.component(.year, from: .now)
-
-        highlights = [
-            Highlight(
-                title: "Add ‘What Changed’ highlights",
-                detail: "Summarize the biggest year‑over‑year changes in plain English (top increases/decreases).",
-                category: "Budget",
-                year: year,
-                sources: []
-            )
-        ]
-
         glossary = [
             GlossaryTerm(
                 term: "Tax Levy",
@@ -1191,41 +1192,6 @@ Practical takeaway:
                 message: "You can log a policy item (franchise/competition) or a service issue in the Broadband tracker.",
                 severity: .info,
                 createdAt: .now,
-                sources: []
-            )
-        ]
-
-        // Minimal meeting feed example
-        meetingFeeds = [
-            MeetingFeed(name: "Town Board (placeholder)", url: "https://example.invalid/feed", enabled: false)
-        ]
-
-        // Minimal capital demo pin
-        capitalProjects = [
-            CapitalProject(
-                name: "Example capital project",
-                status: .planned,
-                budget: 1_200_000,
-                spent: 0,
-                fundingSource: "Example funding",
-                startDate: nil,
-                endDate: nil,
-                category: "Infrastructure",
-                department: "Example Dept",
-                address: "Add official address",
-                coordinate: LatLon(lat: 40.917, lon: -72.662),
-                notes: "Replace with real adopted CIP items.",
-                url: nil,
-                sources: []
-            )
-        ]
-
-        facilities = [
-            Facility(
-                name: "Riverhead Town Hall (example)",
-                kind: .town,
-                address: "Add official address",
-                coordinate: LatLon(lat: 40.917, lon: -72.662),
                 sources: []
             )
         ]

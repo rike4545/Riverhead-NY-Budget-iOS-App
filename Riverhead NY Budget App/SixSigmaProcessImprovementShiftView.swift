@@ -41,7 +41,14 @@ struct SixSigmaProcessImprovementShiftView: View {
                         headerCard
                         projectsHeaderRow
 
-                        if filteredProjects.isEmpty {
+                        if store.projects.isEmpty {
+                            RBSS_EmptyStateView(
+                                title: "No projects yet",
+                                message: "Have an idea for making a Town service faster or cheaper? Tap + to write it up. This is your own worksheet, saved on this device. Nothing on it comes from the Town.",
+                                symbol: "square.and.pencil"
+                            )
+                            .padding(.top, 6)
+                        } else if filteredProjects.isEmpty {
                             RBSS_EmptyStateView(
                                 title: "No projects found",
                                 message: "Try changing the phase filter or search."
@@ -599,12 +606,14 @@ private struct RBSS_FormTextEditor: View {
 private struct RBSS_EmptyStateView: View {
     let title: String
     let message: String
+    var symbol: String = "magnifyingglass"
 
     var body: some View {
         VStack(spacing: 10) {
-            Image(systemName: "magnifyingglass")
+            Image(systemName: symbol)
                 .font(.system(size: 28, weight: .semibold))
                 .foregroundStyle(.muted)
+                .accessibilityHidden(true)
             Text(title).font(.headline.weight(.semibold))
             Text(message).font(.subheadline).foregroundStyle(.muted).multilineTextAlignment(.center)
         }
@@ -624,9 +633,6 @@ private struct RBSS_EmptyStateView: View {
         SixSigmaProcessImprovementShiftView()
     }
     .environmentObject(
-        RBSixSigmaStore(
-            backend: RBSixSigmaStore.Backend.inMemory,
-            seedIfEmpty: true
-        )
+        RBSixSigmaStore(backend: RBSixSigmaStore.Backend.inMemory)
     )
 }

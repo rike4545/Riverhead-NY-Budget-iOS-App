@@ -38,6 +38,10 @@ enum TownSquareCoreTerms {
     static let condoUnits: Int = 12
     static let mdaExecutionMonthYear = "August 2025"
 
+    /// The schedule the Town presented at the August 6, 2026 work session, as the website's
+    /// Town Square page gives it (web/lib/town-square.ts, buildSchedule).
+    static let townSchedule = "By the schedule the Town presented on August 6, 2026, work on the hotel starts first. Work on the square starts in spring 2027, and the square opens in spring 2028."
+
     // MARK: - Later reported full-project scope
 
     /// Riverhead News-Review, December 12, 2025 groundbreaking coverage.

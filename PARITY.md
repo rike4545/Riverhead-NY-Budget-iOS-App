@@ -6,13 +6,13 @@ This document defines parity against the website's current menu,
 ## Current parity layer
 
 `BudgetLiveParityView` exposes every page in the website's menu inside the iOS
-app. As of 2026-12-25 the catalog holds **111 entries**: search, and nine topics
+app. As of 2026-12-30 the catalog holds **112 entries**: search, and nine topics
 split into headed sections of five pages at most, as on the website.
 
 - Taxes: 11
 - 2027 budget: 11
 - Finances: 13
-- Spending: 13
+- Spending: 14
 - Pay and staff: 9
 - Town Board: 12
 - Land and projects: 17
@@ -21,9 +21,12 @@ split into headed sections of five pages at most, as on the website.
 
 Each topic has the website's colour and icon (`BudgetLiveTopic.swift`). The Home
 tab shows the topics, and the Budget tab's toolbar opens the whole catalog, which
-can be searched. The newest pages are the roads that could flash flood, vacant
-homes in Riverhead, whether the Town's website is accessible, and the
+can be searched. The newest pages are spending by year, the roads that could flash
+flood, vacant homes in Riverhead, whether the Town's website is accessible, and the
 accessibility of our own, all as web fallbacks.
+
+A page shown from the website has its "Adjust for inflation" button, which stays on
+from page to page inside the app. The native screens don't have the option yet.
 
 The website has one page that is left out of its menu on purpose. It is left out
 here too: Apple's review guidelines (2.3.1) bar hidden features.

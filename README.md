@@ -135,7 +135,8 @@ website's menu on every pull request; [PARITY.md](PARITY.md) explains how.
   three-year outlook for the Town budget, Social Security and Riverhead, seven
   years of capital spending, vacant homes in Riverhead, whether the Town's website is
   accessible, the accessibility of our own, the National Weather Service's warnings
-  and forecast for Riverhead, and the roads that could flash flood.
+  and forecast for Riverhead, the roads that could flash flood, and what the Town
+  spent each year. Pages from the website have its "Adjust for inflation" button.
 - **The website's look and its nine topics.** Home now opens with the Town itself,
   your Town tax and the latest from Town Hall. Cards are flat, and each topic has
   its colour.

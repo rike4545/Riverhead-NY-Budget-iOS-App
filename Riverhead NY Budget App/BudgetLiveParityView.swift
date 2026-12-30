@@ -181,8 +181,11 @@ enum BudgetLiveParityCatalog {
     ]
 
     private static let spending: [BudgetLiveSection] = [
-        .init(title: "By service", routes: [
-            .init(title: "Spending by service", path: "/programs/", systemImage: "square.grid.3x3.fill", detail: "The budget regrouped into the services the Town performs, with pension and health costs included."),
+        .init(title: "The whole Town", routes: [
+            .init(title: "Spending by year", path: "/spending-by-year/", systemImage: "chart.bar.fill", detail: "What the Town spent each year since 2018, by service, by fund and by what it bought, before and after inflation."),
+            .init(title: "Spending by service", path: "/programs/", systemImage: "square.grid.3x3.fill", detail: "The budget regrouped into the services the Town performs, with pension and health costs included.")
+        ]),
+        .init(title: "Police, ambulance and roads", routes: [
             .init(title: "Police spending and crime", path: "/police-crime/", systemImage: "shield.lefthalf.filled", detail: "What the Town budgets for police, beside the crime its department reports to the State."),
             .init(title: "School resource officers", path: "/school-resource-officers/", systemImage: "building.columns.circle.fill", detail: "Who pays for the officers in Riverhead schools, and each way of paying that has been proposed."),
             .init(title: "Ambulance funding", path: "/rvac-funding/", systemImage: "staroflife.fill", detail: "The Ambulance District’s taxes, medical billing and contract with the volunteer ambulance corps."),
@@ -250,7 +253,7 @@ enum BudgetLiveParityCatalog {
         .init(title: "Elsewhere in Town", routes: [
             .init(title: "EPCAL at Calverton", path: "/epcal/", systemImage: "airplane", detail: "Where the failed sale of the Town’s Calverton land and the lawsuit stand, what the land earns and costs, and what to weigh next."),
             .init(title: "New Justice Court at 200 Howell", path: "/justice-court/", systemImage: "building.columns.fill", detail: "The plan to turn the former Town Hall into the Justice Court, its $6.5 million bond, and the grants that could help."),
-            .init(title: "The former armory and the YMCA", path: "/armory/", systemImage: "shield.lefthalf.filled", detail: "The State law signed in December 2026 that lets the Town lease the former armory to the YMCA, and the Town’s letter of intent."),
+            .init(title: "The former armory and the YMCA", path: "/armory/", systemImage: "shield.lefthalf.filled", detail: "The State law signed in December 2026 that lets the Town lease the former armory to the YMCA, the State’s $2 million grant for child care there, and the Town’s letter of intent."),
             .init(title: "WoodSpring Suites rezoning", path: "/woodspring-hotel/", systemImage: "bed.double.fill", detail: "Why most of the Town Board resists an extended-stay hotel by Tanger, and what the record shows."),
             .init(title: "Roads that could flash flood", path: "/flash-flood-roads/", systemImage: "cloud.heavyrain.fill", detail: "The roads that flood in heavy rain, which of them run beside farms, and what it would cost to catch the water.")
         ]),

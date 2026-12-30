@@ -63,7 +63,8 @@ struct OnRecordTests {
             RBSixSigmaProject(title: "Shorten permit processing cycle time", owner: "Planning", department: "Planning / Building",
                               problemStatement: "Permit cycle times are inconsistent, creating uncertainty for residents and businesses."),
         ]
-        #expect(samples.allSatisfy(\.isAppMadeSample))
+        let recognized = samples.filter { $0.isAppMadeSample }
+        #expect(recognized.count == samples.count)
 
         // A reader's own project stays, even under the same title.
         let own = RBSixSigmaProject(title: "Reduce peak electricity demand", problemStatement: "The ice rink runs all night.")

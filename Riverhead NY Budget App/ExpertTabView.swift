@@ -117,7 +117,7 @@ public struct ExpertTabView: View {
     @Environment(RBBudgetStore.self) private var budgetStore
 
     @State private var store = ExpertStore()
-    @State private var selected: ExpertSegment = .fundBalance
+    @State private var selected: ExpertSegment = .taxCap
 
     public init() {}
 

@@ -122,7 +122,7 @@ struct RBCapitalProjectsMapView: View {
 
 // MARK: - Detail
 
-private struct TownSquareDetailSheet: View {
+struct TownSquareDetailSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
 

@@ -240,10 +240,10 @@ struct LocalNewsEconomyView: View {
                 Link("Town Highway Department (230 miles)", destination: URL(string: "https://www.townofriverheadny.gov/197/Highway")!)
             }
 
-            Section("Sponsored") {
+            Section("Paid link") {
                 Link("SHOP SIMON (formerly Shop Premium Outlets)", destination: sponsoredURL)
                     .font(.subheadline.weight(.semibold))
-                Text("Affiliate link")
+                Text("We may earn a commission if you use this link.")
                     .font(.caption)
                     .foregroundStyle(.muted)
             }

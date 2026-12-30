@@ -40,7 +40,11 @@ struct AdBannerView: View {
                 // Border and clearance only once an ad is on screen.
                 if loadedHeight != nil {
                     Divider()
-                        .padding(.bottom, Self.chromeClearance)
+                        .padding(.bottom, 4)
+                    Text("Advertisement")
+                        .font(.caption2)
+                        .foregroundStyle(.muted)
+                        .padding(.bottom, 4)
                 }
 
                 GeometryReader { proxy in

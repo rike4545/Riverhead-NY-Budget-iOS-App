@@ -70,7 +70,7 @@ struct MoreView: View {
                         subtitle: "Referral discount on a new Tesla purchase",
                         detail: "Use this referral link when ordering a new Tesla to receive a discount on your purchase. Confirm current referral program terms at tesla.com — Tesla updates referral benefits periodically.",
                         url: urlTeslaDiscount,
-                        badge: "Referral link"
+                        badge: "Referral"
                     ),
                     DiscountOffer(
                         title: "TeslaFi — $10 Off",
@@ -84,14 +84,14 @@ struct MoreView: View {
                         subtitle: "Premium accessories for Tesla and other EVs",
                         detail: "EVBASE sells floor mats, trunk organizers, screen protectors, and other accessories for Tesla Model 3, Y, S, X, and Cybertruck. This referral link may apply a discount at checkout.",
                         url: urlEVBase,
-                        badge: "Referral link"
+                        badge: "Referral"
                     ),
                     DiscountOffer(
                         title: "T Sportline — Tesla Wheels & Accessories",
                         subtitle: "Aftermarket wheels and performance accessories for Tesla",
                         detail: "T Sportline specializes in aftermarket wheels, lowering springs, and accessories for Tesla Model 3, Y, S, X, and Cybertruck. This referral link credits the referrer and may offer a discount.",
                         url: urlTSportline,
-                        badge: "Referral link"
+                        badge: "Referral"
                     ),
                     DiscountOffer(
                         title: "Drift — 50% Off First Subscription",
@@ -136,7 +136,7 @@ struct MoreView: View {
                         subtitle: "Passive income app that pays for internet usage data",
                         detail: "SurveySavvy Connect runs in the background and pays you approximately $3 per month per device for anonymized internet usage data. Sign up through this referral link to get started.",
                         url: urlSurveySavvy,
-                        badge: "Referral link"
+                        badge: "Referral"
                     )
                 ]
             ),
@@ -160,7 +160,7 @@ struct MoreView: View {
                         subtitle: "Savings on a BJ's membership",
                         detail: "BJ's Wholesale Club offers bulk grocery, household, and general merchandise at warehouse prices. This referral link may provide a discount on a new membership. Confirm current offer terms at bjs.com.",
                         url: urlBJs,
-                        badge: "Referral link"
+                        badge: "Referral"
                     )
                 ]
             ),
@@ -191,7 +191,7 @@ struct MoreView: View {
                         subtitle: "Outlet shopping at Simon malls nationwide",
                         detail: "Simon operates premium outlet centers across the US including Tanger and Premium Outlets locations. This affiliate link opens current promotions and seasonal offers.",
                         url: urlShopSimon,
-                        badge: "Affiliate link"
+                        badge: "Outlets"
                     )
                 ]
             ),
@@ -230,7 +230,7 @@ struct MoreView: View {
                         subtitle: "AI-powered voice dictation for Mac and iOS",
                         detail: "Wispr Flow converts speech to text across any app on your Mac or iPhone using AI — works in any text field without switching apps. This referral link may provide a discount on your first subscription.",
                         url: urlWispr,
-                        badge: "Referral link"
+                        badge: "Referral"
                     ),
                     DiscountOffer(
                         title: "Replit — Sign Up Bonus",
@@ -897,6 +897,9 @@ private struct DiscountsHubView: View {
                         ForEach(section.offers) { offer in
                             Link(destination: offer.url) {
                                 VStack(alignment: .leading, spacing: 8) {
+                                    Text("Paid link")
+                                        .font(.caption.weight(.semibold))
+                                        .foregroundStyle(.muted)
                                     HStack(alignment: .firstTextBaseline) {
                                         Text(offer.title)
                                             .font(.headline)
@@ -940,7 +943,7 @@ private struct DiscountsHubView: View {
             }
 
             Section {
-                Label("These links support the app, but they sit in one optional place rather than throughout the product.", systemImage: "info.circle.fill")
+                Label("Every link on this page is a paid link: the app's developer may earn a credit or commission when you use it. They are not Town services, and the Town does not endorse them.", systemImage: "info.circle.fill")
                     .font(.footnote)
                     .foregroundStyle(.muted)
                 Label("Always confirm final pricing and any code eligibility on the destination site before using an offer.", systemImage: "checkmark.shield.fill")
@@ -963,7 +966,7 @@ private struct DiscountsHubView: View {
                     .foregroundStyle(Color.white.opacity(0.88))
 
                 HStack(spacing: 8) {
-                    introPill("Affiliate links", icon: "link")
+                    introPill("Paid links", icon: "link")
                     introPill("Referral codes", icon: "tag.fill")
                     introPill("Grouped by category", icon: "square.grid.2x2.fill")
                 }

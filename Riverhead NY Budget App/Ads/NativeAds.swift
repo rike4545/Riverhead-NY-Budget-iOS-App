@@ -235,13 +235,29 @@ struct NativeAdCard: View {
     }
 }
 
+/// Hands the ad to the SDK only after the card has its size. The SDK checks
+/// that every part lies inside the view, and an ad that fails is not counted.
+private final class LaidOutNativeAdView: NativeAdView {
+    var waitingAd: NativeAd? {
+        didSet { if waitingAd != nil { setNeedsLayout() } }
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        guard let ad = waitingAd, bounds.width > 0, bounds.height > 0 else { return }
+        subviews.forEach { $0.layoutIfNeeded() }
+        waitingAd = nil
+        nativeAd = ad
+    }
+}
+
 /// The UIKit view the SDK needs. It measures impressions and handles taps
 /// through the views registered here, so the ad cannot be drawn in SwiftUI.
 private struct NativeAdRepresentable: UIViewRepresentable {
     let nativeAd: NativeAd
 
-    func makeUIView(context: Context) -> NativeAdView {
-        let adView = NativeAdView()
+    func makeUIView(context: Context) -> LaidOutNativeAdView {
+        let adView = LaidOutNativeAdView()
 
         // AdMob requires the badge. It sits top left, clear of AdChoices top right.
         let badge = NativeAdBadge()
@@ -337,8 +353,8 @@ private struct NativeAdRepresentable: UIViewRepresentable {
         return adView
     }
 
-    func updateUIView(_ adView: NativeAdView, context: Context) {
-        guard adView.nativeAd !== nativeAd else { return }
+    func updateUIView(_ adView: LaidOutNativeAdView, context: Context) {
+        guard adView.nativeAd !== nativeAd, adView.waitingAd !== nativeAd else { return }
 
         // Only the headline and media are certain to be there.
         (adView.headlineView as? UILabel)?.text = nativeAd.headline
@@ -370,10 +386,10 @@ private struct NativeAdRepresentable: UIViewRepresentable {
         }
 
         // Last: the SDK reads the registered views when the ad is set.
-        adView.nativeAd = nativeAd
+        adView.waitingAd = nativeAd
     }
 
-    func sizeThatFits(_ proposal: ProposedViewSize, uiView: NativeAdView, context: Context) -> CGSize? {
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: LaidOutNativeAdView, context: Context) -> CGSize? {
         guard let width = proposal.width, width > 0, width.isFinite else { return nil }
         let fitted = uiView.systemLayoutSizeFitting(
             CGSize(width: width, height: UIView.layoutFittingCompressedSize.height),

@@ -79,7 +79,7 @@ struct DepartmentExpenseExplorerView: View {
                 }
                 .pickerStyle(.segmented)
 
-                Text("This view blends the 2026 payroll's staffing count and salary base with the \(String(DepartmentBudgetLensData.departmentRecords.first?.budgetYear ?? 2026)) Adopted Budget's department totals, so residents can see how much of each function is payroll and how much is everything else. The salary base is last year's payroll, so part of each department's growth shows up as non-salary until the 2027 payroll is published.")
+                Text("This view blends the 2026 payroll's staffing count and salary base with the \(String(DepartmentBudgetLensData.departmentRecords.first?.budgetYear ?? 2026)) Adopted Budget's department totals, so residents can see how much of each function is payroll and how much is everything else. A day and a month are the year's total spread evenly. The salary base is last year's payroll, so part of each department's growth shows up as non-salary until the 2027 payroll is published.")
                     .font(.footnote)
                     .foregroundStyle(.muted)
             }
@@ -135,6 +135,9 @@ struct DepartmentExpenseExplorerView: View {
                             }
                             .font(.footnote)
                             .foregroundStyle(.muted)
+
+                            Text("\(record.perDay.formatted(.currency(code: "USD").precision(.fractionLength(0)))) a day, \(record.perMonth.formatted(.currency(code: "USD").precision(.fractionLength(0)))) a month on average")
+                                .font(.footnote.weight(.semibold))
 
                             if let salaryBase = record.salaryBase, let otherExpense = record.otherExpense {
                                 HStack {
@@ -392,6 +395,8 @@ private struct DepartmentExpenseDetailView: View {
 
             Section("\(String(record.budgetYear)) Adopted Budget cost view") {
                 detailCurrencyRow("Adopted total", record.adoptedTotal, tint: .inkGreen)
+                detailRow("A day, on average", record.perDay.formatted(.currency(code: "USD").precision(.fractionLength(0))))
+                detailRow("A month, on average", record.perMonth.formatted(.currency(code: "USD").precision(.fractionLength(0))))
                 if let prior = record.priorAdoptedTotal {
                     detailCurrencyRow("\(String(record.budgetYear - 1)) adopted total", prior, tint: .muted)
                     detailCurrencyRow("Change from \(String(record.budgetYear - 1))", record.adoptedTotal - prior, tint: record.adoptedTotal >= prior ? .inkOrange : .inkGreen)

@@ -8,7 +8,7 @@ import Testing
 struct AdsConfigurationTests {
     @Test func debugBuildsUseGoogleTestBanner() {
         #if DEBUG
-        #expect(AdsManager.AdUnit.banner == "ca-app-pub-3940256099942544/2435281174")
+        #expect(AdsManager.AdUnit.banner == "ca-app-pub-3940256099942544/2934735716")
         #else
         #expect(AdsManager.AdUnit.banner == "ca-app-pub-9917450718827221/8780369417")
         #endif

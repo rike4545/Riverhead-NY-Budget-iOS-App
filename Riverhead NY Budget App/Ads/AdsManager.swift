@@ -24,7 +24,7 @@ final class AdsManager {
     enum AdUnit {
         /// Google's sample banner unit. Debug builds always
         /// use it, so development never requests a live ad.
-        static let testBanner = "ca-app-pub-3940256099942544/2435281174"
+        static let testBanner = "ca-app-pub-3940256099942544/2934735716"
 
         /// The app's AdMob banner unit ("Riverhead Budget" banner).
         static let liveBanner = "ca-app-pub-9917450718827221/8780369417"

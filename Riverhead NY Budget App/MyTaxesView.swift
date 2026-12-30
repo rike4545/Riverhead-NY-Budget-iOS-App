@@ -217,7 +217,9 @@ struct MyTaxesView: View {
                     TextField(
                         "Rate",
                         value: $ratePerThousand,
-                        format: .number.precision(.fractionLength(2))
+                        // The budget prints rates to three places. Rounding one here would
+                        // turn it into a typed-in rate as soon as the field is touched.
+                        format: .number.precision(.fractionLength(3))
                     )
                     .keyboardType(.decimalPad)
                     .textFieldStyle(.roundedBorder)

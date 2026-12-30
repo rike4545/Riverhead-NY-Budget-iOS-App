@@ -196,7 +196,7 @@ enum BudgetLiveParityCatalog {
             .init(title: "Budget changes the Board approved", path: "/budget-changes/", systemImage: "arrow.triangle.2.circlepath", detail: "Every budget change the Town Board has passed this year, by where the money came from."),
             .init(title: "Budget reconciliation", path: "/budget-reconciliation/", systemImage: "checklist", detail: "The 2026 adopted budget beside the amended budget, fund by fund, with the resolutions that may need a second look."),
             .init(title: "Unusual spending patterns", path: "/outliers/", systemImage: "exclamationmark.triangle.fill", detail: "Large budget swings from one year to the next that are worth a closer look."),
-            .init(title: "Department efficiency", path: "/department-efficiency/", systemImage: "speedometer", detail: "Departments compared on spending, growth and budget accuracy, with the lines a review would start from.")
+            .init(title: "Department efficiency", path: "/department-efficiency/", systemImage: "speedometer", detail: "What each department costs a day, a month and a year, and how they compare on spending, growth and budget accuracy.")
         ]),
         .init(title: "Contracts and lawyers", routes: [
             .init(title: "Contracts and bids", path: "/contracts/", systemImage: "doc.on.doc.fill", detail: "Bid awards, extensions, purchases, change orders and service agreements, with the vendor and amount."),

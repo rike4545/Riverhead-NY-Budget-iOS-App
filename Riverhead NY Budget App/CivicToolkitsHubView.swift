@@ -222,7 +222,7 @@ struct CivicToolkitsHubView: View {
 
                 toolRow(
                     title: "Department Spending Forecast",
-                    subtitle: "Project where each department's budget is heading based on recent growth trends.",
+                    subtitle: "Project each department's cost a year, a month and a day from its budget, union raises and inflation.",
                     symbol: "chart.bar.xaxis",
                     tint: RiverheadTheme.accent
                 ) { DepartmentSpendForecastView() }

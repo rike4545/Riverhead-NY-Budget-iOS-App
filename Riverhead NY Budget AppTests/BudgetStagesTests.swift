@@ -91,6 +91,27 @@ struct BudgetLinesTests {
         #expect(police?.priorAdoptedTotal == 22_388_906)
     }
 
+    @Test func aDayAndAMonthMatchTheWebsite() {
+        // The website's department page: the 2027 adopted total over 365 days, and over 12 months.
+        let police = DepartmentBudgetLensData.departmentRecords.first { $0.fundCode == "A01-3120" }
+        #expect(police?.perDay.rounded() == 63_682)
+        #expect(police?.perMonth.rounded() == 1_937_008)
+        #expect(DepartmentBudgetRecord.days(in: 2027) == 365)
+        #expect(DepartmentBudgetRecord.days(in: 2028) == 366)
+    }
+
+    @MainActor @Test func forecastStartsFromTheAdoptedBudget() {
+        let model = DepartmentSpendForecastModel()
+        model.loadFromBundle()
+        let rows = model.forecastRows(for: 2027, nonPersonnelInflation: 0.03, assumedPersonnelShare: 0.60)
+        let grounds = rows.first { $0.department.caseInsensitiveCompare("Buildings & Grounds") == .orderedSame }
+        #expect(grounds?.adoptedTotal == 2_239_916)
+        #expect(grounds?.startLabel == "2026 adopted budget")
+        #expect(grounds?.newestAdopted == AdoptedYear(year: 2027, total: 2_368_757))
+        // A department with no single budget function is called an estimate.
+        #expect(rows.contains { $0.isEstimate && $0.startLabel == "2026 estimate" })
+    }
+
     @Test func ledgerReadsThe2027Supplement() {
         #expect(SupplementData.currentLines?.supplementYear == 2027)
     }

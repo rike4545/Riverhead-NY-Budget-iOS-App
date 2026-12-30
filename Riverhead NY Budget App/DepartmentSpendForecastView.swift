@@ -28,15 +28,15 @@ struct DepartmentSpendForecastView: View {
 
                 VStack(alignment: .leading, spacing: 6) {
                     HStack {
-                        Text("Global Personnel Share Fallback")
+                        Text("Payroll Share for Estimates")
                         Spacer()
                         Text(String(format: "%.0f%%", assumedPersonnelShare * 100))
                             .foregroundStyle(.muted)
                     }
                     Slider(value: $assumedPersonnelShare, in: 0.35...0.90, step: 0.01)
-                        .accessibilityLabel("Personnel share fallback")
+                        .accessibilityLabel("Payroll share for estimates")
                         .accessibilityValue(assumedPersonnelShare.formatted(.percent.precision(.fractionLength(0))))
-                    Text("Used when no adopted total is entered and no department-specific rule applies. Formula: Adopted Total ~= Personnel Base / Personnel Share.")
+                    Text("Used only for a department the app can't match to its adopted budget. Its starting total is then an estimate: the 2026 payroll divided by this share.")
                         .font(.footnote)
                         .foregroundStyle(.muted)
                 }
@@ -44,7 +44,7 @@ struct DepartmentSpendForecastView: View {
                 Toggle("Use Department-Specific Share Defaults", isOn: $useDepartmentShareDefaults)
 
                 if useDepartmentShareDefaults {
-                    Text("Department rules improve realism by applying tailored payroll-share defaults and ranges (for example, police tends to be higher payroll share than highway operations).")
+                    Text("For those estimates, police and offices are assumed to spend more of their budget on pay than road crews or recreation do.")
                         .font(.footnote)
                         .foregroundStyle(.muted)
 
@@ -59,7 +59,7 @@ struct DepartmentSpendForecastView: View {
                         .foregroundStyle(.muted)
                 }
 
-                Text("Contract rates are pulled from the in-app contract catalog by department union mapping. Adopted total can be edited per department.")
+                Text("Pay grows by each union's contract raises. You can enter your own starting total for any department.")
                     .font(.footnote)
                     .foregroundStyle(.muted)
             }
@@ -74,10 +74,14 @@ struct DepartmentSpendForecastView: View {
                 let adopted = rows.reduce(0) { $0 + $1.adoptedTotal }
                 let projected = rows.reduce(0) { $0 + $1.projectedTotal }
                 let variance = projected - adopted
+                let matched = rows.filter { !$0.isEstimate }.count
 
-                statRow("Adopted Total", model.currency(adopted))
-                statRow("Projected Total", model.currency(projected))
-                statRow("Variance", model.currency(variance), color: variance >= 0 ? .inkOrange : .inkGreen)
+                statRow("Starting Total, 2026", model.currency(adopted))
+                statRow("Projected Total, \(String(projectionYear))", model.currency(projected))
+                statRow("Change", model.currency(variance), color: variance >= 0 ? .inkOrange : .inkGreen)
+                Text("\(matched) of \(rows.count) departments start from their 2026 Adopted Budget. The app can't match the rest to one budget function, so theirs are estimates from payroll.")
+                    .font(.footnote)
+                    .foregroundStyle(.muted)
             }
 
             Section("Department Cost Center Forecast") {
@@ -124,7 +128,7 @@ struct DepartmentSpendForecastView: View {
                             .font(.subheadline)
 
                             HStack {
-                                Text("Assumed Personnel Share")
+                                Text("Payroll Share")
                                 Spacer()
                                 Text("\(Int(row.assumedPersonnelShare * 100))% (\(row.shareSourceLabel))")
                             }
@@ -132,14 +136,14 @@ struct DepartmentSpendForecastView: View {
                             .foregroundStyle(.muted)
 
                             HStack {
-                                Text("Adopted")
+                                Text(row.startLabel)
                                 Spacer()
                                 Text(model.currency(row.adoptedTotal))
                             }
                             .font(.subheadline)
 
                             HStack {
-                                Text("Projected")
+                                Text("Projected \(String(projectionYear))")
                                 Spacer()
                                 Text(model.currency(row.projectedTotal))
                             }
@@ -153,14 +157,30 @@ struct DepartmentSpendForecastView: View {
                             .font(.footnote)
 
                             HStack {
+                                Text("Projected / Day")
+                                Spacer()
+                                Text(model.currency(row.projectedPerDay))
+                            }
+                            .font(.footnote)
+
+                            HStack {
                                 Text("Projected / 26-Pay Cycle")
                                 Spacer()
                                 Text(model.currency(row.projectedPerPayCycle))
                             }
                             .font(.footnote)
 
+                            if let newest = row.newestAdopted, newest.year == projectionYear {
+                                HStack {
+                                    Text("\(String(newest.year)) adopted budget")
+                                    Spacer()
+                                    Text(model.currency(newest.total))
+                                }
+                                .font(.footnote)
+                            }
+
                             HStack {
-                                Text("Variance")
+                                Text("Change from 2026")
                                 Spacer()
                                 Text(model.currency(row.variance))
                                     .foregroundStyle(row.variance >= 0 ? .inkOrange : .inkGreen)
@@ -213,9 +233,12 @@ private struct DepartmentForecastDetailView: View {
 
             Section("Current Baseline") {
                 rowLine("Personnel Base", currency(row.personnelBase))
-                rowLine("Assumed Personnel Share", "\(Int(row.assumedPersonnelShare * 100))% (\(row.shareSourceLabel))")
+                rowLine("Payroll Share", "\(Int(row.assumedPersonnelShare * 100))% (\(row.shareSourceLabel))")
                 rowLine("Non-Personnel Base", currency(row.nonPersonnelBase))
-                rowLine("Adopted Total", currency(row.adoptedTotal))
+                rowLine(row.startLabel, currency(row.adoptedTotal))
+                if let newest = row.newestAdopted {
+                    rowLine("\(String(newest.year)) adopted budget", currency(newest.total))
+                }
             }
 
             Section("Projected") {
@@ -223,8 +246,9 @@ private struct DepartmentForecastDetailView: View {
                 rowLine("Projected Non-Personnel", currency(row.projectedNonPersonnel))
                 rowLine("Projected Total", currency(row.projectedTotal))
                 rowLine("Projected / Month", currency(row.projectedPerMonth))
+                rowLine("Projected / Day", currency(row.projectedPerDay))
                 rowLine("Projected / 26-Pay Cycle", currency(row.projectedPerPayCycle))
-                rowLine("Variance", currency(row.variance))
+                rowLine("Change from 2026", currency(row.variance))
             }
 
             Section("Salary Schedules In Department") {
@@ -244,11 +268,11 @@ private struct DepartmentForecastDetailView: View {
                 }
             }
 
-            Section("Set Adopted Override") {
-                TextField("Adopted total amount", text: $adoptedText)
+            Section("Use Your Own 2026 Total") {
+                TextField("2026 total", text: $adoptedText)
                     .keyboardType(.decimalPad)
 
-                Button("Save Override") {
+                Button("Save") {
                     let cleaned = adoptedText.replacingOccurrences(of: "$", with: "").replacingOccurrences(of: ",", with: "")
                     if let v = Double(cleaned), v > 0 {
                         onSaveAdopted(v)
@@ -294,6 +318,16 @@ final class DepartmentSpendForecastModel: ObservableObject {
     private var unionOverrides: [String: LaborGroup] = [:]
 
     private let contractActions = ContractCatalog.defaultWageActions()
+
+    /// The adopted budget of each payroll department the app can match to one budget function, by its payroll name.
+    /// 2026 is the forecast's starting year; `newest` carries the 2027 total too.
+    private static let adopted2026 = byPayrollName(DepartmentBudgetLensData.departmentRecords2026)
+    private static let newest = byPayrollName(DepartmentBudgetLensData.departmentRecords)
+
+    private static func byPayrollName(_ records: [DepartmentBudgetRecord]) -> [String: DepartmentBudgetRecord] {
+        Dictionary(records.compactMap { record in record.staffDepartment.map { ($0.lowercased(), record) } },
+                   uniquingKeysWith: { first, _ in first })
+    }
 
     func loadFromBundle() {
         loadOverrides()
@@ -350,7 +384,9 @@ final class DepartmentSpendForecastModel: ObservableObject {
                 )
 
                 let adoptedTotal: Double
+                let startLabel: String
                 let confidence: String
+                var isEstimate = false
                 let effectiveShare = resolvePersonnelShare(
                     department: base.department,
                     globalShare: assumedPersonnelShare,
@@ -358,11 +394,19 @@ final class DepartmentSpendForecastModel: ObservableObject {
                 )
                 if let override = adoptedOverrides[base.department], override > 0 {
                     adoptedTotal = override
-                    confidence = "High confidence (manual adopted override)"
+                    startLabel = "2026 total you entered"
+                    confidence = "Starts from the total you entered"
+                } else if let record = Self.adopted2026[base.department.lowercased()] {
+                    adoptedTotal = record.adoptedTotal
+                    startLabel = "2026 adopted budget"
+                    confidence = "Starts from the 2026 Adopted Budget, function \(record.fundCode)"
                 } else {
                     adoptedTotal = base.personnelBase / max(effectiveShare.share, 0.01)
-                    confidence = "Medium confidence (adopted estimated from \(effectiveShare.sourceLabel.lowercased()) personnel share)"
+                    startLabel = "2026 estimate"
+                    confidence = "Starts from an estimate: the 2026 payroll divided by an assumed payroll share"
+                    isEstimate = true
                 }
+                let newest = Self.newest[base.department.lowercased()].flatMap { $0.budgetYear > 2026 ? AdoptedYear(year: $0.budgetYear, total: $0.adoptedTotal) : nil }
 
                 let nonPersonnelBase = max(adoptedTotal - base.personnelBase, 0)
                 let years = max(year - 2026, 0)
@@ -380,11 +424,15 @@ final class DepartmentSpendForecastModel: ObservableObject {
                     projectedNonPersonnel: projectedNonPersonnel,
                     projectedTotal: projectedTotal,
                     projectedPerMonth: projectedTotal / 12,
+                    projectedPerDay: projectedTotal / Double(DepartmentBudgetRecord.days(in: year)),
                     projectedPerPayCycle: projectedTotal / 26,
                     variance: projectedTotal - adoptedTotal,
+                    startLabel: startLabel,
+                    isEstimate: isEstimate,
+                    newestAdopted: newest,
                     confidenceLabel: confidence,
-                    assumedPersonnelShare: effectiveShare.share,
-                    shareSourceLabel: effectiveShare.sourceLabel,
+                    assumedPersonnelShare: isEstimate ? effectiveShare.share : base.personnelBase / max(adoptedTotal, 1),
+                    shareSourceLabel: isEstimate ? "assumed" : "2026 payroll over the total",
                     salarySchedules: base.salarySchedules
                 )
             }
@@ -707,6 +755,11 @@ struct DepartmentBase: Identifiable {
     let salarySchedules: [DepartmentScheduleSummary]
 }
 
+struct AdoptedYear: Hashable {
+    let year: Int
+    let total: Double
+}
+
 struct DepartmentForecastRow: Identifiable {
     var id: String { department }
     let department: String
@@ -719,8 +772,14 @@ struct DepartmentForecastRow: Identifiable {
     let projectedNonPersonnel: Double
     let projectedTotal: Double
     let projectedPerMonth: Double
+    let projectedPerDay: Double
     let projectedPerPayCycle: Double
     let variance: Double
+    /// What the forecast starts from: the 2026 adopted budget, a total the reader entered, or an estimate from payroll.
+    let startLabel: String
+    let isEstimate: Bool
+    /// The department's adopted budget in a year after 2026, where the app has it.
+    let newestAdopted: AdoptedYear?
     let confidenceLabel: String
     let assumedPersonnelShare: Double
     let shareSourceLabel: String

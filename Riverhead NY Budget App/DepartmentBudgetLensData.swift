@@ -38,6 +38,15 @@ struct DepartmentBudgetRecord: Identifiable, Hashable {
         return copy
     }
 
+    /// The adopted total spread evenly over its year, as on the website's department page.
+    var perDay: Double { adoptedTotal / Double(Self.days(in: budgetYear)) }
+    var perMonth: Double { adoptedTotal / 12 }
+
+    /// 365, or 366 in a leap year.
+    static func days(in year: Int) -> Int {
+        year.isMultiple(of: 4) && (!year.isMultiple(of: 100) || year.isMultiple(of: 400)) ? 366 : 365
+    }
+
     var otherExpense: Double? {
         guard let salaryBase else { return nil }
         return adoptedTotal - salaryBase

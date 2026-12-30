@@ -560,8 +560,8 @@ private enum RBSalaryCSV {
             let multiple = dbl(r, headerIndex, "Multiple of Min Wage (hourly basis)")
 
             let prev = dbl(r, headerIndex, "Prev Year Comparable Annual")
-            let delta = dbl(r, headerIndex, "Δ vs. Prev Year")
-            let pct = dbl(r, headerIndex, "% vs. Prev Year")
+            let delta = dbl(r, headerIndex, "Δ vs Prev Year")
+            let pct = dbl(r, headerIndex, "% vs Prev Year")
 
             let key = str(r, headerIndex, "Key")
             let id = "\(year)|\(key ?? "\(name)|\(title)|\(step ?? "")")"

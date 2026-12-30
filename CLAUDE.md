@@ -66,6 +66,11 @@ there: push to a draft PR and read the checks. `make drift` and
   sync overwrites them from the website, whose `shared-data/manifest.json`
   lists them.
 - Commit messages and pull requests say what changed and why, in prose.
+- Before changing the wording of a string, check that no code reads data by it.
+  The salary CSV's columns are found by their exact headings ("Δ vs Prev Year"),
+  so a corrected spelling in the code alone empties the screen with no error.
+  Search the bundled files for the old text first. (2026-12-30, from the review
+  of #111.)
 
 ## Ads
 

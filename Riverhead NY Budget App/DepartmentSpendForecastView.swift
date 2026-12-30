@@ -74,12 +74,11 @@ struct DepartmentSpendForecastView: View {
                 let adopted = rows.reduce(0) { $0 + $1.adoptedTotal }
                 let projected = rows.reduce(0) { $0 + $1.projectedTotal }
                 let variance = projected - adopted
-                let matched = rows.filter { !$0.isEstimate }.count
 
                 statRow("Starting Total, 2026", model.currency(adopted))
                 statRow("Projected Total, \(String(projectionYear))", model.currency(projected))
                 statRow("Change", model.currency(variance), color: variance >= 0 ? .inkOrange : .inkGreen)
-                Text("\(matched) of \(rows.count) departments start from their 2026 Adopted Budget. The app can't match the rest to one budget function, so theirs are estimates from payroll.")
+                Text(DepartmentSpendForecastModel.startsFrom(rows))
                     .font(.footnote)
                     .foregroundStyle(.muted)
             }
@@ -136,7 +135,7 @@ struct DepartmentSpendForecastView: View {
                             .foregroundStyle(.muted)
 
                             HStack {
-                                Text(row.startLabel)
+                                Text(row.start.rawValue)
                                 Spacer()
                                 Text(model.currency(row.adoptedTotal))
                             }
@@ -235,7 +234,7 @@ private struct DepartmentForecastDetailView: View {
                 rowLine("Personnel Base", currency(row.personnelBase))
                 rowLine("Payroll Share", "\(Int(row.assumedPersonnelShare * 100))% (\(row.shareSourceLabel))")
                 rowLine("Non-Personnel Base", currency(row.nonPersonnelBase))
-                rowLine(row.startLabel, currency(row.adoptedTotal))
+                rowLine(row.start.rawValue, currency(row.adoptedTotal))
                 if let newest = row.newestAdopted {
                     rowLine("\(String(newest.year)) adopted budget", currency(newest.total))
                 }
@@ -363,6 +362,16 @@ final class DepartmentSpendForecastModel: ObservableObject {
         errorMessage = "Missing payroll CSV in app bundle (and local debug fallback). Expected: \(primaryCSV).csv or \(fallbackCSV).csv"
     }
 
+    /// How many departments start from each kind of total, for the line under the totals.
+    static func startsFrom(_ rows: [DepartmentForecastRow]) -> String {
+        func count(_ start: DepartmentForecastRow.Start) -> Int { rows.filter { $0.start == start }.count }
+        let entered = count(.entered), estimates = count(.estimate)
+        var words = "\(count(.adopted)) of \(rows.count) departments start from their 2026 Adopted Budget."
+        if entered > 0 { words += " \(entered) \(entered == 1 ? "starts from a total" : "start from totals") you entered." }
+        if estimates > 0 { words += " The app can't match \(estimates == 1 ? "1 department" : "\(estimates) departments") to one budget function, so \(estimates == 1 ? "it starts from an estimate" : "they start from estimates") based on payroll." }
+        return words
+    }
+
     func setAdoptedOverride(_ value: Double, forDepartment department: String) {
         adoptedOverrides[department] = value
         saveAdoptedOverrides()
@@ -384,9 +393,8 @@ final class DepartmentSpendForecastModel: ObservableObject {
                 )
 
                 let adoptedTotal: Double
-                let startLabel: String
+                let start: DepartmentForecastRow.Start
                 let confidence: String
-                var isEstimate = false
                 let effectiveShare = resolvePersonnelShare(
                     department: base.department,
                     globalShare: assumedPersonnelShare,
@@ -394,17 +402,16 @@ final class DepartmentSpendForecastModel: ObservableObject {
                 )
                 if let override = adoptedOverrides[base.department], override > 0 {
                     adoptedTotal = override
-                    startLabel = "2026 total you entered"
+                    start = .entered
                     confidence = "Starts from the total you entered"
                 } else if let record = Self.adopted2026[base.department.lowercased()] {
                     adoptedTotal = record.adoptedTotal
-                    startLabel = "2026 adopted budget"
+                    start = .adopted
                     confidence = "Starts from the 2026 Adopted Budget, function \(record.fundCode)"
                 } else {
                     adoptedTotal = base.personnelBase / max(effectiveShare.share, 0.01)
-                    startLabel = "2026 estimate"
+                    start = .estimate
                     confidence = "Starts from an estimate: the 2026 payroll divided by an assumed payroll share"
-                    isEstimate = true
                 }
                 let newest = Self.newest[base.department.lowercased()].flatMap { $0.budgetYear > 2026 ? AdoptedYear(year: $0.budgetYear, total: $0.adoptedTotal) : nil }
 
@@ -427,12 +434,11 @@ final class DepartmentSpendForecastModel: ObservableObject {
                     projectedPerDay: projectedTotal / Double(DepartmentBudgetRecord.days(in: year)),
                     projectedPerPayCycle: projectedTotal / 26,
                     variance: projectedTotal - adoptedTotal,
-                    startLabel: startLabel,
-                    isEstimate: isEstimate,
+                    start: start,
                     newestAdopted: newest,
                     confidenceLabel: confidence,
-                    assumedPersonnelShare: isEstimate ? effectiveShare.share : base.personnelBase / max(adoptedTotal, 1),
-                    shareSourceLabel: isEstimate ? "assumed" : "2026 payroll over the total",
+                    assumedPersonnelShare: start == .estimate ? effectiveShare.share : base.personnelBase / max(adoptedTotal, 1),
+                    shareSourceLabel: start == .estimate ? "assumed" : "2026 payroll over the total",
                     salarySchedules: base.salarySchedules
                 )
             }
@@ -761,6 +767,13 @@ struct AdoptedYear: Hashable {
 }
 
 struct DepartmentForecastRow: Identifiable {
+    /// What a department's forecast starts from.
+    enum Start: String {
+        case adopted = "2026 adopted budget"
+        case entered = "2026 total you entered"
+        case estimate = "2026 estimate"
+    }
+
     var id: String { department }
     let department: String
     let unionGroup: LaborGroup
@@ -775,9 +788,7 @@ struct DepartmentForecastRow: Identifiable {
     let projectedPerDay: Double
     let projectedPerPayCycle: Double
     let variance: Double
-    /// What the forecast starts from: the 2026 adopted budget, a total the reader entered, or an estimate from payroll.
-    let startLabel: String
-    let isEstimate: Bool
+    let start: Start
     /// The department's adopted budget in a year after 2026, where the app has it.
     let newestAdopted: AdoptedYear?
     let confidenceLabel: String

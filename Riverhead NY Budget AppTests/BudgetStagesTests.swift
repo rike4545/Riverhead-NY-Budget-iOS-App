@@ -106,10 +106,25 @@ struct BudgetLinesTests {
         let rows = model.forecastRows(for: 2027, nonPersonnelInflation: 0.03, assumedPersonnelShare: 0.60)
         let grounds = rows.first { $0.department.caseInsensitiveCompare("Buildings & Grounds") == .orderedSame }
         #expect(grounds?.adoptedTotal == 2_239_916)
-        #expect(grounds?.startLabel == "2026 adopted budget")
+        #expect(grounds?.start == .adopted)
         #expect(grounds?.newestAdopted == AdoptedYear(year: 2027, total: 2_368_757))
         // A department with no single budget function is called an estimate.
-        #expect(rows.contains { $0.isEstimate && $0.startLabel == "2026 estimate" })
+        #expect(rows.contains { $0.start == .estimate })
+    }
+
+    @MainActor @Test func aTotalTheReaderEntersIsNotCountedAsAdopted() {
+        let key = "dept_adopted_overrides_v1", saved = UserDefaults.standard.string(forKey: key)
+        defer { UserDefaults.standard.set(saved, forKey: key) }
+        let model = DepartmentSpendForecastModel()
+        model.loadFromBundle()
+        func rows() -> [DepartmentForecastRow] { model.forecastRows(for: 2027, nonPersonnelInflation: 0.03, assumedPersonnelShare: 0.60) }
+        let adopted = rows().filter { $0.start == .adopted }
+        #expect(DepartmentSpendForecastModel.startsFrom(rows()).hasPrefix("\(adopted.count) of \(rows().count) departments start from their 2026 Adopted Budget."))
+        guard let first = adopted.first else { Issue.record("no department starts from the adopted budget"); return }
+        model.setAdoptedOverride(1_000_000, forDepartment: first.department)
+        let words = DepartmentSpendForecastModel.startsFrom(rows())
+        #expect(words.hasPrefix("\(adopted.count - 1) of "))
+        #expect(words.contains("1 starts from a total you entered."))
     }
 
     @Test func ledgerReadsThe2027Supplement() {

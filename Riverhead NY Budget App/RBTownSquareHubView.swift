@@ -87,7 +87,7 @@ struct RBTownSquareHubView: View {
 
             Section("IDA tax-break application") {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("The developer has applied to the Riverhead Industrial Development Agency for tax breaks. The agency accepted the amended application on August 3, 2026 (resolution #18-26), held hearings on September 28, October 5 and December 7, 2026. On December 7 it closed the hearing 3-0 without deciding; its chair said the payment schedule was not finished. As of December 10 no meeting to vote had been scheduled. Figures below are the applicant's own, from the application the agency has posted.")
+                    Text("The developer has applied to the Riverhead Industrial Development Agency for tax breaks. The agency accepted the amended application on August 3, 2026 (resolution #18-26) and held hearings on September 28, October 5 and December 7, 2026. On December 7 it closed the hearing 3-0 without deciding; its chair said the payment schedule was not finished. Another hearing, set for January 4, 2027, was canceled for the same reason. As of December 30 no new date had been announced; the agency's next regular meeting is February 1. Figures below are the applicant's own, from the application the agency has posted.")
                         .foregroundStyle(.muted)
 
                     VStack(alignment: .leading, spacing: 6) {

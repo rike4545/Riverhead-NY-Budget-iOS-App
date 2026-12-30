@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-29T21:51:40.499Z",
+  "generatedAt": "2026-12-30T21:29:01.273Z",
   "dataRoot": "https://rike4545.github.io/Riverhead-NY-Budget-Web-App/data",
   "endpointsInContract": 15,
   "endpointsChecked": 15,
-  "swiftTypesRead": 944,
+  "swiftTypesRead": 947,
   "counts": {
     "break": 0,
     "drift": 3,

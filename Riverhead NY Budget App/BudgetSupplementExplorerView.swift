@@ -675,7 +675,7 @@ struct BudgetSupplementExplorerView: View {
 
     private var requestGapPanel: some View {
         Group {
-            Section("Department Request vs Tentative") {
+            Section("Department Request vs. Tentative") {
                 Text("These lines show material differences between the department request and the \(BudgetSupplementExplorerData.newLabel) appropriation. A difference is not automatically good or bad; it should be supported by a budget note, accounting classification, service-level decision, or funding-source explanation.")
                     .font(.footnote)
                     .foregroundStyle(.muted)

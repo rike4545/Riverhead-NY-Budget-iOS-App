@@ -97,7 +97,7 @@ struct Budget2027SpendingReductionView: View {
                 id: "supp-\(r.account)",
                 title: r.name,
                 amount: r.target,
-                source: "\(r.fundName) — 2026 tentative \(usd(r.tentative2026)) vs 2024 actual \(usd(r.actual2024)); trims to the trailing run-rate",
+                source: "\(r.fundName) — 2026 tentative \(usd(r.tentative2026)) vs. 2024 actual \(usd(r.actual2024)); trims to the trailing run-rate",
                 rationale: Self.confidenceRationale(r.confidence),
                 confidence: r.confidence
             )
@@ -233,7 +233,7 @@ struct Budget2027SpendingReductionView: View {
                         .foregroundStyle(.muted)
                         .padding(.vertical, 4)
 
-                    Text("PBA and SOA’s 2023–2026 contracts expire 12/31/2026 (CSEA is locked through a ratified 2026–2029 agreement). They did not go to arbitration: on November 17, 2026 the Board approved 2027–2030 stipulations for both, 3.75% a year plus $500 in 2027 (Resolutions 2026-1020 and 2026-1021). The PBA/SOA rates above are the September model’s placeholders, kept as they were.")
+                    Text("PBA and SOA’s 2023–2026 contracts expire 12/31/2026 (CSEA is locked through a ratified 2026–2029 agreement). They did not go to arbitration: on November 17, 2026, the Board approved 2027–2030 stipulations for both, 3.75% a year plus $500 in 2027 (Resolutions 2026-1020 and 2026-1021). The PBA/SOA rates above are the September model’s placeholders, kept as they were.")
                         .font(.footnote)
                         .foregroundStyle(.muted)
                         .padding(.vertical, 4)

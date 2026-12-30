@@ -105,7 +105,7 @@ public struct RiverheadFundBalanceAuditView: View {
             HStack(spacing: 12) {
                 Image(systemName: "shield.checkerboard").font(.title3)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Riverhead — Policy vs Actuals").font(.headline).accessibilityAddTraits(.isHeader)
+                    Text("Riverhead — Policy vs. Actuals").font(.headline).accessibilityAddTraits(.isHeader)
                     Text("Policy: 10% GF • 5% Others • Replenish within 3 years")
                         .font(.footnote).foregroundStyle(.muted)
                 }

@@ -134,10 +134,10 @@ struct EarlyRetirementIncentiveView: View {
                     bullet("The Town Board voted unanimously on July 7, 2026 to ratify all three union agreements — CSEA, PBA, and SOA — for the 2026 Voluntary Retirement Incentive Program. These are executed, ratified terms, not a proposal.")
                     bullet("CSEA members receive a flat $12,500 cash incentive.")
                     bullet("PBA and SOA (police) members receive $1,000 per year of service, plus a payout for up to 30 accrued sick days beyond the contract maximum, at the average of 2024–2026 base salary.")
-                    bullet("An eligible employee had to commit in writing by September 1, 2026 and retire by October 1, 2026. Both dates have passed.")
+                    bullet("An eligible employee had to commit in writing by September 1, 2026, and retire by October 1, 2026. Both dates have passed.")
                     bullet("Officially, 53 employees were eligible — 29 CSEA, 18 PBA, 6 SOA — per Financial Administrator Jeannette DiPaola (RiverheadLOCAL, 7/9/2026). In July the Town estimated $500,000–$800,000 in savings depending on uptake, and expected all vacated positions to be refilled. (Our own hire-date/union upper-bound model below, 78 eligible, was always a ceiling — the real number came in well under it, as expected, since payroll can't reveal true retirement eligibility like age.)")
                     bullet("Who took it: the Supervisor's letter in the 2027 Tentative Budget counts three CSEA members and seven PBA members, and no SOA members.")
-                    bullet("The one-time cost: on November 17, 2026 the Town Board approved item IX.2 (Resolution 2026-996, 5–0), moving \(Self.currency(PoliceContracts2027.payoutsFromFundBalance)) of General Fund balance to pay the severance payouts, because \u{201C}\(PoliceContracts2027.payoutsTook)\u{201D}. \(Self.currency(PoliceContracts2027.payoutLines[0].amount)) of it is police personal services.")
+                    bullet("The one-time cost: on November 17, 2026, the Town Board approved item IX.2 (Resolution 2026-996, 5–0), moving \(Self.currency(PoliceContracts2027.payoutsFromFundBalance)) of General Fund balance to pay the severance payouts, because \u{201C}\(PoliceContracts2027.payoutsTook)\u{201D}. \(Self.currency(PoliceContracts2027.payoutLines[0].amount)) of it is police personal services.")
                 }
 
                 collapsiblePanelCard(title: "CSEA Contract Context", systemImage: "person.3.fill", isExpanded: $showCSEAContext) {
@@ -182,7 +182,7 @@ struct EarlyRetirementIncentiveView: View {
                 }
 
                 panelCard(title: "Public Questions Before Adoption (some now answered)", systemImage: "questionmark.circle.fill") {
-                    bullet("What is the total upfront cost, including incentive payments, accrued leave, health insurance effects, pension impacts, overtime, and transition coverage? — ANSWERED IN PART: on November 17, 2026 the Board moved \(Self.currency(PoliceContracts2027.payoutsFromFundBalance)) from General Fund savings for the ten retirees' severance (Resolution 2026-996). It doesn't say how much of that is the incentive itself.")
+                    bullet("What is the total upfront cost, including incentive payments, accrued leave, health insurance effects, pension impacts, overtime, and transition coverage? — ANSWERED IN PART: on November 17, 2026, the Board moved \(Self.currency(PoliceContracts2027.payoutsFromFundBalance)) from General Fund savings for the ten retirees' severance (Resolution 2026-996). It doesn't say how much of that is the incentive itself.")
                     bullet("How many CSEA, PBA, and SOA employees are eligible under the age and service filter, and how many are assumed to participate? — ANSWERED: 53 total (29 CSEA, 18 PBA, 6 SOA), per the Town's July 2026 ratification. Ten took it: three CSEA members and seven PBA members.")
                     bullet("For CSEA, how do the 2026-2029 wage actions, 25-year longevity increase, promotion guarantee, retiree buyback changes, and active/retiree health-premium rules change the payback period?")
                     bullet("Which eligible employees are ERS or PFRS, what tier are they in, and which OSC retirement-plan publication applies to each group?")

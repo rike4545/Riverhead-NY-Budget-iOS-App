@@ -148,7 +148,7 @@ struct ProcurementPolicyWatchView: View {
                 WatchRow(
                     icon: "exclamationmark.bubble",
                     title: "Qualified-and-eligible finding changed the procurement posture",
-                    detail: "RiverheadLOCAL reported on Aug. 6, 2025 that the qualified-and-eligible designation allowed the Town to sell land adjacent to the square, including 127 East Main Street, to Petrocelli for $2.625M without a competitive bidding process."
+                    detail: "RiverheadLOCAL reported on Aug. 6, 2025, that the qualified-and-eligible designation allowed the Town to sell land adjacent to the square, including 127 East Main Street, to Petrocelli for $2.625M without a competitive bidding process."
                 )
 
                 WatchRow(

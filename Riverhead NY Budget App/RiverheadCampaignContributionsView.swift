@@ -205,7 +205,7 @@ private extension RiverheadCampaignContributionsView {
     }
 
     var recusalDisclosureCard: some View {
-        InfoCard(title: "5. Recusal vs Disclosure", systemImage: "person.text.rectangle") {
+        InfoCard(title: "5. Recusal vs. Disclosure", systemImage: "person.text.rectangle") {
             VStack(spacing: 12) {
                 ComparisonRow(
                     title: "Appointed Officials",
@@ -221,7 +221,7 @@ private extension RiverheadCampaignContributionsView {
     }
 
     var allowedVsProhibitedCard: some View {
-        InfoCard(title: "6. Allowed vs Prohibited", systemImage: "checkmark.shield") {
+        InfoCard(title: "6. Allowed vs. Prohibited", systemImage: "checkmark.shield") {
             VStack(alignment: .leading, spacing: 16) {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Still Allowed")
@@ -247,7 +247,7 @@ private extension RiverheadCampaignContributionsView {
     }
 
     var claimVsCodeCard: some View {
-        InfoCard(title: "7. Claim vs Code", systemImage: "square.split.2x2") {
+        InfoCard(title: "7. Claim vs. Code", systemImage: "square.split.2x2") {
             VStack(spacing: 12) {
                 SideBySideRow(
                     leftTitle: "Claim",

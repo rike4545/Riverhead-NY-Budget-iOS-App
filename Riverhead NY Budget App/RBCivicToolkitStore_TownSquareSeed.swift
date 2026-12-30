@@ -33,7 +33,7 @@ extension RBCivicToolkitStore {
         • Total project cost: $32,600,000
         • Earlier program: up to 80 Hilton Tapestry Collection hotel rooms, 12 condominium units, restaurant/retail space, and 12 underground parking spaces
         • Revised hotel filing: 94-room Hilton Tapestry / Peconic River Hotel, with the prior condominium units removed and replaced by 14 fifth-floor suites
-        • Site-plan / special-permit hearing: special meeting June 10, 2026 at 6:00 p.m.
+        • Site-plan / special-permit hearing: special meeting June 10, 2026, at 6:00 p.m.
         • Reported support: $10,000,000 DRI, $3,200,000 additional state support, and a referenced $24,000,000 federal RAISE grant
         • Reported construction timeline: groundbreaking in December 2025 with expected completion in 2027
 

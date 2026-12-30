@@ -114,7 +114,7 @@ public struct FundDetailView: View {
                     }
                     return "—"
                 }(),
-                chip: levyYoY.map { "vs \(String(targetYear - 1)): \($0.delta) (\($0.pct))" }
+                chip: levyYoY.map { "vs. \(String(targetYear - 1)): \($0.delta) (\($0.pct))" }
             )
 
             kpiCard(
@@ -127,7 +127,7 @@ public struct FundDetailView: View {
                     }
                     return "—"
                 }(),
-                chip: appYoY.map { "vs \(String(targetYear - 1)): \($0.delta) (\($0.pct))" }
+                chip: appYoY.map { "vs. \(String(targetYear - 1)): \($0.delta) (\($0.pct))" }
             )
 
             kpiCard(

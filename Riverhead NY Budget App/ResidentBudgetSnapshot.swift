@@ -85,7 +85,7 @@ struct ResidentBudgetSnapshot: View {
         kpiTile(
             value: compactUSD(appropriations),
             label: "\(String(year)) General Fund budget",
-            caption: "\(signedPercent(yoyChange)) vs \(String(year - 1))",
+            caption: "\(signedPercent(yoyChange)) vs. \(String(year - 1))",
             accent: RiverheadTheme.brandSky
         )
         kpiTile(

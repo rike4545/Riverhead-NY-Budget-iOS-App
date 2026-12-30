@@ -184,7 +184,7 @@ struct BudgetExplainersView: View {
                 category: .pressurePoints,
                 symbol: "building.columns",
                 accent: RiverheadTheme.gold,
-                title: "Capital vs Operating",
+                title: "Capital vs. Operating",
                 plainEnglish: "Capital pays for assets (roads, equipment, facilities). Operating pays for ongoing services (staffing, utilities, maintenance).",
                 visualSteps: [
                     .init(label: "Build or buy", systemImage: "hammer.fill", tint: RiverheadTheme.gold),
@@ -206,7 +206,7 @@ struct BudgetExplainersView: View {
                     .init(label: "Board vote", systemImage: "person.3.fill", tint: RiverheadTheme.brandSky),
                     .init(label: "Public reason", systemImage: "quote.bubble.fill", tint: RiverheadTheme.gold)
                 ],
-                whyItMatters: "The public question is not just whether an override happens. It is whether the Town shows a cap-compliant baseline, clear findings, and a path back to stability. Riverhead adopted override laws for the 2023, 2024, 2025 and 2026 budgets. For 2027 this app’s September model projected the levy about $2.32M over a 2% line, but the budget adopted on November 17, 2026 raised the levy across all funds 1.79%, and no override law is in the record. The question returns with the 2028 budget.",
+                whyItMatters: "The public question is not just whether an override happens. It is whether the Town shows a cap-compliant baseline, clear findings, and a path back to stability. Riverhead adopted override laws for the 2023, 2024, 2025 and 2026 budgets. For 2027 this app’s September model projected the levy about $2.32M over a 2% line, but the budget adopted on November 17, 2026, raised the levy across all funds 1.79%, and no override law is in the record. The question returns with the 2028 budget.",
                 practicalQuestion: "What would the budget look like under the cap, and what exactly does an override fund? (The 2027 Spending Reduction deep dive below works this out line by line.)",
                 authority: "General Municipal Law §3-c (enacted 2011, effective for fiscal years beginning 2012)"
             ),
@@ -1004,7 +1004,7 @@ struct SnowRemovalOverrunView: View {
             }
 
             Section("Questions Residents Can Ask") {
-                Text("What is the current year-to-date snow and ice spend vs budget?")
+                Text("What is the current year-to-date snow and ice spend vs. budget?")
                 Text("What funding source is proposed for any overrun?")
                 Text("Is this winter an outlier, or are snow assumptions consistently low?")
                 Text("Should the adopted snow line be reset to a more realistic baseline next year?")

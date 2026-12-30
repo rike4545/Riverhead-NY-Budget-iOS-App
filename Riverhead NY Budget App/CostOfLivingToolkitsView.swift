@@ -69,7 +69,7 @@ private struct EnergyToolkitView: View {
                         ChecklistRow("Time shifting", "Run heavy loads off‑peak if your plan supports it.")
                         ChecklistRow("Weatherization", "Seals, insulation, attic hatches, door sweeps.")
                         ChecklistRow("Appliances", "Replace worst offenders first, not everything.")
-                        ChecklistRow("Bill sanity check", "Look for supply vs delivery changes and one‑time fees.")
+                        ChecklistRow("Bill sanity check", "Look for supply vs. delivery changes and one‑time fees.")
                     }
                     .padding(.vertical, 2)
                 }

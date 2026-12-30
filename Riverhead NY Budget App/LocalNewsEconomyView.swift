@@ -36,7 +36,7 @@ struct LocalNewsEconomyView: View {
     private let totalEmployment2024 = 6_520
     private let employmentGrowth2023to2024Pct = 1.72
 
-    private let industryNote = "Employer-firm count and industry breakdown are from different Census products (County Business Patterns firm counts vs. American Community Survey-derived employment by industry, both aggregated by Data USA / Census QuickFacts), so they don't reconcile to a single table — a full establishment-by-industry breakdown (e.g. retail, accommodation & food service, wholesale) wasn't accessible this pass; these are the three largest sectors by people employed, not by establishment count."
+    private let industryNote = "Employer-firm count and industry breakdown are from different Census products (County Business Patterns firm counts vs. American Community Survey-derived employment by industry, both aggregated by Data USA / Census QuickFacts), so they don't reconcile to a single table — a full establishment-by-industry breakdown (e.g., retail, accommodation & food service, wholesale) wasn't accessible this pass; these are the three largest sectors by people employed, not by establishment count."
 
     private let industrySource = "U.S. Census Bureau, County Business Patterns (via Census Bureau QuickFacts, Riverhead town, Suffolk County, NY), and Data USA (Census-derived employment by industry)."
 
@@ -153,7 +153,7 @@ struct LocalNewsEconomyView: View {
                         Text(totalEmployment2024.formatted())
                             .font(.title3.weight(.bold))
                             .foregroundStyle(RiverheadTheme.brandNavy)
-                        Text("2024, +\(employmentGrowth2023to2024Pct.formatted())% vs 2023")
+                        Text("2024, +\(employmentGrowth2023to2024Pct.formatted())% vs. 2023")
                             .font(.caption2)
                             .foregroundStyle(.muted)
                     }

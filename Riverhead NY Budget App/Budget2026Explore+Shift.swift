@@ -236,7 +236,7 @@ public struct ExploreView: View {
             ),
             .init(
                 title: "Fund Balance Audit",
-                subtitle: "Policy vs Actuals",
+                subtitle: "Policy vs. Actuals",
                 systemImage: "shield.checkerboard",
                 destination: AnyView(RiverheadFundBalanceAuditView())
             )
@@ -408,7 +408,7 @@ private struct FundCardData {
             let pct   = a / b - 1
             let dStr  = nfMoney.string(from: delta as NSNumber) ?? String(format: "%.0f", delta)
             let pStr  = nfPct.string(from: pct as NSNumber) ?? "—"
-            return "vs \(String(targetYear - 1)): \(dStr) (\(pStr))"
+            return "vs. \(String(targetYear - 1)): \(dStr) (\(pStr))"
         }()
 
         let trend = Array(clamped.suffix(7)).map { ($0.year, $0.value) }

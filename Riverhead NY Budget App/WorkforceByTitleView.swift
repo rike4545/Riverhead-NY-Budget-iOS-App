@@ -181,7 +181,7 @@ struct WorkforceByTitleView: View {
         .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)
         .background(RiverheadTheme.backgroundGradient.ignoresSafeArea())
-        .searchable(text: $query, prompt: "Search a title (e.g. Police Officer)")
+        .searchable(text: $query, prompt: "Search a title (e.g., Police Officer)")
         .navigationTitle("Workforce by Title")
         .navigationBarTitleDisplayMode(.inline)
     }

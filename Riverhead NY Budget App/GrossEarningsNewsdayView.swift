@@ -74,14 +74,14 @@ struct GrossEarningsNewsdayView: View {
                 }
 
                 HStack {
-                    Label("Turnover vs Prior Year", systemImage: "percent")
+                    Label("Turnover vs. Prior Year", systemImage: "percent")
                     Spacer()
                     Text(yoyComparisonAvailable ? yoyTurnoverRate.percent1 : "—")
                         .foregroundStyle(.muted)
                 }
 
                 HStack {
-                    Label("New Employees vs Prior Year", systemImage: "person.badge.plus")
+                    Label("New Employees vs. Prior Year", systemImage: "person.badge.plus")
                     Spacer()
                     Text(yoyComparisonAvailable ? "\(newEmployeesThisYear)" : "—")
                         .foregroundStyle(.muted)

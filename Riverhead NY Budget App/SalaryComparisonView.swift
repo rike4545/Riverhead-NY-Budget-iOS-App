@@ -230,7 +230,7 @@ struct SalaryComparisonView: View {
             }
 
             Section("How To Read Deltas") {
-                Text("Expand each town to see role details. Delta is always shown vs Riverhead. Optional auto-increase adds a projected salary and projected delta line.")
+                Text("Expand each town to see role details. Delta is always shown vs. Riverhead. Optional auto-increase adds a projected salary and projected delta line.")
                     .font(.footnote)
                     .foregroundStyle(.muted)
             }
@@ -261,7 +261,7 @@ struct SalaryComparisonView: View {
                 let projectedDelta = delta(current: projectedSalary(salary), base: projectedSalary(baseSalary))
                 HStack {
                     Spacer()
-                    Text("With \(String(format: "%.1f%%", selectedIncreasePercent)) auto-increase: \(formatCurrency(projected)) (+\(formatCurrency(uplift))) | Delta vs Riverhead: \(formatDelta(projectedDelta))")
+                    Text("With \(String(format: "%.1f%%", selectedIncreasePercent)) auto-increase: \(formatCurrency(projected)) (+\(formatCurrency(uplift))) | Delta vs. Riverhead: \(formatDelta(projectedDelta))")
                         .font(.caption)
                         .foregroundStyle(.muted)
                 }

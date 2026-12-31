@@ -57,4 +57,15 @@ struct PayrollPrivacyTests {
         #expect(SeparationPay.overtimeFinding.contains("only three have a full last year to compare"))
         #expect(SeparationPay.summary.separations == 235)
     }
+
+    /// In search too, an employee starts with the year's total. The rest is there when the search asked about it.
+    @Test func anEmployeesResultStartsWithTheTotal() {
+        let officer = "Police Officer · Squad 4 - Police · 2025 gross pay · $6,512 overtime"
+        #expect(SearchResultLine.text(officer, kind: "payroll", terms: ["example"]) == "2025 gross pay")
+        #expect(SearchResultLine.text(officer, kind: "payroll", terms: ["example", "police"]) == "Police Officer · Squad 4 - Police · 2025 gross pay")
+        #expect(SearchResultLine.text(officer, kind: "payroll", terms: ["overtime"]) == "2025 gross pay · $6,512 overtime")
+        let clerk = "Senior Clerk · CSEA · 2026 authorized salary · $2,000 raise from 2025 (+3.0%)"
+        #expect(SearchResultLine.text(clerk, kind: "salary", terms: ["raise"]) == "2026 authorized salary · $2,000 raise from 2025 (+3.0%)")
+        #expect(SearchResultLine.text("Adopts the salary list", kind: "resolution", terms: ["list"]) == "Adopts the salary list")
+    }
 }

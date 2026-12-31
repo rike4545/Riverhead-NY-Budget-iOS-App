@@ -255,9 +255,9 @@ struct NativePayrollParityView: View {
                 }
 
                 NavigationLink {
-                    PurchasingPowerView()
+                    PayAndInflationView()
                 } label: {
-                    payrollRow("Purchasing Power", "Each salary against inflation since it was first on file", "cart.fill")
+                    payrollRow("Pay and Inflation", "Every salary beside what the same job paid in 2019, in today’s dollars", "cart.fill")
                 }
             }
 

@@ -106,8 +106,8 @@ the developer, who may earn a credit or commission. They are not Town services.
 
 ## The website's pages, in the app
 
-**All topics** has all 113 entries in the website's menu (December 30, 2026),
-sorted the same way. Sixteen open as native screens. Most of those read the
+**All topics** has all 114 entries in the website's menu (December 30, 2026),
+sorted the same way. Seventeen open as native screens. Most of those read the
 website's own published data, and show the web page if they can't:
 
 | Topic | Native screens |
@@ -115,7 +115,7 @@ website's own published data, and show the web page if they can't:
 | Taxes | Your property taxes, Property-tax cap |
 | Finances | Budget by fund, General Fund, Compare budgets |
 | Spending | Spending by service, Road spending, Unusual spending patterns |
-| Pay and staff | Employee pay and overtime, Elected officials and pensions, Town jobs and staffing |
+| Pay and staff | Employee pay and overtime, Pay and inflation, Elected officials and pensions, Town jobs and staffing |
 | Town Board | Board votes, Elected officials and their terms |
 | Elections | Board election results, 2026 candidates |
 | Outside the topics | Search all records |
@@ -128,6 +128,13 @@ website's menu on every pull request; [PARITY.md](PARITY.md) explains how.
 ## What's new
 
 ### December 2026
+- **Pay and Inflation** replaces Purchasing Power. It sets every salary beside what the
+  same job paid in 2019, in today's dollars, and says which jobs buy less now and whether
+  the Town is saving money by it. The old screen measured from the January 2018 list,
+  which still had police at 2015 pay, so it made police pay look level with prices.
+  It also has the raises proposed for 2027, each salary by the hour, to four decimals as
+  the Town prints a rate, and every step of the civilian and police pay scales.
+- **The $2,550 on top of police pay** is explained: it is the pay for wearing body cameras.
 - **Words you can read, and controls that speak.** Every colour used for words now
   has at least 4.5 to 1 contrast in light and dark mode. Each slider tells VoiceOver
   its name and amount, section titles are headings, and a button that shows a choice

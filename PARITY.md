@@ -6,14 +6,14 @@ This document defines parity against the website's current menu,
 ## Current parity layer
 
 `BudgetLiveParityView` exposes every page in the website's menu inside the iOS
-app. As of 2026-12-30 the catalog holds **113 entries**: search, and nine topics
+app. As of 2026-12-30 the catalog holds **114 entries**: search, and nine topics
 split into headed sections of five pages at most, as on the website.
 
 - Taxes: 11
 - 2027 budget: 11
 - Finances: 13
 - Spending: 14
-- Pay and staff: 10
+- Pay and staff: 11
 - Town Board: 12
 - Land and projects: 17
 - Elections: 8
@@ -55,13 +55,14 @@ PR #25 shipped.
 
 ## Native routes in the parity hub
 
-16 of the 113 entries render natively. This list is generated from
+17 of the 114 entries render natively. This list is generated from
 `BudgetLiveParityCatalog.nativePaths` and the `parityDestination` switch; it
 went twelve routes stale once, so update it in the same commit that adds a
 route.
 
 - `/tax-bill/` → `NativeTaxBillParityView` — My Taxes
 - `/payroll/` → `NativePayrollParityView` — Payroll
+- `/pay-and-inflation/` → `PayAndInflationView` — Pay and Inflation, with every step in `PayScaleView` (from two bundled files, `pay-and-inflation.json` and `price-index.json`, and the police rates in `PoliceContracts2027.swift`)
 - `/road-spending/` → `NativeRoadSpendingParityView` — Road Spending
 - `/town-history/` → `NativeTownHistoryParityView` — Supervisors & Council History
 - `/officials/` → `NativeOfficialsParityView` — Officials & Pensions
@@ -124,6 +125,7 @@ native app. `shared-data/manifest.json` currently mirrors:
 - budget reduction candidates
 - payroll records
 - payroll titles by year
+- pay before inflation (2019 and 2026) and the New York-area price index
 
 The existing `scripts/sync-shared-data.mjs` workflow verifies copied files by
 SHA-256. Native parity work should extend this contract instead of introducing

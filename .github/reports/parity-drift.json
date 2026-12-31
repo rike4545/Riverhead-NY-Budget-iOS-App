@@ -1,16 +1,30 @@
 {
-  "generatedAt": "2026-12-30T21:29:01.273Z",
+  "generatedAt": "2026-12-31T21:26:31.693Z",
   "dataRoot": "https://rike4545.github.io/Riverhead-NY-Budget-Web-App/data",
   "endpointsInContract": 15,
   "endpointsChecked": 15,
-  "swiftTypesRead": 947,
+  "swiftTypesRead": 975,
   "counts": {
     "break": 0,
-    "drift": 3,
+    "drift": 8,
     "note": 1,
     "transport": 0
   },
   "findings": [
+    {
+      "kind": "unknown-key",
+      "severity": "drift",
+      "endpoint": "authorized-salary",
+      "route": "/payroll/",
+      "swift": "PayrollParityView.swift",
+      "schemaPath": "records[].person",
+      "examplePath": "records[0].person",
+      "detail": "the web app publishes this but `AuthorizedSalaryRecord` has no property for it, so the view ignores it",
+      "occurrences": 361,
+      "swiftType": "AuthorizedSalaryRecord",
+      "declaredIn": "PayrollParityView.swift",
+      "declaredAt": 167
+    },
     {
       "kind": "nav-route-missing",
       "severity": "drift",
@@ -34,7 +48,63 @@
       "occurrences": 4444,
       "swiftType": "PayrollParityRecord",
       "declaredIn": "PayrollParityView.swift",
-      "declaredAt": 59
+      "declaredAt": 80
+    },
+    {
+      "kind": "unknown-key",
+      "severity": "drift",
+      "endpoint": "payroll-records",
+      "route": "/payroll/",
+      "swift": "PayrollParityView.swift",
+      "schemaPath": "records[].j",
+      "examplePath": "records[2249].j",
+      "detail": "the web app publishes this but `PayrollParityRecord` has no property for it, so the view ignores it",
+      "occurrences": 145,
+      "swiftType": "PayrollParityRecord",
+      "declaredIn": "PayrollParityView.swift",
+      "declaredAt": 80
+    },
+    {
+      "kind": "unknown-key",
+      "severity": "drift",
+      "endpoint": "salary-comparison",
+      "route": "/payroll/",
+      "swift": "PayrollParityView.swift",
+      "schemaPath": "records[].listed2025",
+      "examplePath": "records[15].listed2025",
+      "detail": "the web app publishes this but `SalaryRaiseRecord` has no property for it, so the view ignores it",
+      "occurrences": 47,
+      "swiftType": "SalaryRaiseRecord",
+      "declaredIn": "PayrollParityView.swift",
+      "declaredAt": 225
+    },
+    {
+      "kind": "unknown-key",
+      "severity": "drift",
+      "endpoint": "salary-comparison",
+      "route": "/payroll/",
+      "swift": "PayrollParityView.swift",
+      "schemaPath": "records[].listed2026",
+      "examplePath": "records[163].listed2026",
+      "detail": "the web app publishes this but `SalaryRaiseRecord` has no property for it, so the view ignores it",
+      "occurrences": 3,
+      "swiftType": "SalaryRaiseRecord",
+      "declaredIn": "PayrollParityView.swift",
+      "declaredAt": 225
+    },
+    {
+      "kind": "unknown-key",
+      "severity": "drift",
+      "endpoint": "salary-comparison",
+      "route": "/payroll/",
+      "swift": "PayrollParityView.swift",
+      "schemaPath": "summary.topRaises[].how",
+      "examplePath": "summary.topRaises[0].how",
+      "detail": "the web app publishes this but `SalaryComparisonDocument.TopRaise` has no property for it, so the view ignores it",
+      "occurrences": 6,
+      "swiftType": "SalaryComparisonDocument.TopRaise",
+      "declaredIn": "PayrollParityView.swift",
+      "declaredAt": 213
     },
     {
       "kind": "unknown-key",

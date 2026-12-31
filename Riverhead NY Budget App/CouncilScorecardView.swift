@@ -2445,7 +2445,7 @@ struct CouncilScorecardView: View {
                 .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)
 
-            Text("SeeThroughNY is included as a public transparency cross-check for payroll, pensions, contracts, spending, and benchmarking. It helps residents compare reported public compensation and spending patterns, while OSC/NYSLRS remains the official source for retirement rules and service-credit requirements.")
+            Text("SeeThroughNY is included as a public transparency cross-check for payroll, pensions, contracts, spending, and benchmarking. It helps residents compare reported public compensation and spending patterns, while OSC/NYSLRS remains the official source for retirement rules and service-credit requirements. By its own notes, SeeThroughNY has only part of a town’s payroll.")
                 .font(.caption)
                 .foregroundStyle(.muted)
                 .fixedSize(horizontal: false, vertical: true)

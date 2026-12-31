@@ -46,14 +46,14 @@ struct PayrollRow: Decodable {
     let r: Double
     let o: Double
     let g: Double
-    /// Fields carried back from the person's other years: d/t/c/u.
+    /// Fields not in the year's own export: d/t/c/u carried from the person's other years, D/T from a Town Board resolution of the year.
     let i: String?
     /// Hire date from the export (YYYY-MM-DD, or the year alone), when on file.
     let h: String?
     /// Other pay: [longevity, holiday/differential, stipends, buy-outs, retro].
     let k: [Double]?
 
-    var titleIsReported: Bool { !(i ?? "").contains("t") }
+    var titleIsReported: Bool { !(i ?? "").lowercased().contains("t") }
     var residual: Double { g - r - o }
     /// Stable across a name change; three people here appear under two surnames.
     var identity: String { (f?.trimmingCharacters(in: .whitespaces)).flatMap { $0.isEmpty ? nil : $0 } ?? n }

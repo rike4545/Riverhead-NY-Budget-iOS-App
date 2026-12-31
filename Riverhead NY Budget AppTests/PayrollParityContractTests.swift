@@ -47,6 +47,18 @@ struct PayrollParityContractTests {
         #expect(decoded.records[0].g - decoded.records[0].r - decoded.records[0].o == 5_000)
     }
 
+    /// The website's marks: upper case is from a Board resolution of the year, lower case from another year.
+    @Test func titleSourcesReadAsTheWebsiteMarksThem() {
+        #expect(PayrollFieldSource.title(flags: nil) == nil)
+        #expect(PayrollFieldSource.title(flags: "ch") == nil)
+        #expect(PayrollFieldSource.title(flags: "dcT") == "Jan. list")
+        #expect(PayrollFieldSource.title(flags: "T", resolution: "2018-522") == "Res. 2018-522")
+        #expect(PayrollFieldSource.title(flags: "dt") == "carried")
+        #expect(PayrollFieldSource.department(flags: "dcT") == "carried")
+        #expect(PayrollFieldSource.department(flags: "cTD") == "Jan. list")
+        #expect(PayrollFieldSource.department(flags: "T") == nil)
+    }
+
     @Test func authorizedSalaryContractKeepsActualAndAuthorizedSeparate() throws {
         let json = #"""
         {"source":{"title":"Town Board resolution","url":"https://example.com"},"year":2026,"note":"Base salary only","count":1,"totalAuthorized":120000,"byGroup":[{"group":"PBA","headcount":1,"authorized":120000}],"records":[{"name":"Example Employee","grade":"","title":"Police Officer","department":"Police","group":"PBA","resolution":"2026-1","annual":120000,"hourly":null,"isStipend":false,"actualYear":2025,"actualRegular":110000,"actualOvertime":20000,"actualGross":135000}]}

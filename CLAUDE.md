@@ -65,6 +65,9 @@ there: push to a draft PR and read the checks. `make drift` and
   `riverhead-farmland-shape.json`. The daily
   sync overwrites them from the website, whose `shared-data/manifest.json`
   lists them.
+- Everything in `Riverhead NY Budget App/` ships inside the app, on a screen or not. Keep the Town's raw payroll
+  reports out of it: they have personal details the website leaves out. A list of employees starts with a name and
+  yearly totals, and the rest opens on request. `PayrollPrivacyTests` holds the app to both.
 - Commit messages and pull requests say what changed and why, in prose.
 - Before changing the wording of a string, check that no code reads data by it.
   The salary CSV's columns are found by their exact headings ("Δ vs Prev Year"),

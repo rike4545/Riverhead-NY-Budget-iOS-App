@@ -46,7 +46,7 @@ enum BudgetSection: String, CaseIterable, Identifiable {
     case fundBalance
     case capitalDebt
     case outliers
-    case employees  // Newsday gross earnings directory (2018–2023)
+    case employees  // What the Town paid each person, by year
     case tools
     case glossary
     case hearing

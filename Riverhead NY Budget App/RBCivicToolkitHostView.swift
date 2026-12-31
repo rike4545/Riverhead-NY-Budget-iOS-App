@@ -14,7 +14,7 @@ public struct RBCivicToolkitHostView: View {
 
     public var body: some View {
         NavigationStack {
-            GrossEarningsNewsdayView()
+            NativePayrollExplorerView()
         }
     }
 }

@@ -85,7 +85,7 @@ Profiles for swapping model, tools and instructions inside a live session.
    an OpenAI key into the Keychain. That is a wall almost no resident will climb.
    An on-device model has no key, no account, no per-query cost, and works with
    the plane in airplane mode — which is the same posture as the rest of the
-   app, where the budget PDFs and payroll CSVs are already bundled for offline
+   app, where the budget PDFs and payroll records are already bundled for offline
    use. The assistant stops being a power-user feature.
 2. **It is free at this app's scale.** App Store Small Business Program members
    whose apps are under 2M first-time downloads get the next-generation Apple
@@ -263,9 +263,9 @@ with any container, toolbar visibility priority, swipe actions on any view, and
 lazy state initialisation for `Observable` types.
 
 **Why it matters here — with a caveat worth stating up front.** The app bundles
-six years of gross-earnings CSVs (400–800 KB each) plus a per-account supplement
+eight years of payroll records (about 900 KB) plus a per-account supplement
 ledger, and the long screens over them are the obvious candidates:
-`SupplementLineExplorerView`, `GrossEarningsNewsdayView`, `WorkforceByTitleView`.
+`SupplementLineExplorerView`, `NativePayrollExplorerView`, `WorkforceByTitleView`.
 
 But all three of those use `List`, not a lazy stack — and `List` already
 recycles rows. The prefetching improvement is specifically a `LazyVStack` /

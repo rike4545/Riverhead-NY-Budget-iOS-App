@@ -61,7 +61,7 @@ went twelve routes stale once, so update it in the same commit that adds a
 route.
 
 - `/tax-bill/` → `NativeTaxBillParityView` — My Taxes
-- `/payroll/` → `NativePayrollParityView` — Payroll
+- `/payroll/` → `NativePayrollParityView` — Payroll. As on the website, each list of employees starts with a name and yearly totals, and “See details” opens the rest. A person’s full Town service is the website’s `/job-history/`.
 - `/pay-and-inflation/` → `PayAndInflationView` — Pay and Inflation, with every step in `PayScaleView` (from three bundled files, `pay-and-inflation.json`, `price-index.json` and `private-pay.json`, and the police rates in `PoliceContracts2027.swift`)
 - `/road-spending/` → `NativeRoadSpendingParityView` — Road Spending
 - `/town-history/` → `NativeTownHistoryParityView` — Supervisors & Council History

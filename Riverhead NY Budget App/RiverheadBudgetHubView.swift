@@ -4851,9 +4851,7 @@ fileprivate struct HearingToolkitView: View {
 
 // MARK: - 8) Employees Hub Section
 
-/// Thin wrapper that surfaces EmployeeDirectoryView inside the Hub's scroll context.
-/// The full NavigationSplitView lives inside EmployeeDirectoryView and handles its
-/// own nav stack; this card just provides an entry point with a context blurb.
+/// Ways into employee pay from the Hub. Each person's yearly totals come first there, and the rest on request.
 @MainActor
 fileprivate struct EmployeesHubSectionView: View {
     let mode: BudgetAudienceMode
@@ -4861,37 +4859,18 @@ fileprivate struct EmployeesHubSectionView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             GlassCard(
-                title: "Gross Earnings Directory",
-                subtitle: mode == .resident
-                    ? "Search by name or employee ID to see pay history from the Newsday earnings reports (2018–2023)."
-                    : "Filter by employment status and union, sort by pay, and drill into yearly regular vs. premium-pay breakdowns for 437 active employees and 1,145 deduplicated records on file."
+                title: "Employee pay",
+                subtitle: "What the Town paid each person, by year, 2018 to 2025. Choose someone for their jobs and what the pay was made of."
             ) {
-                NavigationLink {
-                    EmployeeDirectoryView()
-                } label: {
-                    HStack(spacing: 12) {
-                        Image(systemName: "person.text.rectangle.fill")
-                            .font(.title2)
-                            .foregroundStyle(RiverheadTheme.accent)
-
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text("Open Employee Directory")
-                                .font(.subheadline.weight(.semibold))
-                                .foregroundStyle(RiverheadTheme.textPrimary)
-                            Text("437 active employees · 1,145 deduplicated records · 2018–2023")
-                                .font(.caption)
-                                .foregroundStyle(RiverheadTheme.textSecondary)
-                        }
-
-                        Spacer()
-
-                        Image(systemName: "chevron.right")
-                            .font(.footnote.weight(.semibold))
-                            .foregroundStyle(RiverheadTheme.textSecondary)
+                VStack(alignment: .leading, spacing: 0) {
+                    entry("Employees & Pay", "Look someone up, or sort by total pay or overtime", "person.text.rectangle.fill") {
+                        NativePayrollExplorerView()
                     }
-                    .padding(.vertical, 4)
+                    Divider().padding(.vertical, 8)
+                    entry("Workforce Analytics", "People paid, average pay, who joined and who left, and pay by union", "chart.bar.doc.horizontal") {
+                        WorkforceDashboardView()
+                    }
                 }
-                .buttonStyle(.plain)
             }
 
             if mode == .expert {
@@ -4902,17 +4881,17 @@ fileprivate struct EmployeesHubSectionView: View {
                     VStack(alignment: .leading, spacing: 6) {
                         expertBullet(
                             icon: "clock.badge.exclamationmark",
-                            text: "Premium-pay spikes — filter PBA or SOA, sort by Highest Paid, and compare gross pay to regular pay."
+                            text: "Premium pay: choose a union, sort by Overtime, then open someone’s details to see how much of the pay was base and how much was not."
                         )
                         Divider().opacity(0.2)
                         expertBullet(
                             icon: "arrow.up.right.circle",
-                            text: "Year-over-year trend — the earnings chart shows whether pay growth is from base raises, OT growth, or one-time items."
+                            text: "Year over year: each person’s totals are side by side. Their details show whether a jump was base pay, overtime or a one-time payment."
                         )
                         Divider().opacity(0.2)
                         expertBullet(
                             icon: "calendar.badge.minus",
-                            text: "Turnover signal — Terminated employees with multi-year records may indicate position backfill costs in the current budget."
+                            text: "Turnover: Workforce Analytics counts who joined and who left each year. Separation Pay, under Payroll, has what leaving costs."
                         )
                     }
                 }
@@ -4920,13 +4899,41 @@ fileprivate struct EmployeesHubSectionView: View {
 
             SourcesStrip(links: [
                 .init(
-                    title: "Newsday Gross Earnings Reports",
+                    title: "Town of Riverhead Gross Earnings reports",
                     kind: .other,
-                    note: "Annual public disclosure (2018–2023)",
-                    url: URL(string: "https://www.newsday.com/long-island/data")
+                    note: "Every person the Town paid (2018–2025)",
+                    url: URL(string: "https://www.townofriverheadny.gov/206/Financial-Reports")
                 )
             ])
         }
+    }
+
+    private func entry<Destination: View>(_ title: String, _ detail: String, _ symbol: String, @ViewBuilder to destination: @escaping () -> Destination) -> some View {
+        NavigationLink(destination: destination) {
+            HStack(spacing: 12) {
+                Image(systemName: symbol)
+                    .font(.title2)
+                    .foregroundStyle(RiverheadTheme.accent)
+                    .frame(width: 34)
+
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(title)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(RiverheadTheme.textPrimary)
+                    Text(detail)
+                        .font(.caption)
+                        .foregroundStyle(RiverheadTheme.textSecondary)
+                }
+
+                Spacer()
+
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(RiverheadTheme.textSecondary)
+            }
+            .padding(.vertical, 4)
+        }
+        .buttonStyle(.plain)
     }
 
     private func expertBullet(icon: String, text: String) -> some View {

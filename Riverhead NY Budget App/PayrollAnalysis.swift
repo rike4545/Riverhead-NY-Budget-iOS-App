@@ -13,10 +13,10 @@
 //      divided by 1.5 and then by its average base gives the number of full
 //      positions' worth of straight-time hours the overtime represents.
 //
-//   2. SEPARATION PAY — median final-year overtime is about 0.93x a person's own
-//      prior average, so overtime FALLS at the end of a career. The
-//      end-of-career money is in the residual (gross minus base minus overtime),
-//      which in a separation year is frequently many times the person's norm.
+//   2. SEPARATION PAY — the records don't show whether overtime climbs at the end of
+//      a career: very few officers have a full last year to compare. The money that
+//      does show up is in the residual (gross minus base minus overtime), which in
+//      a separation year is frequently many times the person's norm.
 //
 //  PROVENANCE:
 //   • Rank figures go by the rank held that year, from the Town Board's records.
@@ -26,6 +26,9 @@
 //   • The report's union code is the one on file when the Town made the report, so
 //     it only says who is a sworn officer. The rank says which unit: the PBA is
 //     police officers and detectives, and the Superior Officers sergeants and up.
+//   • The reports write some names two ways, such as with a new surname or a middle
+//     initial from 2022 on. Everything here that follows someone from year to year
+//     goes by `person`, so they don't count as one person leaving and another hired.
 //
 //  Mirrors web/lib/overtime-staffing.ts and web/lib/separation-pay.ts, and the
 //  Android OvertimeStaffing.kt / SeparationPay.kt.
@@ -40,7 +43,8 @@ import Foundation
 struct PayrollRow: Decodable {
     let y: Int
     let n: String
-    let f: String?
+    /// The person's later name, on a year whose report writes it another way.
+    let w: String?
     let d: String?
     /// The job held that year. Two, joined by "; ", when the person changed jobs during it.
     let t: String?
@@ -63,8 +67,8 @@ struct PayrollRow: Decodable {
     /// Carried from another year, so not known to be the job held in this one.
     var titleIsCarried: Bool { (i ?? "").contains("t") }
     var residual: Double { g - r - o }
-    /// Stable across a name change; three people here appear under two surnames.
-    var identity: String { (f?.trimmingCharacters(in: .whitespaces)).flatMap { $0.isEmpty ? nil : $0 } ?? n }
+    /// Who the row is about, whichever way the year's report writes the name.
+    var person: String { w ?? n }
 }
 
 private struct PayrollFile: Decodable {
@@ -80,6 +84,10 @@ enum PayrollData {
         else { return [] }
         return file.records
     }()
+
+    /// Each person's latest year: their name, department and job as last on file.
+    static let latestByPerson: [PayrollRow] = Dictionary(grouping: rows, by: \.person)
+        .compactMap { $0.value.max { $0.y < $1.y } }
 }
 
 // MARK: - Overtime & staffing
@@ -290,8 +298,9 @@ enum SeparationPay {
     static let summary: SeparationSummary = {
         // Identity must never include a field the pipeline fills in: keying on
         // the union code would split one person in two the moment a blank code
-        // got derived, inventing a separation that never happened.
-        let byPerson = Dictionary(grouping: PayrollData.rows) { $0.identity }
+        // got derived, inventing a separation that never happened. The same goes
+        // for a name written two ways.
+        let byPerson = Dictionary(grouping: PayrollData.rows, by: \.person)
 
         struct Row { let group: String; let excess: Double; let finalResidual: Double }
         var rows: [Row] = []
@@ -351,7 +360,33 @@ enum SeparationPay {
 
     static let whyItMattersNow = "The 2026 retirement incentive the Town Board adopted 5–0 pays PBA and SOA members up to 30 accrued sick days on top of $1,000 per year of service, and CSEA members a flat $12,500. That converts part of this liability into cash inside a single budget year. The savings projection attached to that vote counts the salary the Town stops paying; it does not net out what the payouts cost."
 
-    static let overtimeFinding = "A common suspicion is that people run up overtime late in a career to lift a pension. In Riverhead’s records that is not what happens — median final-year overtime is about 0.93× the same person’s own prior average, meaning overtime falls at the end of a career. The end-of-career money is in a different column: the residual left when you subtract base pay and overtime from gross pay."
+    /// Does overtime climb at the end of a career? Each sworn officer who left, with three years or more on record, is set
+    /// against their own earlier full years. Most leave partway through a year, which can't be compared, so very few are
+    /// left to judge by, and the screen gives that number. The same sum as the website's `endOfCareerOvertime`.
+    static let endOfCareerOvertime: (left: Int, compared: Int, above: Int) = {
+        var left = 0, compared = 0, above = 0
+        for rows in Dictionary(grouping: PayrollData.rows, by: \.person).values {
+            let sworn = rows.filter { OvertimeStaffing.swornUnions.contains($0.u ?? "") }.sorted { $0.y < $1.y }
+            guard !rows.contains(where: { $0.y >= lastFullYear }), sworn.count >= minYearsOnRecord, let last = sworn.last else { continue }
+            left += 1
+            let prior = sworn.dropLast().filter { $0.r > 40_000 }.map(\.o)
+            let average = prior.isEmpty ? 0 : prior.reduce(0, +) / Double(prior.count)
+            guard last.r >= 40_000, average > 0 else { continue }
+            compared += 1
+            if last.o > average { above += 1 }
+        }
+        return (left, compared, above)
+    }()
+
+    private static func word(_ n: Int) -> String {
+        let words = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
+        return words.indices.contains(n) ? words[n] : String(n)
+    }
+
+    static var overtimeFinding: String {
+        let (left, compared, above) = endOfCareerOvertime
+        return "A common suspicion is that people run up overtime late in a career to lift a pension. Riverhead’s records don’t show that either way. Of the \(left) police officers who left with at least three years on record, most went partway through a year, so only \(word(compared)) have a full last year to compare. \(word(above).capitalized) had more overtime in it than in their average earlier year, and \(word(compared - above)) had less. The money that does show up is in a different column: what is left when you subtract base pay and overtime from gross pay. Payments for unused leave are in it."
+    }
 
     static let caveats: [String] = [
         "The payroll figures measure a residual, not a payout. Gross minus base minus overtime captures longevity, stipends, retroactive contract settlements and leave buy-outs together — the report does not separate them.",

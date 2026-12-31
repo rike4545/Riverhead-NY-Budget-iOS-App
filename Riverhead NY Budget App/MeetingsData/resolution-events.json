@@ -26,12 +26,12 @@
  "headcount": {
   "year": 2026,
   "source": "Town Board January 2026 salary resolutions (web/public/data/salary/authorized-2026.json), salaried titles only",
-  "january": 310,
+  "january": 327,
   "hired": 46,
-  "left": 41,
+  "left": 42,
   "leftTitleNotStated": 4,
-  "leftNotOnSalariedList": 4,
-  "now": 315,
+  "leftNotOnSalariedList": 3,
+  "now": 331,
   "titles": [
    {
     "title": "Automotive Equipment Operator",
@@ -45,12 +45,12 @@
    },
    {
     "title": "Maintenance Mechanic II",
-    "january": 9,
+    "january": 11,
     "hired": 6,
     "left": 5,
     "movedIn": 0,
     "movedOut": 1,
-    "now": 9,
+    "now": 11,
     "onJanuaryList": true
    },
    {
@@ -85,12 +85,12 @@
    },
    {
     "title": "Maintenance Mechanic III",
-    "january": 6,
+    "january": 7,
     "hired": 1,
     "left": 2,
     "movedIn": 1,
     "movedOut": 1,
-    "now": 5,
+    "now": 6,
     "onJanuaryList": true
    },
    {
@@ -205,12 +205,12 @@
    },
    {
     "title": "Senior Account Clerk",
-    "january": 2,
+    "january": 3,
     "hired": 0,
     "left": 0,
     "movedIn": 1,
     "movedOut": 1,
-    "now": 2,
+    "now": 3,
     "onJanuaryList": true
    },
    {
@@ -392,6 +392,16 @@
     "movedOut": 0,
     "now": 1,
     "onJanuaryList": false
+   },
+   {
+    "title": "Wastewater Treatment Plant Operator Trainee",
+    "january": 3,
+    "hired": 0,
+    "left": 1,
+    "movedIn": 0,
+    "movedOut": 0,
+    "now": 2,
+    "onJanuaryList": true
    },
    {
     "title": "Water District Maintenance Crew Leader",
@@ -2691,9 +2701,9 @@
    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Najee Okomba from his position; and be it further, ",
    "account": null,
    "estimatedSalary": {
-    "amount": 59648.92,
+    "amount": 58923.83,
     "basis": "median January 2026 salary for the title",
-    "holders": 9
+    "holders": 11
    }
   },
   {
@@ -2709,9 +2719,9 @@
    "quote": null,
    "account": null,
    "estimatedSalary": {
-    "amount": 77286.21,
+    "amount": 73231.25,
     "basis": "median January 2026 salary for the title",
-    "holders": 6
+    "holders": 7
    }
   },
   {
@@ -3219,7 +3229,12 @@
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Daniel Sloan from his position. ",
-   "account": null
+   "account": null,
+   "estimatedSalary": {
+    "amount": 60246.55,
+    "basis": "median January 2026 salary for the title",
+    "holders": 3
+   }
   },
   {
    "meeting": "2026-08-18",
@@ -3294,9 +3309,9 @@
    "quote": null,
    "account": null,
    "estimatedSalary": {
-    "amount": 59648.92,
+    "amount": 58923.83,
     "basis": "median January 2026 salary for the title",
-    "holders": 9
+    "holders": 11
    }
   },
   {
@@ -3554,9 +3569,9 @@
    "quote": "RESOLVED, that this Town Board hereby accepts the verbal resignation of employee Michael Burger from his position. ",
    "account": null,
    "estimatedSalary": {
-    "amount": 59648.92,
+    "amount": 58923.83,
     "basis": "median January 2026 salary for the title",
-    "holders": 9
+    "holders": 11
    }
   },
   {
@@ -4550,9 +4565,9 @@
    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Javier Falci from his position; and be it further, ",
    "account": null,
    "estimatedSalary": {
-    "amount": 59648.92,
+    "amount": 58923.83,
     "basis": "median January 2026 salary for the title",
-    "holders": 9
+    "holders": 11
    }
   },
   {
@@ -4830,9 +4845,9 @@
    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Dennis Horl from his position; and be it further, ",
    "account": null,
    "estimatedSalary": {
-    "amount": 59648.92,
+    "amount": 58923.83,
     "basis": "median January 2026 salary for the title",
-    "holders": 9
+    "holders": 11
    }
   },
   {
@@ -7452,9 +7467,9 @@
    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Jesse Balzarano from his position. ",
    "account": null,
    "estimatedSalary": {
-    "amount": 77286.21,
+    "amount": 73231.25,
     "basis": "median January 2026 salary for the title",
-    "holders": 6
+    "holders": 7
    }
   },
   {

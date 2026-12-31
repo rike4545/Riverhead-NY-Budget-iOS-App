@@ -18,12 +18,14 @@
 //      end-of-career money is in the residual (gross minus base minus overtime),
 //      which in a separation year is frequently many times the person's norm.
 //
-//  PROVENANCE, handled asymmetrically and on purpose:
-//   • Rank figures use REPORTED titles only. A title carried back from another
-//     year would let a since-promoted officer's current rank absorb overtime
-//     earned at a lower one.
-//   • A union derived from the row's own Pay Class is accepted: "PBA 8-40" names
-//     the bargaining unit outright and is not a claim about a different year.
+//  PROVENANCE:
+//   • Rank figures go by the rank held that year, from the Town Board's records.
+//     Someone promoted during the year counts at the rank held longer. A title
+//     carried from another year is left out: it would let a since-promoted
+//     officer's rank absorb overtime earned at a lower one.
+//   • The report's union code is the one on file when the Town made the report, so
+//     it only says who is a sworn officer. The rank says which unit: the PBA is
+//     police officers and detectives, and the Superior Officers sergeants and up.
 //
 //  Mirrors web/lib/overtime-staffing.ts and web/lib/separation-pay.ts, and the
 //  Android OvertimeStaffing.kt / SeparationPay.kt.
@@ -40,20 +42,26 @@ struct PayrollRow: Decodable {
     let n: String
     let f: String?
     let d: String?
+    /// The job held that year. Two, joined by "; ", when the person changed jobs during it.
     let t: String?
+    /// The one of two jobs held longer that year, where `t` has two.
+    let j: String?
     let c: String?
     let u: String?
     let r: Double
     let o: Double
     let g: Double
-    /// Fields not in the year's own export: d/t/c/u carried from the person's other years, D/T from a Town Board resolution of the year.
+    /// Fields not from the year's own payroll report: d/t/c/u carried from the person's other years, D/T from the Town Board's records of the year.
     let i: String?
     /// Hire date from the export (YYYY-MM-DD, or the year alone), when on file.
     let h: String?
     /// Other pay: [longevity, holiday/differential, stipends, buy-outs, retro].
     let k: [Double]?
 
-    var titleIsReported: Bool { !(i ?? "").lowercased().contains("t") }
+    /// The one job to count this person under for the year.
+    var job: String { (j ?? t ?? "").trimmingCharacters(in: .whitespaces) }
+    /// Carried from another year, so not known to be the job held in this one.
+    var titleIsCarried: Bool { (i ?? "").contains("t") }
     var residual: Double { g - r - o }
     /// Stable across a name change; three people here appear under two surnames.
     var identity: String { (f?.trimmingCharacters(in: .whitespaces)).flatMap { $0.isEmpty ? nil : $0 } ?? n }
@@ -119,23 +127,27 @@ enum OvertimeStaffing {
     static let swornUnions: Set<String> = ["PBA", "SOA"]
     static let entryRankTitle = "Police Officer"
 
+    /// The PBA's ranks; every other sworn rank is a superior officer's.
+    static func unit(of rank: String) -> String {
+        ["Police Officer", "Detective", "Police Officer P/T Seasonal", "Detective P/T Seasonal"].contains(rank) ? "PBA" : "SOA"
+    }
+
     static let trends: [RankTrend] = {
         var buckets: [String: [PayrollRow]] = [:]
         for row in PayrollData.rows {
             guard row.y >= titleDataFrom,
                   let u = row.u, swornUnions.contains(u),
-                  row.r > 0, row.titleIsReported,
-                  let rawTitle = row.t?.trimmingCharacters(in: .whitespaces), !rawTitle.isEmpty
+                  row.r > 0, !row.titleIsCarried, !row.job.isEmpty
             else { continue }
-            buckets["\(row.y)|\(u)|\(rawTitle)", default: []].append(row)
+            buckets["\(row.y)|\(row.job)", default: []].append(row)
         }
 
         let rankYears: [RankYear] = buckets.values.map { rows in
             let first = rows[0]
             return RankYear(
                 year: first.y,
-                union: first.u ?? "",
-                title: first.t?.trimmingCharacters(in: .whitespaces) ?? "",
+                union: unit(of: first.job),
+                title: first.job,
                 headcount: rows.count,
                 totalBase: rows.reduce(0) { $0 + $1.r },
                 totalOvertime: rows.reduce(0) { $0 + $1.o }
@@ -167,7 +179,7 @@ enum OvertimeStaffing {
             let ratio = row.o / row.r
             if ratio > maxRatio {
                 maxRatio = ratio; maxYear = row.y
-                maxTitle = row.t?.trimmingCharacters(in: .whitespaces) ?? ""
+                maxTitle = row.job
             }
         }
         return IndividualRatioCheck(
@@ -191,7 +203,7 @@ enum OvertimeStaffing {
         "A new officer isn’t available immediately. Academy and field training mean a hire authorised this budget year does not relieve overtime until well into the next one.",
     ]
 
-    static let sourceNote = "Computed from the Town of Riverhead Gross Earnings reports bundled with this app — actual paid base and overtime by employee and year. Title and union are available from 2022 onward, so rank-level figures start there."
+    static let sourceNote = "Computed from the Town of Riverhead Gross Earnings reports bundled with this app — actual paid base and overtime by employee and year. The reports give titles from 2022, so rank-level figures start there. Ranks are the ones the Town Board’s records give for each year."
 }
 
 // MARK: - Separation pay
@@ -237,12 +249,18 @@ enum SeparationPay {
     /// code doesn't make someone a different kind of person, and emitting both
     /// produced two rows for what is really one group. Only "department head /
     /// contractual" has no corresponding raw code, so it keeps its own bucket.
-    private static func group(of row: PayrollRow) -> String {
+    ///
+    /// Titles before 2022 are the Board's own words for the job ("Councilwoman",
+    /// "Chair, Planning Board"); later ones can be the report's ("Town Tax
+    /// Receiver", "Member of Planning Board"). Riverhead elects all of `elected`.
+    private static let elected = "^((town )?supervisor|council(man|woman|person| member)|town (clerk|justice)|assessor|member of board of assessors|superintendent of highways|receiver of taxes|town tax receiver)\\b"
+    private static let boardSeat = "^(member|chair|vice chair)\\b"
+    static func group(of row: PayrollRow) -> String {
         if let u = row.u?.trimmingCharacters(in: .whitespaces), !u.isEmpty { return u }
         let payClass = (row.c ?? "").trimmingCharacters(in: .whitespaces).lowercased()
-        let title = (row.t ?? "").trimmingCharacters(in: .whitespaces).lowercased()
-        if payClass == "elected" || title == "town clerk" || title == "supervisor" { return "ELE" }
-        if title.hasPrefix("member of") { return "APT" }
+        let title = row.job.lowercased()
+        if payClass == "elected" || title.range(of: elected, options: .regularExpression) != nil { return "ELE" }
+        if title.range(of: boardSeat, options: .regularExpression) != nil { return "APT" }
         if payClass.contains("dept head") || payClass.contains("contractual") { return "~appointed" }
         return "~unknown"
     }

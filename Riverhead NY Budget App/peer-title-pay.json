@@ -972,7 +972,7 @@
     "Riverhead": {
      "start": {
       "year": 2022,
-      "count": 69,
+      "count": 70,
       "median": 131712.76,
       "low": 46736.47,
       "high": 131712.76
@@ -2589,13 +2589,13 @@
      },
      "current": {
       "year": 2026,
-      "count": 9,
-      "median": 59648.92,
+      "count": 11,
+      "median": 58923.83,
       "low": 56748.57,
       "high": 79951.42
      },
-     "nominalChangePct": 10.44,
-     "realChangePct": -4.77
+     "nominalChangePct": 9.1,
+     "realChangePct": -5.92
     },
     "Southampton": {
      "start": {
@@ -2627,7 +2627,7 @@
     "Southampton": {
      "start": -11.2,
      "mid": -13.39,
-     "current": -6.4
+     "current": -7.54
     }
    }
   },
@@ -2652,13 +2652,13 @@
      },
      "current": {
       "year": 2026,
-      "count": 6,
-      "median": 77286.21,
+      "count": 7,
+      "median": 73231.25,
       "low": 60697.76,
       "high": 83981.59
      },
-     "nominalChangePct": 20.87,
-     "realChangePct": 4.23
+     "nominalChangePct": 14.53,
+     "realChangePct": -1.24
     },
     "Southampton": {
      "start": {
@@ -2690,7 +2690,7 @@
     "Southampton": {
      "start": -6.51,
      "mid": -6.15,
-     "current": 5.79
+     "current": 0.24
     }
    }
   },
@@ -3274,20 +3274,20 @@
      },
      "mid": {
       "year": 2024,
-      "count": 2,
-      "median": 69598.36,
+      "count": 3,
+      "median": 67900.34,
       "low": 64519.7,
       "high": 74677.02
      },
      "current": {
       "year": 2026,
-      "count": 2,
-      "median": 79437.58,
-      "low": 74957.3,
+      "count": 3,
+      "median": 74957.3,
+      "low": 73550.41,
       "high": 83917.87
      },
-     "nominalChangePct": 27.68,
-     "realChangePct": 10.1
+     "nominalChangePct": 20.48,
+     "realChangePct": 3.89
     },
     "Southampton": {
      "start": {
@@ -3318,8 +3318,8 @@
    "riverheadVsPct": {
     "Southampton": {
      "start": 9.71,
-     "mid": 6.05,
-     "current": 16.79
+     "mid": 3.47,
+     "current": 10.2
     }
    }
   },

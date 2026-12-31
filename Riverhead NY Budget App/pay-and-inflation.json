@@ -2,8 +2,8 @@
  "title": "Town salaries in 2019 and 2026, before inflation",
  "start": 2019,
  "now": 2026,
- "source": "Riverhead Town Board: January salary lists, 2018 to 2026, and union contracts",
- "note": "Pay is each job's yearly base salary, without overtime, longevity or other pay, and nothing here is adjusted for inflation. 'then' is what the same step, rank, office or title paid in 2019, with the raises approved later that year. 'first' is the person's own first salary on a January list from 2019 on, and 'own' every one since. 'next' is what the draft agenda for January 5, 2027 would pay the same job in 2027, before any vote. 'scale' is the civilian pay schedule the salary is on, and 'week' the hours a week it is for, where a record says.",
+ "source": "Riverhead Town Board: January salary lists, 2009 to 2026, and union contracts",
+ "note": "Pay is each job's yearly base salary, without overtime, longevity or other pay, and nothing here is adjusted for inflation. 'then' is what the same step, rank, office or title paid in 2019, with the raises approved later that year. 'first' is the person's own first salary on a January list from 2019 on, and 'own' every one since. 'began' is the first since 2009, as that January's list gives it, and 'hired' the hire date in payroll. 'long' follows a few jobs from 2009, and has the raises on the January lists of 2010 to 2018. 'next' is what the draft agenda for January 5, 2027 would pay the same job in 2027, before any vote. 'scale' is the civilian pay schedule the salary is on, and 'week' the hours a week it is for, where a record says.",
  "raises": [
   {
    "year": 2019,
@@ -50,17 +50,17 @@
   "lists": [
    {
     "list": 2019,
-    "matched": 29,
+    "matched": 32,
     "largestMiss": 0.0
    },
    {
     "list": 2020,
-    "matched": 20,
+    "matched": 31,
     "largestMiss": 0.01
    },
    {
     "list": 2021,
-    "matched": 32,
+    "matched": 33,
     "largestMiss": 0.01
    },
    {
@@ -70,7 +70,7 @@
    },
    {
     "list": 2023,
-    "matched": 24,
+    "matched": 26,
     "largestMiss": 0.01
    },
    {
@@ -80,7 +80,7 @@
    },
    {
     "list": 2025,
-    "matched": 21,
+    "matched": 22,
     "largestMiss": 0.3
    },
    {
@@ -90,9 +90,31 @@
    }
   ],
   "carriedBack": 185,
-  "confirmed": 166
+  "confirmed": 168
  },
  "contracts": [
+  {
+   "union": "CSEA",
+   "years": "2008 to 2010",
+   "resolution": "2009-363",
+   "approved": "2009-04-21",
+   "event": 2205,
+   "file": 4085,
+   "page": 40,
+   "words": "Effective January 1, 2010, each step of the 2009 salary schedule shall be increased 3.8%.",
+   "did": "Civilian staff: 3.8% in each of the three years."
+  },
+  {
+   "union": "CSEA",
+   "years": "2015 to 2018",
+   "resolution": "2016-856",
+   "approved": "2016-11-15",
+   "event": 3957,
+   "file": 6775,
+   "page": 76,
+   "words": "hereby ratifies and approves the 2015-2018 Memorandum of Agreement",
+   "did": "Civilian staff: two raises of 0.75% arrived together on the January 2017 list, and another on the 2018 one."
+  },
   {
    "union": "PBA",
    "years": "2016 to 2020",
@@ -179,16 +201,16 @@
  "series": [
   {
    "id": "civilian",
-   "jobs": 177,
+   "jobs": 176,
    "pay": {
-    "2019": 10420578.01,
-    "2020": 10524783.79,
-    "2021": 10630031.63,
-    "2022": 10656606.68,
-    "2023": 11454937.09,
-    "2024": 11684035.72,
-    "2025": 11917716.6,
-    "2026": 12421570.83
+    "2019": 10313210.05,
+    "2020": 10416342.15,
+    "2021": 10520505.57,
+    "2022": 10546806.81,
+    "2023": 11338147.22,
+    "2024": 11564910.06,
+    "2025": 11796208.42,
+    "2026": 12296132.49
    }
   },
   {
@@ -231,6 +253,206 @@
    }
   }
  ],
+ "long": {
+  "first": 2009,
+  "series": [
+   {
+    "id": "civilian",
+    "pay": {
+     "2009": 9360065.75,
+     "2010": 9715748.2,
+     "2011": 9715748.2,
+     "2012": 9715748.2,
+     "2013": 9812905.69,
+     "2014": 9960099.28,
+     "2015": 9960099.28,
+     "2016": 9960099.28,
+     "2017": 10110061.05,
+     "2018": 10185886.43,
+     "2019": 10313210.05,
+     "2020": 10416342.15,
+     "2021": 10520505.57,
+     "2022": 10546806.81,
+     "2023": 11338147.22,
+     "2024": 11564910.06,
+     "2025": 11796208.42,
+     "2026": 12296132.49
+    }
+   },
+   {
+    "id": "officer",
+    "pay": {
+     "2009": 98907.0,
+     "2010": 102863.0,
+     "2011": 106978.0,
+     "2012": 106978.0,
+     "2013": 111300.0,
+     "2014": 113525.85,
+     "2015": 115796.36,
+     "2016": 115796.36,
+     "2017": 115796.36,
+     "2018": 115796.36,
+     "2019": 124727.29,
+     "2020": 126598.2,
+     "2021": 129130.16,
+     "2022": 131712.76,
+     "2023": 139615.53,
+     "2024": 143105.92,
+     "2025": 146683.57,
+     "2026": 152900.66
+    }
+   },
+   {
+    "id": "sergeant",
+    "pay": {
+     "2009": 116000.0,
+     "2010": 120640.0,
+     "2011": 125465.0,
+     "2012": 125465.0,
+     "2013": 125465.0,
+     "2014": 133144.46,
+     "2015": 135807.35,
+     "2016": 135807.35,
+     "2017": 135807.35,
+     "2018": 135807.35,
+     "2019": 147002.24,
+     "2020": 149207.28,
+     "2021": 152191.42,
+     "2022": 155235.25,
+     "2023": 155235.25,
+     "2024": 167840.35,
+     "2025": 174553.97,
+     "2026": 187647.21
+    }
+   },
+   {
+    "id": "council",
+    "pay": {
+     "2009": 47597.49,
+     "2010": 47597.49,
+     "2011": 47598.0,
+     "2012": 47598.0,
+     "2013": 48955.0,
+     "2014": 48955.0,
+     "2015": 48955.0,
+     "2016": 48955.0,
+     "2017": 48955.0,
+     "2018": 48955.0,
+     "2019": 48955.0,
+     "2020": 48955.0,
+     "2021": 48955.0,
+     "2022": 48955.0,
+     "2023": 48955.0,
+     "2024": 48955.0,
+     "2025": 50558.0,
+     "2026": 50558.0
+    }
+   },
+   {
+    "id": "supervisor",
+    "pay": {
+     "2009": 115147.22,
+     "2010": 115147.22,
+     "2011": 115148.0,
+     "2012": 115148.0,
+     "2013": 115148.0,
+     "2014": 115148.0,
+     "2015": 115148.0,
+     "2016": 115148.0,
+     "2017": 115148.0,
+     "2018": 115148.0,
+     "2019": 115148.0,
+     "2020": 115148.0,
+     "2021": 115148.0,
+     "2022": 115148.0,
+     "2023": 115148.0,
+     "2024": 115148.0,
+     "2025": 118919.0,
+     "2026": 118919
+    }
+   }
+  ],
+  "raises": [
+   {
+    "list": 2010,
+    "percent": [
+     3.8
+    ]
+   },
+   {
+    "list": 2013,
+    "percent": [
+     1
+    ]
+   },
+   {
+    "list": 2014,
+    "percent": [
+     1.5
+    ]
+   },
+   {
+    "list": 2017,
+    "percent": [
+     0.75,
+     0.75
+    ]
+   },
+   {
+    "list": 2018,
+    "percent": [
+     0.75
+    ]
+   }
+  ],
+  "checked": [
+   {
+    "list": 2010,
+    "matched": 22,
+    "largestMiss": 0.01
+   },
+   {
+    "list": 2011,
+    "matched": 26,
+    "largestMiss": 0.02
+   },
+   {
+    "list": 2012,
+    "matched": 28,
+    "largestMiss": 0.0
+   },
+   {
+    "list": 2013,
+    "matched": 29,
+    "largestMiss": 0.01
+   },
+   {
+    "list": 2014,
+    "matched": 30,
+    "largestMiss": 0.01
+   },
+   {
+    "list": 2015,
+    "matched": 29,
+    "largestMiss": 0.0
+   },
+   {
+    "list": 2016,
+    "matched": 26,
+    "largestMiss": 0.0
+   },
+   {
+    "list": 2017,
+    "matched": 28,
+    "largestMiss": 0.01
+   },
+   {
+    "list": 2018,
+    "matched": 30,
+    "largestMiss": 0.01
+   }
+  ]
+ },
  "lists": [
   {
    "year": 2019,
@@ -823,6 +1045,18 @@
     "week": 35,
     "was": null,
     "list": 65452.5,
+    "raised": null,
+    "raise": null
+   },
+   {
+    "name": "Adams-Korn, Rebecca",
+    "title": "Cultural Affairs Supervisor",
+    "step": "Group 4, step 6A",
+    "kind": "civilian",
+    "scale": "administrative",
+    "week": 35,
+    "was": 68635.2,
+    "list": 72334.18,
     "raised": null,
     "raise": null
    },
@@ -2316,7 +2550,7 @@
    },
    {
     "name": "Hodun, Mark",
-    "title": "Wastewater Treatment Plant Operator Trainee",
+    "title": "Wastewater Treatment Plant Operator IIA",
     "step": "Group 14, step 6",
     "kind": "civilian",
     "scale": "operational",
@@ -3575,18 +3809,6 @@
     "raise": null
    },
    {
-    "name": "Rebecca, Adams-Korn",
-    "title": "Cultural Affairs Supervisor",
-    "step": "Group 4, step 6A",
-    "kind": "civilian",
-    "scale": "administrative",
-    "week": 35,
-    "was": 68635.2,
-    "list": 72334.18,
-    "raised": null,
-    "raise": null
-   },
-   {
     "name": "Reid, Bryce",
     "title": "Public Safety Dispatcher I",
     "step": "Group 1, step 5A",
@@ -4007,7 +4229,7 @@
     "raise": null
    },
    {
-    "name": "Stasiukiewicz, Cole",
+    "name": "Stasiukiewicz, Allison",
     "title": "Police Officer",
     "step": "Top step",
     "kind": "police",
@@ -4019,7 +4241,7 @@
     "raise": null
    },
    {
-    "name": "Stasiukiewiczi, Allison",
+    "name": "Stasiukiewicz, Cole",
     "title": "Police Officer",
     "step": "Top step",
     "kind": "police",
@@ -4607,7 +4829,7 @@
     "raise": null
    },
    {
-    "name": "Wignington, James",
+    "name": "Wigington, James",
     "title": "Automotive Equipment Operator",
     "step": "Group 6, step 6",
     "kind": "civilian",
@@ -4779,6 +5001,7 @@
  "salaries": [
   {
    "name": "Acevedo, Camille",
+   "person": "acevedo-camille",
    "title": "Public Safety Dispatcher I",
    "step": "Group 1, step 5A",
    "kind": "civilian",
@@ -4789,12 +5012,46 @@
    "next": 62890.27,
    "note": null,
    "first": null,
+   "hired": "2025",
+   "began": null,
    "own": {
     "2026": 60380.75
    }
   },
   {
+   "name": "Adams-Korn, Rebecca",
+   "person": "adams-korn-rebecca",
+   "title": "Cultural Affairs Supervisor",
+   "step": "Group 4, step 6",
+   "kind": "civilian",
+   "scale": "administrative",
+   "week": 35,
+   "pay": 68635.2,
+   "then": null,
+   "next": 71351.08,
+   "note": "Moved to a different pay group since 2019.",
+   "first": {
+    "year": 2022,
+    "pay": 53657.34,
+    "same": false
+   },
+   "hired": "2021-09-27",
+   "began": {
+    "year": 2022,
+    "pay": 53657.34,
+    "title": "Cultural Affairs Supervisor"
+   },
+   "own": {
+    "2022": 53657.34,
+    "2023": 59647.8,
+    "2024": 61762.63,
+    "2025": 63938.2,
+    "2026": 68635.2
+   }
+  },
+  {
    "name": "Adla, Taleb",
+   "person": "adla-taleb",
    "title": "Police Officer",
    "step": "Top step",
    "kind": "police",
@@ -4808,6 +5065,12 @@
     "year": 2019,
     "pay": 124727.29,
     "same": true
+   },
+   "hired": "2008-10-20",
+   "began": {
+    "year": 2009,
+    "pay": 35096.0,
+    "title": "Police Officer"
    },
    "own": {
     "2019": 124727.29,
@@ -4822,6 +5085,7 @@
   },
   {
    "name": "Ady, Stephan",
+   "person": "ady-stephan",
    "title": "Police Officer",
    "step": "5th year",
    "kind": "police",
@@ -4832,11 +5096,18 @@
    "next": 142361.38,
    "note": null,
    "first": {
-    "year": 2023,
-    "pay": 79565.61,
+    "year": 2022,
+    "pay": 60899.19,
     "same": false
    },
+   "hired": "2021-04-12",
+   "began": {
+    "year": 2022,
+    "pay": 60899.19,
+    "title": "Police Officer"
+   },
    "own": {
+    "2022": 60899.19,
     "2023": 79565.61,
     "2024": 96942.55,
     "2025": 115138.6,
@@ -4845,6 +5116,7 @@
   },
   {
    "name": "Albee, Keith",
+   "person": "albee-keith",
    "title": "Water Treatment Plant Operator IIB",
    "step": "Group 15, step 5A",
    "kind": "civilian",
@@ -4859,6 +5131,12 @@
     "pay": 55011.68,
     "same": false
    },
+   "hired": "2023-10-23",
+   "began": {
+    "year": 2024,
+    "pay": 55011.68,
+    "title": "Water Treatment Plant Operator Trainee"
+   },
    "own": {
     "2024": 55011.68,
     "2025": 63583.67,
@@ -4867,6 +5145,7 @@
   },
   {
    "name": "Allen, Timothy",
+   "person": "allen-timothy",
    "title": "Wastewater District Superintendent",
    "step": null,
    "kind": "manager",
@@ -4881,6 +5160,12 @@
     "pay": 96753.46,
     "same": false
    },
+   "hired": "1986-01-27",
+   "began": {
+    "year": 2009,
+    "pay": 79482.0,
+    "title": "Assistant Wastewater District Superintendent"
+   },
    "own": {
     "2019": 96753.46,
     "2020": 105264.39,
@@ -4894,6 +5179,7 @@
   },
   {
    "name": "Anderson Jr., Richard",
+   "person": "anderson-richard",
    "title": "Detective, grade I",
    "step": null,
    "kind": "police",
@@ -4907,6 +5193,12 @@
     "year": 2019,
     "pay": 124727.29,
     "same": false
+   },
+   "hired": "1996-08-27",
+   "began": {
+    "year": 2009,
+    "pay": 98907.0,
+    "title": "Police Officer"
    },
    "own": {
     "2019": 124727.29,
@@ -4921,6 +5213,7 @@
   },
   {
    "name": "Anderson, Peter",
+   "person": "anderson-peter",
    "title": "Police Officer",
    "step": "Top step",
    "kind": "police",
@@ -4935,6 +5228,12 @@
     "pay": 44921.64,
     "same": false
    },
+   "hired": "2019-09-09",
+   "began": {
+    "year": 2020,
+    "pay": 44921.64,
+    "title": "Police Officer"
+   },
    "own": {
     "2020": 44921.64,
     "2021": 59705.09,
@@ -4947,6 +5246,7 @@
   },
   {
    "name": "Arrigo, John",
+   "person": "arrigo-john",
    "title": "Wastewater Treatment Plant Operator II",
    "step": "Group 14, step 18",
    "kind": "civilian",
@@ -4961,6 +5261,12 @@
     "pay": 69729.29,
     "same": false
    },
+   "hired": "2000-05-30",
+   "began": {
+    "year": 2009,
+    "pay": 56755.61,
+    "title": "Wastewater Treatment Plant Operator II"
+   },
    "own": {
     "2019": 69729.29,
     "2020": 71153.19,
@@ -4974,6 +5280,7 @@
   },
   {
    "name": "Arteaga, David",
+   "person": "arteaga-david",
    "title": "Construction Equipment Operator",
    "step": "Group 9, step 14A",
    "kind": "civilian",
@@ -4987,6 +5294,12 @@
     "year": 2019,
     "pay": 57268.79,
     "same": false
+   },
+   "hired": "2003-02-17",
+   "began": {
+    "year": 2009,
+    "pay": 44233.03,
+    "title": "Automotive Equipment Operator"
    },
    "own": {
     "2019": 57268.79,
@@ -5001,6 +5314,7 @@
   },
   {
    "name": "Attridge, Douglas",
+   "person": "attridge-douglas",
    "title": "Senior Wastewater Treatment Plant Operator IIIA",
    "step": "Group 18, step 15A",
    "kind": "civilian",
@@ -5015,6 +5329,12 @@
     "pay": 70401.06,
     "same": false
    },
+   "hired": "2000-06-26",
+   "began": {
+    "year": 2009,
+    "pay": 55449.75,
+    "title": "Wastewater Treatment Plant Operator II"
+   },
    "own": {
     "2019": 70401.06,
     "2020": 71876.05,
@@ -5028,6 +5348,7 @@
   },
   {
    "name": "Avelar Gonzalez, Yenci",
+   "person": "avelar-gonzalez-yenci",
    "title": "Justice Court Clerk, Spanish speaking",
    "step": "Group 11, step 4A",
    "kind": "civilian",
@@ -5042,6 +5363,12 @@
     "pay": 51673.25,
     "same": false
    },
+   "hired": "2023-03-27",
+   "began": {
+    "year": 2024,
+    "pay": 51673.25,
+    "title": "Justice Court Clerk (Spanish-Speaking)"
+   },
    "own": {
     "2024": 51673.25,
     "2025": 54086.01,
@@ -5050,6 +5377,7 @@
   },
   {
    "name": "Ayala, Juan",
+   "person": "ayala-juan",
    "title": "Maintenance Mechanic II",
    "step": "Group 7, step 18",
    "kind": "civilian",
@@ -5064,6 +5392,12 @@
     "pay": 62359.34,
     "same": false
    },
+   "hired": "2000-12-18",
+   "began": {
+    "year": 2009,
+    "pay": 50821.0,
+    "title": "Maintenance Mechanic II"
+   },
    "own": {
     "2019": 62359.34,
     "2020": 63625.61,
@@ -5077,6 +5411,7 @@
   },
   {
    "name": "Baird, Kim",
+   "person": "baird-kim",
    "title": "Public Safety Dispatcher I",
    "step": "Group 1, step 7A",
    "kind": "civilian",
@@ -5091,6 +5426,12 @@
     "pay": 48154.22,
     "same": false
    },
+   "hired": "2021-02-14",
+   "began": {
+    "year": 2022,
+    "pay": 48154.22,
+    "title": "Public Safety Dispatcher I"
+   },
    "own": {
     "2022": 48154.22,
     "2023": 53431.02,
@@ -5101,6 +5442,7 @@
   },
   {
    "name": "Bakowski, Parker",
+   "person": "bakowski-parker",
    "title": "Automotive Equipment Operator",
    "step": "Group 6, step 5A",
    "kind": "civilian",
@@ -5115,6 +5457,12 @@
     "pay": 51135.92,
     "same": false
    },
+   "hired": "2022-12-19",
+   "began": {
+    "year": 2023,
+    "pay": 51135.92,
+    "title": "Automotive Equipment Operator"
+   },
    "own": {
     "2023": 51135.92,
     "2025": 56008.16,
@@ -5123,6 +5471,7 @@
   },
   {
    "name": "Baldinucci, Teresa",
+   "person": "baldinucci-teresa",
    "title": "Senior Purchasing Agent",
    "step": null,
    "kind": "manager",
@@ -5137,6 +5486,12 @@
     "pay": 70276.29,
     "same": false
    },
+   "hired": "2019-09-09",
+   "began": {
+    "year": 2020,
+    "pay": 70276.29,
+    "title": "Purchasing Agent"
+   },
    "own": {
     "2020": 70276.29,
     "2021": 72066.55,
@@ -5149,6 +5504,7 @@
   },
   {
    "name": "Bates, Richard",
+   "person": "bates-richard",
    "title": "Highway Labor Crew Leader",
    "step": "Group 12, step 19",
    "kind": "civilian",
@@ -5163,6 +5519,12 @@
     "pay": 66084.39,
     "same": false
    },
+   "hired": "2000-02-28",
+   "began": {
+    "year": 2009,
+    "pay": 53953.97,
+    "title": "Construction Equipment Operator"
+   },
    "own": {
     "2019": 66084.39,
     "2020": 67415.49,
@@ -5176,6 +5538,7 @@
   },
   {
    "name": "Behr, Cheryl",
+   "person": "behr-cheryl",
    "title": "Account Clerk",
    "step": "Group 9, step 11",
    "kind": "civilian",
@@ -5190,6 +5553,12 @@
     "pay": 48448.77,
     "same": false
    },
+   "hired": "2010-01-19",
+   "began": {
+    "year": 2011,
+    "pay": 40679.77,
+    "title": "Account Clerk Typist"
+   },
    "own": {
     "2019": 48448.77,
     "2020": 49524.39,
@@ -5203,6 +5572,7 @@
   },
   {
    "name": "Bergman, Gregory",
+   "person": "bergman-gregory",
    "title": "Senior Planner",
    "step": "Group 10, step 10",
    "kind": "civilian",
@@ -5217,6 +5587,12 @@
     "pay": 59852.58,
     "same": false
    },
+   "hired": "2016-08-29",
+   "began": {
+    "year": 2017,
+    "pay": 55978.3,
+    "title": "Planning Aide"
+   },
    "own": {
     "2019": 59852.58,
     "2020": 64153.72,
@@ -5230,6 +5606,7 @@
   },
   {
    "name": "Berry, Justin",
+   "person": "berry-justin",
    "title": "Maintenance Mechanic III",
    "step": "Group 8, step 9",
    "kind": "civilian",
@@ -5244,6 +5621,12 @@
     "pay": 47087.7,
     "same": false
    },
+   "hired": "2018-03-19",
+   "began": {
+    "year": 2019,
+    "pay": 47087.7,
+    "title": "Maintenance Mechanic II"
+   },
    "own": {
     "2019": 47087.7,
     "2020": 48843.94,
@@ -5257,6 +5640,7 @@
   },
   {
    "name": "Bianco, William",
+   "person": "bianco-william",
    "title": "Police Officer",
    "step": "Top step",
    "kind": "police",
@@ -5270,6 +5654,12 @@
     "year": 2019,
     "pay": 124727.29,
     "same": true
+   },
+   "hired": "2007-12-26",
+   "began": {
+    "year": 2009,
+    "pay": 54243.0,
+    "title": "Police Officer"
    },
    "own": {
     "2019": 124727.29,
@@ -5284,6 +5674,7 @@
   },
   {
    "name": "Biancospino, Kathleen",
+   "person": "biancospino-kathleen",
    "title": "Justice Court Clerk",
    "step": "Group 11, step 4A",
    "kind": "civilian",
@@ -5298,6 +5689,12 @@
     "pay": 51673.25,
     "same": false
    },
+   "hired": "2023-03-13",
+   "began": {
+    "year": 2024,
+    "pay": 51673.25,
+    "title": "Justice Court Clerk"
+   },
    "own": {
     "2024": 51673.25,
     "2025": 54086.01,
@@ -5306,6 +5703,7 @@
   },
   {
    "name": "Blackmore, Andrew",
+   "person": "blackmore-andrew",
    "title": "Maintenance Mechanic II",
    "step": "Group 7, step 4A",
    "kind": "civilian",
@@ -5320,6 +5718,12 @@
     "pay": 53103.2,
     "same": false
    },
+   "hired": "2013-01-01",
+   "began": {
+    "year": 2024,
+    "pay": 53103.2,
+    "title": "Maintenance Mechanic II"
+   },
    "own": {
     "2024": 53103.2,
     "2025": 55587.0,
@@ -5328,6 +5732,7 @@
   },
   {
    "name": "Blackmore, Melissa",
+   "person": "blackmore-melissa",
    "title": "Accountant",
    "step": "Group 7, step 8A",
    "kind": "civilian",
@@ -5338,12 +5743,15 @@
    "next": 95400.05,
    "note": null,
    "first": null,
+   "hired": "2025",
+   "began": null,
    "own": {
     "2026": 92097.61
    }
   },
   {
    "name": "Boden, Bryan",
+   "person": "boden-bryan",
    "title": "Police Officer",
    "step": "4th year",
    "kind": "police",
@@ -5358,6 +5766,12 @@
     "pay": 46736.47,
     "same": false
    },
+   "hired": "2018-06-20",
+   "began": {
+    "year": 2022,
+    "pay": 46736.47,
+    "title": "Police Officer"
+   },
    "own": {
     "2022": 46736.47,
     "2023": 64553.14,
@@ -5367,7 +5781,27 @@
    }
   },
   {
+   "name": "Bonilla Guerra, Joseph",
+   "person": "bonilla-guerra-joseph",
+   "title": "Automotive Equipment Operator",
+   "step": "Group 6, step 5",
+   "kind": "civilian",
+   "scale": "operational",
+   "week": 40,
+   "pay": 58628.32,
+   "then": 48737.32,
+   "next": 61094.03,
+   "note": null,
+   "first": null,
+   "hired": "2025",
+   "began": null,
+   "own": {
+    "2026": 58628.32
+   }
+  },
+  {
    "name": "Boulier, Stamintina",
+   "person": "boulier-stamintina",
    "title": "Legislative Secretary",
    "step": null,
    "kind": "manager",
@@ -5378,12 +5812,15 @@
    "next": 62867.55,
    "note": null,
    "first": null,
+   "hired": null,
+   "began": null,
    "own": {
     "2026": 59829.12
    }
   },
   {
    "name": "Bowe, Howard",
+   "person": "bowe-howard",
    "title": "Groundskeeper I",
    "step": "Group 3, step 10A",
    "kind": "civilian",
@@ -5398,6 +5835,12 @@
     "pay": 48328.65,
     "same": false
    },
+   "hired": "2012-01-01",
+   "began": {
+    "year": 2012,
+    "pay": 41638.02,
+    "title": "Groundskeeper I"
+   },
    "own": {
     "2019": 48328.65,
     "2020": 49407.85,
@@ -5411,6 +5854,7 @@
   },
   {
    "name": "Brogan, Ray",
+   "person": "brogan-ray",
    "title": "Police Officer",
    "step": "Top step",
    "kind": "police",
@@ -5424,6 +5868,12 @@
     "year": 2019,
     "pay": 124727.29,
     "same": true
+   },
+   "hired": "1997-10-20",
+   "began": {
+    "year": 2009,
+    "pay": 98907.0,
+    "title": "Police Officer"
    },
    "own": {
     "2019": 124727.29,
@@ -5438,6 +5888,7 @@
   },
   {
    "name": "Brown, Dana",
+   "person": "brown-dana",
    "title": "Assessor",
    "step": null,
    "kind": "elected",
@@ -5452,6 +5903,12 @@
     "pay": 46107.69,
     "same": false
    },
+   "hired": "2013-11-20",
+   "began": {
+    "year": 2014,
+    "pay": 36649.53,
+    "title": "Assessment Clerk"
+   },
    "own": {
     "2019": 46107.69,
     "2020": 47159.9,
@@ -5465,6 +5922,7 @@
   },
   {
    "name": "Buckner, Nicole",
+   "person": "buckner-nicole",
    "title": "Town Investigator",
    "step": "Group 9, step 5A",
    "kind": "civilian",
@@ -5479,6 +5937,12 @@
     "pay": 69933.95,
     "same": false
    },
+   "hired": "2008-06-16",
+   "began": {
+    "year": 2009,
+    "pay": 51825.66,
+    "title": "Ordinance Inspector"
+   },
    "own": {
     "2019": 69933.95,
     "2020": 71558.94,
@@ -5492,6 +5956,7 @@
   },
   {
    "name": "Buczynski, Julia",
+   "person": "buczynski-julia",
    "title": "Police Officer",
    "step": "2nd year",
    "kind": "police",
@@ -5506,6 +5971,12 @@
     "pay": 67821.14,
     "same": false
    },
+   "hired": "2024",
+   "began": {
+    "year": 2025,
+    "pay": 67821.14,
+    "title": "Police Officer"
+   },
    "own": {
     "2025": 67821.14,
     "2026": 88233.47
@@ -5513,6 +5984,7 @@
   },
   {
    "name": "Bugge, Christopher",
+   "person": "bugge-christopher",
    "title": "Construction Equipment Operator",
    "step": "Group 9, step 14",
    "kind": "civilian",
@@ -5526,6 +5998,12 @@
     "year": 2019,
     "pay": 52505.36,
     "same": false
+   },
+   "hired": "2009-12-14",
+   "began": {
+    "year": 2010,
+    "pay": 43547.38,
+    "title": "Automotive Equipment Operator"
    },
    "own": {
     "2019": 52505.36,
@@ -5540,6 +6018,7 @@
   },
   {
    "name": "Burgess, Sarah",
+   "person": "burgess-sarah",
    "title": "Justice Court Director",
    "step": "Group 6, step 15",
    "kind": "civilian",
@@ -5554,6 +6033,12 @@
     "pay": 51955.35,
     "same": false
    },
+   "hired": "2008-04-21",
+   "began": {
+    "year": 2009,
+    "pay": 37064.72,
+    "title": "Legislative Secretary"
+   },
    "own": {
     "2019": 51955.35,
     "2020": 53098.4,
@@ -5567,6 +6052,7 @@
   },
   {
    "name": "Burkowsky, Debi",
+   "person": "burkowsky-debi",
    "title": "Town Budget Officer",
    "step": null,
    "kind": "manager",
@@ -5581,6 +6067,12 @@
     "pay": 64000.0,
     "same": true
    },
+   "hired": "2022-07-05",
+   "began": {
+    "year": 2023,
+    "pay": 64000.0,
+    "title": "Town Budget Officer"
+   },
    "own": {
     "2023": 64000.0,
     "2024": 70268.31,
@@ -5590,6 +6082,7 @@
   },
   {
    "name": "Burns, Christopher",
+   "person": "burns-christopher",
    "title": "Police Officer",
    "step": "Top step",
    "kind": "police",
@@ -5603,6 +6096,12 @@
     "year": 2019,
     "pay": 124727.29,
     "same": true
+   },
+   "hired": "2012-12-17",
+   "began": {
+    "year": 2013,
+    "pay": 61040.0,
+    "title": "Police Officer"
    },
    "own": {
     "2019": 124727.29,
@@ -5617,6 +6116,7 @@
   },
   {
    "name": "Buyukdeniz, Deborah",
+   "person": "buyukdeniz-deborah",
    "title": "Public Safety Dispatcher I",
    "step": "Group 1, step 19",
    "kind": "civilian",
@@ -5631,6 +6131,12 @@
     "pay": 59837.78,
     "same": false
    },
+   "hired": "2002-12-07",
+   "began": {
+    "year": 2009,
+    "pay": 48521.72,
+    "title": "Public Safety Dispatcher I"
+   },
    "own": {
     "2019": 59837.78,
     "2020": 61080.04,
@@ -5644,6 +6150,7 @@
   },
   {
    "name": "Cain, Victoria",
+   "person": "cain-victoria",
    "title": "Water Meter Reader",
    "step": "Group 3, step 15A",
    "kind": "civilian",
@@ -5658,6 +6165,12 @@
     "pay": 54228.84,
     "same": false
    },
+   "hired": "2004-01-17",
+   "began": {
+    "year": 2009,
+    "pay": 43862.13,
+    "title": "Kennel Attendant"
+   },
    "own": {
     "2019": 54228.84,
     "2020": 55367.05,
@@ -5671,6 +6184,7 @@
   },
   {
    "name": "Calderon, Christopher",
+   "person": "calderon-christopher",
    "title": "Water Treatment Plant Operator Trainee",
    "step": "Group 9, starting step",
    "kind": "civilian",
@@ -5681,12 +6195,15 @@
    "next": 61202.5,
    "note": null,
    "first": null,
+   "hired": "2025",
+   "began": null,
    "own": {
     "2026": 58734.15
    }
   },
   {
    "name": "Caparros, Paul",
+   "person": "caparros-paul",
    "title": "Water Treatment Plant Operator IIB",
    "step": "Group 15, step 5A",
    "kind": "civilian",
@@ -5701,6 +6218,12 @@
     "pay": 56111.91,
     "same": false
    },
+   "hired": "2024",
+   "began": {
+    "year": 2025,
+    "pay": 56111.91,
+    "title": "Water Treatment Plant Operator Trainee"
+   },
    "own": {
     "2025": 56111.91,
     "2026": 68859.34
@@ -5708,6 +6231,7 @@
   },
   {
    "name": "Carey, Nicholas",
+   "person": "carey-nicholas",
    "title": "Police Officer",
    "step": "Top step",
    "kind": "police",
@@ -5722,6 +6246,12 @@
     "pay": 44257.77,
     "same": false
    },
+   "hired": "2018-10-15",
+   "began": {
+    "year": 2019,
+    "pay": 44257.77,
+    "title": "Police Officer"
+   },
    "own": {
     "2019": 44257.77,
     "2020": 58534.4,
@@ -5735,6 +6265,7 @@
   },
   {
    "name": "Carragher, James",
+   "person": "carragher-james",
    "title": "Custodial Worker I",
    "step": "Group 1, step 4",
    "kind": "civilian",
@@ -5749,6 +6280,12 @@
     "pay": 48331.56,
     "same": false
    },
+   "hired": "2019-05-22",
+   "began": {
+    "year": 2025,
+    "pay": 48331.56,
+    "title": "Custodial Worker I"
+   },
    "own": {
     "2025": 48331.56,
     "2026": 52088.74
@@ -5756,6 +6293,7 @@
   },
   {
    "name": "Carrieri, Michael",
+   "person": "carrieri-michael",
    "title": "Detective, grade III",
    "step": null,
    "kind": "police",
@@ -5769,6 +6307,12 @@
     "year": 2019,
     "pay": 124727.29,
     "same": false
+   },
+   "hired": "2008-10-20",
+   "began": {
+    "year": 2009,
+    "pay": 54243.0,
+    "title": "Police Officer"
    },
    "own": {
     "2019": 124727.29,
@@ -5783,6 +6327,7 @@
   },
   {
    "name": "Cassara, Shaye-Ann",
+   "person": "cassara-shaye-ann",
    "title": "Account Clerk",
    "step": "Group 9, step 4",
    "kind": "civilian",
@@ -5797,6 +6342,12 @@
     "pay": 49801.22,
     "same": false
    },
+   "hired": "2021-11-08",
+   "began": {
+    "year": 2025,
+    "pay": 49801.22,
+    "title": "Account Clerk"
+   },
    "own": {
     "2025": 49801.22,
     "2026": 53631.09
@@ -5804,6 +6355,7 @@
   },
   {
    "name": "Cassidy, Christie",
+   "person": "cassidy-christie",
    "title": "Police Officer",
    "step": "Top step",
    "kind": "police",
@@ -5814,17 +6366,30 @@
    "next": 159134.43,
    "note": null,
    "first": {
-    "year": 2025,
-    "pay": 146683.57,
+    "year": 2019,
+    "pay": 71080.95,
     "same": false
    },
+   "hired": "2015-06-05",
+   "began": {
+    "year": 2018,
+    "pay": 53540.03,
+    "title": "Police Officer"
+   },
    "own": {
+    "2019": 71080.95,
+    "2020": 85759.92,
+    "2021": 101360.13,
+    "2022": 117550.05,
+    "2023": 139615.53,
+    "2024": 143105.92,
     "2025": 146683.57,
     "2026": 152900.66
    }
   },
   {
    "name": "Castantine, Kaley",
+   "person": "castantine-kaley",
    "title": "Police Officer",
    "step": "Top step",
    "kind": "police",
@@ -5838,6 +6403,12 @@
     "year": 2019,
     "pay": 84492.53,
     "same": false
+   },
+   "hired": "2014-11-06",
+   "began": {
+    "year": 2017,
+    "pay": 53540.03,
+    "title": "Police Officer"
    },
    "own": {
     "2019": 84492.53,
@@ -5852,6 +6423,7 @@
   },
   {
    "name": "Ceru, Victoria",
+   "person": "ceru-victoria",
    "title": "Deputy Town Attorney",
    "step": null,
    "kind": "manager",
@@ -5866,6 +6438,12 @@
     "pay": 115000.0,
     "same": true
    },
+   "hired": "2023",
+   "began": {
+    "year": 2024,
+    "pay": 115000.0,
+    "title": "Deputy Town Attorney"
+   },
    "own": {
     "2024": 115000.0,
     "2025": 123722.42,
@@ -5874,6 +6452,7 @@
   },
   {
    "name": "Chabla, Jennifer",
+   "person": "chabla-jennifer",
    "title": "Justice Court Clerk, Spanish speaking",
    "step": "Group 11, step 4",
    "kind": "civilian",
@@ -5888,6 +6467,12 @@
     "pay": 52706.71,
     "same": false
    },
+   "hired": "2024",
+   "began": {
+    "year": 2025,
+    "pay": 52706.71,
+    "title": "Justice Court Clerk (Spanish-Speaking)"
+   },
    "own": {
     "2025": 52706.71,
     "2026": 56667.73
@@ -5895,6 +6480,7 @@
   },
   {
    "name": "Charters, Matthew",
+   "person": "charters-matthew",
    "title": "Senior Planner",
    "step": "Group 10, step 7",
    "kind": "civilian",
@@ -5909,6 +6495,12 @@
     "pay": 82751.4,
     "same": false
    },
+   "hired": "2022-03-07",
+   "began": {
+    "year": 2023,
+    "pay": 82751.4,
+    "title": "Planner"
+   },
    "own": {
     "2023": 82751.4,
     "2024": 95181.68,
@@ -5918,6 +6510,7 @@
   },
   {
    "name": "Chester, Erin",
+   "person": "chester-erin",
    "title": "Public Safety Dispatcher I",
    "step": "Group 1, step 19",
    "kind": "civilian",
@@ -5932,6 +6525,12 @@
     "pay": 63025.31,
     "same": false
    },
+   "hired": "1999-10-19",
+   "began": {
+    "year": 2009,
+    "pay": 51414.65,
+    "title": "Public Safety Dispatcher I"
+   },
    "own": {
     "2019": 63025.31,
     "2020": 64299.44,
@@ -5945,6 +6544,7 @@
   },
   {
    "name": "Chiaramonte, Anthony",
+   "person": "chiaramonte-anthony",
    "title": "Police Officer",
    "step": "5th year",
    "kind": "police",
@@ -5959,6 +6559,12 @@
     "pay": 60899.19,
     "same": false
    },
+   "hired": "2021-01-06",
+   "began": {
+    "year": 2022,
+    "pay": 60899.19,
+    "title": "Police Officer"
+   },
    "own": {
     "2022": 60899.19,
     "2023": 79565.61,
@@ -5968,34 +6574,8 @@
    }
   },
   {
-   "name": "Christopher, Tam",
-   "title": "Police Sergeant",
-   "step": null,
-   "kind": "police",
-   "scale": null,
-   "week": 40,
-   "pay": 187647.21,
-   "then": 147002.24,
-   "next": 195183.98,
-   "note": null,
-   "first": {
-    "year": 2019,
-    "pay": 97904.12,
-    "same": false
-   },
-   "own": {
-    "2019": 97904.12,
-    "2020": 112985.44,
-    "2021": 129130.16,
-    "2022": 131712.76,
-    "2023": 143474.01,
-    "2024": 167840.35,
-    "2025": 174553.97,
-    "2026": 187647.21
-   }
-  },
-  {
    "name": "Cichanowicz, Charles",
+   "person": "cichanowicz-charles",
    "title": "Police Sergeant",
    "step": null,
    "kind": "police",
@@ -6009,6 +6589,12 @@
     "year": 2019,
     "pay": 124727.29,
     "same": false
+   },
+   "hired": "2004-11-01",
+   "began": {
+    "year": 2009,
+    "pay": 98907.0,
+    "title": "Police Officer"
    },
    "own": {
     "2019": 124727.29,
@@ -6023,6 +6609,7 @@
   },
   {
    "name": "Clark, Daniel",
+   "person": "clark-daniel",
    "title": "Police Officer",
    "step": "Top step",
    "kind": "police",
@@ -6037,6 +6624,12 @@
     "pay": 44921.64,
     "same": false
    },
+   "hired": "2019-09-09",
+   "began": {
+    "year": 2020,
+    "pay": 44921.64,
+    "title": "Police Officer"
+   },
    "own": {
     "2020": 44921.64,
     "2021": 59705.09,
@@ -6049,6 +6642,7 @@
   },
   {
    "name": "Clarkin, Christian",
+   "person": "clarkin-christian",
    "title": "Police Officer",
    "step": "5th year",
    "kind": "police",
@@ -6063,6 +6657,12 @@
     "pay": 60899.19,
     "same": false
    },
+   "hired": "2021-11-01",
+   "began": {
+    "year": 2022,
+    "pay": 60899.19,
+    "title": "Police Officer"
+   },
    "own": {
     "2022": 60899.19,
     "2023": 79565.61,
@@ -6073,6 +6673,7 @@
   },
   {
    "name": "Clements, Brian",
+   "person": "clements-brian",
    "title": "Police Lieutenant",
    "step": null,
    "kind": "police",
@@ -6086,6 +6687,12 @@
     "year": 2019,
     "pay": 124727.29,
     "same": false
+   },
+   "hired": "2004-11-01",
+   "began": {
+    "year": 2009,
+    "pay": 98907.0,
+    "title": "Police Officer"
    },
    "own": {
     "2019": 124727.29,
@@ -6100,6 +6707,7 @@
   },
   {
    "name": "Clifford, Shannon",
+   "person": "clifford-shannon",
    "title": "Administrative Assistant",
    "step": "Group 2, step 12A",
    "kind": "civilian",
@@ -6114,6 +6722,12 @@
     "pay": 47016.76,
     "same": false
    },
+   "hired": "2017-04-10",
+   "began": {
+    "year": 2018,
+    "pay": 45216.9,
+    "title": "Principal Clerk"
+   },
    "own": {
     "2019": 47016.76,
     "2020": 49980.92,
@@ -6127,6 +6741,7 @@
   },
   {
    "name": "Coach, Elrod",
+   "person": "coach-elrod",
    "title": "Construction Equipment Operator",
    "step": "Group 9, step 14",
    "kind": "civilian",
@@ -6140,6 +6755,12 @@
     "year": 2019,
     "pay": 54723.52,
     "same": false
+   },
+   "hired": "2008-03-03",
+   "began": {
+    "year": 2009,
+    "pay": 41953.16,
+    "title": "Automotive Equipment Operator"
    },
    "own": {
     "2019": 54723.52,
@@ -6154,6 +6775,7 @@
   },
   {
    "name": "Cohen, Eric",
+   "person": "cohen-eric",
    "title": "Police Officer",
    "step": "Top step",
    "kind": "police",
@@ -6167,6 +6789,12 @@
     "year": 2019,
     "pay": 124727.29,
     "same": true
+   },
+   "hired": "2006-09-11",
+   "began": {
+    "year": 2009,
+    "pay": 62253.0,
+    "title": "Police Officer"
    },
    "own": {
     "2019": 124727.29,
@@ -6181,6 +6809,7 @@
   },
   {
    "name": "Collins, Carissa",
+   "person": "collins-carissa",
    "title": "Associate Administrator",
    "step": "Group 7, step 10A",
    "kind": "civilian",
@@ -6195,6 +6824,12 @@
     "pay": 69580.48,
     "same": false
    },
+   "hired": "2013-04-11",
+   "began": {
+    "year": 2014,
+    "pay": 39000.0,
+    "title": "Legislative Secretary"
+   },
    "own": {
     "2019": 69580.48,
     "2020": 71353.02,
@@ -6208,6 +6843,7 @@
   },
   {
    "name": "Colon, Michael",
+   "person": "colon-michael",
    "title": "Maintenance Mechanic II",
    "step": "Group 7, step 4A",
    "kind": "civilian",
@@ -6222,6 +6858,12 @@
     "pay": 53103.2,
     "same": false
    },
+   "hired": "2023-08-21",
+   "began": {
+    "year": 2024,
+    "pay": 53103.2,
+    "title": "Maintenance Mechanic II"
+   },
    "own": {
     "2024": 53103.2,
     "2025": 55587.0,
@@ -6230,6 +6872,7 @@
   },
   {
    "name": "Commins, Michael",
+   "person": "commins-michael",
    "title": "Electrical Services Supervisor",
    "step": "Group 15, step 19",
    "kind": "civilian",
@@ -6244,6 +6887,12 @@
     "pay": 73097.82,
     "same": false
    },
+   "hired": "2001-08-28",
+   "began": {
+    "year": 2009,
+    "pay": 59694.31,
+    "title": "Electrical Services Supervisor"
+   },
    "own": {
     "2019": 73097.82,
     "2020": 74568.61,
@@ -6257,6 +6906,7 @@
   },
   {
    "name": "Conyers, Karli",
+   "person": "conyers-karli",
    "title": "Police Sergeant",
    "step": null,
    "kind": "police",
@@ -6267,11 +6917,19 @@
    "next": 195183.98,
    "note": null,
    "first": {
-    "year": 2021,
-    "pay": 101360.13,
+    "year": 2019,
+    "pay": 71080.95,
     "same": false
    },
+   "hired": "2017-10-23",
+   "began": {
+    "year": 2018,
+    "pay": 53540.03,
+    "title": "Police Officer"
+   },
    "own": {
+    "2019": 71080.95,
+    "2020": 85759.92,
     "2021": 101360.13,
     "2022": 117550.05,
     "2023": 139615.53,
@@ -6282,6 +6940,7 @@
   },
   {
    "name": "Coome, Melissa",
+   "person": "coome-melissa",
    "title": "Account Clerk",
    "step": "Group 9, step 14A",
    "kind": "civilian",
@@ -6292,11 +6951,21 @@
    "next": 70327.31,
    "note": null,
    "first": {
-    "year": 2023,
-    "pay": 57294.19,
+    "year": 2019,
+    "pay": 44937.15,
     "same": false
    },
+   "hired": "2016-06-06",
+   "began": {
+    "year": 2017,
+    "pay": 42330.76,
+    "title": "Account Clerk Typist"
+   },
    "own": {
+    "2019": 44937.15,
+    "2020": 45977.65,
+    "2021": 50019.63,
+    "2022": 50743.21,
     "2023": 57294.19,
     "2024": 59081.09,
     "2025": 64185.77,
@@ -6305,6 +6974,7 @@
   },
   {
    "name": "Costantini, Sabina",
+   "person": "costantini-sabina",
    "title": "Police Officer",
    "step": "4th year",
    "kind": "police",
@@ -6319,6 +6989,12 @@
     "pay": 64553.14,
     "same": false
    },
+   "hired": "2021-01-05",
+   "began": {
+    "year": 2023,
+    "pay": 64553.14,
+    "title": "Police Officer"
+   },
    "own": {
     "2023": 64553.14,
     "2024": 81554.76,
@@ -6328,6 +7004,7 @@
   },
   {
    "name": "Cote, David",
+   "person": "cote-david",
    "title": "Secretary, Supervisor’s office",
    "step": null,
    "kind": "manager",
@@ -6338,12 +7015,15 @@
    "next": 59740.45,
    "note": null,
    "first": null,
+   "hired": null,
+   "began": null,
    "own": {
     "2026": 59740.45
    }
   },
   {
    "name": "Coyne, Raymond",
+   "person": "coyne-raymond",
    "title": "Superintendent of Recreation",
    "step": null,
    "kind": "manager",
@@ -6358,6 +7038,12 @@
     "pay": 105436.46,
     "same": true
    },
+   "hired": "2005-10-11",
+   "began": {
+    "year": 2009,
+    "pay": 86615.0,
+    "title": "Superintendent of Recreation I"
+   },
    "own": {
     "2019": 105436.46,
     "2020": 109139.75,
@@ -6371,6 +7057,7 @@
   },
   {
    "name": "Crohan, Tyler",
+   "person": "crohan-tyler",
    "title": "Wastewater Treatment Plant Operator IIIA",
    "step": "Group 17, step 7A",
    "kind": "civilian",
@@ -6385,6 +7072,12 @@
     "pay": 49811.68,
     "same": false
    },
+   "hired": "2020-01-02",
+   "began": {
+    "year": 2021,
+    "pay": 49811.68,
+    "title": "Wastewater Treatment Plant Operator Trainee"
+   },
    "own": {
     "2021": 49811.68,
     "2022": 55858.67,
@@ -6396,6 +7089,7 @@
   },
   {
    "name": "Curtis, Michael",
+   "person": "curtis-michael",
    "title": "Auto Mechanic IV",
    "step": "Group 12, step 19",
    "kind": "civilian",
@@ -6410,6 +7104,12 @@
     "pay": 64704.2,
     "same": false
    },
+   "hired": "2006-05-01",
+   "began": {
+    "year": 2009,
+    "pay": 46726.48,
+    "title": "Auto Mechanic III"
+   },
    "own": {
     "2019": 64704.2,
     "2020": 68171.36,
@@ -6423,6 +7123,7 @@
   },
   {
    "name": "Curven, Austin",
+   "person": "curven-austin",
    "title": "Maintenance Mechanic I",
    "step": "Group 4, step 4A",
    "kind": "civilian",
@@ -6437,6 +7138,12 @@
     "pay": 50243.42,
     "same": false
    },
+   "hired": "2021-07-12",
+   "began": {
+    "year": 2024,
+    "pay": 50243.42,
+    "title": "Maintenance Mechanic I"
+   },
    "own": {
     "2024": 50243.42,
     "2025": 52595.76,
@@ -6445,6 +7152,7 @@
   },
   {
    "name": "Cybulski, Brian",
+   "person": "cybulski-brian",
    "title": "Assistant Wastewater District Superintendent",
    "step": null,
    "kind": "manager",
@@ -6459,6 +7167,12 @@
     "pay": 55340.89,
     "same": false
    },
+   "hired": "2013-07-29",
+   "began": {
+    "year": 2014,
+    "pay": 45475.48,
+    "title": "Maintenance Mechanic II"
+   },
    "own": {
     "2019": 55340.89,
     "2020": 56620.92,
@@ -6472,6 +7186,7 @@
   },
   {
    "name": "D'Amara, Neil",
+   "person": "damara-neil",
    "title": "Construction Equipment Operator",
    "step": "Group 9, step 13A",
    "kind": "civilian",
@@ -6486,6 +7201,12 @@
     "pay": 52505.36,
     "same": false
    },
+   "hired": "2009-12-21",
+   "began": {
+    "year": 2010,
+    "pay": 43547.38,
+    "title": "Automotive Equipment Operator"
+   },
    "own": {
     "2019": 52505.36,
     "2020": 53664.71,
@@ -6499,6 +7220,7 @@
   },
   {
    "name": "Dahlem, John",
+   "person": "dahlem-john",
    "title": "Police Officer",
    "step": "3rd year",
    "kind": "police",
@@ -6513,6 +7235,12 @@
     "pay": 62346.46,
     "same": false
    },
+   "hired": "2019-06-27",
+   "began": {
+    "year": 2020,
+    "pay": 62346.46,
+    "title": "Electrical Inspector"
+   },
    "own": {
     "2020": 62346.46,
     "2021": 64985.07,
@@ -6525,6 +7253,7 @@
   },
   {
    "name": "Danowski, Donna",
+   "person": "danowski-donna",
    "title": "Senior Citizen Aide",
    "step": "Group 2, step 9",
    "kind": "civilian",
@@ -6539,6 +7268,12 @@
     "pay": 36333.08,
     "same": false
    },
+   "hired": "2015-12-14",
+   "began": {
+    "year": 2019,
+    "pay": 36333.08,
+    "title": "Senior Citizen Aide"
+   },
    "own": {
     "2019": 36333.08,
     "2020": 37158.04,
@@ -6552,6 +7287,7 @@
   },
   {
    "name": "Danowski, Marisa",
+   "person": "danowski-marisa",
    "title": "Site Plan Reviewer",
    "step": "Group 7, starting step",
    "kind": "civilian",
@@ -6566,6 +7302,12 @@
     "pay": 41669.62,
     "same": false
    },
+   "hired": "2023-10-10",
+   "began": {
+    "year": 2024,
+    "pay": 41669.62,
+    "title": "Office Assistant"
+   },
    "own": {
     "2024": 41669.62,
     "2025": 43606.46,
@@ -6574,6 +7316,7 @@
   },
   {
    "name": "Davis, Keith",
+   "person": "davis-keith",
    "title": "Automotive Equipment Operator",
    "step": "Group 6, step 8A",
    "kind": "civilian",
@@ -6588,6 +7331,12 @@
     "pay": 48737.32,
     "same": false
    },
+   "hired": "2015-05-06",
+   "began": {
+    "year": 2016,
+    "pay": 44642.59,
+    "title": "Automotive Equipment Operator"
+   },
    "own": {
     "2019": 48737.32,
     "2020": 49858.98,
@@ -6601,6 +7350,7 @@
   },
   {
    "name": "DeFilippis, Theresa",
+   "person": "defilippis-theresa",
    "title": "Network and Systems Specialist II",
    "step": "Group 6, step 11A",
    "kind": "civilian",
@@ -6611,11 +7361,19 @@
    "next": 95880.48,
    "note": null,
    "first": {
-    "year": 2021,
-    "pay": 71339.62,
+    "year": 2019,
+    "pay": 65936.06,
     "same": false
    },
+   "hired": "1999-08-09",
+   "began": {
+    "year": 2009,
+    "pay": 52203.19,
+    "title": "Network and Systems Technician"
+   },
    "own": {
+    "2019": 65936.06,
+    "2020": 69707.64,
     "2021": 71339.62,
     "2022": 76258.52,
     "2023": 82632.04,
@@ -6626,6 +7384,7 @@
   },
   {
    "name": "Del Vecchio, Carol",
+   "person": "del-vecchio-carol",
    "title": "Senior Account Clerk",
    "step": "Group 15, step 18",
    "kind": "civilian",
@@ -6636,11 +7395,18 @@
    "next": 87015.82,
    "note": "Moved to a different pay group since 2019.",
    "first": {
-    "year": 2020,
-    "pay": 62529.1,
+    "year": 2019,
+    "pay": 61910.0,
     "same": false
    },
+   "hired": "2003-03-10",
+   "began": {
+    "year": 2009,
+    "pay": 49147.55,
+    "title": "Payroll Supervisor"
+   },
    "own": {
+    "2019": 61910.0,
     "2020": 62529.1,
     "2021": 66224.03,
     "2022": 66884.71,
@@ -6652,6 +7418,7 @@
   },
   {
    "name": "Dempsey, Ian",
+   "person": "dempsey-ian",
    "title": "Police Officer",
    "step": "5th year",
    "kind": "police",
@@ -6666,6 +7433,12 @@
     "pay": 60899.19,
     "same": false
    },
+   "hired": "2021-11-01",
+   "began": {
+    "year": 2022,
+    "pay": 60899.19,
+    "title": "Police Officer"
+   },
    "own": {
     "2022": 60899.19,
     "2023": 79565.61,
@@ -6676,6 +7449,7 @@
   },
   {
    "name": "Deon, Ryan",
+   "person": "deon-ryan",
    "title": "Automotive Equipment Operator",
    "step": "Group 6, step 5",
    "kind": "civilian",
@@ -6686,12 +7460,15 @@
    "next": 61094.03,
    "note": null,
    "first": null,
+   "hired": "2025",
+   "began": null,
    "own": {
     "2026": 58628.32
    }
   },
   {
    "name": "Devereaux, Jonathan",
+   "person": "devereaux-jonathan",
    "title": "Police Lieutenant",
    "step": null,
    "kind": "police",
@@ -6705,6 +7482,12 @@
     "year": 2019,
     "pay": 147002.24,
     "same": false
+   },
+   "hired": "2004-11-01",
+   "began": {
+    "year": 2009,
+    "pay": 98907.0,
+    "title": "Police Officer"
    },
    "own": {
     "2019": 147002.24,
@@ -6719,6 +7502,7 @@
   },
   {
    "name": "DiPaola, Jeanette",
+   "person": "dipaola-jeanette",
    "title": "Chief Accountant",
    "step": null,
    "kind": "manager",
@@ -6733,6 +7517,12 @@
     "pay": 102000.0,
     "same": false
    },
+   "hired": "2022-07-11",
+   "began": {
+    "year": 2023,
+    "pay": 102000.0,
+    "title": "Principal Accountant"
+   },
    "own": {
     "2023": 102000.0,
     "2024": 111990.11,
@@ -6742,6 +7532,7 @@
   },
   {
    "name": "Dick, Andrew",
+   "person": "dick-andrew",
    "title": "Deputy Highway Superintendent",
    "step": null,
    "kind": "manager",
@@ -6756,6 +7547,12 @@
     "pay": 53133.38,
     "same": false
    },
+   "hired": "2008-03-24",
+   "began": {
+    "year": 2009,
+    "pay": 41953.16,
+    "title": "Automotive Equipment Operator"
+   },
    "own": {
     "2019": 53133.38,
     "2020": 56556.12,
@@ -6769,6 +7566,7 @@
   },
   {
    "name": "Dillingham, Drew",
+   "person": "dillingham-drew",
    "title": "Town Engineer",
    "step": null,
    "kind": "manager",
@@ -6783,6 +7581,12 @@
     "pay": 115874.55,
     "same": true
    },
+   "hired": "2009-11-09",
+   "began": {
+    "year": 2010,
+    "pay": 84433.89,
+    "title": "Civil Engineer"
+   },
    "own": {
     "2019": 115874.55,
     "2020": 119944.46,
@@ -6796,6 +7600,7 @@
   },
   {
    "name": "Dinizio, Melanie",
+   "person": "dinizio-melanie",
    "title": "Principal Account Clerk",
    "step": "Group 4, step 4",
    "kind": "civilian",
@@ -6810,6 +7615,12 @@
     "pay": 49801.22,
     "same": false
    },
+   "hired": "2024",
+   "began": {
+    "year": 2025,
+    "pay": 49801.22,
+    "title": "Account Clerk"
+   },
    "own": {
     "2025": 49801.22,
     "2026": 64798.72
@@ -6817,6 +7628,7 @@
   },
   {
    "name": "Dodge, Rosemary",
+   "person": "dodge-rosemary",
    "title": "Mini-Bus Driver",
    "step": "Group 4, step 4A",
    "kind": "civilian",
@@ -6831,6 +7643,12 @@
     "pay": 41669.62,
     "same": false
    },
+   "hired": "2022-07-28",
+   "began": {
+    "year": 2024,
+    "pay": 41669.62,
+    "title": "Mini-Bus Driver"
+   },
    "own": {
     "2024": 41669.62,
     "2025": 43606.46,
@@ -6839,6 +7657,7 @@
   },
   {
    "name": "Doscinski, Brett",
+   "person": "doscinski-brett",
    "title": "Police Officer",
    "step": "2nd year",
    "kind": "police",
@@ -6853,6 +7672,12 @@
     "pay": 67821.14,
     "same": false
    },
+   "hired": "2015-09-01",
+   "began": {
+    "year": 2025,
+    "pay": 67821.14,
+    "title": "Police Officer"
+   },
    "own": {
     "2025": 67821.14,
     "2026": 88233.47
@@ -6860,6 +7685,7 @@
   },
   {
    "name": "Downs, Richard",
+   "person": "downs-richard",
    "title": "Senior Town Investigator",
    "step": "Group 12, step 8A",
    "kind": "civilian",
@@ -6874,6 +7700,12 @@
     "pay": 92737.39,
     "same": false
    },
+   "hired": "2000-05-08",
+   "began": {
+    "year": 2009,
+    "pay": 67987.59,
+    "title": "Ordinance Enforcement Officer"
+   },
    "own": {
     "2019": 92737.39,
     "2020": 94896.17,
@@ -6887,6 +7719,7 @@
   },
   {
    "name": "Drost, Brett",
+   "person": "drost-brett",
    "title": "Police Officer",
    "step": "5th year",
    "kind": "police",
@@ -6901,6 +7734,12 @@
     "pay": 60899.19,
     "same": false
    },
+   "hired": "2021-01-06",
+   "began": {
+    "year": 2022,
+    "pay": 60899.19,
+    "title": "Police Officer"
+   },
    "own": {
     "2022": 60899.19,
     "2023": 79565.61,
@@ -6911,6 +7750,7 @@
   },
   {
    "name": "Eastwood, Colleen",
+   "person": "eastwood-colleen",
    "title": "Recreation Supervisor",
    "step": "Group 4, step 19",
    "kind": "civilian",
@@ -6925,6 +7765,12 @@
     "pay": 69302.85,
     "same": false
    },
+   "hired": "2003-03-24",
+   "began": {
+    "year": 2009,
+    "pay": 55258.82,
+    "title": "Recreation Supervisor"
+   },
    "own": {
     "2019": 69302.85,
     "2020": 70845.99,
@@ -6938,6 +7784,7 @@
   },
   {
    "name": "Eibs-Stankaitis, Jessica",
+   "person": "eibs-stankaitis-jessica",
    "title": "Public Safety Dispatcher I",
    "step": "Group 1, step 10",
    "kind": "civilian",
@@ -6952,6 +7799,12 @@
     "pay": 49000.19,
     "same": false
    },
+   "hired": "2012-08-07",
+   "began": {
+    "year": 2013,
+    "pay": 43150.97,
+    "title": "Animal Control Officer I"
+   },
    "own": {
     "2019": 49000.19,
     "2020": 50134.07,
@@ -6965,6 +7818,7 @@
   },
   {
    "name": "Elco, Melissa",
+   "person": "elco-melissa",
    "title": "Public Safety Dispatcher III",
    "step": "Group 3, step 17A",
    "kind": "civilian",
@@ -6979,6 +7833,12 @@
     "pay": 56012.75,
     "same": false
    },
+   "hired": "2005-11-15",
+   "began": {
+    "year": 2009,
+    "pay": 45050.19,
+    "title": "Public Safety Dispatcher I"
+   },
    "own": {
     "2019": 56012.75,
     "2020": 58935.91,
@@ -6992,6 +7852,7 @@
   },
   {
    "name": "Enaya, Mahmoud",
+   "person": "enaya-mahmoud",
    "title": "Auto Mechanic II",
    "step": "Group 8, step 7",
    "kind": "civilian",
@@ -7002,12 +7863,15 @@
    "next": 66237.99,
    "note": null,
    "first": null,
+   "hired": "2025",
+   "began": null,
    "own": {
     "2026": 63646.82
    }
   },
   {
    "name": "Evans, Sean",
+   "person": "evans-sean",
    "title": "Detective, grade III",
    "step": null,
    "kind": "police",
@@ -7021,6 +7885,12 @@
     "year": 2019,
     "pay": 124727.29,
     "same": false
+   },
+   "hired": "2012-12-17",
+   "began": {
+    "year": 2013,
+    "pay": 39493.0,
+    "title": "Police Officer"
    },
    "own": {
     "2019": 124727.29,
@@ -7035,6 +7905,7 @@
   },
   {
    "name": "Falci, Javier",
+   "person": "falci-javier",
    "title": "Maintenance Mechanic II",
    "step": "Group 7, starting step",
    "kind": "civilian",
@@ -7045,12 +7916,15 @@
    "next": 59167.28,
    "note": null,
    "first": null,
+   "hired": "2025",
+   "began": null,
    "own": {
     "2026": 56748.57
    }
   },
   {
    "name": "Falisi, Robert",
+   "person": "falisi-robert",
    "title": "Maintenance Mechanic II",
    "step": "Group 7, step 5",
    "kind": "civilian",
@@ -7065,6 +7939,12 @@
     "pay": 44485.03,
     "same": false
    },
+   "hired": "2020-12-14",
+   "began": {
+    "year": 2021,
+    "pay": 44485.03,
+    "title": "Groundskeeper I"
+   },
    "own": {
     "2021": 44485.03,
     "2022": 45803.01,
@@ -7076,6 +7956,7 @@
   },
   {
    "name": "Felice, Olivia",
+   "person": "felice-olivia",
    "title": "Public Safety Dispatcher I",
    "step": "Group 1, step 5A",
    "kind": "civilian",
@@ -7086,12 +7967,15 @@
    "next": 62890.27,
    "note": null,
    "first": null,
+   "hired": "2025",
+   "began": null,
    "own": {
     "2026": 60380.75
    }
   },
   {
    "name": "Ferrara, Angelo",
+   "person": "ferrara-angelo",
    "title": "Maintenance Mechanic II",
    "step": "Group 7, starting step",
    "kind": "civilian",
@@ -7102,12 +7986,15 @@
    "next": 59167.28,
    "note": null,
    "first": null,
+   "hired": "2025",
+   "began": null,
    "own": {
     "2026": 56748.57
    }
   },
   {
    "name": "Fink, Keith",
+   "person": "fink-keith",
    "title": "Maintenance Mechanic IV, Highway",
    "step": "Group 12, step 11A",
    "kind": "civilian",
@@ -7122,6 +8009,12 @@
     "pay": 53141.42,
     "same": false
    },
+   "hired": "2012-10-01",
+   "began": {
+    "year": 2013,
+    "pay": 43982.85,
+    "title": "Automotive Equipment Operator"
+   },
    "own": {
     "2019": 53141.42,
     "2020": 54326.3,
@@ -7135,6 +8028,7 @@
   },
   {
    "name": "Fisher, Justin",
+   "person": "fisher-justin",
    "title": "Technical Support Aide",
    "step": "Group 2, step 4",
    "kind": "civilian",
@@ -7149,6 +8043,12 @@
     "pay": 49788.03,
     "same": false
    },
+   "hired": "2024",
+   "began": {
+    "year": 2025,
+    "pay": 49788.03,
+    "title": "Technical Support Aide"
+   },
    "own": {
     "2025": 49788.03,
     "2026": 53847.6
@@ -7156,6 +8056,7 @@
   },
   {
    "name": "Fitzgerald, Kieran",
+   "person": "fitzgerald-kieran",
    "title": "Police Officer",
    "step": "3rd year",
    "kind": "police",
@@ -7170,6 +8071,12 @@
     "pay": 66166.97,
     "same": false
    },
+   "hired": "2023-08-29",
+   "began": {
+    "year": 2024,
+    "pay": 66166.97,
+    "title": "Police Officer"
+   },
    "own": {
     "2024": 66166.97,
     "2025": 83593.63,
@@ -7178,6 +8085,7 @@
   },
   {
    "name": "Fleming, William",
+   "person": "fleming-william",
    "title": "Public Safety Dispatcher II",
    "step": "Group 2, step 11",
    "kind": "civilian",
@@ -7192,6 +8100,12 @@
     "pay": 48362.68,
     "same": false
    },
+   "hired": "1994-10-03",
+   "began": {
+    "year": 2019,
+    "pay": 48362.68,
+    "title": "Public Safety Dispatcher I"
+   },
    "own": {
     "2019": 48362.68,
     "2020": 49490.19,
@@ -7204,6 +8118,7 @@
   },
   {
    "name": "Flynn, John",
+   "person": "flynn-john",
    "title": "Assistant Water District Superintendent",
    "step": null,
    "kind": "manager",
@@ -7214,11 +8129,18 @@
    "next": 163781.73,
    "note": null,
    "first": {
-    "year": 2022,
-    "pay": 124540.5,
-    "same": false
+    "year": 2021,
+    "pay": 120000.0,
+    "same": true
+   },
+   "hired": "2020-02-03",
+   "began": {
+    "year": 2021,
+    "pay": 120000.0,
+    "title": "Assistant Water District Superintendent"
    },
    "own": {
+    "2021": 120000.0,
     "2022": 124540.5,
     "2023": 134535.46,
     "2024": 138786.78,
@@ -7228,6 +8150,7 @@
   },
   {
    "name": "Fogal, Arthur",
+   "person": "fogal-arthur",
    "title": "Highway Labor Crew Leader",
    "step": "Group 12, step 19",
    "kind": "civilian",
@@ -7242,6 +8165,12 @@
     "pay": 63631.97,
     "same": false
    },
+   "hired": "2001-03-12",
+   "began": {
+    "year": 2009,
+    "pay": 49932.71,
+    "title": "Automotive Equipment Operator"
+   },
    "own": {
     "2019": 63631.97,
     "2020": 64910.98,
@@ -7255,6 +8184,7 @@
   },
   {
    "name": "Franks, Matthew",
+   "person": "franks-matthew",
    "title": "Automotive Equipment Operator",
    "step": "Group 6, step 5",
    "kind": "civilian",
@@ -7265,12 +8195,15 @@
    "next": 61094.03,
    "note": null,
    "first": null,
+   "hired": "2025",
+   "began": null,
    "own": {
     "2026": 58628.32
    }
   },
   {
    "name": "Frati, Logan",
+   "person": "frati-logan",
    "title": "Police Officer",
    "step": "5th year",
    "kind": "police",
@@ -7285,6 +8218,12 @@
     "pay": 60899.19,
     "same": false
    },
+   "hired": "2019-05-17",
+   "began": {
+    "year": 2022,
+    "pay": 60899.19,
+    "title": "Police Officer"
+   },
    "own": {
     "2022": 60899.19,
     "2023": 79565.61,
@@ -7295,6 +8234,7 @@
   },
   {
    "name": "Freeborn, Richard",
+   "person": "freeborn-richard",
    "title": "Detective, grade I",
    "step": null,
    "kind": "police",
@@ -7308,6 +8248,12 @@
     "year": 2019,
     "pay": 124727.29,
     "same": false
+   },
+   "hired": "2001-06-04",
+   "began": {
+    "year": 2009,
+    "pay": 98907.0,
+    "title": "Police Officer"
    },
    "own": {
     "2019": 124727.29,
@@ -7322,6 +8268,7 @@
   },
   {
    "name": "Frost, Edward",
+   "person": "frost-edward",
    "title": "Chief of Police",
    "step": null,
    "kind": "police",
@@ -7336,6 +8283,12 @@
     "pay": 150708.2,
     "same": false
    },
+   "hired": "1994-06-20",
+   "began": {
+    "year": 2009,
+    "pay": 116000.0,
+    "title": "Police Sergeant"
+   },
    "own": {
     "2019": 150708.2,
     "2020": 152968.82,
@@ -7349,6 +8302,7 @@
   },
   {
    "name": "Gabriele, Patrick",
+   "person": "gabriele-patrick",
    "title": "Public Safety Dispatcher I",
    "step": "Group 1, step 6A",
    "kind": "civilian",
@@ -7363,6 +8317,12 @@
     "pay": 53103.17,
     "same": false
    },
+   "hired": "2023-04-09",
+   "began": {
+    "year": 2024,
+    "pay": 53103.17,
+    "title": "Public Safety Dispatcher I"
+   },
    "own": {
     "2024": 53103.17,
     "2025": 55589.63,
@@ -7371,6 +8331,7 @@
   },
   {
    "name": "Gallo, Thomas",
+   "person": "gallo-thomas",
    "title": "Wastewater Treatment Plant Operator IIIA",
    "step": "Group 17, step 9",
    "kind": "civilian",
@@ -7385,6 +8346,12 @@
     "pay": 55340.89,
     "same": false
    },
+   "hired": "2013-02-06",
+   "began": {
+    "year": 2014,
+    "pay": 45475.48,
+    "title": "Maintenance Mechanic II"
+   },
    "own": {
     "2019": 55340.89,
     "2020": 56620.92,
@@ -7398,6 +8365,7 @@
   },
   {
    "name": "Giordano, Nancy",
+   "person": "giordano-nancy",
    "title": "Cook",
    "step": "Group 2, step 6A",
    "kind": "civilian",
@@ -7412,6 +8380,12 @@
     "pay": 42661.2,
     "same": false
    },
+   "hired": "2024",
+   "began": {
+    "year": 2025,
+    "pay": 42661.2,
+    "title": "Cook"
+   },
    "own": {
     "2025": 42661.2,
     "2026": 45535.24
@@ -7419,6 +8393,7 @@
   },
   {
    "name": "Godzieba, Benjamin",
+   "person": "godzieba-benjamin",
    "title": "Water District Maintenance Crew Leader",
    "step": "Group 14, step 16",
    "kind": "civilian",
@@ -7433,6 +8408,12 @@
     "pay": 49318.49,
     "same": false
    },
+   "hired": "2019-04-08",
+   "began": {
+    "year": 2020,
+    "pay": 49318.49,
+    "title": "Water Treatment Plant Operator Trainee"
+   },
    "own": {
     "2020": 49318.49,
     "2021": 56634.26,
@@ -7445,6 +8426,7 @@
   },
   {
    "name": "Greenwood, Frank",
+   "person": "greenwood-frank",
    "title": "Heavy Equipment Operator",
    "step": "Group 7, step 9A",
    "kind": "civilian",
@@ -7459,6 +8441,12 @@
     "pay": 48737.32,
     "same": false
    },
+   "hired": "2015-02-09",
+   "began": {
+    "year": 2016,
+    "pay": 35393.74,
+    "title": "Senior Cook"
+   },
    "own": {
     "2019": 48737.32,
     "2020": 49858.98,
@@ -7472,6 +8460,7 @@
   },
   {
    "name": "Gregorovius, Eva",
+   "person": "gregorovius-eva",
    "title": "Purchasing Technician",
    "step": "Group 4, step 4A",
    "kind": "civilian",
@@ -7486,6 +8475,12 @@
     "pay": 58997.01,
     "same": false
    },
+   "hired": "2022-11-21",
+   "began": {
+    "year": 2024,
+    "pay": 58997.01,
+    "title": "Purchasing Technician"
+   },
    "own": {
     "2024": 58997.01,
     "2025": 62057.57,
@@ -7494,6 +8489,7 @@
   },
   {
    "name": "Griffin, Ethel",
+   "person": "griffin-ethel",
    "title": "Mini-Bus Driver",
    "step": "Group 4, step 7",
    "kind": "civilian",
@@ -7508,6 +8504,12 @@
     "pay": 38012.62,
     "same": false
    },
+   "hired": "2017-07-05",
+   "began": {
+    "year": 2020,
+    "pay": 38012.62,
+    "title": "Mini-Bus Driver"
+   },
    "own": {
     "2020": 38012.62,
     "2021": 38896.53,
@@ -7519,23 +8521,8 @@
    }
   },
   {
-   "name": "Guerra, Joseph",
-   "title": "Automotive Equipment Operator",
-   "step": "Group 6, step 5",
-   "kind": "civilian",
-   "scale": "operational",
-   "week": 40,
-   "pay": 58628.32,
-   "then": 48737.32,
-   "next": 61094.03,
-   "note": null,
-   "first": null,
-   "own": {
-    "2026": 58628.32
-   }
-  },
-  {
    "name": "Halpin, Jerry",
+   "person": "halpin-jerry",
    "title": "Town Supervisor",
    "step": null,
    "kind": "elected",
@@ -7546,12 +8533,15 @@
    "next": 110000.0,
    "note": "The office’s salary for 2026 is $118,919. The Supervisor took $110,000.",
    "first": null,
+   "hired": null,
+   "began": null,
    "own": {
     "2026": 110000.0
    }
   },
   {
    "name": "Halpin, Robin",
+   "person": "halpin-robin",
    "title": "Senior Account Clerk",
    "step": "Group 11, step 17",
    "kind": "civilian",
@@ -7566,6 +8556,12 @@
     "pay": 50204.59,
     "same": false
    },
+   "hired": "2011-06-20",
+   "began": {
+    "year": 2013,
+    "pay": 42200.33,
+    "title": "Account Clerk Typist"
+   },
    "own": {
     "2019": 50204.59,
     "2020": 53071.13,
@@ -7579,6 +8575,7 @@
   },
   {
    "name": "Harden, Jordan",
+   "person": "harden-jordan",
    "title": "Assistant Recreation Program Coordinator",
    "step": "Group 3, step 10",
    "kind": "civilian",
@@ -7593,6 +8590,12 @@
     "pay": 45228.07,
     "same": false
    },
+   "hired": "2007-06-06",
+   "began": {
+    "year": 2018,
+    "pay": 43991.99,
+    "title": "Recreation Leader"
+   },
    "own": {
     "2019": 45228.07,
     "2020": 46373.39,
@@ -7606,6 +8609,7 @@
   },
   {
    "name": "Hartmann, Joseph",
+   "person": "hartmann-joseph",
    "title": "Wastewater Treatment Plant Operator Trainee",
    "step": "Group 9, step 4",
    "kind": "civilian",
@@ -7620,6 +8624,12 @@
     "pay": 56111.91,
     "same": false
    },
+   "hired": "2024",
+   "began": {
+    "year": 2025,
+    "pay": 56111.91,
+    "title": "Wastewater Treatment Plant Operator Trainee"
+   },
    "own": {
     "2025": 56111.91,
     "2026": 60246.55
@@ -7627,6 +8637,7 @@
   },
   {
    "name": "Hayes, Jarrod",
+   "person": "hayes-jarrod",
    "title": "Construction Equipment Operator",
    "step": "Group 9, step 14",
    "kind": "civilian",
@@ -7641,6 +8652,12 @@
     "pay": 55359.83,
     "same": false
    },
+   "hired": "2007-06-11",
+   "began": {
+    "year": 2009,
+    "pay": 43093.09,
+    "title": "Automotive Equipment Operator"
+   },
    "own": {
     "2019": 55359.83,
     "2020": 56556.12,
@@ -7654,6 +8671,7 @@
   },
   {
    "name": "Hazzard, Rebecca",
+   "person": "hazzard-rebecca",
    "title": "Senior Assessment Clerk",
    "step": "Group 9, step 9",
    "kind": "civilian",
@@ -7668,6 +8686,12 @@
     "pay": 48868.74,
     "same": false
    },
+   "hired": "2014-07-07",
+   "began": {
+    "year": 2015,
+    "pay": 44214.59,
+    "title": "Justice Court Clerk"
+   },
    "own": {
     "2019": 48868.74,
     "2020": 49980.92,
@@ -7681,6 +8705,7 @@
   },
   {
    "name": "Heller, Branden",
+   "person": "heller-branden",
    "title": "Police Officer",
    "step": "Top step",
    "kind": "police",
@@ -7694,6 +8719,12 @@
     "year": 2019,
     "pay": 124727.29,
     "same": true
+   },
+   "hired": "2004-05-10",
+   "began": {
+    "year": 2011,
+    "pay": 58670.0,
+    "title": "Police Officer"
    },
    "own": {
     "2019": 124727.29,
@@ -7708,6 +8739,7 @@
   },
   {
    "name": "Henderson, Damion",
+   "person": "henderson-damion",
    "title": "Custodial Worker II",
    "step": "Group 3, step 6",
    "kind": "civilian",
@@ -7722,6 +8754,12 @@
     "pay": 47383.88,
     "same": false
    },
+   "hired": "2023-10-30",
+   "began": {
+    "year": 2024,
+    "pay": 47383.88,
+    "title": "Custodial Worker I"
+   },
    "own": {
     "2024": 47383.88,
     "2025": 49596.8,
@@ -7730,6 +8768,7 @@
   },
   {
    "name": "Henry, Michael",
+   "person": "henry-michael",
    "title": "Detective, grade I",
    "step": null,
    "kind": "police",
@@ -7743,6 +8782,12 @@
     "year": 2019,
     "pay": 139186.21,
     "same": true
+   },
+   "hired": "1996-08-27",
+   "began": {
+    "year": 2009,
+    "pay": 104461.0,
+    "title": "Detective Grade III"
    },
    "own": {
     "2019": 139186.21,
@@ -7757,6 +8802,7 @@
   },
   {
    "name": "Higgins, Devon",
+   "person": "higgins-devon",
    "title": "Deputy Town Supervisor",
    "step": null,
    "kind": "manager",
@@ -7771,6 +8817,12 @@
     "pay": 65384.0,
     "same": false
    },
+   "hired": "2020-01-01",
+   "began": {
+    "year": 2020,
+    "pay": 65384.0,
+    "title": "Executive Assistant"
+   },
    "own": {
     "2020": 65384.0,
     "2021": 84554.62,
@@ -7783,6 +8835,7 @@
   },
   {
    "name": "Hodun, Heather",
+   "person": "hodun-heather",
    "title": "Principal Office Assistant",
    "step": "Group 11, step 6A",
    "kind": "civilian",
@@ -7797,6 +8850,12 @@
     "pay": 37478.64,
     "same": false
    },
+   "hired": "2021-03-29",
+   "began": {
+    "year": 2022,
+    "pay": 37478.64,
+    "title": "Office Assistant"
+   },
    "own": {
     "2022": 37478.64,
     "2023": 41913.17,
@@ -7807,6 +8866,7 @@
   },
   {
    "name": "Hodun, Mark",
+   "person": "hodun-mark",
    "title": "Wastewater Treatment Plant Operator Trainee",
    "step": "Group 9, step 5A",
    "kind": "civilian",
@@ -7821,6 +8881,12 @@
     "pay": 48154.24,
     "same": false
    },
+   "hired": "2021-10-12",
+   "began": {
+    "year": 2022,
+    "pay": 48154.24,
+    "title": "Maintenance Mechanic II"
+   },
    "own": {
     "2022": 48154.24,
     "2023": 53428.5,
@@ -7831,6 +8897,7 @@
   },
   {
    "name": "Hoffman, Daniel",
+   "person": "hoffman-daniel",
    "title": "Police Officer",
    "step": "Top step",
    "kind": "police",
@@ -7845,6 +8912,12 @@
     "pay": 58534.4,
     "same": false
    },
+   "hired": "2016-11-28",
+   "began": {
+    "year": 2020,
+    "pay": 58534.4,
+    "title": "Police Officer"
+   },
    "own": {
     "2020": 58534.4,
     "2021": 73590.1,
@@ -7857,6 +8930,7 @@
   },
   {
    "name": "Hogan, Daniel",
+   "person": "hogan-daniel",
    "title": "Detective, grade II",
    "step": null,
    "kind": "police",
@@ -7871,6 +8945,12 @@
     "pay": 124727.29,
     "same": false
    },
+   "hired": "2012-12-17",
+   "began": {
+    "year": 2013,
+    "pay": 39493.0,
+    "title": "Police Officer"
+   },
    "own": {
     "2019": 124727.29,
     "2020": 126598.2,
@@ -7884,6 +8964,7 @@
   },
   {
    "name": "Horl, Dennis",
+   "person": "horl-dennis",
    "title": "Maintenance Mechanic II",
    "step": "Group 7, starting step",
    "kind": "civilian",
@@ -7894,12 +8975,15 @@
    "next": 59167.28,
    "note": null,
    "first": null,
+   "hired": "2025",
+   "began": null,
    "own": {
     "2026": 56748.57
    }
   },
   {
    "name": "Howard, Erik",
+   "person": "howard-erik",
    "title": "Town Attorney",
    "step": null,
    "kind": "manager",
@@ -7914,6 +8998,12 @@
     "pay": 91125.0,
     "same": false
    },
+   "hired": "2017-06-19",
+   "began": {
+    "year": 2018,
+    "pay": 90000.0,
+    "title": "Deputy Town Attorney"
+   },
    "own": {
     "2019": 91125.0,
     "2020": 94325.63,
@@ -7927,6 +9017,7 @@
   },
   {
    "name": "Hubbard, Gina",
+   "person": "hubbard-gina",
    "title": "Senior Account Clerk",
    "step": "Group 11, step 16",
    "kind": "civilian",
@@ -7941,6 +9032,12 @@
     "pay": 55472.02,
     "same": false
    },
+   "hired": "2001-08-27",
+   "began": {
+    "year": 2009,
+    "pay": 45033.51,
+    "title": "Account Clerk Typist"
+   },
    "own": {
     "2019": 55472.02,
     "2020": 56617.87,
@@ -7954,6 +9051,7 @@
   },
   {
    "name": "Hubbard, Jason",
+   "person": "hubbard-jason",
    "title": "Senior Water Treatment Plant Operator IIB",
    "step": "Group 16, step 17A",
    "kind": "civilian",
@@ -7968,6 +9066,12 @@
     "pay": 68702.95,
     "same": false
    },
+   "hired": "1999-02-08",
+   "began": {
+    "year": 2009,
+    "pay": 55206.34,
+    "title": "Water Treatment Plant Operator IIB"
+   },
    "own": {
     "2019": 68702.95,
     "2020": 70129.79,
@@ -7981,6 +9085,7 @@
   },
   {
    "name": "Hubbard, Robert",
+   "person": "hubbard-robert",
    "title": "Maintenance Mechanic II",
    "step": "Group 7, step 19",
    "kind": "civilian",
@@ -7995,6 +9100,12 @@
     "pay": 62995.65,
     "same": false
    },
+   "hired": "1994-09-12",
+   "began": {
+    "year": 2009,
+    "pay": 51398.51,
+    "title": "Maintenance Mechanic II"
+   },
    "own": {
     "2019": 62995.65,
     "2020": 64268.29,
@@ -8008,6 +9119,7 @@
   },
   {
    "name": "Hulse, Lori",
+   "person": "hulse-lori",
    "title": "Town Justice",
    "step": null,
    "kind": "elected",
@@ -8021,6 +9133,12 @@
     "year": 2019,
     "pay": 84571.0,
     "same": true
+   },
+   "hired": "2016-01-01",
+   "began": {
+    "year": 2016,
+    "pay": 75093.0,
+    "title": "Town Justice"
    },
    "own": {
     "2019": 84571.0,
@@ -8035,6 +9153,7 @@
   },
   {
    "name": "Hulse, Pamla",
+   "person": "hulse-pamla",
    "title": "Code Compliance Coordinator",
    "step": "Group 4, step 4",
    "kind": "civilian",
@@ -8049,6 +9168,12 @@
     "pay": 60176.95,
     "same": false
    },
+   "hired": "2024",
+   "began": {
+    "year": 2025,
+    "pay": 60176.95,
+    "title": "Code Compliance Coordinator"
+   },
    "own": {
     "2025": 60176.95,
     "2026": 64798.72
@@ -8056,6 +9181,7 @@
   },
   {
    "name": "Hurley, Danielle",
+   "person": "hurley-danielle",
    "title": "Deputy Town Attorney",
    "step": null,
    "kind": "manager",
@@ -8070,6 +9196,12 @@
     "pay": 115000.0,
     "same": true
    },
+   "hired": "2022-04-25",
+   "began": {
+    "year": 2023,
+    "pay": 115000.0,
+    "title": "Deputy Town Attorney"
+   },
    "own": {
     "2023": 115000.0,
     "2024": 126189.14,
@@ -8079,6 +9211,7 @@
   },
   {
    "name": "Inghingolo, Michael",
+   "person": "inghingolo-michael",
    "title": "Building Inspector",
    "step": "Group 6, step 7A",
    "kind": "civilian",
@@ -8093,6 +9226,12 @@
     "pay": 63704.61,
     "same": false
    },
+   "hired": "2017-11-13",
+   "began": {
+    "year": 2018,
+    "pay": 60967.08,
+    "title": "Building Inspector"
+   },
    "own": {
     "2019": 63704.61,
     "2020": 65339.24,
@@ -8106,6 +9245,7 @@
   },
   {
    "name": "Isgro, Dino",
+   "person": "isgro-dino",
    "title": "Police Lieutenant",
    "step": null,
    "kind": "police",
@@ -8120,6 +9260,12 @@
     "pay": 133819.59,
     "same": false
    },
+   "hired": "2005-09-12",
+   "began": {
+    "year": 2009,
+    "pay": 86688.0,
+    "title": "Police Officer"
+   },
    "own": {
     "2019": 133819.59,
     "2020": 137902.74,
@@ -8133,6 +9279,7 @@
   },
   {
    "name": "Jaeger, Billie Jo",
+   "person": "jaeger-billie",
    "title": "Account Clerk",
    "step": "Group 9, step 17A",
    "kind": "civilian",
@@ -8147,6 +9294,12 @@
     "pay": 54301.48,
     "same": false
    },
+   "hired": "1999-08-23",
+   "began": {
+    "year": 2009,
+    "pay": 43971.15,
+    "title": "Account Clerk Typist"
+   },
    "own": {
     "2019": 54301.48,
     "2020": 55435.62,
@@ -8160,6 +9313,7 @@
   },
   {
    "name": "Jones, Jeremy",
+   "person": "jones-jeremy",
    "title": "Building Plans Examiner",
    "step": "Group 5, starting step",
    "kind": "civilian",
@@ -8170,12 +9324,15 @@
    "next": 70865.23,
    "note": null,
    "first": null,
+   "hired": "2025",
+   "began": null,
    "own": {
     "2026": 68161.2
    }
   },
   {
    "name": "Kaiser, Louis",
+   "person": "kaiser-louis",
    "title": "Automotive Equipment Operator",
    "step": "Group 6, step 7",
    "kind": "civilian",
@@ -8190,6 +9347,12 @@
     "pay": 47154.41,
     "same": false
    },
+   "hired": "2020-10-13",
+   "began": {
+    "year": 2021,
+    "pay": 47154.41,
+    "title": "Automotive Equipment Operator"
+   },
    "own": {
     "2021": 47154.41,
     "2022": 48556.76,
@@ -8201,6 +9364,7 @@
   },
   {
    "name": "Keating, Liam",
+   "person": "keating-liam",
    "title": "Fire Marshal I",
    "step": "Group 6, step 8A",
    "kind": "civilian",
@@ -8215,6 +9379,12 @@
     "pay": 57840.21,
     "same": false
    },
+   "hired": "2023-01-03",
+   "began": {
+    "year": 2023,
+    "pay": 57840.21,
+    "title": "Fire Prevention Inspector"
+   },
    "own": {
     "2023": 57840.21,
     "2024": 58997.01,
@@ -8224,6 +9394,7 @@
   },
   {
    "name": "Keegan, William",
+   "person": "keegan-william",
    "title": "Police Officer",
    "step": "Top step",
    "kind": "police",
@@ -8237,6 +9408,12 @@
     "year": 2019,
     "pay": 124727.29,
     "same": true
+   },
+   "hired": "2006-09-11",
+   "began": {
+    "year": 2009,
+    "pay": 62253.0,
+    "title": "Police Officer"
    },
    "own": {
     "2019": 124727.29,
@@ -8251,6 +9428,7 @@
   },
   {
    "name": "Kellar, John",
+   "person": "kellar-john",
    "title": "Water Treatment Plant Operator IIB",
    "step": "Group 15, step 15",
    "kind": "civilian",
@@ -8265,6 +9443,12 @@
     "pay": 64308.09,
     "same": false
    },
+   "hired": "2005-05-09",
+   "began": {
+    "year": 2009,
+    "pay": 51340.47,
+    "title": "Water Treatment Plant Operator IIB"
+   },
    "own": {
     "2019": 64308.09,
     "2020": 65690.97,
@@ -8278,6 +9462,7 @@
   },
   {
    "name": "Keller, Daniel",
+   "person": "keller-daniel",
    "title": "Senior Water Treatment Plant Operator IB",
    "step": "Group 17, step 18",
    "kind": "civilian",
@@ -8292,6 +9477,12 @@
     "pay": 56250.82,
     "same": false
    },
+   "hired": "2016-08-21",
+   "began": {
+    "year": 2017,
+    "pay": 47868.33,
+    "title": "Water Treatment Plant Operator Trainee"
+   },
    "own": {
     "2019": 56250.82,
     "2020": 57553.13,
@@ -8305,6 +9496,7 @@
   },
   {
    "name": "Keller, Elizabeth",
+   "person": "keller-elizabeth",
    "title": "Community Development Program Analyst",
    "step": "Group 4, step 8A",
    "kind": "civilian",
@@ -8319,6 +9511,12 @@
     "pay": 54993.99,
     "same": false
    },
+   "hired": "2000-05-27",
+   "began": {
+    "year": 2017,
+    "pay": 51435.37,
+    "title": "Community Relations Specialist"
+   },
    "own": {
     "2019": 54993.99,
     "2020": 56394.05,
@@ -8332,6 +9530,7 @@
   },
   {
    "name": "Kern, Robert",
+   "person": "kern-robert",
    "title": "Council member",
    "step": null,
    "kind": "elected",
@@ -8346,6 +9545,12 @@
     "pay": 48955.0,
     "same": true
    },
+   "hired": "2022-01-01",
+   "began": {
+    "year": 2022,
+    "pay": 48955.0,
+    "title": "Councilman"
+   },
    "own": {
     "2022": 48955.0,
     "2023": 48955.0,
@@ -8356,6 +9561,7 @@
   },
   {
    "name": "Kirsch, Alex",
+   "person": "kirsch-alex",
    "title": "Senior Wastewater Treatment Plant Operator IIIA",
    "step": "Group 18, step 8A",
    "kind": "civilian",
@@ -8370,6 +9576,12 @@
     "pay": 49811.68,
     "same": false
    },
+   "hired": "2020-01-02",
+   "began": {
+    "year": 2021,
+    "pay": 49811.68,
+    "title": "Wastewater Treatment Plant Operator Trainee"
+   },
    "own": {
     "2021": 49811.68,
     "2022": 55858.67,
@@ -8381,6 +9593,7 @@
   },
   {
    "name": "Kitz, Michael",
+   "person": "kitz-michael",
    "title": "Police Officer",
    "step": "Top step",
    "kind": "police",
@@ -8394,6 +9607,12 @@
     "year": 2019,
     "pay": 84492.53,
     "same": false
+   },
+   "hired": "2016-09-19",
+   "began": {
+    "year": 2017,
+    "pay": 53539.97,
+    "title": "Police Officer"
    },
    "own": {
     "2019": 84492.53,
@@ -8408,6 +9627,7 @@
   },
   {
    "name": "Klein, Charles",
+   "person": "klein-charles",
    "title": "Senior Cook",
    "step": "Group 4, step 13",
    "kind": "civilian",
@@ -8422,6 +9642,12 @@
     "pay": 40599.42,
     "same": false
    },
+   "hired": "2016-06-13",
+   "began": {
+    "year": 2017,
+    "pay": 38831.43,
+    "title": "Senior Cook"
+   },
    "own": {
     "2019": 40599.42,
     "2020": 41504.2,
@@ -8435,6 +9661,7 @@
   },
   {
    "name": "Kolyer, Zachary",
+   "person": "kolyer-zachary",
    "title": "Police Officer",
    "step": "3rd year",
    "kind": "police",
@@ -8449,6 +9676,12 @@
     "pay": 66166.97,
     "same": false
    },
+   "hired": "2022-05-02",
+   "began": {
+    "year": 2024,
+    "pay": 66166.97,
+    "title": "Police Officer"
+   },
    "own": {
     "2024": 66166.97,
     "2025": 83593.63,
@@ -8457,6 +9690,7 @@
   },
   {
    "name": "Kornafel, Cheryl",
+   "person": "kornafel-cheryl",
    "title": "Account Clerk",
    "step": "Group 9, step 19",
    "kind": "civilian",
@@ -8469,7 +9703,13 @@
    "first": {
     "year": 2019,
     "pay": 61910.0,
-    "same": false
+    "same": true
+   },
+   "hired": "2005-03-07",
+   "began": {
+    "year": 2009,
+    "pay": 49147.55,
+    "title": "Budget Technician"
    },
    "own": {
     "2019": 61910.0,
@@ -8484,6 +9724,7 @@
   },
   {
    "name": "Krause, William",
+   "person": "krause-william",
    "title": "Police Officer",
    "step": "3rd year",
    "kind": "police",
@@ -8498,6 +9739,12 @@
     "pay": 66166.97,
     "same": false
    },
+   "hired": "2023-08-29",
+   "began": {
+    "year": 2024,
+    "pay": 66166.97,
+    "title": "Police Officer"
+   },
    "own": {
     "2024": 66166.97,
     "2025": 83593.63,
@@ -8506,6 +9753,7 @@
   },
   {
    "name": "Kreymborg, Henry",
+   "person": "kreymborg-henry",
    "title": "Network and Systems Coordinator",
    "step": null,
    "kind": "manager",
@@ -8520,6 +9768,12 @@
     "pay": 83407.92,
     "same": false
    },
+   "hired": "2020-04-22",
+   "began": {
+    "year": 2021,
+    "pay": 83407.92,
+    "title": "Network and Systems Administrator"
+   },
    "own": {
     "2021": 83407.92,
     "2022": 84863.27,
@@ -8531,6 +9785,7 @@
   },
   {
    "name": "LaRocco, Paul",
+   "person": "larocco-paul",
    "title": "Water Treatment Plant Operator Trainee",
    "step": "Group 9, starting step",
    "kind": "civilian",
@@ -8541,12 +9796,15 @@
    "next": 61202.5,
    "note": null,
    "first": null,
+   "hired": "2025",
+   "began": null,
    "own": {
     "2026": 58734.15
    }
   },
   {
    "name": "Laporte, Raymond",
+   "person": "laporte-raymond",
    "title": "Police Officer",
    "step": "Top step",
    "kind": "police",
@@ -8560,6 +9818,12 @@
     "year": 2019,
     "pay": 124727.29,
     "same": true
+   },
+   "hired": "2008-10-20",
+   "began": {
+    "year": 2009,
+    "pay": 35096.0,
+    "title": "Police Officer"
    },
    "own": {
     "2019": 124727.29,
@@ -8574,6 +9838,7 @@
   },
   {
    "name": "Lazar, Anthony",
+   "person": "lazar-anthony",
    "title": "Police Officer",
    "step": "2nd year",
    "kind": "police",
@@ -8588,6 +9853,12 @@
     "pay": 67821.14,
     "same": false
    },
+   "hired": "2024",
+   "began": {
+    "year": 2025,
+    "pay": 67821.14,
+    "title": "Police Officer"
+   },
    "own": {
     "2025": 67821.14,
     "2026": 88233.47
@@ -8595,6 +9866,7 @@
   },
   {
    "name": "LeCann, Vanessa",
+   "person": "lecann-vanessa",
    "title": "Deputy Town Clerk",
    "step": null,
    "kind": "manager",
@@ -8609,6 +9881,12 @@
     "pay": 55000.0,
     "same": true
    },
+   "hired": "2024",
+   "began": {
+    "year": 2025,
+    "pay": 55000.0,
+    "title": "Deputy Town Clerk"
+   },
    "own": {
     "2025": 55000.0,
     "2026": 58661.49
@@ -8616,6 +9894,7 @@
   },
   {
    "name": "Lennon, Patrick",
+   "person": "lennon-patrick",
    "title": "Police Officer",
    "step": "Top step",
    "kind": "police",
@@ -8629,6 +9908,12 @@
     "year": 2019,
     "pay": 124727.29,
     "same": true
+   },
+   "hired": "2005-05-09",
+   "began": {
+    "year": 2009,
+    "pay": 62253.0,
+    "title": "Police Officer"
    },
    "own": {
     "2019": 124727.29,
@@ -8643,6 +9928,7 @@
   },
   {
    "name": "Leonardi, William",
+   "person": "leonardi-william",
    "title": "Police Officer",
    "step": "2nd year",
    "kind": "police",
@@ -8657,6 +9943,12 @@
     "pay": 67821.14,
     "same": false
    },
+   "hired": "2019-05-23",
+   "began": {
+    "year": 2025,
+    "pay": 67821.14,
+    "title": "Police Officer"
+   },
    "own": {
     "2025": 67821.14,
     "2026": 88233.47
@@ -8664,6 +9956,7 @@
   },
   {
    "name": "Lescenski, Christopher",
+   "person": "lescenski-christopher",
    "title": "Construction Equipment Operator",
    "step": "Group 9, step 14A",
    "kind": "civilian",
@@ -8678,6 +9971,12 @@
     "pay": 53761.38,
     "same": false
    },
+   "hired": "2007-02-26",
+   "began": {
+    "year": 2009,
+    "pay": 43093.09,
+    "title": "Automotive Equipment Operator"
+   },
    "own": {
     "2019": 53761.38,
     "2020": 54933.29,
@@ -8691,6 +9990,7 @@
   },
   {
    "name": "Levanti, Salvatore",
+   "person": "levanti-salvatore",
    "title": "Wastewater Treatment Plant Operator Trainee",
    "step": "Group 9, starting step",
    "kind": "civilian",
@@ -8701,12 +10001,15 @@
    "next": 61202.5,
    "note": null,
    "first": null,
+   "hired": "2025",
+   "began": null,
    "own": {
     "2026": 58734.15
    }
   },
   {
    "name": "Levanti, Samantha",
+   "person": "levanti-samantha",
    "title": "Account Clerk",
    "step": "Group 9, starting step",
    "kind": "civilian",
@@ -8717,12 +10020,15 @@
    "next": 54604.68,
    "note": null,
    "first": null,
+   "hired": "2025",
+   "began": null,
    "own": {
     "2026": 52297.25
    }
   },
   {
    "name": "Liles, Charles",
+   "person": "liles-charles",
    "title": "Automotive Equipment Operator",
    "step": "Group 6, step 5A",
    "kind": "civilian",
@@ -8737,6 +10043,12 @@
     "pay": 56008.16,
     "same": false
    },
+   "hired": "2024",
+   "began": {
+    "year": 2025,
+    "pay": 56008.16,
+    "title": "Automotive Equipment Operator"
+   },
    "own": {
     "2025": 56008.16,
     "2026": 59343.94
@@ -8744,6 +10056,7 @@
   },
   {
    "name": "Linnen, Brian",
+   "person": "linnen-brian",
    "title": "Custodial Worker III",
    "step": "Group 7, step 9A",
    "kind": "civilian",
@@ -8758,6 +10071,12 @@
     "pay": 42814.08,
     "same": false
    },
+   "hired": "2021-11-22",
+   "began": {
+    "year": 2022,
+    "pay": 42814.08,
+    "title": "Custodial Worker I"
+   },
    "own": {
     "2022": 42814.08,
     "2023": 47062.84,
@@ -8768,6 +10087,7 @@
   },
   {
    "name": "Lipinsky, Eric",
+   "person": "lipinsky-eric",
    "title": "Police Officer",
    "step": "Top step",
    "kind": "police",
@@ -8781,6 +10101,12 @@
     "year": 2019,
     "pay": 124727.29,
     "same": true
+   },
+   "hired": "2007-12-26",
+   "began": {
+    "year": 2009,
+    "pay": 54243.0,
+    "title": "Police Officer"
    },
    "own": {
     "2019": 124727.29,
@@ -8795,6 +10121,7 @@
   },
   {
    "name": "Lipinsky, Meredith",
+   "person": "lipinsky-meredith",
    "title": "Assessor",
    "step": null,
    "kind": "elected",
@@ -8809,6 +10136,12 @@
     "pay": 83846.0,
     "same": true
    },
+   "hired": "2020-01-01",
+   "began": {
+    "year": 2020,
+    "pay": 83846.0,
+    "title": "Assessor"
+   },
    "own": {
     "2020": 83846.0,
     "2021": 83846.0,
@@ -8821,6 +10154,7 @@
   },
   {
    "name": "Lopez, Patricia",
+   "person": "lopez-patricia",
    "title": "Public Safety Dispatcher I",
    "step": "Group 1, step 9A",
    "kind": "civilian",
@@ -8835,6 +10169,12 @@
     "pay": 48362.68,
     "same": false
    },
+   "hired": "2017-02-19",
+   "began": {
+    "year": 2018,
+    "pay": 46506.34,
+    "title": "Public Safety Dispatcher I"
+   },
    "own": {
     "2019": 48362.68,
     "2020": 49490.19,
@@ -8848,6 +10188,7 @@
   },
   {
    "name": "Loszewski, Patryk",
+   "person": "loszewski-patryk",
    "title": "Police Officer",
    "step": "Top step",
    "kind": "police",
@@ -8861,6 +10202,12 @@
     "year": 2019,
     "pay": 124727.29,
     "same": true
+   },
+   "hired": "2012-12-17",
+   "began": {
+    "year": 2013,
+    "pay": 39493.0,
+    "title": "Police Officer"
    },
    "own": {
     "2019": 124727.29,
@@ -8875,6 +10222,7 @@
   },
   {
    "name": "Luppens, James",
+   "person": "luppens-james",
    "title": "Police Officer",
    "step": "4th year",
    "kind": "police",
@@ -8889,6 +10237,12 @@
     "pay": 46736.47,
     "same": false
    },
+   "hired": "2021-10-25",
+   "began": {
+    "year": 2022,
+    "pay": 46736.47,
+    "title": "Police Officer"
+   },
    "own": {
     "2022": 46736.47,
     "2023": 64553.14,
@@ -8899,6 +10253,7 @@
   },
   {
    "name": "Mabanta, Kristen",
+   "person": "mabanta-kristen",
    "title": "Justice Court Clerk",
    "step": "Group 11, step 5A",
    "kind": "civilian",
@@ -8909,11 +10264,18 @@
    "next": 61247.52,
    "note": null,
    "first": {
-    "year": 2023,
-    "pay": 51985.78,
+    "year": 2022,
+    "pay": 46819.09,
     "same": false
    },
+   "hired": "2021-10-25",
+   "began": {
+    "year": 2022,
+    "pay": 46819.09,
+    "title": "Justice Court Clerk"
+   },
    "own": {
+    "2022": 46819.09,
     "2023": 51985.78,
     "2024": 53701.63,
     "2025": 55465.32,
@@ -8922,6 +10284,7 @@
   },
   {
    "name": "MacIntosh, George",
+   "person": "macintosh-george",
    "title": "Maintenance Mechanic IV",
    "step": "Group 12, step 8",
    "kind": "civilian",
@@ -8936,6 +10299,12 @@
     "pay": 53899.36,
     "same": false
    },
+   "hired": "2019-08-20",
+   "began": {
+    "year": 2021,
+    "pay": 53899.36,
+    "title": "Maintenance Mechanic IV"
+   },
    "own": {
     "2021": 53899.36,
     "2022": 54747.97,
@@ -8947,6 +10316,7 @@
   },
   {
    "name": "Maccagli, Elizabeth",
+   "person": "maccagli-elizabeth",
    "title": "Youth Counselor",
    "step": "Group 4, step 15",
    "kind": "civilian",
@@ -8961,6 +10331,12 @@
     "pay": 62569.27,
     "same": false
    },
+   "hired": "2007-01-01",
+   "began": {
+    "year": 2009,
+    "pay": 49147.55,
+    "title": "Youth Counselor"
+   },
    "own": {
     "2019": 62569.27,
     "2020": 64045.08,
@@ -8974,6 +10350,7 @@
   },
   {
    "name": "Mackie, Sean",
+   "person": "mackie-sean",
    "title": "Police Officer",
    "step": "Top step",
    "kind": "police",
@@ -8987,6 +10364,12 @@
     "year": 2019,
     "pay": 124727.29,
     "same": true
+   },
+   "hired": "2010-07-07",
+   "began": {
+    "year": 2011,
+    "pay": 58670.0,
+    "title": "Police Officer"
    },
    "own": {
     "2019": 124727.29,
@@ -9001,6 +10384,7 @@
   },
   {
    "name": "Magee, Penelope",
+   "person": "magee-penelope",
    "title": "Mini-Bus Driver",
    "step": "Group 4, step 12",
    "kind": "civilian",
@@ -9011,11 +10395,19 @@
    "next": 57357.25,
    "note": null,
    "first": {
-    "year": 2021,
-    "pay": 41415.46,
+    "year": 2019,
+    "pay": 39611.69,
     "same": false
    },
+   "hired": "2015-06-08",
+   "began": {
+    "year": 2016,
+    "pay": 35393.74,
+    "title": "Bus Driver"
+   },
    "own": {
+    "2019": 39611.69,
+    "2020": 40506.61,
     "2021": 41415.46,
     "2022": 42024.04,
     "2023": 46155.54,
@@ -9026,6 +10418,7 @@
   },
   {
    "name": "Maichin, Jordyn",
+   "person": "maichin-jordyn",
    "title": "Public Safety Dispatcher I",
    "step": "Group 1, step 5A",
    "kind": "civilian",
@@ -9036,25 +10429,34 @@
    "next": 62890.27,
    "note": null,
    "first": null,
+   "hired": "2025",
+   "began": null,
    "own": {
     "2026": 60380.75
    }
   },
   {
    "name": "Maiorana, Joseph",
+   "person": "maiorana-joseph",
    "title": "Assistant Community Development Project Supervisor",
    "step": "Group 9, step 16",
    "kind": "civilian",
    "scale": "administrative",
    "week": 35,
    "pay": 125438.34,
-   "then": 107367.96,
+   "then": null,
    "next": 129574.3,
-   "note": null,
+   "note": "Moved to a different pay group since 2019.",
    "first": {
     "year": 2019,
     "pay": 94100.11,
     "same": false
+   },
+   "hired": "1994-10-31",
+   "began": {
+    "year": 2009,
+    "pay": 73792.83,
+    "title": "Assistant Community Development Project Supervisor"
    },
    "own": {
     "2019": 94100.11,
@@ -9069,6 +10471,7 @@
   },
   {
    "name": "Mammina, Nicholas",
+   "person": "mammina-nicholas",
    "title": "Automotive Equipment Operator",
    "step": "Group 6, step 5A",
    "kind": "civilian",
@@ -9083,6 +10486,12 @@
     "pay": 56008.16,
     "same": false
    },
+   "hired": "2019-05-22",
+   "began": {
+    "year": 2025,
+    "pay": 56008.16,
+    "title": "Automotive Equipment Operator"
+   },
    "own": {
     "2025": 56008.16,
     "2026": 59343.94
@@ -9090,6 +10499,7 @@
   },
   {
    "name": "Mancini, Frank",
+   "person": "mancini-frank",
    "title": "Water District Superintendent",
    "step": null,
    "kind": "manager",
@@ -9102,7 +10512,13 @@
    "first": {
     "year": 2020,
     "pay": 150000.0,
-    "same": false
+    "same": true
+   },
+   "hired": "2019-08-26",
+   "began": {
+    "year": 2020,
+    "pay": 150000.0,
+    "title": "Water District Superintendent"
    },
    "own": {
     "2020": 150000.0,
@@ -9116,6 +10532,7 @@
   },
   {
    "name": "Marshak, Dionne",
+   "person": "marshak-dionne",
    "title": "Personnel Assistant",
    "step": null,
    "kind": "manager",
@@ -9130,6 +10547,12 @@
     "pay": 60000.0,
     "same": true
    },
+   "hired": "2019-11-25",
+   "began": {
+    "year": 2020,
+    "pay": 60000.0,
+    "title": "Personnel Assistant"
+   },
    "own": {
     "2020": 60000.0,
     "2021": 61350.0,
@@ -9142,6 +10565,7 @@
   },
   {
    "name": "Mauceri, Charles",
+   "person": "mauceri-charles",
    "title": "Detective, grade I",
    "step": null,
    "kind": "police",
@@ -9156,6 +10580,12 @@
     "pay": 136582.59,
     "same": false
    },
+   "hired": "2001-06-08",
+   "began": {
+    "year": 2009,
+    "pay": 98907.0,
+    "title": "Police Officer"
+   },
    "own": {
     "2019": 136582.59,
     "2020": 138631.33,
@@ -9169,6 +10599,7 @@
   },
   {
    "name": "May, Nicholas",
+   "person": "may-nicholas",
    "title": "Water Treatment Plant Operator IIB",
    "step": "Group 15, step 4",
    "kind": "civilian",
@@ -9181,7 +10612,13 @@
    "first": {
     "year": 2019,
     "pay": 55518.34,
-    "same": false
+    "same": true
+   },
+   "hired": "2017-04-10",
+   "began": {
+    "year": 2018,
+    "pay": 48227.35,
+    "title": "Water Treatment Plant Operator Trainee"
    },
    "own": {
     "2019": 55518.34,
@@ -9194,6 +10631,7 @@
   },
   {
    "name": "McGarrity, Brian",
+   "person": "mcgarrity-brian",
    "title": "Automotive Equipment Operator",
    "step": "Group 6, step 5",
    "kind": "civilian",
@@ -9204,12 +10642,15 @@
    "next": 61094.03,
    "note": null,
    "first": null,
+   "hired": "2025",
+   "began": null,
    "own": {
     "2026": 58628.32
    }
   },
   {
    "name": "McKay, Margaret",
+   "person": "mckay-margaret",
    "title": "Account Clerk",
    "step": "Group 9, step 18",
    "kind": "civilian",
@@ -9224,6 +10665,12 @@
     "pay": 53716.21,
     "same": false
    },
+   "hired": "2002-04-08",
+   "began": {
+    "year": 2009,
+    "pay": 43439.97,
+    "title": "Account Clerk Typist"
+   },
    "own": {
     "2019": 53716.21,
     "2020": 54844.5,
@@ -9237,6 +10684,7 @@
   },
   {
    "name": "McKay, Steven",
+   "person": "mckay-steven",
    "title": "Grounds Maintenance Supervisor",
    "step": "Group 16, step 19",
    "kind": "civilian",
@@ -9251,6 +10699,12 @@
     "pay": 70288.6,
     "same": false
    },
+   "hired": "2000-12-18",
+   "began": {
+    "year": 2009,
+    "pay": 55240.18,
+    "title": "Grounds Maintenance Supervisor"
+   },
    "own": {
     "2019": 70288.6,
     "2020": 71696.52,
@@ -9264,6 +10718,7 @@
   },
   {
    "name": "McWilliams, Ryan",
+   "person": "mcwilliams-ryan",
    "title": "Automotive Equipment Operator",
    "step": "Group 6, step 5A",
    "kind": "civilian",
@@ -9278,6 +10733,12 @@
     "pay": 56008.16,
     "same": false
    },
+   "hired": "2024",
+   "began": {
+    "year": 2025,
+    "pay": 56008.16,
+    "title": "Automotive Equipment Operator"
+   },
    "own": {
     "2025": 56008.16,
     "2026": 59343.94
@@ -9285,6 +10746,7 @@
   },
   {
    "name": "Mcdermott, Patrick",
+   "person": "mcdermott-patrick",
    "title": "Detective Sergeant",
    "step": null,
    "kind": "police",
@@ -9299,10 +10761,17 @@
     "pay": 124727.29,
     "same": false
    },
+   "hired": "2006-07-19",
+   "began": {
+    "year": 2009,
+    "pay": 74471.0,
+    "title": "Police Officer"
+   },
    "own": {
     "2019": 124727.29,
     "2020": 135826.88,
     "2021": 138543.42,
+    "2022": 143474.01,
     "2023": 159148.76,
     "2024": 172071.64,
     "2025": 178954.51,
@@ -9311,6 +10780,7 @@
   },
   {
    "name": "Mcguire, Lauren",
+   "person": "mcguire-lauren",
    "title": "Police Officer",
    "step": "5th year",
    "kind": "police",
@@ -9325,6 +10795,12 @@
     "pay": 60899.19,
     "same": false
    },
+   "hired": "2021-04-12",
+   "began": {
+    "year": 2022,
+    "pay": 60899.19,
+    "title": "Police Officer"
+   },
    "own": {
     "2022": 60899.19,
     "2023": 79565.61,
@@ -9335,6 +10811,7 @@
   },
   {
    "name": "Merker, William",
+   "person": "merker-william",
    "title": "Maintenance Mechanic III",
    "step": "Group 12, step 17",
    "kind": "civilian",
@@ -9349,6 +10826,12 @@
     "pay": 57268.79,
     "same": false
    },
+   "hired": "2004-10-04",
+   "began": {
+    "year": 2009,
+    "pay": 46200.92,
+    "title": "Maintenance Mechanic II"
+   },
    "own": {
     "2019": 57268.79,
     "2020": 60861.03,
@@ -9362,6 +10845,7 @@
   },
   {
    "name": "Merrifield, Denise",
+   "person": "merrifield-denise",
    "title": "Council member",
    "step": null,
    "kind": "elected",
@@ -9376,6 +10860,12 @@
     "pay": 82694.0,
     "same": false
    },
+   "hired": "2020-01-01",
+   "began": {
+    "year": 2020,
+    "pay": 82694.0,
+    "title": "Deputy Supervisor"
+   },
    "own": {
     "2020": 82694.0,
     "2024": 48955.0,
@@ -9385,6 +10875,7 @@
   },
   {
    "name": "Messina, Frank",
+   "person": "messina-frank",
    "title": "Grants Analyst",
    "step": "Group 6, step 13",
    "kind": "civilian",
@@ -9399,6 +10890,12 @@
     "pay": 65936.06,
     "same": false
    },
+   "hired": "2009-08-31",
+   "began": {
+    "year": 2010,
+    "pay": 49429.29,
+    "title": "Grants Technician"
+   },
    "own": {
     "2019": 65936.06,
     "2020": 67445.53,
@@ -9412,6 +10909,7 @@
   },
   {
    "name": "Mettrock, James",
+   "person": "mettrock-james",
    "title": "Police Officer",
    "step": "4th year",
    "kind": "police",
@@ -9426,6 +10924,12 @@
     "pay": 64553.14,
     "same": false
    },
+   "hired": "2022-05-02",
+   "began": {
+    "year": 2023,
+    "pay": 64553.14,
+    "title": "Police Officer"
+   },
    "own": {
     "2023": 64553.14,
     "2024": 81554.76,
@@ -9435,6 +10939,7 @@
   },
   {
    "name": "Meyer, Gina",
+   "person": "meyer-gina",
    "title": "Police Officer",
    "step": "1st year",
    "kind": "police",
@@ -9444,13 +10949,25 @@
    "then": 57669.36,
    "next": 75269.17,
    "note": null,
-   "first": null,
+   "first": {
+    "year": 2025,
+    "pay": 52048.66,
+    "same": false
+   },
+   "hired": "2024",
+   "began": {
+    "year": 2025,
+    "pay": 52048.66,
+    "title": "Police Officer"
+   },
    "own": {
+    "2025": 52048.66,
     "2026": 72066.67
    }
   },
   {
    "name": "Miller, Brittany",
+   "person": "miller-brittany",
    "title": "Budget Assistant",
    "step": "Group 3, step 7A",
    "kind": "civilian",
@@ -9465,6 +10982,12 @@
     "pay": 59762.43,
     "same": false
    },
+   "hired": "2022-01-03",
+   "began": {
+    "year": 2024,
+    "pay": 59762.43,
+    "title": "Budget Assistant"
+   },
    "own": {
     "2024": 59762.43,
     "2025": 61810.46,
@@ -9473,6 +10996,7 @@
   },
   {
    "name": "Montalbano, Anthony",
+   "person": "montalbano-anthony",
    "title": "Police Sergeant",
    "step": null,
    "kind": "police",
@@ -9486,6 +11010,12 @@
     "year": 2019,
     "pay": 124727.29,
     "same": false
+   },
+   "hired": "2013-11-17",
+   "began": {
+    "year": 2014,
+    "pay": 52490.22,
+    "title": "Police Officer"
    },
    "own": {
     "2019": 124727.29,
@@ -9500,6 +11030,7 @@
   },
   {
    "name": "Montefusco, Cole",
+   "person": "montefusco-cole",
    "title": "Police Officer",
    "step": "5th year",
    "kind": "police",
@@ -9514,6 +11045,12 @@
     "pay": 60899.19,
     "same": false
    },
+   "hired": "2017-07-18",
+   "began": {
+    "year": 2022,
+    "pay": 60899.19,
+    "title": "Police Officer"
+   },
    "own": {
     "2022": 60899.19,
     "2023": 79565.61,
@@ -9524,6 +11061,7 @@
   },
   {
    "name": "Montella, Michael",
+   "person": "montella-michael",
    "title": "Principal Accountant",
    "step": null,
    "kind": "manager",
@@ -9538,6 +11076,12 @@
     "pay": 91292.24,
     "same": false
    },
+   "hired": "2024",
+   "began": {
+    "year": 2025,
+    "pay": 91292.24,
+    "title": "Senior Accountant"
+   },
    "own": {
     "2025": 91292.24,
     "2026": 108438.75
@@ -9545,6 +11089,7 @@
   },
   {
    "name": "Monti, Thomas",
+   "person": "monti-thomas",
    "title": "Police Officer",
    "step": "5th year",
    "kind": "police",
@@ -9559,6 +11104,12 @@
     "pay": 60899.19,
     "same": false
    },
+   "hired": "2021-11-09",
+   "began": {
+    "year": 2022,
+    "pay": 60899.19,
+    "title": "Police Officer"
+   },
    "own": {
     "2022": 60899.19,
     "2023": 79565.61,
@@ -9569,6 +11120,7 @@
   },
   {
    "name": "Moore, Tammy",
+   "person": "moore-tammy",
    "title": "Principal Office Assistant",
    "step": "Group 11, step 9A",
    "kind": "civilian",
@@ -9583,6 +11135,12 @@
     "pay": 46702.33,
     "same": false
    },
+   "hired": "2020-02-10",
+   "began": {
+    "year": 2021,
+    "pay": 46702.33,
+    "title": "Principal Clerk"
+   },
    "own": {
     "2021": 46702.33,
     "2022": 48081.7,
@@ -9594,6 +11152,7 @@
   },
   {
    "name": "Moreno, Joseph",
+   "person": "moreno-joseph",
    "title": "Construction Equipment Operator",
    "step": "Group 9, step 14",
    "kind": "civilian",
@@ -9608,6 +11167,12 @@
     "pay": 54723.52,
     "same": false
    },
+   "hired": "2008-02-25",
+   "began": {
+    "year": 2009,
+    "pay": 41953.16,
+    "title": "Automotive Equipment Operator"
+   },
    "own": {
     "2019": 54723.52,
     "2020": 55913.43,
@@ -9621,6 +11186,7 @@
   },
   {
    "name": "Morris, John",
+   "person": "morris-john",
    "title": "Police Officer",
    "step": "Top step",
    "kind": "police",
@@ -9634,6 +11200,12 @@
     "year": 2019,
     "pay": 124727.29,
     "same": true
+   },
+   "hired": "2002-04-22",
+   "began": {
+    "year": 2009,
+    "pay": 98907.0,
+    "title": "Police Officer"
    },
    "own": {
     "2019": 124727.29,
@@ -9648,6 +11220,7 @@
   },
   {
    "name": "Mottern, Joan",
+   "person": "mottern-joan",
    "title": "Administrative Assistant, Highway",
    "step": "Group 5, step 11",
    "kind": "civilian",
@@ -9662,6 +11235,12 @@
     "pay": 60769.07,
     "same": false
    },
+   "hired": "2005-04-04",
+   "began": {
+    "year": 2009,
+    "pay": 42377.61,
+    "title": "Account Clerk Typist"
+   },
    "own": {
     "2019": 60769.07,
     "2020": 62302.41,
@@ -9675,6 +11254,7 @@
   },
   {
    "name": "Mowdy, Michael",
+   "person": "mowdy-michael",
    "title": "Police Officer",
    "step": "Top step",
    "kind": "police",
@@ -9688,6 +11268,12 @@
     "year": 2019,
     "pay": 124727.29,
     "same": true
+   },
+   "hired": "1996-08-27",
+   "began": {
+    "year": 2009,
+    "pay": 98907.0,
+    "title": "Police Officer"
    },
    "own": {
     "2019": 124727.29,
@@ -9702,6 +11288,7 @@
   },
   {
    "name": "Mudzinski, Matthew",
+   "person": "mudzinski-matthew",
    "title": "Police Officer",
    "step": "Top step",
    "kind": "police",
@@ -9715,6 +11302,12 @@
     "year": 2019,
     "pay": 124727.29,
     "same": true
+   },
+   "hired": "2006-07-19",
+   "began": {
+    "year": 2009,
+    "pay": 74471.0,
+    "title": "Police Officer"
    },
    "own": {
     "2019": 124727.29,
@@ -9729,6 +11322,7 @@
   },
   {
    "name": "Muir, Michael",
+   "person": "muir-michael",
    "title": "Automotive Equipment Operator",
    "step": "Group 6, step 5A",
    "kind": "civilian",
@@ -9743,6 +11337,12 @@
     "pay": 56008.16,
     "same": false
    },
+   "hired": "2024",
+   "began": {
+    "year": 2025,
+    "pay": 56008.16,
+    "title": "Automotive Equipment Operator"
+   },
    "own": {
     "2025": 56008.16,
     "2026": 59343.94
@@ -9750,6 +11350,7 @@
   },
   {
    "name": "Muller, Robert",
+   "person": "muller-robert",
    "title": "Senior Building Inspector",
    "step": "Group 8, step 11",
    "kind": "civilian",
@@ -9764,6 +11365,12 @@
     "pay": 69139.39,
     "same": false
    },
+   "hired": "2023-10-09",
+   "began": {
+    "year": 2024,
+    "pay": 69139.39,
+    "title": "Building Inspector"
+   },
    "own": {
     "2024": 69139.39,
     "2025": 72729.06,
@@ -9772,6 +11379,7 @@
   },
   {
    "name": "Murphy, Timothy",
+   "person": "murphy-timothy",
    "title": "Police Officer",
    "step": "Top step",
    "kind": "police",
@@ -9785,6 +11393,12 @@
     "year": 2019,
     "pay": 124727.29,
     "same": true
+   },
+   "hired": "1999-09-13",
+   "began": {
+    "year": 2009,
+    "pay": 98907.0,
+    "title": "Police Officer"
    },
    "own": {
     "2019": 124727.29,
@@ -9799,6 +11413,7 @@
   },
   {
    "name": "Nagy, Kenneth",
+   "person": "nagy-kenneth",
    "title": "Highway Labor Crew Leader",
    "step": "Group 12, step 19",
    "kind": "civilian",
@@ -9813,6 +11428,12 @@
     "pay": 64268.3,
     "same": false
    },
+   "hired": "1999-08-02",
+   "began": {
+    "year": 2009,
+    "pay": 50502.67,
+    "title": "Automotive Equipment Operator"
+   },
    "own": {
     "2019": 64268.3,
     "2020": 65553.66,
@@ -9826,6 +11447,7 @@
   },
   {
    "name": "Narvaez, Ashley",
+   "person": "narvaez-ashley",
    "title": "Account Clerk",
    "step": "Group 9, starting step",
    "kind": "civilian",
@@ -9836,12 +11458,15 @@
    "next": 54604.68,
    "note": null,
    "first": null,
+   "hired": "2025",
+   "began": null,
    "own": {
     "2026": 52297.25
    }
   },
   {
    "name": "Nava, Eduardo",
+   "person": "nava-eduardo",
    "title": "Police Officer",
    "step": "Top step",
    "kind": "police",
@@ -9856,6 +11481,12 @@
     "pay": 84492.53,
     "same": false
    },
+   "hired": "2014-08-08",
+   "began": {
+    "year": 2017,
+    "pay": 53539.97,
+    "title": "Police Officer"
+   },
    "own": {
     "2019": 84492.53,
     "2020": 99372.68,
@@ -9869,6 +11500,7 @@
   },
   {
    "name": "Neff, Christopher",
+   "person": "neff-christopher",
    "title": "Maintenance Mechanic IV",
    "step": "Group 12, step 7A",
    "kind": "civilian",
@@ -9883,6 +11515,12 @@
     "pay": 54165.26,
     "same": false
    },
+   "hired": "2024",
+   "began": {
+    "year": 2025,
+    "pay": 54165.26,
+    "title": "Maintenance Mechanic II"
+   },
    "own": {
     "2025": 54165.26,
     "2026": 68868.35
@@ -9890,6 +11528,7 @@
   },
   {
    "name": "Neknez, Katerina",
+   "person": "neknez-katerina",
    "title": "Police Officer",
    "step": "5th year",
    "kind": "police",
@@ -9900,11 +11539,18 @@
    "next": 142361.38,
    "note": null,
    "first": {
-    "year": 2023,
-    "pay": 79565.61,
+    "year": 2022,
+    "pay": 60899.19,
     "same": false
    },
+   "hired": "2019-05-17",
+   "began": {
+    "year": 2022,
+    "pay": 60899.19,
+    "title": "Police Officer"
+   },
    "own": {
+    "2022": 60899.19,
     "2023": 79565.61,
     "2024": 96942.55,
     "2025": 115138.6,
@@ -9913,6 +11559,7 @@
   },
   {
    "name": "Neknez, Matthew",
+   "person": "neknez-matthew",
    "title": "Police Officer",
    "step": "Top step",
    "kind": "police",
@@ -9926,6 +11573,12 @@
     "year": 2019,
     "pay": 111315.7,
     "same": false
+   },
+   "hired": "2014-12-15",
+   "began": {
+    "year": 2015,
+    "pay": 53540.03,
+    "title": "Police Officer"
    },
    "own": {
     "2019": 111315.7,
@@ -9940,6 +11593,7 @@
   },
   {
    "name": "Newman, Tanya",
+   "person": "newman-tanya",
    "title": "Public Safety Dispatcher I",
    "step": "Group 1, step 19",
    "kind": "civilian",
@@ -9954,6 +11608,12 @@
     "pay": 62387.81,
     "same": false
    },
+   "hired": "1999-12-27",
+   "began": {
+    "year": 2009,
+    "pay": 51414.65,
+    "title": "Public Safety Dispatcher I"
+   },
    "own": {
     "2019": 62387.81,
     "2020": 63655.56,
@@ -9967,6 +11627,7 @@
   },
   {
    "name": "Occhiogrosso, Karen",
+   "person": "occhiogrosso-karen",
    "title": "Paralegal",
    "step": "Group 7, step 9",
    "kind": "civilian",
@@ -9977,11 +11638,18 @@
    "next": 96645.21,
    "note": null,
    "first": {
-    "year": 2022,
-    "pay": 69535.11,
+    "year": 2021,
+    "pay": 67000.0,
     "same": false
    },
+   "hired": "2012",
+   "began": {
+    "year": 2021,
+    "pay": 67000.0,
+    "title": "Secretary"
+   },
    "own": {
+    "2021": 67000.0,
     "2022": 69535.11,
     "2023": 80793.24,
     "2024": 83576.72,
@@ -9991,6 +11659,7 @@
   },
   {
    "name": "Osman, David",
+   "person": "osman-david",
    "title": "Construction Equipment Operator",
    "step": "Group 9, step 11A",
    "kind": "civilian",
@@ -10005,6 +11674,12 @@
     "pay": 52178.25,
     "same": false
    },
+   "hired": "2012-10-01",
+   "began": {
+    "year": 2013,
+    "pay": 43982.85,
+    "title": "Automotive Equipment Operator"
+   },
    "own": {
     "2019": 52178.25,
     "2020": 53342.71,
@@ -10018,6 +11693,7 @@
   },
   {
    "name": "Oswald, Cameron",
+   "person": "oswald-cameron",
    "title": "Police Officer",
    "step": "Top step",
    "kind": "police",
@@ -10032,6 +11708,12 @@
     "pay": 58534.4,
     "same": false
    },
+   "hired": "2016-11-28",
+   "began": {
+    "year": 2020,
+    "pay": 58534.4,
+    "title": "Police Officer"
+   },
    "own": {
     "2020": 58534.4,
     "2021": 73590.1,
@@ -10044,6 +11726,7 @@
   },
   {
    "name": "Palmer, Jordan",
+   "person": "palmer-jordan",
    "title": "Fire Marshal I",
    "step": "Group 6, starting step",
    "kind": "civilian",
@@ -10054,12 +11737,15 @@
    "next": 76268.44,
    "note": null,
    "first": null,
+   "hired": "2025",
+   "began": null,
    "own": {
     "2026": 73432.62
    }
   },
   {
    "name": "Peeker, Melissa",
+   "person": "peeker-melissa",
    "title": "Payroll Supervisor",
    "step": null,
    "kind": "manager",
@@ -10074,6 +11760,12 @@
     "pay": 64692.32,
     "same": false
    },
+   "hired": "2000",
+   "began": {
+    "year": 2009,
+    "pay": 49394.73,
+    "title": "Senior Account Clerk Typist"
+   },
    "own": {
     "2019": 64692.32,
     "2020": 66336.84,
@@ -10087,6 +11779,7 @@
   },
   {
    "name": "Pendzick, Christopher",
+   "person": "pendzick-christopher",
    "title": "Police Sergeant",
    "step": null,
    "kind": "police",
@@ -10100,6 +11793,12 @@
     "year": 2019,
     "pay": 71080.95,
     "same": false
+   },
+   "hired": "2010-10-18",
+   "began": {
+    "year": 2018,
+    "pay": 53540.03,
+    "title": "Police Officer"
    },
    "own": {
     "2019": 71080.95,
@@ -10114,6 +11813,7 @@
   },
   {
    "name": "Perez Avalos, Nelson",
+   "person": "perez-avalos-nelson",
    "title": "Police Officer",
    "step": "5th year",
    "kind": "police",
@@ -10124,11 +11824,18 @@
    "next": 142361.38,
    "note": null,
    "first": {
-    "year": 2023,
-    "pay": 79565.61,
+    "year": 2022,
+    "pay": 60899.19,
     "same": false
    },
+   "hired": "2021-01-06",
+   "began": {
+    "year": 2022,
+    "pay": 60899.19,
+    "title": "Police Officer"
+   },
    "own": {
+    "2022": 60899.19,
     "2023": 79565.61,
     "2024": 96942.55,
     "2025": 115138.6,
@@ -10137,6 +11844,7 @@
   },
   {
    "name": "Perez, Byron",
+   "person": "perez-byron",
    "title": "Detective, grade III",
    "step": null,
    "kind": "police",
@@ -10151,6 +11859,12 @@
     "pay": 97904.12,
     "same": false
    },
+   "hired": "2014-12-15",
+   "began": {
+    "year": 2015,
+    "pay": 41088.76,
+    "title": "Police Officer"
+   },
    "own": {
     "2019": 97904.12,
     "2020": 112985.44,
@@ -10164,6 +11878,7 @@
   },
   {
    "name": "Petraco, Kaylee",
+   "person": "petraco-kaylee",
    "title": "Account Clerk",
    "step": "Group 9, starting step",
    "kind": "civilian",
@@ -10174,12 +11889,15 @@
    "next": 54604.68,
    "note": null,
    "first": null,
+   "hired": "2022-12-06",
+   "began": null,
    "own": {
     "2026": 52297.25
    }
   },
   {
    "name": "Piccione, Kenda",
+   "person": "piccione-kenda",
    "title": "Senior Office Assistant",
    "step": "Group 8, step 7A",
    "kind": "civilian",
@@ -10194,6 +11912,12 @@
     "pay": 41005.41,
     "same": false
    },
+   "hired": "2019-08-19",
+   "began": {
+    "year": 2020,
+    "pay": 41005.41,
+    "title": "Office Assistant"
+   },
    "own": {
     "2020": 41005.41,
     "2021": 41919.25,
@@ -10206,6 +11930,7 @@
   },
   {
    "name": "Pipczynski, James",
+   "person": "pipczynski-james",
    "title": "Heavy Equipment Operator",
    "step": "Group 7, step 15",
    "kind": "civilian",
@@ -10220,6 +11945,12 @@
     "pay": 57905.11,
     "same": false
    },
+   "hired": "2006-01-03",
+   "began": {
+    "year": 2009,
+    "pay": 45045.9,
+    "title": "Maintenance Mechanic II"
+   },
    "own": {
     "2019": 57905.11,
     "2020": 59126.84,
@@ -10233,6 +11964,7 @@
   },
   {
    "name": "Polak, Jared",
+   "person": "polak-jared",
    "title": "Police Officer",
    "step": "2nd year",
    "kind": "police",
@@ -10247,6 +11979,12 @@
     "pay": 67821.14,
     "same": false
    },
+   "hired": "2024",
+   "began": {
+    "year": 2025,
+    "pay": 67821.14,
+    "title": "Police Officer"
+   },
    "own": {
     "2025": 67821.14,
     "2026": 88233.47
@@ -10254,6 +11992,7 @@
   },
   {
    "name": "Popino, Donald",
+   "person": "popino-donald",
    "title": "Harbormaster I",
    "step": "Group 6, starting step",
    "kind": "civilian",
@@ -10264,12 +12003,15 @@
    "next": 76268.44,
    "note": null,
    "first": null,
+   "hired": "2025",
+   "began": null,
    "own": {
     "2026": 73432.62
    }
   },
   {
    "name": "Pressgrove, Andrew",
+   "person": "pressgrove-andrew",
    "title": "Maintenance Mechanic III",
    "step": "Group 8, step 5",
    "kind": "civilian",
@@ -10284,6 +12026,12 @@
     "pay": 54165.26,
     "same": false
    },
+   "hired": "2024",
+   "began": {
+    "year": 2025,
+    "pay": 54165.26,
+    "title": "Maintenance Mechanic II"
+   },
    "own": {
     "2025": 54165.26,
     "2026": 60697.76
@@ -10291,6 +12039,7 @@
   },
   {
    "name": "Prevette, Dominique",
+   "person": "prevette-dominique",
    "title": "Office Assistant",
    "step": "Group 4, starting step",
    "kind": "civilian",
@@ -10301,12 +12050,15 @@
    "next": 46974.4,
    "note": null,
    "first": null,
+   "hired": "2025",
+   "began": null,
    "own": {
     "2026": 44853.07
    }
   },
   {
    "name": "Prudenti, Annemarie",
+   "person": "prudenti-annemarie",
    "title": "Deputy Town Attorney",
    "step": null,
    "kind": "manager",
@@ -10321,6 +12073,12 @@
     "pay": 114739.07,
     "same": true
    },
+   "hired": "2006-09-05",
+   "began": {
+    "year": 2009,
+    "pay": 94257.0,
+    "title": "Deputy Town Attorney"
+   },
    "own": {
     "2019": 114739.07,
     "2020": 123881.6,
@@ -10334,6 +12092,7 @@
   },
   {
    "name": "Quesada, Caeser",
+   "person": "quesada-caeser",
    "title": "Wastewater Treatment Plant Operator Trainee",
    "step": "Group 9, step 4A",
    "kind": "civilian",
@@ -10348,6 +12107,12 @@
     "pay": 53103.2,
     "same": false
    },
+   "hired": "2023",
+   "began": {
+    "year": 2024,
+    "pay": 53103.2,
+    "title": "Maintenance Mechanic II"
+   },
    "own": {
     "2024": 53103.2,
     "2025": 57594.66,
@@ -10356,6 +12121,7 @@
   },
   {
    "name": "Rambo, Kevin",
+   "person": "rambo-kevin",
    "title": "Maintenance Mechanic III",
    "step": "Group 8, step 10A",
    "kind": "civilian",
@@ -10370,6 +12136,12 @@
     "pay": 50905.6,
     "same": false
    },
+   "hired": "2013-05-23",
+   "began": {
+    "year": 2014,
+    "pay": 45475.48,
+    "title": "Maintenance Mechanic II"
+   },
    "own": {
     "2019": 50905.6,
     "2020": 52057.34,
@@ -10382,30 +12154,8 @@
    }
   },
   {
-   "name": "Rebecca, Adams-Korn",
-   "title": "Cultural Affairs Supervisor",
-   "step": "Group 4, step 6",
-   "kind": "civilian",
-   "scale": "administrative",
-   "week": 35,
-   "pay": 68635.2,
-   "then": null,
-   "next": 71351.08,
-   "note": "Moved to a different pay group since 2019.",
-   "first": {
-    "year": 2023,
-    "pay": 59647.8,
-    "same": false
-   },
-   "own": {
-    "2023": 59647.8,
-    "2024": 61762.63,
-    "2025": 63938.2,
-    "2026": 68635.2
-   }
-  },
-  {
    "name": "Richards, Lisa",
+   "person": "richards-lisa",
    "title": "Deputy Tax Receiver",
    "step": null,
    "kind": "manager",
@@ -10416,11 +12166,18 @@
    "next": 70848.79,
    "note": null,
    "first": {
-    "year": 2022,
-    "pay": 49520.62,
-    "same": true
+    "year": 2021,
+    "pay": 65384.0,
+    "same": false
+   },
+   "hired": "2020-01-13",
+   "began": {
+    "year": 2021,
+    "pay": 65384.0,
+    "title": "Town Budget Officer"
    },
    "own": {
+    "2021": 65384.0,
     "2022": 49520.62,
     "2023": 56214.63,
     "2024": 60958.44,
@@ -10430,6 +12187,7 @@
   },
   {
    "name": "Ritter, Jaime",
+   "person": "ritter-jaime",
    "title": "Account Clerk",
    "step": "Group 9, step 14",
    "kind": "civilian",
@@ -10444,6 +12202,12 @@
     "pay": 50204.59,
     "same": false
    },
+   "hired": "2006-11-01",
+   "began": {
+    "year": 2009,
+    "pay": 40252.89,
+    "title": "Account Clerk Typist"
+   },
    "own": {
     "2019": 50204.59,
     "2020": 51297.76,
@@ -10457,6 +12221,7 @@
   },
   {
    "name": "Rocco, Travis",
+   "person": "rocco-travis",
    "title": "Water Treatment Plant Operator IIB",
    "step": "Group 15, step 5A",
    "kind": "civilian",
@@ -10471,6 +12236,12 @@
     "pay": 55011.68,
     "same": false
    },
+   "hired": "2023-11-06",
+   "began": {
+    "year": 2024,
+    "pay": 55011.68,
+    "title": "Water Treatment Plant Operator Trainee"
+   },
    "own": {
     "2024": 55011.68,
     "2025": 63583.67,
@@ -10479,6 +12250,7 @@
   },
   {
    "name": "Rogers, Thomas",
+   "person": "rogers-thomas",
    "title": "Auto Mechanic III",
    "step": "Group 9, step 13",
    "kind": "civilian",
@@ -10493,6 +12265,12 @@
     "pay": 51200.4,
     "same": false
    },
+   "hired": "2013-12-23",
+   "began": {
+    "year": 2014,
+    "pay": 44642.59,
+    "title": "Automotive Equipment Operator"
+   },
    "own": {
     "2019": 51200.4,
     "2020": 52365.88,
@@ -10506,6 +12284,7 @@
   },
   {
    "name": "Romer, Krista",
+   "person": "romer-krista",
    "title": "Police Officer",
    "step": "1st year",
    "kind": "police",
@@ -10520,6 +12299,12 @@
     "pay": 52048.66,
     "same": false
    },
+   "hired": "2024",
+   "began": {
+    "year": 2025,
+    "pay": 52048.66,
+    "title": "Police Officer"
+   },
    "own": {
     "2025": 52048.66,
     "2026": 72066.67
@@ -10527,6 +12312,7 @@
   },
   {
    "name": "Rosini, Giuseppe",
+   "person": "rosini-giuseppe",
    "title": "Police Sergeant",
    "step": null,
    "kind": "police",
@@ -10540,6 +12326,12 @@
     "year": 2019,
     "pay": 97904.12,
     "same": false
+   },
+   "hired": "2014-12-15",
+   "began": {
+    "year": 2015,
+    "pay": 41088.76,
+    "title": "Police Officer"
    },
    "own": {
     "2019": 97904.12,
@@ -10554,6 +12346,7 @@
   },
   {
    "name": "Rothwell, Kenneth",
+   "person": "rothwell-kenneth",
    "title": "Council member",
    "step": null,
    "kind": "elected",
@@ -10568,6 +12361,12 @@
     "pay": 48955.0,
     "same": true
    },
+   "hired": "2021-01-06",
+   "began": {
+    "year": 2022,
+    "pay": 48955.0,
+    "title": "Councilman"
+   },
    "own": {
     "2022": 48955.0,
     "2023": 48955.0,
@@ -10578,6 +12377,7 @@
   },
   {
    "name": "Ruales, Hernan",
+   "person": "ruales-hernan",
    "title": "Ordinance Inspector, Spanish speaking",
    "step": "Group 5, step 3A",
    "kind": "civilian",
@@ -10592,6 +12392,12 @@
     "pay": 44147.33,
     "same": false
    },
+   "hired": "2021-07-26",
+   "began": {
+    "year": 2022,
+    "pay": 44147.33,
+    "title": "Code Enforcement Officer"
+   },
    "own": {
     "2022": 44147.33,
     "2023": 49328.31,
@@ -10602,6 +12408,7 @@
   },
   {
    "name": "Rutt, Joseph",
+   "person": "rutt-joseph",
    "title": "Junior Civil Engineer",
    "step": "Group 7, starting step",
    "kind": "civilian",
@@ -10612,12 +12419,15 @@
    "next": 81703.23,
    "note": null,
    "first": null,
+   "hired": "2025",
+   "began": null,
    "own": {
     "2026": 78734.86
    }
   },
   {
    "name": "Sawaya, Joanna",
+   "person": "sawaya-joanna",
    "title": "Senior Citizen Aide",
    "step": "Group 2, step 10A",
    "kind": "civilian",
@@ -10632,6 +12442,12 @@
     "pay": 35418.96,
     "same": false
    },
+   "hired": "2016-06-13",
+   "began": {
+    "year": 2017,
+    "pay": 33377.12,
+    "title": "Cook"
+   },
    "own": {
     "2019": 35418.96,
     "2020": 36234.78,
@@ -10645,6 +12461,7 @@
   },
   {
    "name": "Schandel, Ashley",
+   "person": "schandel-ashley",
    "title": "Assistant Superintendent of Recreation",
    "step": null,
    "kind": "manager",
@@ -10659,6 +12476,12 @@
     "pay": 56984.48,
     "same": false
    },
+   "hired": "2015-05-18",
+   "began": {
+    "year": 2016,
+    "pay": 50610.16,
+    "title": "Assistant Recreation Program Coordinator"
+   },
    "own": {
     "2019": 56984.48,
     "2020": 58325.3,
@@ -10672,6 +12495,7 @@
   },
   {
    "name": "Schmidt, Michael",
+   "person": "schmidt-michael",
    "title": "Detective, grade I",
    "step": null,
    "kind": "police",
@@ -10686,6 +12510,12 @@
     "pay": 139186.21,
     "same": true
    },
+   "hired": "1996-08-27",
+   "began": {
+    "year": 2009,
+    "pay": 104461.0,
+    "title": "Detective Grade III"
+   },
    "own": {
     "2019": 139186.21,
     "2020": 141274.0,
@@ -10699,6 +12529,7 @@
   },
   {
    "name": "Schwarz, Brian",
+   "person": "schwarz-brian",
    "title": "Auto Mechanic III",
    "step": "Group 9, step 9A",
    "kind": "civilian",
@@ -10713,6 +12544,12 @@
     "pay": 53004.41,
     "same": false
    },
+   "hired": "2022-01-24",
+   "began": {
+    "year": 2023,
+    "pay": 53004.41,
+    "title": "Auto Mechanic II"
+   },
    "own": {
     "2023": 53004.41,
     "2024": 55481.77,
@@ -10722,6 +12559,7 @@
   },
   {
    "name": "Schwarz, Christopher",
+   "person": "schwarz-christopher",
    "title": "Electrical Inspector",
    "step": "Group 6, step 4A",
    "kind": "civilian",
@@ -10736,6 +12574,12 @@
     "pay": 69139.39,
     "same": false
    },
+   "hired": "2023-09-11",
+   "began": {
+    "year": 2024,
+    "pay": 69139.39,
+    "title": "Electrical Inspector"
+   },
    "own": {
     "2024": 69139.39,
     "2025": 72729.06,
@@ -10744,6 +12588,7 @@
   },
   {
    "name": "Schwarz, Melissa",
+   "person": "schwarz-melissa",
    "title": "Cook",
    "step": "Group 2, step 16",
    "kind": "civilian",
@@ -10754,17 +12599,30 @@
    "next": 57816.59,
    "note": null,
    "first": {
-    "year": 2025,
-    "pay": 49809.7,
+    "year": 2019,
+    "pay": 40446.59,
     "same": false
    },
+   "hired": "2014-09-22",
+   "began": {
+    "year": 2015,
+    "pay": 32882.04,
+    "title": "Cook"
+   },
    "own": {
+    "2019": 40446.59,
+    "2020": 41312.69,
+    "2021": 42192.06,
+    "2022": 42764.95,
+    "2023": 46893.98,
+    "2024": 48332.45,
     "2025": 49809.7,
     "2026": 55430.82
    }
   },
   {
    "name": "Seal Jr., John",
+   "person": "seal-john",
    "title": "Police Officer",
    "step": "Top step",
    "kind": "police",
@@ -10778,6 +12636,12 @@
     "year": 2019,
     "pay": 124727.29,
     "same": true
+   },
+   "hired": "2001-06-04",
+   "began": {
+    "year": 2009,
+    "pay": 98907.0,
+    "title": "Police Officer"
    },
    "own": {
     "2019": 124727.29,
@@ -10792,6 +12656,7 @@
   },
   {
    "name": "Seebeck, Catherine",
+   "person": "seebeck-catherine",
    "title": "Paralegal",
    "step": "Group 7, step 6A",
    "kind": "civilian",
@@ -10806,6 +12671,12 @@
     "pay": 55359.84,
     "same": false
    },
+   "hired": "2007-11-19",
+   "began": {
+    "year": 2009,
+    "pay": 42671.48,
+    "title": "Justice Court Clerk"
+   },
    "own": {
     "2019": 55359.84,
     "2020": 56556.13,
@@ -10819,6 +12690,7 @@
   },
   {
    "name": "Selock, Joanna",
+   "person": "selock-joanna",
    "title": "Police Officer",
    "step": "5th year",
    "kind": "police",
@@ -10833,6 +12705,12 @@
     "pay": 60899.19,
     "same": false
    },
+   "hired": "2021-11-01",
+   "began": {
+    "year": 2022,
+    "pay": 60899.19,
+    "title": "Police Officer"
+   },
    "own": {
     "2022": 60899.19,
     "2023": 79565.61,
@@ -10843,6 +12721,7 @@
   },
   {
    "name": "Shaw, Eric",
+   "person": "shaw-eric",
    "title": "Heavy Equipment Operator",
    "step": "Group 7, step 10A",
    "kind": "civilian",
@@ -10857,6 +12736,12 @@
     "pay": 49993.33,
     "same": false
    },
+   "hired": "2012-12-31",
+   "began": {
+    "year": 2014,
+    "pay": 32882.04,
+    "title": "Cook"
+   },
    "own": {
     "2019": 49993.33,
     "2020": 51127.56,
@@ -10870,6 +12755,7 @@
   },
   {
    "name": "Sheppard, Joseph",
+   "person": "sheppard-joseph-2",
    "title": "Heavy Equipment Operator",
    "step": "Group 7, step 8A",
    "kind": "civilian",
@@ -10884,6 +12770,12 @@
     "pay": 46687.54,
     "same": false
    },
+   "hired": "2019-04-29",
+   "began": {
+    "year": 2020,
+    "pay": 46687.54,
+    "title": "Automotive Equipment Operator"
+   },
    "own": {
     "2020": 46687.54,
     "2021": 48435.68,
@@ -10896,6 +12788,7 @@
   },
   {
    "name": "Sinclair, Tara",
+   "person": "sinclair-tara",
    "title": "Public Safety Dispatcher I",
    "step": "Group 1, step 6A",
    "kind": "civilian",
@@ -10910,6 +12803,12 @@
     "pay": 53103.17,
     "same": false
    },
+   "hired": "2023-09-07",
+   "began": {
+    "year": 2024,
+    "pay": 53103.17,
+    "title": "Public Safety Dispatcher I"
+   },
    "own": {
     "2024": 53103.17,
     "2025": 55589.63,
@@ -10918,6 +12817,7 @@
   },
   {
    "name": "Sloan, Daniel",
+   "person": "sloan-daniel",
    "title": "Wastewater Treatment Plant Operator Trainee",
    "step": "Group 9, step 6",
    "kind": "civilian",
@@ -10932,6 +12832,12 @@
     "pay": 49811.68,
     "same": false
    },
+   "hired": "2020-08-10",
+   "began": {
+    "year": 2021,
+    "pay": 49811.68,
+    "title": "Wastewater Treatment Plant Operator Trainee"
+   },
    "own": {
     "2021": 49811.68,
     "2022": 51293.51,
@@ -10943,6 +12849,7 @@
   },
   {
    "name": "Smith, Andrew",
+   "person": "smith-andrew",
    "title": "Chief Fire Marshal",
    "step": "Group 10, step 9",
    "kind": "civilian",
@@ -10957,6 +12864,12 @@
     "pay": 63704.61,
     "same": false
    },
+   "hired": "2014-02-04",
+   "began": {
+    "year": 2015,
+    "pay": 45475.48,
+    "title": "Maintenance Mechanic II"
+   },
    "own": {
     "2019": 63704.61,
     "2020": 65339.24,
@@ -10967,6 +12880,7 @@
   },
   {
    "name": "Smith, James",
+   "person": "smith-james",
    "title": "Maintenance Mechanic III",
    "step": "Group 12, step 15A",
    "kind": "civilian",
@@ -10981,6 +12895,12 @@
     "pay": 61552.46,
     "same": false
    },
+   "hired": "2006-08-21",
+   "began": {
+    "year": 2009,
+    "pay": 45045.9,
+    "title": "Maintenance Mechanic II"
+   },
    "own": {
     "2019": 61552.46,
     "2020": 62821.45,
@@ -10994,6 +12914,7 @@
   },
   {
    "name": "Sostre, Angelo",
+   "person": "sostre-angelo",
    "title": "Automotive Equipment Operator",
    "step": "Group 6, step 4",
    "kind": "civilian",
@@ -11008,6 +12929,12 @@
     "pay": 53201.81,
     "same": false
    },
+   "hired": "2024",
+   "began": {
+    "year": 2025,
+    "pay": 53201.81,
+    "title": "Automotive Equipment Operator"
+   },
    "own": {
     "2025": 53201.81,
     "2026": 57197.08
@@ -11015,6 +12942,7 @@
   },
   {
    "name": "Sostre, Steven",
+   "person": "sostre-steven",
    "title": "Automotive Equipment Operator",
    "step": "Group 6, step 5",
    "kind": "civilian",
@@ -11025,12 +12953,15 @@
    "next": 61094.03,
    "note": null,
    "first": null,
+   "hired": "2025",
+   "began": null,
    "own": {
     "2026": 58628.32
    }
   },
   {
    "name": "Soto, Ivan",
+   "person": "soto-ivan",
    "title": "Ordinance Inspector, Spanish speaking",
    "step": "Group 5, step 4",
    "kind": "civilian",
@@ -11045,6 +12976,12 @@
     "pay": 43601.23,
     "same": false
    },
+   "hired": "2019-03-12",
+   "began": {
+    "year": 2020,
+    "pay": 43601.23,
+    "title": "Code Enforcement Officer"
+   },
    "own": {
     "2020": 43601.23,
     "2021": 45437.18,
@@ -11057,6 +12994,7 @@
   },
   {
    "name": "Sproston, Robert",
+   "person": "sproston-robert",
    "title": "Police Officer",
    "step": "Top step",
    "kind": "police",
@@ -11071,6 +13009,12 @@
     "pay": 71080.95,
     "same": false
    },
+   "hired": "2015-06-05",
+   "began": {
+    "year": 2018,
+    "pay": 53540.03,
+    "title": "Police Officer"
+   },
    "own": {
     "2019": 71080.95,
     "2020": 85759.92,
@@ -11084,6 +13028,7 @@
   },
   {
    "name": "Squillace-Neal, Annamaria",
+   "person": "squillace-neal-annamaria",
    "title": "Assessment Clerk",
    "step": "Group 5, step 9",
    "kind": "civilian",
@@ -11098,6 +13043,12 @@
     "pay": 46623.78,
     "same": false
    },
+   "hired": "2022",
+   "began": {
+    "year": 2023,
+    "pay": 46623.78,
+    "title": "Assessment Clerk"
+   },
    "own": {
     "2023": 46623.78,
     "2024": 48671.86,
@@ -11107,6 +13058,7 @@
   },
   {
    "name": "Staker, Matthew",
+   "person": "staker-matthew",
    "title": "Police Officer",
    "step": "5th year",
    "kind": "police",
@@ -11121,6 +13073,12 @@
     "pay": 60899.19,
     "same": false
    },
+   "hired": "2021-01-06",
+   "began": {
+    "year": 2022,
+    "pay": 60899.19,
+    "title": "Police Officer"
+   },
    "own": {
     "2022": 60899.19,
     "2023": 79565.5,
@@ -11131,6 +13089,7 @@
   },
   {
    "name": "Stark, John",
+   "person": "stark-john",
    "title": "Automotive Equipment Operator",
    "step": "Group 6, step 4",
    "kind": "civilian",
@@ -11145,6 +13104,12 @@
     "pay": 52158.63,
     "same": false
    },
+   "hired": "2024",
+   "began": {
+    "year": 2024,
+    "pay": 52158.63,
+    "title": "Automotive Equipment Operator"
+   },
    "own": {
     "2024": 52158.63,
     "2025": 53201.81,
@@ -11152,7 +13117,42 @@
    }
   },
   {
+   "name": "Stasiukiewicz, Allison",
+   "person": "stasiukiewicz-allison",
+   "title": "Police Officer",
+   "step": "Top step",
+   "kind": "police",
+   "scale": null,
+   "week": 40,
+   "pay": 152900.66,
+   "then": 124727.29,
+   "next": 159134.43,
+   "note": null,
+   "first": {
+    "year": 2019,
+    "pay": 57669.36,
+    "same": false
+   },
+   "hired": "2017",
+   "began": {
+    "year": 2018,
+    "pay": 41088.76,
+    "title": "Police Officer"
+   },
+   "own": {
+    "2019": 57669.36,
+    "2020": 72147.16,
+    "2021": 87475.12,
+    "2022": 103387.33,
+    "2023": 124603.05,
+    "2024": 143105.92,
+    "2025": 146683.57,
+    "2026": 152900.66
+   }
+  },
+  {
    "name": "Stasiukiewicz, Cole",
+   "person": "stasiukiewicz-cole",
    "title": "Police Officer",
    "step": "Top step",
    "kind": "police",
@@ -11167,6 +13167,12 @@
     "pay": 58534.4,
     "same": false
    },
+   "hired": "2016-11-28",
+   "began": {
+    "year": 2020,
+    "pay": 58534.4,
+    "title": "Police Officer"
+   },
    "own": {
     "2020": 58534.4,
     "2021": 73590.1,
@@ -11178,23 +13184,8 @@
    }
   },
   {
-   "name": "Stasiukiewiczi, Allison",
-   "title": "Police Officer",
-   "step": "Top step",
-   "kind": "police",
-   "scale": null,
-   "week": 40,
-   "pay": 152900.66,
-   "then": 124727.29,
-   "next": 159134.43,
-   "note": null,
-   "first": null,
-   "own": {
-    "2026": 152900.66
-   }
-  },
-  {
    "name": "Stettner, Robert",
+   "person": "stettner-robert",
    "title": "Automotive Equipment Operator",
    "step": "Group 6, step 6",
    "kind": "civilian",
@@ -11209,6 +13200,12 @@
     "pay": 51135.92,
     "same": false
    },
+   "hired": "2022-08-01",
+   "began": {
+    "year": 2023,
+    "pay": 51135.92,
+    "title": "Automotive Equipment Operator"
+   },
    "own": {
     "2023": 51135.92,
     "2024": 53534.3,
@@ -11218,6 +13215,7 @@
   },
   {
    "name": "Stevens, William",
+   "person": "stevens-william",
    "title": "Police Officer",
    "step": "4th year",
    "kind": "police",
@@ -11232,6 +13230,12 @@
     "pay": 46736.47,
     "same": false
    },
+   "hired": "2021-10-26",
+   "began": {
+    "year": 2022,
+    "pay": 46736.47,
+    "title": "Police Officer"
+   },
    "own": {
     "2022": 46736.47,
     "2023": 64553.14,
@@ -11242,6 +13246,7 @@
   },
   {
    "name": "Stoddard, John",
+   "person": "stoddard-john",
    "title": "Maintenance Mechanic II",
    "step": "Group 7, step 9A",
    "kind": "civilian",
@@ -11256,6 +13261,12 @@
     "pay": 50905.6,
     "same": false
    },
+   "hired": "2013-05-23",
+   "began": {
+    "year": 2014,
+    "pay": 45475.48,
+    "title": "Maintenance Mechanic II"
+   },
    "own": {
     "2019": 50905.6,
     "2020": 52057.34,
@@ -11269,6 +13280,7 @@
   },
   {
    "name": "Strange, Doris",
+   "person": "strange-doris",
    "title": "Account Clerk",
    "step": "Group 11, step 18",
    "kind": "civilian",
@@ -11283,6 +13295,12 @@
     "pay": 58398.38,
     "same": false
    },
+   "hired": "1993-09-13",
+   "began": {
+    "year": 2009,
+    "pay": 47689.41,
+    "title": "Account Clerk Typist"
+   },
    "own": {
     "2019": 58398.38,
     "2020": 59573.48,
@@ -11296,6 +13314,7 @@
   },
   {
    "name": "Striplin-Tio, Ashley",
+   "person": "striplin-tio-ashley",
    "title": "Town Personnel Officer",
    "step": null,
    "kind": "manager",
@@ -11310,6 +13329,12 @@
     "pay": 75000.0,
     "same": true
    },
+   "hired": "2022-08-01",
+   "began": {
+    "year": 2023,
+    "pay": 75000.0,
+    "title": "Town Personnel Officer"
+   },
    "own": {
     "2023": 75000.0,
     "2024": 82345.68,
@@ -11319,6 +13344,7 @@
   },
   {
    "name": "Sullivan, Maria",
+   "person": "sullivan-maria",
    "title": "Office Assistant",
    "step": "Group 4, starting step",
    "kind": "civilian",
@@ -11329,12 +13355,15 @@
    "next": 46974.4,
    "note": null,
    "first": null,
+   "hired": "2025",
+   "began": null,
    "own": {
     "2026": 44853.07
    }
   },
   {
    "name": "Sullivan, Matthew",
+   "person": "sullivan-matthew",
    "title": "Police Officer",
    "step": "2nd year",
    "kind": "police",
@@ -11349,6 +13378,12 @@
     "pay": 67821.14,
     "same": false
    },
+   "hired": "2023-08-29",
+   "began": {
+    "year": 2025,
+    "pay": 67821.14,
+    "title": "Police Officer"
+   },
    "own": {
     "2025": 67821.14,
     "2026": 88233.47
@@ -11356,6 +13391,7 @@
   },
   {
    "name": "Sulzer, Scott",
+   "person": "sulzer-scott",
    "title": "Maintenance Mechanic III",
    "step": "Group 8, step 19",
    "kind": "civilian",
@@ -11370,6 +13406,12 @@
     "pay": 62199.45,
     "same": false
    },
+   "hired": "2003-05-12",
+   "began": {
+    "year": 2009,
+    "pay": 48510.96,
+    "title": "Maintenance Mechanic II"
+   },
    "own": {
     "2019": 62199.45,
     "2020": 63474.92,
@@ -11383,6 +13425,7 @@
   },
   {
    "name": "Suprina, Matthew",
+   "person": "suprina-matthew",
    "title": "Police Officer",
    "step": "Top step",
    "kind": "police",
@@ -11396,6 +13439,12 @@
     "year": 2019,
     "pay": 57669.36,
     "same": false
+   },
+   "hired": "2017-11-06",
+   "began": {
+    "year": 2019,
+    "pay": 57669.36,
+    "title": "Police Officer"
    },
    "own": {
     "2019": 57669.36,
@@ -11409,375 +13458,8 @@
    }
   },
   {
-   "name": "Tedesco, Robert",
-   "title": "Heavy Equipment Operator",
-   "step": "Group 9, step 13",
-   "kind": "civilian",
-   "scale": "operational",
-   "week": 40,
-   "pay": 73858.21,
-   "then": 62102.65,
-   "next": 76704.67,
-   "note": null,
-   "first": {
-    "year": 2019,
-    "pay": 51877.36,
-    "same": false
-   },
-   "own": {
-    "2019": 51877.36,
-    "2020": 53030.42,
-    "2021": 54201.36,
-    "2022": 54979.09,
-    "2023": 62310.97,
-    "2024": 64254.12,
-    "2025": 67671.82,
-    "2026": 73858.21
-   }
-  },
-  {
-   "name": "Tennenberg, Laverne",
-   "title": "Assessor, chair",
-   "step": null,
-   "kind": "elected",
-   "scale": null,
-   "week": null,
-   "pay": 110663.0,
-   "then": 94656.0,
-   "next": 110663.0,
-   "note": null,
-   "first": {
-    "year": 2019,
-    "pay": 94656.0,
-    "same": true
-   },
-   "own": {
-    "2019": 94656.0,
-    "2020": 96549.0,
-    "2021": 96549.0,
-    "2022": 96549.0,
-    "2023": 101376.0,
-    "2024": 101376.0,
-    "2025": 107154.0,
-    "2026": 110663.0
-   }
-  },
-  {
-   "name": "Testa, Kenneth",
-   "title": "Town Engineer",
-   "step": null,
-   "kind": "manager",
-   "scale": null,
-   "week": 35,
-   "pay": 162119.03,
-   "then": 115874.55,
-   "next": 168249.16,
-   "note": null,
-   "first": {
-    "year": 2022,
-    "pay": 105245.02,
-    "same": false
-   },
-   "own": {
-    "2022": 105245.02,
-    "2023": 106560.58,
-    "2024": 121330.61,
-    "2025": 156978.0,
-    "2026": 162119.03
-   }
-  },
-  {
-   "name": "Thomas, Dawn",
-   "title": "Community Development Administrator",
-   "step": null,
-   "kind": "manager",
-   "scale": null,
-   "week": 35,
-   "pay": 153968.87,
-   "then": 113602.5,
-   "next": 159790.82,
-   "note": null,
-   "first": {
-    "year": 2019,
-    "pay": 113602.5,
-    "same": true
-   },
-   "own": {
-    "2019": 113602.5,
-    "2020": 117592.61,
-    "2021": 120238.44,
-    "2022": 122042.02,
-    "2023": 132835.1,
-    "2024": 144044.73,
-    "2025": 149086.3,
-    "2026": 153968.87
-   }
-  },
-  {
-   "name": "Thomas, Kevin",
-   "title": "Police Officer",
-   "step": "5th year",
-   "kind": "police",
-   "scale": null,
-   "week": 40,
-   "pay": 136733.86,
-   "then": 111315.7,
-   "next": 142361.38,
-   "note": null,
-   "first": {
-    "year": 2022,
-    "pay": 60899.19,
-    "same": false
-   },
-   "own": {
-    "2022": 60899.19,
-    "2023": 79565.61,
-    "2024": 96942.55,
-    "2025": 115138.6,
-    "2026": 136733.86
-   }
-  },
-  {
-   "name": "Thomas, Rachel",
-   "title": "Police Officer",
-   "step": "3rd year",
-   "kind": "police",
-   "scale": null,
-   "week": 40,
-   "pay": 104400.27,
-   "then": 84492.53,
-   "next": 108815.28,
-   "note": null,
-   "first": {
-    "year": 2025,
-    "pay": 83593.63,
-    "same": false
-   },
-   "own": {
-    "2025": 83593.63,
-    "2026": 104400.27
-   }
-  },
-  {
-   "name": "Thompson, Daniel",
-   "title": "Housing Inspector",
-   "step": "Group 5, step 14",
-   "kind": "civilian",
-   "scale": "administrative",
-   "week": 35,
-   "pay": 91136.79,
-   "then": 77265.86,
-   "next": 94415.21,
-   "note": null,
-   "first": {
-    "year": 2024,
-    "pay": 84148.5,
-    "same": false
-   },
-   "own": {
-    "2024": 84148.5,
-    "2025": 86855.33,
-    "2026": 91136.79
-   }
-  },
-  {
-   "name": "Tocci, Kelly",
-   "title": "Senior Citizens Program Director",
-   "step": null,
-   "kind": "manager",
-   "scale": null,
-   "week": 35,
-   "pay": 130746.08,
-   "then": 106305.6,
-   "next": 135689.91,
-   "note": null,
-   "first": {
-    "year": 2019,
-    "pay": 81307.26,
-    "same": false
-   },
-   "own": {
-    "2019": 81307.26,
-    "2020": 83197.06,
-    "2021": 85116.53,
-    "2022": 111650.0,
-    "2023": 113045.62,
-    "2024": 122585.26,
-    "2025": 126599.93,
-    "2026": 130746.08
-   }
-  },
-  {
-   "name": "Treadwell, James",
-   "title": "Police Officer",
-   "step": "Top step",
-   "kind": "police",
-   "scale": null,
-   "week": 40,
-   "pay": 152900.66,
-   "then": 124727.29,
-   "next": 159134.43,
-   "note": null,
-   "first": {
-    "year": 2019,
-    "pay": 57669.36,
-    "same": false
-   },
-   "own": {
-    "2019": 57669.36,
-    "2020": 72147.16,
-    "2021": 87475.12,
-    "2022": 103387.33,
-    "2023": 124602.95,
-    "2024": 143105.92,
-    "2025": 146683.57,
-    "2026": 152900.66
-   }
-  },
-  {
-   "name": "Triebwasser, Anna",
-   "title": "GIS Technician III",
-   "step": "Group 6, step 6A",
-   "kind": "civilian",
-   "scale": "administrative",
-   "week": 35,
-   "pay": 81311.2,
-   "then": 68643.19,
-   "next": 84343.98,
-   "note": null,
-   "first": {
-    "year": 2025,
-    "pay": 70522.18,
-    "same": false
-   },
-   "own": {
-    "2025": 70522.18,
-    "2026": 81311.2
-   }
-  },
-  {
-   "name": "Trivelli, Joseph",
-   "title": "Police Officer",
-   "step": "5th year",
-   "kind": "police",
-   "scale": null,
-   "week": 40,
-   "pay": 136733.86,
-   "then": 111315.7,
-   "next": 142361.38,
-   "note": null,
-   "first": {
-    "year": 2022,
-    "pay": 60899.19,
-    "same": false
-   },
-   "own": {
-    "2022": 60899.19,
-    "2023": 79565.61,
-    "2024": 96942.55,
-    "2025": 115138.6,
-    "2026": 136733.86
-   }
-  },
-  {
-   "name": "Trojanowski, Heather",
-   "title": "Planner",
-   "step": "Group 9, step 6",
-   "kind": "civilian",
-   "scale": "administrative",
-   "week": 35,
-   "pay": 97652.28,
-   "then": 82983.68,
-   "next": 101093.59,
-   "note": null,
-   "first": {
-    "year": 2019,
-    "pay": 43169.53,
-    "same": false
-   },
-   "own": {
-    "2019": 43169.53,
-    "2020": 44987.31,
-    "2021": 46137.15,
-    "2022": 46954.22,
-    "2023": 75069.59,
-    "2024": 87077.15,
-    "2025": 90180.75,
-    "2026": 97652.28
-   }
-  },
-  {
-   "name": "Troyan, Peter",
-   "title": "Police Officer",
-   "step": "Top step",
-   "kind": "police",
-   "scale": null,
-   "week": 40,
-   "pay": 152900.66,
-   "then": 124727.29,
-   "next": 159134.43,
-   "note": null,
-   "first": {
-    "year": 2019,
-    "pay": 124727.29,
-    "same": true
-   },
-   "own": {
-    "2019": 124727.29,
-    "2020": 126598.2,
-    "2021": 129130.16,
-    "2022": 131712.76,
-    "2023": 139615.53,
-    "2024": 143105.92,
-    "2025": 146683.57,
-    "2026": 152900.66
-   }
-  },
-  {
-   "name": "Turpin, Eric",
-   "title": "Automotive Equipment Operator",
-   "step": "Group 6, step 12A",
-   "kind": "civilian",
-   "scale": "operational",
-   "week": 40,
-   "pay": 69362.62,
-   "then": 58157.45,
-   "next": 72096.69,
-   "note": null,
-   "first": {
-    "year": 2019,
-    "pay": 53761.38,
-    "same": false
-   },
-   "own": {
-    "2019": 53761.38,
-    "2020": 54933.29,
-    "2021": 56123.25,
-    "2022": 56905.79,
-    "2023": 61925.42,
-    "2024": 63851.76,
-    "2025": 65830.39,
-    "2026": 69362.62
-   }
-  },
-  {
-   "name": "Urbinati, Frank",
-   "title": "Automotive Equipment Operator",
-   "step": "Group 6, step 5",
-   "kind": "civilian",
-   "scale": "operational",
-   "week": 40,
-   "pay": 58628.32,
-   "then": 48737.32,
-   "next": 61094.03,
-   "note": null,
-   "first": null,
-   "own": {
-    "2026": 58628.32
-   }
-  },
-  {
-   "name": "Vail, John",
+   "name": "Tam, Christopher",
+   "person": "tam-christopher",
    "title": "Police Sergeant",
    "step": null,
    "kind": "police",
@@ -11786,653 +13468,32 @@
    "pay": 187647.21,
    "then": 147002.24,
    "next": 195183.98,
-   "note": null,
-   "first": {
-    "year": 2019,
-    "pay": 147002.24,
-    "same": true
-   },
-   "own": {
-    "2019": 147002.24,
-    "2020": 149207.28,
-    "2021": 152191.42,
-    "2022": 155235.25,
-    "2023": 155235.25,
-    "2024": 167840.35,
-    "2025": 174553.97,
-    "2026": 187647.21
-   }
-  },
-  {
-   "name": "Vail, Maribeth",
-   "title": "Senior Justice Court Clerk",
-   "step": "Group 12, step 14A",
-   "kind": "civilian",
-   "scale": "clerical",
-   "week": 35,
-   "pay": 73425.63,
-   "then": 61723.03,
-   "next": 76261.27,
-   "note": null,
-   "first": {
-    "year": 2019,
-    "pay": 51955.35,
-    "same": false
-   },
-   "own": {
-    "2019": 51955.35,
-    "2020": 55270.76,
-    "2021": 56472.58,
-    "2022": 57264.49,
-    "2023": 62310.98,
-    "2024": 64254.14,
-    "2025": 66250.09,
-    "2026": 73425.63
-   }
-  },
-  {
-   "name": "Van der Loos, Skye",
-   "title": "Maintenance Mechanic II",
-   "step": "Group 7, step 4",
-   "kind": "civilian",
-   "scale": "operational",
-   "week": 40,
-   "pay": 58198.74,
-   "then": 48360.33,
-   "next": 60653.71,
-   "note": null,
-   "first": {
-    "year": 2025,
-    "pay": 54165.26,
-    "same": false
-   },
-   "own": {
-    "2025": 54165.26,
-    "2026": 58198.74
-   }
-  },
-  {
-   "name": "Vance, Scott",
-   "title": "Automotive Equipment Operator",
-   "step": "Group 6, step 9",
-   "kind": "civilian",
-   "scale": "operational",
-   "week": 40,
-   "pay": 64353.28,
-   "then": 53761.39,
-   "next": 66962.11,
-   "note": null,
-   "first": {
-    "year": 2019,
-    "pay": 48109.31,
-    "same": false
-   },
-   "own": {
-    "2019": 48109.31,
-    "2020": 49224.69,
-    "2021": 50357.57,
-    "2022": 51125.7,
-    "2023": 55856.33,
-    "2024": 57661.28,
-    "2025": 60919.27,
-    "2026": 64353.28
-   }
-  },
-  {
-   "name": "Vance, Thomas",
-   "title": "Maintenance Mechanic III",
-   "step": "Group 8, step 13A",
-   "kind": "civilian",
-   "scale": "operational",
-   "week": 40,
-   "pay": 73231.25,
-   "then": 61552.45,
-   "next": 76062.03,
-   "note": null,
-   "first": {
-    "year": 2019,
-    "pay": 55017.4,
-    "same": false
-   },
-   "own": {
-    "2019": 55017.4,
-    "2020": 56201.86,
-    "2021": 57404.51,
-    "2022": 58190.26,
-    "2023": 63274.11,
-    "2024": 67528.57,
-    "2025": 69601.95,
-    "2026": 73231.25
-   }
-  },
-  {
-   "name": "Vankurin, Rachel",
-   "title": "Account Clerk",
-   "step": "Group 9, step 9",
-   "kind": "civilian",
-   "scale": "clerical",
-   "week": 35,
-   "pay": 60300.28,
-   "then": 50204.58,
-   "next": 62807.79,
-   "note": null,
-   "first": {
-    "year": 2019,
-    "pay": 43181.34,
-    "same": false
-   },
-   "own": {
-    "2019": 43181.34,
-    "2020": 44795.4,
-    "2021": 45840.39,
-    "2022": 46553.52,
-    "2023": 51009.65,
-    "2024": 55234.95,
-    "2025": 56993.5,
-    "2026": 60300.28
-   }
-  },
-  {
-   "name": "Visek, Jonathan",
-   "title": "Maintenance Mechanic II",
-   "step": "Group 7, step 5A",
-   "kind": "civilian",
-   "scale": "operational",
-   "week": 40,
-   "pay": 60374.01,
-   "then": 50269.29,
-   "next": 62883.36,
-   "note": null,
-   "first": {
-    "year": 2025,
-    "pay": 54165.26,
-    "same": false
-   },
-   "own": {
-    "2025": 54165.26,
-    "2026": 60374.01
-   }
-  },
-  {
-   "name": "VonVoigt, David",
-   "title": "Police Officer",
-   "step": "Top step",
-   "kind": "police",
-   "scale": null,
-   "week": 40,
-   "pay": 152900.66,
-   "then": 124727.29,
-   "next": 159134.43,
-   "note": null,
-   "first": {
-    "year": 2019,
-    "pay": 124727.29,
-    "same": true
-   },
-   "own": {
-    "2019": 124727.29,
-    "2020": 126598.2,
-    "2021": 129130.16,
-    "2022": 131712.76,
-    "2023": 139615.53,
-    "2024": 143105.92,
-    "2025": 146683.57,
-    "2026": 152900.66
-   }
-  },
-  {
-   "name": "VonVoigt, Richard",
-   "title": "Police Officer",
-   "step": "Top step",
-   "kind": "police",
-   "scale": null,
-   "week": 40,
-   "pay": 152900.66,
-   "then": 124727.29,
-   "next": 159134.43,
    "note": null,
    "first": {
     "year": 2019,
     "pay": 97904.12,
     "same": false
    },
+   "hired": "2014-12-15",
+   "began": {
+    "year": 2015,
+    "pay": 41088.76,
+    "title": "Police Officer"
+   },
    "own": {
     "2019": 97904.12,
     "2020": 112985.44,
     "2021": 129130.16,
     "2022": 131712.76,
-    "2023": 139615.53,
-    "2024": 143105.92,
-    "2025": 146683.57,
-    "2026": 152900.66
-   }
-  },
-  {
-   "name": "Walter, Sean",
-   "title": "Town Justice",
-   "step": null,
-   "kind": "elected",
-   "scale": null,
-   "week": null,
-   "pay": 96872.0,
-   "then": 84571.0,
-   "next": 96872.0,
-   "note": null,
-   "first": {
-    "year": 2021,
-    "pay": 84571.0,
-    "same": true
-   },
-   "own": {
-    "2021": 84571.0,
-    "2022": 84571.0,
-    "2023": 88800.0,
-    "2024": 88800.0,
-    "2025": 93800.0,
-    "2026": 96872.0
-   }
-  },
-  {
-   "name": "Walther, Daniel",
-   "title": "Police Officer",
-   "step": "Top step",
-   "kind": "police",
-   "scale": null,
-   "week": 40,
-   "pay": 152900.66,
-   "then": 124727.29,
-   "next": 159134.43,
-   "note": null,
-   "first": {
-    "year": 2019,
-    "pay": 111315.7,
-    "same": false
-   },
-   "own": {
-    "2019": 111315.7,
-    "2020": 126598.2,
-    "2021": 129130.16,
-    "2022": 131712.76,
-    "2023": 139615.53,
-    "2024": 143105.92,
-    "2025": 146683.57,
-    "2026": 152900.66
-   }
-  },
-  {
-   "name": "Wandolowski, William",
-   "title": "Automotive Equipment Operator",
-   "step": "Group 6, step 6",
-   "kind": "civilian",
-   "scale": "operational",
-   "week": 40,
-   "pay": 60059.56,
-   "then": 49993.33,
-   "next": 62561.05,
-   "note": null,
-   "first": {
-    "year": 2025,
-    "pay": 56709.74,
-    "same": false
-   },
-   "own": {
-    "2025": 56709.74,
-    "2026": 60059.56
-   }
-  },
-  {
-   "name": "Waski, Andrew",
-   "title": "Police Officer",
-   "step": "2nd year",
-   "kind": "police",
-   "scale": null,
-   "week": 40,
-   "pay": 88233.47,
-   "then": 71080.95,
-   "next": 92042.23,
-   "note": null,
-   "first": {
-    "year": 2025,
-    "pay": 67821.14,
-    "same": false
-   },
-   "own": {
-    "2025": 67821.14,
-    "2026": 88233.47
-   }
-  },
-  {
-   "name": "Waski, Joann",
-   "title": "Council member",
-   "step": null,
-   "kind": "elected",
-   "scale": null,
-   "week": null,
-   "pay": 50558.0,
-   "then": 48955.0,
-   "next": 50558.0,
-   "note": null,
-   "first": {
-    "year": 2024,
-    "pay": 48955.0,
-    "same": true
-   },
-   "own": {
-    "2024": 48955.0,
-    "2025": 48955.0,
-    "2026": 50558.0
-   }
-  },
-  {
-   "name": "Waski, Ryan",
-   "title": "Police Officer",
-   "step": "1st year",
-   "kind": "police",
-   "scale": null,
-   "week": 40,
-   "pay": 72066.67,
-   "then": 57669.36,
-   "next": 75269.17,
-   "note": null,
-   "first": {
-    "year": 2025,
-    "pay": 52048.66,
-    "same": false
-   },
-   "own": {
-    "2025": 52048.66,
-    "2026": 72066.67
-   }
-  },
-  {
-   "name": "Waskowiak, Lauren",
-   "title": "Senior Justice Court Clerk",
-   "step": "Group 12, step 7",
-   "kind": "civilian",
-   "scale": "clerical",
-   "week": 35,
-   "pay": 62549.29,
-   "then": 52178.25,
-   "next": 65113.02,
-   "note": null,
-   "first": {
-    "year": 2022,
-    "pay": 46819.09,
-    "same": false
-   },
-   "own": {
-    "2022": 46819.09,
-    "2023": 51985.78,
-    "2024": 53701.63,
-    "2025": 59141.38,
-    "2026": 62549.29
-   }
-  },
-  {
-   "name": "Weiss, Mark",
-   "title": "Police Officer",
-   "step": "3rd year",
-   "kind": "police",
-   "scale": null,
-   "week": 40,
-   "pay": 104400.27,
-   "then": 84492.53,
-   "next": 108815.28,
-   "note": null,
-   "first": {
-    "year": 2024,
-    "pay": 66166.97,
-    "same": false
-   },
-   "own": {
-    "2024": 66166.97,
-    "2025": 83593.63,
-    "2026": 104400.27
-   }
-  },
-  {
-   "name": "Welsh, James",
-   "title": "Police Sergeant",
-   "step": null,
-   "kind": "police",
-   "scale": null,
-   "week": 40,
-   "pay": 187647.21,
-   "then": 147002.24,
-   "next": 195183.98,
-   "note": null,
-   "first": {
-    "year": 2019,
-    "pay": 124727.29,
-    "same": false
-   },
-   "own": {
-    "2019": 124727.29,
-    "2020": 126598.2,
-    "2021": 129130.16,
-    "2022": 143474.01,
-    "2023": 155235.25,
+    "2023": 143474.01,
     "2024": 167840.35,
     "2025": 174553.97,
     "2026": 187647.21
    }
   },
   {
-   "name": "West, John",
-   "title": "Network and Systems Specialist II, acting deputy",
-   "step": null,
-   "kind": "manager",
-   "scale": null,
-   "week": null,
-   "pay": 102980.85,
-   "then": null,
-   "next": null,
-   "note": "On the union’s pay scale in 2019; its pay is now set on its own.",
-   "first": {
-    "year": 2023,
-    "pay": 67783.72,
-    "same": false
-   },
-   "own": {
-    "2023": 67783.72,
-    "2024": 71303.0,
-    "2025": 73832.51,
-    "2026": 102980.85
-   }
-  },
-  {
-   "name": "Westwood, Karen",
-   "title": "Senior Citizens Program Supervisor",
-   "step": "Group 1, step 18",
-   "kind": "civilian",
-   "scale": "administrative",
-   "week": 35,
-   "pay": 68328.33,
-   "then": 57249.78,
-   "next": 71036.54,
-   "note": null,
-   "first": {
-    "year": 2019,
-    "pay": 44103.05,
-    "same": false
-   },
-   "own": {
-    "2019": 44103.05,
-    "2020": 45005.71,
-    "2021": 45922.01,
-    "2022": 46504.22,
-    "2023": 53126.37,
-    "2024": 54858.52,
-    "2025": 61419.85,
-    "2026": 68328.33
-   }
-  },
-  {
-   "name": "White, Anthony",
-   "title": "Mini-Bus Driver",
-   "step": "Group 4, step 11",
-   "kind": "civilian",
-   "scale": "clerical",
-   "week": 35,
-   "pay": 53857.17,
-   "then": 44550.29,
-   "next": 56203.6,
-   "note": null,
-   "first": {
-    "year": 2019,
-    "pay": 41093.27,
-    "same": false
-   },
-   "own": {
-    "2019": 41093.27,
-    "2020": 42003.0,
-    "2021": 42926.82,
-    "2022": 43539.18,
-    "2023": 47746.43,
-    "2024": 49242.27,
-    "2025": 50778.83,
-    "2026": 53857.17
-   }
-  },
-  {
-   "name": "Wicklund, Hunter",
-   "title": "Public Safety Dispatcher I",
-   "step": "Group 1, step 5A",
-   "kind": "civilian",
-   "scale": "dispatch",
-   "week": 40,
-   "pay": 60380.75,
-   "then": 50275.2,
-   "next": 62890.27,
-   "note": null,
-   "first": null,
-   "own": {
-    "2026": 60380.75
-   }
-  },
-  {
-   "name": "Widener, Paulette",
-   "title": "Mini-Bus Driver",
-   "step": "Group 4, step 7A",
-   "kind": "civilian",
-   "scale": "clerical",
-   "week": 35,
-   "pay": 49917.88,
-   "then": 41093.27,
-   "next": 52165.83,
-   "note": null,
-   "first": {
-    "year": 2022,
-    "pay": 38488.73,
-    "same": false
-   },
-   "own": {
-    "2022": 38488.73,
-    "2023": 42443.46,
-    "2024": 43833.24,
-    "2025": 45261.62,
-    "2026": 49917.88
-   }
-  },
-  {
-   "name": "Wignington, James",
-   "title": "Automotive Equipment Operator",
-   "step": "Group 6, step 5A",
-   "kind": "civilian",
-   "scale": "operational",
-   "week": 40,
-   "pay": 59343.94,
-   "then": 49365.33,
-   "next": 61827.54,
-   "note": null,
-   "first": {
-    "year": 2025,
-    "pay": 56008.16,
-    "same": false
-   },
-   "own": {
-    "2025": 56008.16,
-    "2026": 59343.94
-   }
-  },
-  {
-   "name": "Williams, Brandon",
-   "title": "Police Officer",
-   "step": "3rd year",
-   "kind": "police",
-   "scale": null,
-   "week": 40,
-   "pay": 104400.27,
-   "then": 84492.53,
-   "next": 108815.28,
-   "note": null,
-   "first": {
-    "year": 2024,
-    "pay": 66166.97,
-    "same": false
-   },
-   "own": {
-    "2024": 66166.97,
-    "2025": 83593.63,
-    "2026": 104400.27
-   }
-  },
-  {
-   "name": "Willsey, Danielle",
-   "title": "Police Captain",
-   "step": null,
-   "kind": "police",
-   "scale": null,
-   "week": null,
-   "pay": 215381.4,
-   "then": 178580.43,
-   "next": 225202.79,
-   "note": null,
-   "first": {
-    "year": 2019,
-    "pay": 135864.77,
-    "same": false
-   },
-   "own": {
-    "2019": 135864.77,
-    "2020": 149207.28,
-    "2021": 152191.42,
-    "2022": 166884.24,
-    "2023": 166884.24,
-    "2024": 180435.24,
-    "2025": 203190.0,
-    "2026": 215381.4
-   }
-  },
-  {
-   "name": "Wilson, Timothy",
-   "title": "Police Officer",
-   "step": "Top step",
-   "kind": "police",
-   "scale": null,
-   "week": 40,
-   "pay": 152900.66,
-   "then": 124727.29,
-   "next": 159134.43,
-   "note": null,
-   "first": {
-    "year": 2019,
-    "pay": 124727.29,
-    "same": true
-   },
-   "own": {
-    "2019": 124727.29,
-    "2020": 126598.2,
-    "2021": 129130.16,
-    "2022": 131712.76,
-    "2023": 139615.53,
-    "2024": 143105.92,
-    "2025": 146683.57,
-    "2026": 152900.66
-   }
-  },
-  {
-   "name": "Witt, Jeffrey",
+   "name": "Tedesco, Robert",
+   "person": "tedesco-robert",
    "title": "Construction Equipment Operator",
    "step": "Group 9, step 13",
    "kind": "civilian",
@@ -12447,63 +13508,126 @@
     "pay": 51877.36,
     "same": false
    },
+   "hired": "2010-08-09",
+   "began": {
+    "year": 2011,
+    "pay": 43547.38,
+    "title": "Automotive Equipment Operator"
+   },
    "own": {
     "2019": 51877.36,
     "2020": 53030.42,
     "2021": 54201.36,
     "2022": 54979.09,
-    "2023": 59902.4,
+    "2023": 62310.97,
     "2024": 64254.12,
     "2025": 67671.82,
     "2026": 73858.21
    }
   },
   {
-   "name": "Wnorowski, Sebastian",
-   "title": "Police Officer",
-   "step": "1st year",
-   "kind": "police",
-   "scale": null,
-   "week": 40,
-   "pay": 72066.67,
-   "then": 57669.36,
-   "next": 75269.17,
-   "note": null,
-   "first": {
-    "year": 2025,
-    "pay": 52048.66,
-    "same": false
-   },
-   "own": {
-    "2025": 52048.66,
-    "2026": 72066.67
-   }
-  },
-  {
-   "name": "Wooten, James",
-   "title": "Town Clerk",
+   "name": "Tennenberg, Laverne",
+   "person": "tennenberg-laverne",
+   "title": "Assessor, chair",
    "step": null,
    "kind": "elected",
    "scale": null,
    "week": null,
-   "pay": 96085.0,
-   "then": 83846.0,
-   "next": 96085.0,
+   "pay": 110663.0,
+   "then": 94656.0,
+   "next": 110663.0,
    "note": null,
    "first": {
     "year": 2019,
-    "pay": 48955.0,
-    "same": false
+    "pay": 94656.0,
+    "same": true
+   },
+   "hired": "1987-06-08",
+   "began": {
+    "year": 2009,
+    "pay": 81717.85,
+    "title": "Assessor, Chairperson"
    },
    "own": {
-    "2019": 48955.0,
-    "2024": 88038.0,
-    "2025": 93038.0,
-    "2026": 96085.0
+    "2019": 94656.0,
+    "2020": 96549.0,
+    "2021": 96549.0,
+    "2022": 96549.0,
+    "2023": 101376.0,
+    "2024": 101376.0,
+    "2025": 107154.0,
+    "2026": 110663.0
    }
   },
   {
-   "name": "Wooten, Travis",
+   "name": "Testa, Kenneth",
+   "person": "testa-kenneth",
+   "title": "Town Engineer",
+   "step": null,
+   "kind": "manager",
+   "scale": null,
+   "week": 35,
+   "pay": 162119.03,
+   "then": 115874.55,
+   "next": 168249.16,
+   "note": null,
+   "first": {
+    "year": 2021,
+    "pay": 101408.0,
+    "same": false
+   },
+   "hired": "1990-02-01",
+   "began": {
+    "year": 2009,
+    "pay": 115264.78,
+    "title": "Town Engineer"
+   },
+   "own": {
+    "2021": 101408.0,
+    "2022": 105245.02,
+    "2023": 106560.58,
+    "2024": 121330.61,
+    "2025": 156978.0,
+    "2026": 162119.03
+   }
+  },
+  {
+   "name": "Thomas, Dawn",
+   "person": "thomas-dawn",
+   "title": "Community Development Administrator",
+   "step": null,
+   "kind": "manager",
+   "scale": null,
+   "week": 35,
+   "pay": 153968.87,
+   "then": 113602.5,
+   "next": 159790.82,
+   "note": null,
+   "first": {
+    "year": 2019,
+    "pay": 113602.5,
+    "same": true
+   },
+   "hired": "2016-09-01",
+   "began": {
+    "year": 2009,
+    "pay": 105466.5,
+    "title": "Town Attorney"
+   },
+   "own": {
+    "2019": 113602.5,
+    "2020": 117592.61,
+    "2021": 120238.44,
+    "2022": 122042.02,
+    "2023": 132835.1,
+    "2024": 144044.73,
+    "2025": 149086.3,
+    "2026": 153968.87
+   }
+  },
+  {
+   "name": "Thomas, Kevin",
+   "person": "thomas-kevin",
    "title": "Police Officer",
    "step": "5th year",
    "kind": "police",
@@ -12514,13 +13638,17 @@
    "next": 142361.38,
    "note": null,
    "first": {
-    "year": 2020,
-    "pay": 62346.46,
+    "year": 2022,
+    "pay": 60899.19,
     "same": false
    },
+   "hired": "2011-06-18",
+   "began": {
+    "year": 2022,
+    "pay": 60899.19,
+    "title": "Police Officer"
+   },
    "own": {
-    "2020": 62346.46,
-    "2021": 64985.07,
     "2022": 60899.19,
     "2023": 79565.61,
     "2024": 96942.55,
@@ -12529,58 +13657,8 @@
    }
   },
   {
-   "name": "Wulffraat, Lisa",
-   "title": "Account Clerk",
-   "step": "Group 15, step 13A",
-   "kind": "civilian",
-   "scale": "clerical",
-   "week": 35,
-   "pay": 76832.03,
-   "then": null,
-   "next": 79752.83,
-   "note": "Moved to a different pay group since 2019.",
-   "first": {
-    "year": 2019,
-    "pay": 61910.0,
-    "same": false
-   },
-   "own": {
-    "2019": 61910.0,
-    "2020": 62529.1,
-    "2021": 63154.39,
-    "2022": 63312.27,
-    "2023": 67977.88,
-    "2024": 69337.45,
-    "2025": 73083.04,
-    "2026": 76832.03
-   }
-  },
-  {
-   "name": "Wulffraat, Nicholas",
-   "title": "Water Treatment Plant Operator IIB",
-   "step": "Group 15, step 7",
-   "kind": "civilian",
-   "scale": "operational",
-   "week": 40,
-   "pay": 71363.33,
-   "then": 59913.21,
-   "next": 74147.41,
-   "note": null,
-   "first": {
-    "year": 2022,
-    "pay": 49936.21,
-    "same": false
-   },
-   "own": {
-    "2022": 49936.21,
-    "2023": 61114.64,
-    "2024": 65545.95,
-    "2025": 67675.15,
-    "2026": 71363.33
-   }
-  },
-  {
-   "name": "Yeager, Blaze",
+   "name": "Thomas, Rachel",
+   "person": "thomas-rachel",
    "title": "Police Officer",
    "step": "3rd year",
    "kind": "police",
@@ -12595,6 +13673,1350 @@
     "pay": 66166.97,
     "same": false
    },
+   "hired": "2016",
+   "began": {
+    "year": 2024,
+    "pay": 66166.97,
+    "title": "Police Officer"
+   },
+   "own": {
+    "2024": 66166.97,
+    "2025": 83593.63,
+    "2026": 104400.27
+   }
+  },
+  {
+   "name": "Thompson, Daniel",
+   "person": "thompson-daniel",
+   "title": "Housing Inspector",
+   "step": "Group 5, step 14",
+   "kind": "civilian",
+   "scale": "administrative",
+   "week": 35,
+   "pay": 91136.79,
+   "then": 77265.86,
+   "next": 94415.21,
+   "note": null,
+   "first": {
+    "year": 2024,
+    "pay": 84148.5,
+    "same": false
+   },
+   "hired": "2004-09-13",
+   "began": {
+    "year": 2024,
+    "pay": 84148.5,
+    "title": "Housing Inspector"
+   },
+   "own": {
+    "2024": 84148.5,
+    "2025": 86855.33,
+    "2026": 91136.79
+   }
+  },
+  {
+   "name": "Tocci, Kelly",
+   "person": "tocci-kelly",
+   "title": "Senior Citizens Program Director",
+   "step": null,
+   "kind": "manager",
+   "scale": null,
+   "week": 35,
+   "pay": 130746.08,
+   "then": 106305.6,
+   "next": 135689.91,
+   "note": null,
+   "first": {
+    "year": 2019,
+    "pay": 81307.26,
+    "same": false
+   },
+   "hired": "1990-06-06",
+   "began": {
+    "year": 2009,
+    "pay": 64117.42,
+    "title": "Assistant Superintendent of Recreation I"
+   },
+   "own": {
+    "2019": 81307.26,
+    "2020": 83197.06,
+    "2021": 85116.53,
+    "2022": 111650.0,
+    "2023": 113045.62,
+    "2024": 122585.26,
+    "2025": 126599.93,
+    "2026": 130746.08
+   }
+  },
+  {
+   "name": "Treadwell, James",
+   "person": "treadwell-james",
+   "title": "Police Officer",
+   "step": "Top step",
+   "kind": "police",
+   "scale": null,
+   "week": 40,
+   "pay": 152900.66,
+   "then": 124727.29,
+   "next": 159134.43,
+   "note": null,
+   "first": {
+    "year": 2019,
+    "pay": 57669.36,
+    "same": false
+   },
+   "hired": "2017-10-23",
+   "began": {
+    "year": 2018,
+    "pay": 41088.76,
+    "title": "Police Officer"
+   },
+   "own": {
+    "2019": 57669.36,
+    "2020": 72147.16,
+    "2021": 87475.12,
+    "2022": 103387.33,
+    "2023": 124602.95,
+    "2024": 143105.92,
+    "2025": 146683.57,
+    "2026": 152900.66
+   }
+  },
+  {
+   "name": "Triebwasser, Anna",
+   "person": "triebwasser-anna",
+   "title": "GIS Technician III",
+   "step": "Group 6, step 6A",
+   "kind": "civilian",
+   "scale": "administrative",
+   "week": 35,
+   "pay": 81311.2,
+   "then": 68643.19,
+   "next": 84343.98,
+   "note": null,
+   "first": {
+    "year": 2025,
+    "pay": 70522.18,
+    "same": false
+   },
+   "hired": "2024",
+   "began": {
+    "year": 2025,
+    "pay": 70522.18,
+    "title": "GIS Technician III"
+   },
+   "own": {
+    "2025": 70522.18,
+    "2026": 81311.2
+   }
+  },
+  {
+   "name": "Trivelli, Joseph",
+   "person": "trivelli-joseph",
+   "title": "Police Officer",
+   "step": "5th year",
+   "kind": "police",
+   "scale": null,
+   "week": 40,
+   "pay": 136733.86,
+   "then": 111315.7,
+   "next": 142361.38,
+   "note": null,
+   "first": {
+    "year": 2022,
+    "pay": 60899.19,
+    "same": false
+   },
+   "hired": "2020-01-23",
+   "began": {
+    "year": 2022,
+    "pay": 60899.19,
+    "title": "Police Officer"
+   },
+   "own": {
+    "2022": 60899.19,
+    "2023": 79565.61,
+    "2024": 96942.55,
+    "2025": 115138.6,
+    "2026": 136733.86
+   }
+  },
+  {
+   "name": "Trojanowski, Heather",
+   "person": "trojanowski-heather",
+   "title": "Planner",
+   "step": "Group 9, step 6",
+   "kind": "civilian",
+   "scale": "administrative",
+   "week": 35,
+   "pay": 97652.28,
+   "then": 82983.68,
+   "next": 101093.59,
+   "note": null,
+   "first": {
+    "year": 2019,
+    "pay": 43169.53,
+    "same": false
+   },
+   "hired": "2018-11-26",
+   "began": {
+    "year": 2019,
+    "pay": 43169.53,
+    "title": "Building Permits Examiner"
+   },
+   "own": {
+    "2019": 43169.53,
+    "2020": 44987.31,
+    "2021": 46137.15,
+    "2022": 46954.22,
+    "2023": 75069.59,
+    "2024": 87077.15,
+    "2025": 90180.75,
+    "2026": 97652.28
+   }
+  },
+  {
+   "name": "Troyan, Peter",
+   "person": "troyan-peter",
+   "title": "Police Officer",
+   "step": "Top step",
+   "kind": "police",
+   "scale": null,
+   "week": 40,
+   "pay": 152900.66,
+   "then": 124727.29,
+   "next": 159134.43,
+   "note": null,
+   "first": {
+    "year": 2019,
+    "pay": 124727.29,
+    "same": true
+   },
+   "hired": "1991-05-24",
+   "began": {
+    "year": 2009,
+    "pay": 98907.0,
+    "title": "Police Officer"
+   },
+   "own": {
+    "2019": 124727.29,
+    "2020": 126598.2,
+    "2021": 129130.16,
+    "2022": 131712.76,
+    "2023": 139615.53,
+    "2024": 143105.92,
+    "2025": 146683.57,
+    "2026": 152900.66
+   }
+  },
+  {
+   "name": "Turpin, Eric",
+   "person": "turpin-eric",
+   "title": "Automotive Equipment Operator",
+   "step": "Group 6, step 12A",
+   "kind": "civilian",
+   "scale": "operational",
+   "week": 40,
+   "pay": 69362.62,
+   "then": 58157.45,
+   "next": 72096.69,
+   "note": null,
+   "first": {
+    "year": 2019,
+    "pay": 53761.38,
+    "same": false
+   },
+   "hired": "2014-10-22",
+   "began": {
+    "year": 2015,
+    "pay": 44642.59,
+    "title": "Automotive Equipment Operator"
+   },
+   "own": {
+    "2019": 53761.38,
+    "2020": 54933.29,
+    "2021": 56123.25,
+    "2022": 56905.79,
+    "2023": 61925.42,
+    "2024": 63851.76,
+    "2025": 65830.39,
+    "2026": 69362.62
+   }
+  },
+  {
+   "name": "Urbinati, Frank",
+   "person": "urbinati-frank",
+   "title": "Automotive Equipment Operator",
+   "step": "Group 6, step 5",
+   "kind": "civilian",
+   "scale": "operational",
+   "week": 40,
+   "pay": 58628.32,
+   "then": 48737.32,
+   "next": 61094.03,
+   "note": null,
+   "first": null,
+   "hired": "2025",
+   "began": null,
+   "own": {
+    "2026": 58628.32
+   }
+  },
+  {
+   "name": "Vail, John",
+   "person": "vail-john",
+   "title": "Police Sergeant",
+   "step": null,
+   "kind": "police",
+   "scale": null,
+   "week": 40,
+   "pay": 187647.21,
+   "then": 147002.24,
+   "next": 195183.98,
+   "note": null,
+   "first": {
+    "year": 2019,
+    "pay": 147002.24,
+    "same": true
+   },
+   "hired": "1989-11-06",
+   "began": {
+    "year": 2009,
+    "pay": 116000.0,
+    "title": "Police Sergeant"
+   },
+   "own": {
+    "2019": 147002.24,
+    "2020": 149207.28,
+    "2021": 152191.42,
+    "2022": 155235.25,
+    "2023": 155235.25,
+    "2024": 167840.35,
+    "2025": 174553.97,
+    "2026": 187647.21
+   }
+  },
+  {
+   "name": "Vail, Maribeth",
+   "person": "vail-maribeth",
+   "title": "Senior Justice Court Clerk",
+   "step": "Group 12, step 14A",
+   "kind": "civilian",
+   "scale": "clerical",
+   "week": 35,
+   "pay": 73425.63,
+   "then": 61723.03,
+   "next": 76261.27,
+   "note": null,
+   "first": {
+    "year": 2019,
+    "pay": 51955.35,
+    "same": false
+   },
+   "hired": "1990-05-14",
+   "began": {
+    "year": 2010,
+    "pay": 43129.88,
+    "title": "Justice Court Clerk"
+   },
+   "own": {
+    "2019": 51955.35,
+    "2020": 55270.76,
+    "2021": 56472.58,
+    "2022": 57264.49,
+    "2023": 62310.98,
+    "2024": 64254.14,
+    "2025": 66250.09,
+    "2026": 73425.63
+   }
+  },
+  {
+   "name": "Van der Loos, Skye",
+   "person": "van-der-loos-skye",
+   "title": "Maintenance Mechanic II",
+   "step": "Group 7, step 4",
+   "kind": "civilian",
+   "scale": "operational",
+   "week": 40,
+   "pay": 58198.74,
+   "then": 48360.33,
+   "next": 60653.71,
+   "note": null,
+   "first": {
+    "year": 2025,
+    "pay": 54165.26,
+    "same": false
+   },
+   "hired": "2024",
+   "began": {
+    "year": 2025,
+    "pay": 54165.26,
+    "title": "Maintenance Mechanic II"
+   },
+   "own": {
+    "2025": 54165.26,
+    "2026": 58198.74
+   }
+  },
+  {
+   "name": "Vance, Scott",
+   "person": "vance-scott",
+   "title": "Automotive Equipment Operator",
+   "step": "Group 6, step 9",
+   "kind": "civilian",
+   "scale": "operational",
+   "week": 40,
+   "pay": 64353.28,
+   "then": 53761.39,
+   "next": 66962.11,
+   "note": null,
+   "first": {
+    "year": 2019,
+    "pay": 48109.31,
+    "same": false
+   },
+   "hired": "2016-06-22",
+   "began": {
+    "year": 2017,
+    "pay": 45314.74,
+    "title": "Automotive Equipment Operator"
+   },
+   "own": {
+    "2019": 48109.31,
+    "2020": 49224.69,
+    "2021": 50357.57,
+    "2022": 51125.7,
+    "2023": 55856.33,
+    "2024": 57661.28,
+    "2025": 60919.27,
+    "2026": 64353.28
+   }
+  },
+  {
+   "name": "Vance, Thomas",
+   "person": "vance-thomas",
+   "title": "Maintenance Mechanic III",
+   "step": "Group 8, step 13A",
+   "kind": "civilian",
+   "scale": "operational",
+   "week": 40,
+   "pay": 73231.25,
+   "then": 61552.45,
+   "next": 76062.03,
+   "note": null,
+   "first": {
+    "year": 2019,
+    "pay": 55017.4,
+    "same": false
+   },
+   "hired": "2008-07-16",
+   "began": {
+    "year": 2009,
+    "pay": 42735.86,
+    "title": "Maintenance Mechanic II"
+   },
+   "own": {
+    "2019": 55017.4,
+    "2020": 56201.86,
+    "2021": 57404.51,
+    "2022": 58190.26,
+    "2023": 63274.11,
+    "2024": 67528.57,
+    "2025": 69601.95,
+    "2026": 73231.25
+   }
+  },
+  {
+   "name": "Vankurin, Rachel",
+   "person": "vankurin-rachel",
+   "title": "Account Clerk",
+   "step": "Group 9, step 9",
+   "kind": "civilian",
+   "scale": "clerical",
+   "week": 35,
+   "pay": 60300.28,
+   "then": 50204.58,
+   "next": 62807.79,
+   "note": null,
+   "first": {
+    "year": 2019,
+    "pay": 43181.34,
+    "same": false
+   },
+   "hired": "2018",
+   "began": {
+    "year": 2019,
+    "pay": 43181.34,
+    "title": "Account Clerk Typist"
+   },
+   "own": {
+    "2019": 43181.34,
+    "2020": 44795.4,
+    "2021": 45840.39,
+    "2022": 46553.52,
+    "2023": 51009.65,
+    "2024": 55234.95,
+    "2025": 56993.5,
+    "2026": 60300.28
+   }
+  },
+  {
+   "name": "Visek, Jonathan",
+   "person": "visek-jonathan",
+   "title": "Maintenance Mechanic II",
+   "step": "Group 7, step 5A",
+   "kind": "civilian",
+   "scale": "operational",
+   "week": 40,
+   "pay": 60374.01,
+   "then": 50269.29,
+   "next": 62883.36,
+   "note": null,
+   "first": {
+    "year": 2025,
+    "pay": 54165.26,
+    "same": false
+   },
+   "hired": "2024",
+   "began": {
+    "year": 2025,
+    "pay": 54165.26,
+    "title": "Maintenance Mechanic II"
+   },
+   "own": {
+    "2025": 54165.26,
+    "2026": 60374.01
+   }
+  },
+  {
+   "name": "VonVoigt, David",
+   "person": "vonvoigt-david",
+   "title": "Police Officer",
+   "step": "Top step",
+   "kind": "police",
+   "scale": null,
+   "week": 40,
+   "pay": 152900.66,
+   "then": 124727.29,
+   "next": 159134.43,
+   "note": null,
+   "first": {
+    "year": 2019,
+    "pay": 124727.29,
+    "same": true
+   },
+   "hired": "2012-12-17",
+   "began": {
+    "year": 2013,
+    "pay": 39493.0,
+    "title": "Police Officer"
+   },
+   "own": {
+    "2019": 124727.29,
+    "2020": 126598.2,
+    "2021": 129130.16,
+    "2022": 131712.76,
+    "2023": 139615.53,
+    "2024": 143105.92,
+    "2025": 146683.57,
+    "2026": 152900.66
+   }
+  },
+  {
+   "name": "VonVoigt, Richard",
+   "person": "vonvoigt-richard",
+   "title": "Police Officer",
+   "step": "Top step",
+   "kind": "police",
+   "scale": null,
+   "week": 40,
+   "pay": 152900.66,
+   "then": 124727.29,
+   "next": 159134.43,
+   "note": null,
+   "first": {
+    "year": 2019,
+    "pay": 97904.12,
+    "same": false
+   },
+   "hired": "2014-12-15",
+   "began": {
+    "year": 2015,
+    "pay": 41088.76,
+    "title": "Police Officer"
+   },
+   "own": {
+    "2019": 97904.12,
+    "2020": 112985.44,
+    "2021": 129130.16,
+    "2022": 131712.76,
+    "2023": 139615.53,
+    "2024": 143105.92,
+    "2025": 146683.57,
+    "2026": 152900.66
+   }
+  },
+  {
+   "name": "Walter, Sean",
+   "person": "walter-sean",
+   "title": "Town Justice",
+   "step": null,
+   "kind": "elected",
+   "scale": null,
+   "week": null,
+   "pay": 96872.0,
+   "then": 84571.0,
+   "next": 96872.0,
+   "note": null,
+   "first": {
+    "year": 2021,
+    "pay": 84571.0,
+    "same": true
+   },
+   "hired": "2000-10-02",
+   "began": {
+    "year": 2010,
+    "pay": 115147.22,
+    "title": "Town Supervisor"
+   },
+   "own": {
+    "2021": 84571.0,
+    "2022": 84571.0,
+    "2023": 88800.0,
+    "2024": 88800.0,
+    "2025": 93800.0,
+    "2026": 96872.0
+   }
+  },
+  {
+   "name": "Walther, Daniel",
+   "person": "walther-daniel",
+   "title": "Police Officer",
+   "step": "Top step",
+   "kind": "police",
+   "scale": null,
+   "week": 40,
+   "pay": 152900.66,
+   "then": 124727.29,
+   "next": 159134.43,
+   "note": null,
+   "first": {
+    "year": 2019,
+    "pay": 111315.7,
+    "same": false
+   },
+   "hired": "2014-12-15",
+   "began": {
+    "year": 2015,
+    "pay": 53540.03,
+    "title": "Police Officer"
+   },
+   "own": {
+    "2019": 111315.7,
+    "2020": 126598.2,
+    "2021": 129130.16,
+    "2022": 131712.76,
+    "2023": 139615.53,
+    "2024": 143105.92,
+    "2025": 146683.57,
+    "2026": 152900.66
+   }
+  },
+  {
+   "name": "Wandolowski, William",
+   "person": "wandolowski-william",
+   "title": "Automotive Equipment Operator",
+   "step": "Group 6, step 6",
+   "kind": "civilian",
+   "scale": "operational",
+   "week": 40,
+   "pay": 60059.56,
+   "then": 49993.33,
+   "next": 62561.05,
+   "note": null,
+   "first": {
+    "year": 2024,
+    "pay": 52158.63,
+    "same": false
+   },
+   "hired": "2023-03-13",
+   "began": {
+    "year": 2024,
+    "pay": 52158.63,
+    "title": "Automotive Equipment Operator"
+   },
+   "own": {
+    "2024": 52158.63,
+    "2025": 56709.74,
+    "2026": 60059.56
+   }
+  },
+  {
+   "name": "Waski, Andrew",
+   "person": "waski-andrew",
+   "title": "Police Officer",
+   "step": "2nd year",
+   "kind": "police",
+   "scale": null,
+   "week": 40,
+   "pay": 88233.47,
+   "then": 71080.95,
+   "next": 92042.23,
+   "note": null,
+   "first": {
+    "year": 2025,
+    "pay": 67821.14,
+    "same": false
+   },
+   "hired": "2022-05-02",
+   "began": {
+    "year": 2025,
+    "pay": 67821.14,
+    "title": "Police Officer"
+   },
+   "own": {
+    "2025": 67821.14,
+    "2026": 88233.47
+   }
+  },
+  {
+   "name": "Waski, Joann",
+   "person": "waski-joann",
+   "title": "Council member",
+   "step": null,
+   "kind": "elected",
+   "scale": null,
+   "week": null,
+   "pay": 50558.0,
+   "then": 48955.0,
+   "next": 50558.0,
+   "note": null,
+   "first": {
+    "year": 2024,
+    "pay": 48955.0,
+    "same": true
+   },
+   "hired": "2020-10-01",
+   "began": {
+    "year": 2024,
+    "pay": 48955.0,
+    "title": "Councilwoman"
+   },
+   "own": {
+    "2024": 48955.0,
+    "2025": 48955.0,
+    "2026": 50558.0
+   }
+  },
+  {
+   "name": "Waski, Ryan",
+   "person": "waski-ryan",
+   "title": "Police Officer",
+   "step": "1st year",
+   "kind": "police",
+   "scale": null,
+   "week": 40,
+   "pay": 72066.67,
+   "then": 57669.36,
+   "next": 75269.17,
+   "note": null,
+   "first": {
+    "year": 2025,
+    "pay": 52048.66,
+    "same": false
+   },
+   "hired": "2023-11-01",
+   "began": {
+    "year": 2025,
+    "pay": 52048.66,
+    "title": "Police Officer"
+   },
+   "own": {
+    "2025": 52048.66,
+    "2026": 72066.67
+   }
+  },
+  {
+   "name": "Waskowiak, Lauren",
+   "person": "waskowiak-lauren",
+   "title": "Senior Justice Court Clerk",
+   "step": "Group 12, step 7",
+   "kind": "civilian",
+   "scale": "clerical",
+   "week": 35,
+   "pay": 62549.29,
+   "then": 52178.25,
+   "next": 65113.02,
+   "note": null,
+   "first": {
+    "year": 2022,
+    "pay": 46819.09,
+    "same": false
+   },
+   "hired": "2021-02-08",
+   "began": {
+    "year": 2022,
+    "pay": 46819.09,
+    "title": "Justice Court Clerk"
+   },
+   "own": {
+    "2022": 46819.09,
+    "2023": 51985.78,
+    "2024": 53701.63,
+    "2025": 59141.38,
+    "2026": 62549.29
+   }
+  },
+  {
+   "name": "Weiss, Mark",
+   "person": "weiss-mark",
+   "title": "Police Officer",
+   "step": "3rd year",
+   "kind": "police",
+   "scale": null,
+   "week": 40,
+   "pay": 104400.27,
+   "then": 84492.53,
+   "next": 108815.28,
+   "note": null,
+   "first": {
+    "year": 2024,
+    "pay": 66166.97,
+    "same": false
+   },
+   "hired": "2022-06-08",
+   "began": {
+    "year": 2024,
+    "pay": 66166.97,
+    "title": "Police Officer"
+   },
+   "own": {
+    "2024": 66166.97,
+    "2025": 83593.63,
+    "2026": 104400.27
+   }
+  },
+  {
+   "name": "Welsh, James",
+   "person": "welsh-james",
+   "title": "Police Sergeant",
+   "step": null,
+   "kind": "police",
+   "scale": null,
+   "week": 40,
+   "pay": 187647.21,
+   "then": 147002.24,
+   "next": 195183.98,
+   "note": null,
+   "first": {
+    "year": 2019,
+    "pay": 124727.29,
+    "same": false
+   },
+   "hired": "2004-11-01",
+   "began": {
+    "year": 2009,
+    "pay": 98907.0,
+    "title": "Police Officer"
+   },
+   "own": {
+    "2019": 124727.29,
+    "2020": 126598.2,
+    "2021": 129130.16,
+    "2022": 143474.01,
+    "2023": 155235.25,
+    "2024": 167840.35,
+    "2025": 174553.97,
+    "2026": 187647.21
+   }
+  },
+  {
+   "name": "West, John",
+   "person": "west-john",
+   "title": "Network and Systems Specialist II, acting deputy",
+   "step": null,
+   "kind": "manager",
+   "scale": null,
+   "week": null,
+   "pay": 102980.85,
+   "then": null,
+   "next": null,
+   "note": "On the union’s pay scale in 2019; its pay is now set on its own.",
+   "first": {
+    "year": 2023,
+    "pay": 67783.72,
+    "same": false
+   },
+   "hired": "2022-12-19",
+   "began": {
+    "year": 2023,
+    "pay": 67783.72,
+    "title": "Network and Systems Specialist II"
+   },
+   "own": {
+    "2023": 67783.72,
+    "2024": 71303.0,
+    "2025": 73832.51,
+    "2026": 102980.85
+   }
+  },
+  {
+   "name": "Westwood, Karen",
+   "person": "westwood-karen",
+   "title": "Senior Citizens Program Supervisor",
+   "step": "Group 1, step 18",
+   "kind": "civilian",
+   "scale": "administrative",
+   "week": 35,
+   "pay": 68328.33,
+   "then": 57249.78,
+   "next": 71036.54,
+   "note": null,
+   "first": {
+    "year": 2019,
+    "pay": 44103.05,
+    "same": false
+   },
+   "hired": "2006-02-22",
+   "began": {
+    "year": 2009,
+    "pay": 31730.74,
+    "title": "Senior Citizen Aide"
+   },
+   "own": {
+    "2019": 44103.05,
+    "2020": 45005.71,
+    "2021": 45922.01,
+    "2022": 46504.22,
+    "2023": 53126.37,
+    "2024": 54858.52,
+    "2025": 61419.85,
+    "2026": 68328.33
+   }
+  },
+  {
+   "name": "White, Anthony",
+   "person": "white-anthony",
+   "title": "Mini-Bus Driver",
+   "step": "Group 4, step 11",
+   "kind": "civilian",
+   "scale": "clerical",
+   "week": 35,
+   "pay": 53857.17,
+   "then": 44550.29,
+   "next": 56203.6,
+   "note": null,
+   "first": {
+    "year": 2019,
+    "pay": 41093.27,
+    "same": false
+   },
+   "hired": "2012-06-20",
+   "began": {
+    "year": 2015,
+    "pay": 36347.64,
+    "title": "Bus Driver"
+   },
+   "own": {
+    "2019": 41093.27,
+    "2020": 42003.0,
+    "2021": 42926.82,
+    "2022": 43539.18,
+    "2023": 47746.43,
+    "2024": 49242.27,
+    "2025": 50778.83,
+    "2026": 53857.17
+   }
+  },
+  {
+   "name": "Wicklund, Hunter",
+   "person": "wicklund-hunter",
+   "title": "Public Safety Dispatcher I",
+   "step": "Group 1, step 5A",
+   "kind": "civilian",
+   "scale": "dispatch",
+   "week": 40,
+   "pay": 60380.75,
+   "then": 50275.2,
+   "next": 62890.27,
+   "note": null,
+   "first": null,
+   "hired": "2022-05-18",
+   "began": null,
+   "own": {
+    "2026": 60380.75
+   }
+  },
+  {
+   "name": "Widener, Paulette",
+   "person": "widener-paulette",
+   "title": "Mini-Bus Driver",
+   "step": "Group 4, step 7A",
+   "kind": "civilian",
+   "scale": "clerical",
+   "week": 35,
+   "pay": 49917.88,
+   "then": 41093.27,
+   "next": 52165.83,
+   "note": null,
+   "first": {
+    "year": 2022,
+    "pay": 38488.73,
+    "same": false
+   },
+   "hired": "2019-07-08",
+   "began": {
+    "year": 2022,
+    "pay": 38488.73,
+    "title": "Mini-Bus Driver"
+   },
+   "own": {
+    "2022": 38488.73,
+    "2023": 42443.46,
+    "2024": 43833.24,
+    "2025": 45261.62,
+    "2026": 49917.88
+   }
+  },
+  {
+   "name": "Wigington, James",
+   "person": "wigington-james",
+   "title": "Automotive Equipment Operator",
+   "step": "Group 6, step 5A",
+   "kind": "civilian",
+   "scale": "operational",
+   "week": 40,
+   "pay": 59343.94,
+   "then": 49365.33,
+   "next": 61827.54,
+   "note": null,
+   "first": {
+    "year": 2024,
+    "pay": 52158.63,
+    "same": false
+   },
+   "hired": "2023-11-28",
+   "began": {
+    "year": 2024,
+    "pay": 52158.63,
+    "title": "Automotive Equipment Operator"
+   },
+   "own": {
+    "2024": 52158.63,
+    "2025": 56008.16,
+    "2026": 59343.94
+   }
+  },
+  {
+   "name": "Williams, Brandon",
+   "person": "williams-brandon",
+   "title": "Police Officer",
+   "step": "3rd year",
+   "kind": "police",
+   "scale": null,
+   "week": 40,
+   "pay": 104400.27,
+   "then": 84492.53,
+   "next": 108815.28,
+   "note": null,
+   "first": {
+    "year": 2024,
+    "pay": 66166.97,
+    "same": false
+   },
+   "hired": "2019-10-12",
+   "began": {
+    "year": 2024,
+    "pay": 66166.97,
+    "title": "Police Officer"
+   },
+   "own": {
+    "2024": 66166.97,
+    "2025": 83593.63,
+    "2026": 104400.27
+   }
+  },
+  {
+   "name": "Willsey, Danielle",
+   "person": "willsey-danielle",
+   "title": "Police Captain",
+   "step": null,
+   "kind": "police",
+   "scale": null,
+   "week": null,
+   "pay": 215381.4,
+   "then": 178580.43,
+   "next": 225202.79,
+   "note": null,
+   "first": {
+    "year": 2019,
+    "pay": 135864.77,
+    "same": false
+   },
+   "hired": "2006-09-11",
+   "began": {
+    "year": 2009,
+    "pay": 62253.0,
+    "title": "Police Officer"
+   },
+   "own": {
+    "2019": 135864.77,
+    "2020": 149207.28,
+    "2021": 152191.42,
+    "2022": 166884.24,
+    "2023": 166884.24,
+    "2024": 180435.24,
+    "2025": 203190.0,
+    "2026": 215381.4
+   }
+  },
+  {
+   "name": "Wilson, Timothy",
+   "person": "wilson-timothy",
+   "title": "Police Officer",
+   "step": "Top step",
+   "kind": "police",
+   "scale": null,
+   "week": 40,
+   "pay": 152900.66,
+   "then": 124727.29,
+   "next": 159134.43,
+   "note": null,
+   "first": {
+    "year": 2019,
+    "pay": 124727.29,
+    "same": true
+   },
+   "hired": "1999-12-30",
+   "began": {
+    "year": 2009,
+    "pay": 98907.0,
+    "title": "Police Officer"
+   },
+   "own": {
+    "2019": 124727.29,
+    "2020": 126598.2,
+    "2021": 129130.16,
+    "2022": 131712.76,
+    "2023": 139615.53,
+    "2024": 143105.92,
+    "2025": 146683.57,
+    "2026": 152900.66
+   }
+  },
+  {
+   "name": "Witt, Jeffrey",
+   "person": "witt-jeffrey",
+   "title": "Construction Equipment Operator",
+   "step": "Group 9, step 13",
+   "kind": "civilian",
+   "scale": "operational",
+   "week": 40,
+   "pay": 73858.21,
+   "then": 62102.65,
+   "next": 76704.67,
+   "note": null,
+   "first": {
+    "year": 2019,
+    "pay": 51877.36,
+    "same": false
+   },
+   "hired": "2010-08-16",
+   "began": {
+    "year": 2011,
+    "pay": 43547.38,
+    "title": "Automotive Equipment Operator"
+   },
+   "own": {
+    "2019": 51877.36,
+    "2020": 53030.42,
+    "2021": 54201.36,
+    "2022": 54979.09,
+    "2023": 59902.4,
+    "2024": 64254.12,
+    "2025": 67671.82,
+    "2026": 73858.21
+   }
+  },
+  {
+   "name": "Wnorowski, Sebastian",
+   "person": "wnorowski-sebastian",
+   "title": "Police Officer",
+   "step": "1st year",
+   "kind": "police",
+   "scale": null,
+   "week": 40,
+   "pay": 72066.67,
+   "then": 57669.36,
+   "next": 75269.17,
+   "note": null,
+   "first": {
+    "year": 2025,
+    "pay": 52048.66,
+    "same": false
+   },
+   "hired": "2024",
+   "began": {
+    "year": 2025,
+    "pay": 52048.66,
+    "title": "Police Officer"
+   },
+   "own": {
+    "2025": 52048.66,
+    "2026": 72066.67
+   }
+  },
+  {
+   "name": "Wooten, James",
+   "person": "wooten-james",
+   "title": "Town Clerk",
+   "step": null,
+   "kind": "elected",
+   "scale": null,
+   "week": null,
+   "pay": 96085.0,
+   "then": 83846.0,
+   "next": 96085.0,
+   "note": null,
+   "first": {
+    "year": 2019,
+    "pay": 48955.0,
+    "same": false
+   },
+   "hired": "2006-08-02",
+   "began": {
+    "year": 2009,
+    "pay": 47597.49,
+    "title": "Councilman"
+   },
+   "own": {
+    "2019": 48955.0,
+    "2024": 88038.0,
+    "2025": 93038.0,
+    "2026": 96085.0
+   }
+  },
+  {
+   "name": "Wooten, Travis",
+   "person": "wooten-travis",
+   "title": "Police Officer",
+   "step": "5th year",
+   "kind": "police",
+   "scale": null,
+   "week": 40,
+   "pay": 136733.86,
+   "then": 111315.7,
+   "next": 142361.38,
+   "note": null,
+   "first": {
+    "year": 2020,
+    "pay": 62346.46,
+    "same": false
+   },
+   "hired": "2019-03-31",
+   "began": {
+    "year": 2020,
+    "pay": 62346.46,
+    "title": "Bay Constable"
+   },
+   "own": {
+    "2020": 62346.46,
+    "2021": 64985.07,
+    "2022": 60899.19,
+    "2023": 79565.61,
+    "2024": 96942.55,
+    "2025": 115138.6,
+    "2026": 136733.86
+   }
+  },
+  {
+   "name": "Wulffraat, Lisa",
+   "person": "wulffraat-lisa",
+   "title": "Account Clerk",
+   "step": "Group 15, step 13A",
+   "kind": "civilian",
+   "scale": "clerical",
+   "week": 35,
+   "pay": 76832.03,
+   "then": null,
+   "next": 79752.83,
+   "note": "Moved to a different pay group since 2019.",
+   "first": {
+    "year": 2019,
+    "pay": 61910.0,
+    "same": false
+   },
+   "hired": "1985-12-09",
+   "began": {
+    "year": 2009,
+    "pay": 54063.57,
+    "title": "Account Clerk Typist"
+   },
+   "own": {
+    "2019": 61910.0,
+    "2020": 62529.1,
+    "2021": 63154.39,
+    "2022": 63312.27,
+    "2023": 67977.88,
+    "2024": 69337.45,
+    "2025": 73083.04,
+    "2026": 76832.03
+   }
+  },
+  {
+   "name": "Wulffraat, Nicholas",
+   "person": "wulffraat-nicholas",
+   "title": "Water Treatment Plant Operator IIB",
+   "step": "Group 15, step 7",
+   "kind": "civilian",
+   "scale": "operational",
+   "week": 40,
+   "pay": 71363.33,
+   "then": 59913.21,
+   "next": 74147.41,
+   "note": null,
+   "first": {
+    "year": 2022,
+    "pay": 49936.21,
+    "same": false
+   },
+   "hired": "2021-03-29",
+   "began": {
+    "year": 2022,
+    "pay": 49936.21,
+    "title": "Water Treatment Plant Operator Trainee"
+   },
+   "own": {
+    "2022": 49936.21,
+    "2023": 61114.64,
+    "2024": 65545.95,
+    "2025": 67675.15,
+    "2026": 71363.33
+   }
+  },
+  {
+   "name": "Yeager, Blaze",
+   "person": "yeager-blaze",
+   "title": "Police Officer",
+   "step": "3rd year",
+   "kind": "police",
+   "scale": null,
+   "week": 40,
+   "pay": 104400.27,
+   "then": 84492.53,
+   "next": 108815.28,
+   "note": null,
+   "first": {
+    "year": 2024,
+    "pay": 66166.97,
+    "same": false
+   },
+   "hired": "2016-11-28",
+   "began": {
+    "year": 2024,
+    "pay": 66166.97,
+    "title": "Police Officer"
+   },
    "own": {
     "2024": 66166.97,
     "2025": 83593.63,
@@ -12603,6 +15025,7 @@
   },
   {
    "name": "Zaleski, Michael",
+   "person": "zaleski-michael",
    "title": "Superintendent of Highways",
    "step": null,
    "kind": "elected",
@@ -12617,6 +15040,12 @@
     "pay": 86751.0,
     "same": false
    },
+   "hired": "1994-09-19",
+   "began": {
+    "year": 2009,
+    "pay": 55158.56,
+    "title": "Construction Equipment Operator"
+   },
    "own": {
     "2019": 86751.0,
     "2020": 91593.95,
@@ -12630,6 +15059,7 @@
   },
   {
    "name": "Zaneski, Laurie",
+   "person": "zaneski-laurie",
    "title": "Receiver of Taxes",
    "step": null,
    "kind": "elected",
@@ -12644,6 +15074,12 @@
     "pay": 80616.0,
     "same": true
    },
+   "hired": "2003-08-13",
+   "began": {
+    "year": 2009,
+    "pay": 43439.97,
+    "title": "Account Clerk Typist"
+   },
    "own": {
     "2019": 80616.0,
     "2020": 83846.0,
@@ -12657,6 +15093,7 @@
   },
   {
    "name": "Zebrowski, David",
+   "person": "zebrowski-david",
    "title": "Building Maintenance Manager",
    "step": "Group 9, step 6A",
    "kind": "civilian",
@@ -12670,6 +15107,12 @@
     "year": 2019,
     "pay": 62610.04,
     "same": false
+   },
+   "hired": "2004-08-30",
+   "began": {
+    "year": 2009,
+    "pay": 47355.94,
+    "title": "Maintenance Mechanic II"
    },
    "own": {
     "2019": 62610.04,

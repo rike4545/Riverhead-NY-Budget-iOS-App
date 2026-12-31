@@ -4,7 +4,7 @@ import Testing
 
 struct BudgetLiveParityCatalogTests {
     @Test func routeCatalogMatchesCurrentWebNavigation() {
-        #expect(BudgetLiveParityCatalog.routeCount == 114)
+        #expect(BudgetLiveParityCatalog.routeCount == 115)
         #expect(BudgetLiveParityCatalog.orderedRoutes.map(\.path).contains("/fiscal-history/"))
         #expect(BudgetLiveParityCatalog.hasUniquePaths)
         #expect(BudgetLiveParityCatalog.orderedRoutes.map(\.path).contains("/programs/"))
@@ -57,6 +57,7 @@ struct BudgetLiveParityCatalogTests {
         #expect(BudgetLiveParityCatalog.orderedRoutes.map(\.path).contains("/weather/"))
         #expect(BudgetLiveParityCatalog.orderedRoutes.map(\.path).contains("/flash-flood-roads/"))
         #expect(BudgetLiveParityCatalog.orderedRoutes.map(\.path).contains("/spending-by-year/"))
+        #expect(BudgetLiveParityCatalog.orderedRoutes.map(\.path).contains("/job-history/"))
     }
 
     @Test func coreBudgetRoutesAreRegisteredAsNative() {

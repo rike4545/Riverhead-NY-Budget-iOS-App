@@ -53,10 +53,37 @@ struct PayrollParityContractTests {
         #expect(PayrollFieldSource.title(flags: "ch") == nil)
         #expect(PayrollFieldSource.title(flags: "dcT") == "Jan. list")
         #expect(PayrollFieldSource.title(flags: "T", resolution: "2018-522") == "Res. 2018-522")
+        // Two jobs in one year: the January list's, then the one a vote gave.
+        #expect(PayrollFieldSource.title(flags: "dcTL", resolution: "2020-379") == "Jan. list, Res. 2020-379")
         #expect(PayrollFieldSource.title(flags: "dt") == "carried")
         #expect(PayrollFieldSource.department(flags: "dcT") == "carried")
         #expect(PayrollFieldSource.department(flags: "cTD") == "Jan. list")
         #expect(PayrollFieldSource.department(flags: "T") == nil)
+    }
+
+    /// Each sworn officer counts once a year, at the rank held longer, and the rank says which unit.
+    @Test func overtimeByRankTakesOneJobAPerson() {
+        #expect(OvertimeStaffing.unit(of: "Police Officer") == "PBA" && OvertimeStaffing.unit(of: "Detective") == "PBA")
+        #expect(OvertimeStaffing.unit(of: "Police Sergeant") == "SOA" && OvertimeStaffing.unit(of: "Detective Sergeant") == "SOA")
+        let trends = OvertimeStaffing.trends
+        #expect(trends.contains { $0.title == "Police Officer" && $0.union == "PBA" })
+        #expect(trends.allSatisfy { !$0.title.contains(";") })
+        #expect(Set(trends.map(\.title)).count == trends.count)
+        // Nobody bundled has a title carried from another year counted at a rank.
+        let sworn = PayrollData.rows.filter { $0.y >= OvertimeStaffing.titleDataFrom && OvertimeStaffing.swornUnions.contains($0.u ?? "") && $0.r > 0 && !$0.titleIsCarried && !$0.job.isEmpty }
+        #expect(trends.reduce(0) { $0 + $1.years.reduce(0) { $0 + $1.headcount } } <= sworn.count)
+    }
+
+    /// With no union code, the job says who residents elect and who sits on an appointed board.
+    @Test func separationGroupsReadTheBoardsOwnTitles() throws {
+        func group(_ title: String, longer: String? = nil, payClass: String = "") throws -> String {
+            let record: [String: Any] = ["y": 2021, "n": "Example", "d": "", "t": title, "c": payClass, "u": "", "r": 1, "o": 0, "g": 1].merging(longer.map { ["j": $0] } ?? [:]) { $1 }
+            return SeparationPay.group(of: try JSONDecoder().decode(PayrollRow.self, from: JSONSerialization.data(withJSONObject: record)))
+        }
+        for title in ["Councilwoman", "Town Supervisor", "Town Clerk", "Town Justice", "Assessor, Chairperson", "Receiver of Taxes", "Superintendent of Highways"] { #expect(try group(title) == "ELE", "\(title)") }
+        for title in ["Member, Planning Board", "Chair, Zoning Board of Appeals", "Member of Planning Board"] { #expect(try group(title) == "APT", "\(title)") }
+        #expect(try group("Chief of Police; Emergency Services Coordinator", longer: "Chief of Police", payClass: "DEPT HEAD") == "~appointed")
+        #expect(try group("Assessment Clerk") == "~unknown")
     }
 
     @Test func authorizedSalaryContractKeepsActualAndAuthorizedSeparate() throws {

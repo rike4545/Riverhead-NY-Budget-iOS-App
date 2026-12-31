@@ -49,6 +49,24 @@ private struct PayrollRecordsDocument: Decodable, Sendable {
     let records: [PayrollParityRecord]
 }
 
+/// Where a job title or department comes from when the year's own payroll report has none, in the website's words.
+/// `flags` is a record's "i": lower case, carried from the person's other years; upper case, from a Town Board
+/// resolution of the year. `resolution` is its "q", for a title that isn't on the January salary list.
+enum PayrollFieldSource {
+    static func title(flags: String?, resolution: String? = nil) -> String? {
+        if let resolution, !resolution.isEmpty { return "Res. \(resolution)" }
+        return source(of: "t", in: flags)
+    }
+
+    static func department(flags: String?) -> String? { source(of: "d", in: flags) }
+
+    private static func source(of field: String, in flags: String?) -> String? {
+        guard let flags else { return nil }
+        if flags.contains(field.uppercased()) { return "Jan. list" }
+        return flags.contains(field) ? "carried" : nil
+    }
+}
+
 private struct PayrollPayComponent: Identifiable, Sendable {
     let key: String
     let label: String
@@ -69,11 +87,19 @@ private struct PayrollParityRecord: Decodable, Identifiable, Sendable {
     let f: String?
     let k: [Double]?
     let i: String?
+    let q: String?
 
     var id: String { "\(y)|\(f ?? n)|\(n)" }
     var other: Double { rounded(g - r - o) }
-    var inferredTitle: Bool { (i ?? "").contains("t") }
-    var inferredDepartment: Bool { (i ?? "").contains("d") }
+    var titleSource: String? { PayrollFieldSource.title(flags: i, resolution: q) }
+    var departmentSource: String? { PayrollFieldSource.department(flags: i) }
+    /// "Lifeguard · Res. 2018-425", or the title alone when the year's own payroll report has it.
+    var markedTitle: String { marked(t, titleSource) }
+    var markedDepartment: String { marked(d, departmentSource) }
+
+    private func marked(_ value: String, _ source: String?) -> String {
+        source.map { "\(value) · \($0)" } ?? value
+    }
 
     var otherComponents: [PayrollPayComponent] {
         let labels: [(String, String)] = [
@@ -201,6 +227,9 @@ private struct SalaryRaiseRecord: Decodable, Identifiable, Sendable {
 
 @MainActor
 struct NativePayrollParityView: View {
+    private let seeThroughNYSearch = URL(string: "https://www.seethroughny.net/payrolls/towns")!
+    private let seeThroughNYNotes = URL(string: "https://www.seethroughny.net/data-notes/municipal/")!
+
     var body: some View {
         List {
             Section {
@@ -259,6 +288,23 @@ struct NativePayrollParityView: View {
                 } label: {
                     payrollRow("Pay and Inflation", "Every salary beside what the same job paid in 2019, in today’s dollars", "cart.fill")
                 }
+            }
+
+            // The same note as the website's /payroll/#seethroughny. Link only: no figure of SeeThroughNY's is copied.
+            Section("Another place to look up public pay") {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("SeeThroughNY has only part of a town’s payroll")
+                        .font(.body.weight(.semibold))
+                    Text("SeeThroughNY, run by the Empire Center, is a public search of government pay across New York. Its town figures come from the State retirement system, so they count only pay that goes toward a State pension. By its own notes, it leaves out anyone who retired during the year and retirees who came back to work. Most part-time and seasonal staff choose whether to join the retirement system, so some of them may be missing too. Its year runs from April through March.")
+                        .font(.caption)
+                        .foregroundStyle(.muted)
+                    Text("It helps when you want a year before 2018, another town or a school district. The records in this app come from the Town itself and are more complete.")
+                        .font(.caption)
+                        .foregroundStyle(.muted)
+                }
+                .padding(.vertical, 2)
+                Link("Search town pay on SeeThroughNY", destination: seeThroughNYSearch)
+                Link("SeeThroughNY’s notes on town pay", destination: seeThroughNYNotes)
             }
 
             Section("Source") {
@@ -447,7 +493,7 @@ private struct NativePayrollExplorerView: View {
                                     }
                                 }
                                 if !row.t.isEmpty {
-                                    Text("\(row.t)\(row.inferredTitle ? " · carried" : "")")
+                                    Text(verbatim: row.markedTitle)
                                         .font(.caption).foregroundStyle(.muted)
                                 }
                                 HStack {
@@ -486,7 +532,7 @@ private struct NativePayrollExplorerView: View {
                 }
 
                 Section("Record notes") {
-                    Text("Regular is base salary or wages. Overtime is premium pay for extra hours. Other pay is gross minus regular minus overtime and can include longevity, holiday or shift differential, stipends, retroactive pay, and leave or termination buy-outs. Fields marked ‘carried’ are inferred from a stable value reported in another year and are not represented as contemporaneous Town fields.")
+                    Text("Regular is base salary or wages. Overtime is premium pay for extra hours. Other pay is gross minus regular minus overtime and can include longevity, holiday or shift differential, stipends, retroactive pay, and leave or termination buy-outs. The Town’s payroll report has job titles and departments only from 2022 on. For 2018 to 2021, a title marked ‘Jan. list’ is from the salary list the Town Board adopted that January. One marked ‘Res.’ is from the resolution with that number, for people the list leaves out, such as lifeguards and anyone hired later. A field marked ‘carried’ is from the person’s other years, where the record supports it. Where nothing settles a title, it is blank.")
                         .font(.caption)
                         .foregroundStyle(.muted)
 
@@ -580,8 +626,8 @@ private struct NativePayrollRecordDetailView: View {
                 LabeledContent("Name", value: row.n)
                 LabeledContent("Year", value: String(row.y))
                 if let file = row.f, !file.isEmpty { LabeledContent("Payroll file #", value: file) }
-                if !row.t.isEmpty { LabeledContent("Title", value: row.t + (row.inferredTitle ? " · carried" : "")) }
-                if !row.d.isEmpty { LabeledContent("Department", value: row.d + (row.inferredDepartment ? " · carried" : "")) }
+                if !row.t.isEmpty { LabeledContent("Title", value: row.markedTitle) }
+                if !row.d.isEmpty { LabeledContent("Department", value: row.markedDepartment) }
                 if !row.u.isEmpty { LabeledContent("Group", value: groupLabel) }
             }
 
@@ -607,9 +653,9 @@ private struct NativePayrollRecordDetailView: View {
                 }
             }
 
-            if row.inferredTitle || row.inferredDepartment {
-                Section("Provenance") {
-                    Text("The Town payroll export reports title and department from 2022 onward. A field marked ‘carried’ was carried back only where the ETL found a stable value across the employee's reported years; it is an inference, not a contemporaneous field in that older payroll record.")
+            if row.titleSource != nil || row.departmentSource != nil {
+                Section("Where the title and department come from") {
+                    Text(verbatim: "What is marked above isn’t in the Town’s payroll report for \(row.y). ‘Jan. list’ is the salary list the Town Board adopted that January. ‘Res.’ is the number of the Board resolution that names the job. A field marked ‘carried’ is from the person’s other years, where the record supports it.")
                         .font(.caption)
                         .foregroundStyle(.muted)
                 }

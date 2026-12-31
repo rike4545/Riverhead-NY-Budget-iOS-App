@@ -630,7 +630,7 @@ struct MoreView: View {
 
             navCard(
                 title: "SeeThroughNY",
-                subtitle: "Public payroll, pensions, contracts, spending, and benchmarks",
+                subtitle: "Public pay, pensions, contracts, and spending; its town pay is partial",
                 icon: "eye.fill",
                 destination: WebContentView(url: seeThroughNYURL, title: "SeeThroughNY")
             )

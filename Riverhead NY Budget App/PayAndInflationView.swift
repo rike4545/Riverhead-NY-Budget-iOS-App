@@ -2,12 +2,13 @@
 //  PayAndInflationView.swift
 //  Riverhead NY Budget App
 //
-//  Has Town pay kept up with prices? The website's /pay-and-inflation/ as a
-//  native screen: the answer, which jobs lost most and when, whether the Town is
-//  saving money by it, the raises proposed for 2027, and every salary to look up,
-//  by the job, by the person or by the 2027 raise, with its hourly rate.
-//  PayAndInflation.swift has the data and the arithmetic, and PayScaleView.swift
-//  every step of the pay scales.
+//  Has Town pay kept up with prices, and with raises at private companies? The
+//  website's /pay-and-inflation/ as a native screen: the answer, the raises side
+//  by side since 2019 and since 2009, how people hired years ago have done, which
+//  jobs fell furthest behind, whether the Town is saving money by it, the raises
+//  proposed for 2027, and every salary to look up, by the job, by the person or
+//  by the 2027 raise, with its hourly rate. PayAndInflation.swift has the data
+//  and the arithmetic, and PayScaleView.swift every step of the pay scales.
 //
 
 import Charts
@@ -20,7 +21,7 @@ struct PayAndInflationView: View {
     }
 
     enum Show: String, CaseIterable, Identifiable {
-        case all = "All", less = "Less", even = "Even", more = "More"
+        case all = "All", less = "Behind", even = "About even", more = "Ahead"
         var id: String { rawValue }
 
         var side: PayAndInflation.Side? {
@@ -44,10 +45,11 @@ struct PayAndInflationView: View {
             if let data {
                 if query.trimmingCharacters(in: .whitespaces).isEmpty {
                     answerSection(data)
-                    barsSection(data)
-                    whenSection(data)
-                    savingSection(data)
+                    raisesSection(data)
+                    chartSection(data)
                     peopleSection(data)
+                    barsSection(data)
+                    savingSection(data)
                     comingSection(data)
                     nextSection(data)
                     stepsSection(data)
@@ -61,7 +63,7 @@ struct PayAndInflationView: View {
             } else {
                 ContentUnavailableView("Pay and inflation isn’t in this build",
                                        systemImage: "chart.line.downtrend.xyaxis",
-                                       description: Text("One of the app’s two data files is missing. The next data sync adds it."))
+                                       description: Text("One of the app’s three data files is missing. The next data sync adds it."))
             }
         }
         .listStyle(.insetGrouped)
@@ -78,13 +80,98 @@ struct PayAndInflationView: View {
                 Text("Has Town pay kept up with prices?")
                     .font(.headline)
                     .accessibilityAddTraits(.isHeader)
-                paragraph("**The jobs: mostly not.** Prices in the New York area are up \(percent(data.worth(data.start) - 1)) since \(plain(data.start)). Of the \(data.jobs.count) jobs that can be compared, \(data.jobs.less) pay less than they did once inflation is counted. Another \(data.jobs.even) are about even and \(data.jobs.more) pay more.")
-                paragraph("**The people: mostly yes.** Of \(data.people.count) people, \(data.people.more) can buy more than they could with their first salary on file, mostly because they moved up steps or were promoted.")
-                paragraph("**The Town: a saving on each job, but not on the total.** Pay that had kept up would cost about \(millions(data.all.saved)) more a year. But the Town’s list has grown by \(data.listNow.salaries - data.listThen.salaries) salaries, so the whole list costs \(millions(data.listNow.pay - data.listThen.pay)) a year more than in \(plain(data.start)), after inflation.")
+                paragraph("**Mostly not.** Since \(plain(data.start)), prices in the New York area have gone up \(up(data, "prices")), and raises at private companies came to \(up(data, "private")). Town jobs got less: \(up(data, "civilian")) for civilian staff, \(up(data, "officer")) for a police officer at the top step and \(up(data, "council")) for a council member.")
+                paragraph("So the pay for \(data.jobs.less) of the \(data.jobs.count) Town jobs that can be compared buys less than it did in \(plain(data.start)).")
+                paragraph("**Most workers are still ahead,** because they also move up pay steps and get promoted. Of \(data.people.count) people, \(data.people.more) can buy more now than with their first Town salary on file. The file goes back to \(plain(data.since)).")
             }
             .padding(.vertical, 4)
         } footer: {
-            Text("Yearly base pay, without overtime or longevity. “About even” means within 2% of keeping up with prices. This is the app’s own analysis of the Town’s records.")
+            Text("A raise here is what the same job pays now against then. A step up or a promotion is not one. Pay is the yearly base salary, without overtime or benefits. This is the app’s own analysis of the Town’s records.")
+        }
+    }
+
+    /// "29.5%": how much something has gone up since 2019.
+    private func up(_ data: PayAndInflation, _ id: String) -> String {
+        percent(data.growth.first { $0.id == id }?.recent ?? 0, 1)
+    }
+
+    // MARK: The raises side by side
+
+    private func raisesSection(_ data: PayAndInflation) -> some View {
+        let recent = data.growth.map(\.recent).max() ?? 1, long = data.growth.map(\.long).max() ?? 1
+        return Section {
+            ForEach(data.growth) { row in
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(row.label).font(.subheadline.weight(.semibold))
+                    HStack(alignment: .top, spacing: 16) {
+                        rise("Since \(plain(data.start))", row.recent, of: recent, yardstick: row.yardstick)
+                        rise("Since \(plain(data.since))", row.long, of: long, yardstick: row.yardstick)
+                    }
+                }
+                .padding(.vertical, 3)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("\(row.label): up \(percent(row.recent, 1)) since \(plain(data.start)), and \(percent(row.long, 1)) since \(plain(data.since))")
+            }
+        } header: {
+            Label("Town raises beside private companies’ and prices", systemImage: "chart.bar.xaxis")
+        } footer: {
+            Text("The first two rows are the yardsticks. A job whose pay went up less than they did has fallen behind.")
+        }
+    }
+
+    private func rise(_ since: String, _ share: Double, of most: Double, yardstick: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(since).font(.caption).foregroundStyle(.muted)
+                Spacer(minLength: 4)
+                Text(percent(share, 1)).font(.subheadline.weight(.bold)).monospacedDigit()
+            }
+            GeometryReader { space in
+                RoundedRectangle(cornerRadius: 3)
+                    .fill(yardstick ? RiverheadTheme.textSecondary : RiverheadTheme.brandBlue)
+                    .frame(width: max(space.size.width * share / max(most, 0.01), 2))
+            }
+            .frame(height: 8)
+        }
+    }
+
+    // MARK: Year by year
+
+    private func chartSection(_ data: PayAndInflation) -> some View {
+        Section {
+            Chart(data.rises) { point in
+                LineMark(x: .value("Year", point.year), y: .value("Up", point.percent))
+                    .foregroundStyle(by: .value("What went up", point.series))
+                    .symbol(by: .value("What went up", point.series))
+            }
+            .chartXScale(domain: data.since...data.now)
+            .chartXAxis {
+                AxisMarks(values: .automatic) { mark in
+                    AxisGridLine()
+                    AxisValueLabel {
+                        if let year = mark.as(Int.self) { Text(plain(year)) }
+                    }
+                }
+            }
+            .chartYAxis {
+                AxisMarks { mark in
+                    AxisGridLine()
+                    AxisValueLabel {
+                        if let up = mark.as(Double.self) { Text(percent(up / 100)) }
+                    }
+                }
+            }
+            .chartForegroundStyleScale(range: [RiverheadTheme.textSecondary, RiverheadTheme.brandTeal, RiverheadTheme.brandGold, RiverheadTheme.brandBlue, RiverheadTheme.brandCoral])
+            .frame(height: 280)
+            .padding(.vertical, 4)
+            .accessibilityLabel("How much prices, raises at private companies and three Town jobs’ pay have gone up each year since \(plain(data.since))")
+            if let staff = data.growth.first(where: { $0.id == "civilian" }), let companies = data.growth.first(where: { $0.id == "private" }) {
+                paragraph("**Since \(plain(data.since)) the gap is wider for civilian staff.** Their jobs’ pay went up \(percent(staff.long, 1)). Private companies’ raises came to \(percent(companies.long, 1)). Police pay went up more than prices.")
+            }
+        } header: {
+            Label("How much each has gone up since \(plain(data.since))", systemImage: "chart.line.uptrend.xyaxis")
+        } footer: {
+            Text("Town pay is as of each January’s list, with later raises for that year added from \(plain(data.start)) on. This compares raises, not pay: it doesn’t say who pays more. It also leaves out benefits. Town staff get a State pension and health insurance on top of their salary.")
         }
     }
 
@@ -121,43 +208,9 @@ struct PayAndInflationView: View {
                 .accessibilityElement(children: .combine)
             }
         } header: {
-            Label("Elected offices lost the most", systemImage: "chart.bar.xaxis")
+            Label("Elected offices fell furthest behind", systemImage: "chart.bar.xaxis")
         } footer: {
             Text("How much more or less each job’s \(plain(data.now)) pay buys than its \(plain(data.start)) pay did. \(data.supervisor.text) Managers’ pay is set one person at a time, so it varies widely.")
-        }
-    }
-
-    // MARK: When
-
-    private func whenSection(_ data: PayAndInflation) -> some View {
-        Section {
-            if let rise = data.priceRise(2022) {
-                Text("Prices in 2022 were \(percent(rise, 1)) higher than the year before. Civilian pay rose 0.25% that year and police pay 2%. The 2023 contracts won some of it back: 5% plus $1,500 for civilian staff and 6% for police.")
-                    .font(.subheadline)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            Chart {
-                RuleMark(y: .value("Keeping up", 100))
-                    .foregroundStyle(.muted)
-                    .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
-                    .annotation(position: .top, alignment: .trailing) {
-                        Text("Keeping up with prices").font(.caption2).foregroundStyle(.muted)
-                    }
-                ForEach(data.levels) { point in
-                    LineMark(x: .value("Year", plain(point.year)), y: .value("Buying power", point.level))
-                        .foregroundStyle(by: .value("Job", point.series))
-                        .symbol(by: .value("Job", point.series))
-                }
-            }
-            .chartYScale(domain: 75...105)
-            .chartForegroundStyleScale(range: [RiverheadTheme.brandBlue, RiverheadTheme.brandGold, RiverheadTheme.brandTeal, RiverheadTheme.brandCoral])
-            .frame(height: 240)
-            .padding(.vertical, 4)
-            .accessibilityLabel("What four jobs’ pay buys each year since \(plain(data.start)), with \(plain(data.start)) as 100")
-        } header: {
-            Label("Most of it was lost in 2021 and 2022", systemImage: "chart.line.downtrend.xyaxis")
-        } footer: {
-            Text("\(plain(data.start)) is 100. Below 100, the pay buys less than it did.")
         }
     }
 
@@ -168,13 +221,14 @@ struct PayAndInflationView: View {
             row("These \(data.all.jobs) jobs, had pay kept up", millions(data.all.then))
             row("What they cost in \(plain(data.now))", millions(data.all.now))
             row("Less each year", millions(data.all.saved, 2), strong: true)
+            row("Less than with private companies’ raises", millions(data.privateCost, 2))
             row("The whole list in \(plain(data.start)), \(data.listThen.salaries) salaries", millions(data.listThen.pay))
             row("The whole list in \(plain(data.now)), \(data.listNow.salaries) salaries", millions(data.listNow.pay))
             row("More each year", millions(data.listNow.pay - data.listThen.pay, 2), strong: true)
         } header: {
             Label("Is the Town saving money?", systemImage: "building.columns.fill")
         } footer: {
-            Text("In today’s dollars. On each job, yes. On the total, no, because the list has grown. This is base pay only: overtime, health insurance and pensions come on top. When pay falls behind prices it can get harder to hire people and keep them, which these lists can’t show.")
+            Text("In today’s dollars. On each job, yes. On the whole list, no, because it has grown. This is base pay only: overtime, health insurance and pensions come on top. When pay falls behind, it can get harder to hire people and keep them.")
         }
     }
 
@@ -182,13 +236,34 @@ struct PayAndInflationView: View {
 
     private func peopleSection(_ data: PayAndInflation) -> some View {
         Section {
-            paragraph("A contract’s raise lifts every step. A person can also climb. Most civilian staff move up half a step each January, and a police officer climbs from the Academy rate to the top step over six years.")
-            paragraph("**\(data.moved.count) people changed step, rank or job.** Half of them buy at least \(percent(data.moved.median)) more than they did in \(plain(data.start)).")
-            paragraph("**\(data.stayed.count) people stayed where they were.** Half of them buy at least \(percent(data.stayed.median)) less.")
+            paragraph("\(data.before) of today’s staff were already on a Town salary list before \(plain(data.start)), and \(data.cohorts.first?.count ?? 0) of them were on the oldest one on file, from January \(plain(data.since)). Their own pay grew faster than their jobs’ pay did. Most civilian staff move up half a step each January, and a police officer climbs from the Academy rate to the top step in six years. Promotions add to that.")
+            ForEach(data.cohorts) { group in
+                VStack(alignment: .leading, spacing: 3) {
+                    HStack(alignment: .firstTextBaseline) {
+                        Text("First on a list: \(group.label)").font(.subheadline.weight(.semibold))
+                        Spacer(minLength: 8)
+                        Text("\(group.count) people").font(.caption).foregroundStyle(.muted).monospacedDigit()
+                    }
+                    Text("\(group.more) can buy more now. \(group.beatPrivate) got more than private companies’ raises. The middle person buys \(percent(group.median)) \(group.median < 0 ? "less" : "more").")
+                        .font(.subheadline)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(.vertical, 2)
+                .accessibilityElement(children: .combine)
+            }
+            paragraph("**\(data.moved.count) people changed step, rank or job.** The middle one buys \(percent(data.moved.median)) more than in \(plain(data.start)).")
+            paragraph("**\(data.stayed.count) people stayed where they were.** Most were at the top police step already. The middle one buys \(percent(data.stayed.median)) less than in \(plain(data.start)).")
+            if let url = URL(string: "https://rike4545.github.io/Riverhead-NY-Budget-Web-App/job-history/") {
+                NavigationLink {
+                    WebContentView(url: url, title: "Titles and promotions")
+                } label: {
+                    Label("See every job someone has held since \(plain(data.since))", systemImage: "person.text.rectangle").font(.subheadline.weight(.semibold))
+                }
+            }
         } header: {
-            Label("Why most people are ahead when their jobs aren’t", systemImage: "figure.stairs")
+            Label("People hired years ago: most are ahead", systemImage: "figure.stairs")
         } footer: {
-            Text("The people who are on both the \(plain(data.start)) and the \(plain(data.now)) list.")
+            Text("The first four rows set each person’s \(plain(data.now)) pay beside their first yearly salary on a list. The last two are the \(data.moved.count + data.stayed.count) people on both the \(plain(data.start)) and \(plain(data.now)) lists. The private-company figure follows a job, so it has no steps or promotions in it, and these people’s pay does.")
         }
     }
 
@@ -257,7 +332,7 @@ struct PayAndInflationView: View {
                 ForEach(PayAndInflation.Kind.allCases, id: \.self) { Text($0.title).tag(PayAndInflation.Kind?.some($0)) }
             }
             if compare != .next {
-                Picker("What the pay buys", selection: $show) {
+                Picker("Beside prices", selection: $show) {
                     ForEach(Show.allCases) { Text($0.rawValue).tag($0) }
                 }
             }
@@ -286,8 +361,8 @@ struct PayAndInflationView: View {
             Label("Look up a salary", systemImage: "magnifyingglass")
         } footer: {
             switch compare {
-            case .job: Text("What the same step, rank, office or title paid in \(plain(data.start)), whoever held it. People paid the same for the same step share a line.")
-            case .person: Text("What each person earned the first time they were on the list, from \(plain(data.start)) on. Moving up a step or being promoted counts here.")
+            case .job: Text("What the same job paid in \(plain(data.start)), whoever held it, beside what it pays now. People paid the same for the same step share a line.")
+            case .person: Text("Each person’s first yearly salary on a Town list, from \(plain(data.since)) on, beside what they are paid now. Steps and promotions count here, so most people are ahead.")
             case .next: Text("What the draft lists for \(data.next.meeting) would pay each person, beside their \(plain(data.now)) pay. A step up, a promotion or a separate raise counts here. Green is at least the \(percent(data.next.rise, 1)) prices rose in \(plain(data.now)).")
             }
         }
@@ -343,13 +418,15 @@ struct PayAndInflationView: View {
 
     private func methodSection(_ data: PayAndInflation) -> some View {
         Section {
-            paragraph("**Why \(plain(data.start)).** It is the first year on file when every union’s pay was settled. The January 2018 list still had police at 2015 pay: their contract had run out, and the next one wasn’t approved until October 2018. Starting there would make police pay look level with prices.")
+            paragraph("**Where the pay comes from.** The Town Board’s January salary resolutions, \(plain(data.since)) to \(plain(data.now)), with every salary of $20,000 or more. Part-time and hourly pay and stipends are left out.")
+            paragraph("**Why the jobs start in \(plain(data.start)).** It is the first recent year when every union’s pay was settled. Starting in 2018, when police were still at 2015 pay, would make their pay look level with prices.")
             paragraph("**Civilian staff.** Each salary was carried back through the yearly raises to what the same step paid in \(plain(data.start)).")
             paragraph("**Police.** The same step or rank on each list. The \(plain(data.now)) salaries include the $2,550 for wearing body cameras that is now part of an officer’s base pay ($2,620 for sergeants and lieutenants).")
             paragraph("**Elected offices and managers.** The same office or title. A manager’s title is compared only if one person held it in \(plain(data.start)).")
             paragraph("**Pay by the hour.** A year’s base pay over the hours in a work year: 1,827 on a 35-hour week and 2,088 on a 40-hour one, to four decimals, as the Town prints a rate. Town payroll says which week each person is on. \(data.hourlyCount) salaries have an hourly rate. Elected offices, the police chief and captain, and three managers have no set hours on record. An officer’s contract schedules fewer days than a 40-hour week would, so an hour on duty pays more.")
             paragraph("**Steps.** Every civilian salary on the \(plain(data.now)) list is a step printed in the contract approved on December 16, 2025 (Resolution 2025-1001), to within 5 cents.")
             paragraph("**Prices.** The U.S. Bureau of Labor Statistics’ Consumer Price Index for the New York area. The figure for \(plain(data.now)) covers \(data.pricesCover).")
+            paragraph("**Private raises.** The Bureau’s Employment Cost Index, wages and salaries at private companies in the New York area, through \(data.privateThrough). It follows the same jobs over time, as this screen does for the Town.")
             DisclosureGroup("The contracts behind the raises") {
                 ForEach(data.contracts) { contract in
                     VStack(alignment: .leading, spacing: 3) {
@@ -403,10 +480,12 @@ struct PayAndInflationLineView: View {
                     }
                 } else if let then = line.then, let was = line.was, let year = line.year, let change = line.change {
                     row(compare == .person ? "First salary on file, \(plain(year))" : "Paid in \(plain(year))", money(then))
-                    row("In \(plain(data.now)) dollars", four(was))
+                    if let startedAs = line.startedAs { row("Started as", startedAs) }
                     row("Pays in \(plain(data.now))", money(line.pay))
                     byTheHour
-                    row("What it buys", spoken(change), strong: true)
+                    row("If it had kept up with prices", four(was))
+                    if let like = line.like { row("If it had grown like private pay", four(like)) }
+                    row("Beside prices", spoken(change), strong: true)
                 } else {
                     row("Pays in \(plain(data.now))", money(line.pay))
                     byTheHour
@@ -419,11 +498,19 @@ struct PayAndInflationLineView: View {
                 Section("This salary against prices") {
                     Chart {
                         ForEach(line.own) { point in
-                            LineMark(x: .value("Year", plain(point.year)), y: .value("Dollars", point.pay))
+                            LineMark(x: .value("Year", point.year), y: .value("Dollars", point.pay))
                                 .foregroundStyle(by: .value("Line", "Salary"))
-                            LineMark(x: .value("Year", plain(point.year)), y: .value("Dollars", point.kept))
+                            LineMark(x: .value("Year", point.year), y: .value("Dollars", point.kept))
                                 .foregroundStyle(by: .value("Line", "First salary, raised with prices"))
                                 .lineStyle(StrokeStyle(lineWidth: 2, dash: [4, 3]))
+                        }
+                    }
+                    .chartXAxis {
+                        AxisMarks(values: .automatic) { mark in
+                            AxisGridLine()
+                            AxisValueLabel {
+                                if let year = mark.as(Int.self) { Text(plain(year)) }
+                            }
                         }
                     }
                     .frame(height: 200)
@@ -504,7 +591,7 @@ private func signed(_ share: Double) -> String {
 }
 
 private func spoken(_ share: Double) -> String {
-    let amount = "\(percent(share, 1)) \(share < 0 ? "less" : "more")"
+    let amount = "\(percent(share, 1)) \(share < 0 ? "behind" : "ahead")"
     return PayAndInflation.side(share) == .even ? "About even, \(amount)" : amount
 }
 

@@ -49,12 +49,15 @@ private struct PayrollRecordsDocument: Decodable, Sendable {
     let records: [PayrollParityRecord]
 }
 
-/// Where a job title or department comes from when the year's own payroll report has none, in the website's words.
-/// `flags` is a record's "i": lower case, carried from the person's other years; upper case, from a Town Board
-/// resolution of the year. `resolution` is its "q", for a title that isn't on the January salary list.
+/// Where a job title or department comes from when it isn't the year's own payroll report's, in the website's words.
+/// `flags` is a record's "i": lower case, carried from the person's other years; upper case, from the Town Board's
+/// records of the year. `resolution` is its "q": the votes behind a title that isn't simply the January list's. "L" is
+/// for two jobs in a year, the first from the list and the other from a vote.
 enum PayrollFieldSource {
     static func title(flags: String?, resolution: String? = nil) -> String? {
-        if let resolution, !resolution.isEmpty { return "Res. \(resolution)" }
+        if let resolution, !resolution.isEmpty {
+            return flags?.contains("L") == true ? "Jan. list, Res. \(resolution)" : "Res. \(resolution)"
+        }
         return source(of: "t", in: flags)
     }
 
@@ -88,12 +91,21 @@ private struct PayrollParityRecord: Decodable, Identifiable, Sendable {
     let k: [Double]?
     let i: String?
     let q: String?
+    /// The payroll report's own title, where it is another job: the report gives the one on file when the Town made it.
+    let x: String?
+    /// 1 for someone on a January salary list since 2009, whose jobs are all on the website's /job-history/.
+    let l: Int?
 
     var id: String { "\(y)|\(f ?? n)|\(n)" }
+    var jobHistory: URL? {
+        var link = URLComponents(string: "https://rike4545.github.io/Riverhead-NY-Budget-Web-App/job-history/")
+        link?.queryItems = [URLQueryItem(name: "q", value: n)]
+        return l == 1 ? link?.url : nil
+    }
     var other: Double { rounded(g - r - o) }
     var titleSource: String? { PayrollFieldSource.title(flags: i, resolution: q) }
     var departmentSource: String? { PayrollFieldSource.department(flags: i) }
-    /// "Lifeguard · Res. 2018-425", or the title alone when the year's own payroll report has it.
+    /// "Lifeguard · Res. 2018-425", or the title alone when it is the year's own payroll report's.
     var markedTitle: String { marked(t, titleSource) }
     var markedDepartment: String { marked(d, departmentSource) }
 
@@ -156,7 +168,7 @@ private struct AuthorizedSalaryRecord: Decodable, Identifiable, Sendable {
     let name: String
     let grade: String
     let title: String
-    let department: String
+    let department: String?
     let group: String
     let resolution: String?
     let annual: Double
@@ -180,8 +192,11 @@ private struct SalaryComparisonDocument: Decodable, Sendable {
     struct Summary: Decodable, Sendable {
         let count2026: Int
         let matched: Int
+        /// People with a yearly salary in both years, and positions the Board gave a new title.
+        let compared: Int?
         let raised: Int
         let promotions: Int
+        let retitled: Int?
         let totalRaise: Double
         let avgRaise: Double
         let medianRaisePct: Double?
@@ -219,8 +234,14 @@ private struct SalaryRaiseRecord: Decodable, Identifiable, Sendable {
     let raisePct: Double?
     let promoted: Bool?
     let comparable: Bool
+    /// What the vote behind a change of job did, "promoted" or "reclassified", with the day it took effect and its number.
+    let how: String?
+    let changed: String?
+    let resolution: String?
 
     var id: String { "\(name)|\(title2026)|\(group)" }
+    /// "Promotion", "New title" or "Transfer", for a change of job.
+    var move: String? { promoted == true ? "Promotion" : how == "reclassified" ? "New title" : how == "transferred" ? "Transfer" : nil }
 }
 
 // MARK: - Hub
@@ -229,6 +250,7 @@ private struct SalaryRaiseRecord: Decodable, Identifiable, Sendable {
 struct NativePayrollParityView: View {
     private let seeThroughNYSearch = URL(string: "https://www.seethroughny.net/payrolls/towns")!
     private let seeThroughNYNotes = URL(string: "https://www.seethroughny.net/data-notes/municipal/")!
+    private let titlesAndPromotions = URL(string: "https://rike4545.github.io/Riverhead-NY-Budget-Web-App/job-history/")!
 
     var body: some View {
         List {
@@ -260,7 +282,13 @@ struct NativePayrollParityView: View {
                 NavigationLink {
                     NativeSalaryRaisesView()
                 } label: {
-                    payrollRow("Raises 2025 → 2026", "Matched authorized salary changes", "arrow.up.right.circle.fill")
+                    payrollRow("Raises 2025 → 2026", "Matched authorized salary changes, and the vote behind each promotion", "arrow.up.right.circle.fill")
+                }
+
+                NavigationLink {
+                    WebContentView(url: titlesAndPromotions, title: "Titles and promotions")
+                } label: {
+                    payrollRow("Titles and Promotions", "Who has held which Town job since 2009, on the website", "person.crop.circle.badge.checkmark")
                 }
             }
 
@@ -286,7 +314,7 @@ struct NativePayrollParityView: View {
                 NavigationLink {
                     PayAndInflationView()
                 } label: {
-                    payrollRow("Pay and Inflation", "Every salary beside what the same job paid in 2019, in today’s dollars", "cart.fill")
+                    payrollRow("Pay and Inflation", "Town raises beside prices and private companies’ raises, and every salary to look up", "cart.fill")
                 }
             }
 
@@ -532,7 +560,7 @@ private struct NativePayrollExplorerView: View {
                 }
 
                 Section("Record notes") {
-                    Text("Regular is base salary or wages. Overtime is premium pay for extra hours. Other pay is gross minus regular minus overtime and can include longevity, holiday or shift differential, stipends, retroactive pay, and leave or termination buy-outs. The Town’s payroll report has job titles and departments only from 2022 on. For 2018 to 2021, a title marked ‘Jan. list’ is from the salary list the Town Board adopted that January. One marked ‘Res.’ is from the resolution with that number, for people the list leaves out, such as lifeguards and anyone hired later. A field marked ‘carried’ is from the person’s other years, where the record supports it. Where nothing settles a title, it is blank.")
+                    Text("Regular is base salary or wages. Overtime is premium pay for extra hours. Other pay is gross minus regular minus overtime and can include longevity, holiday or shift differential, stipends, retroactive pay, and leave or termination buy-outs. A title is the job held that year, and someone who changed jobs during it has both. The Town’s payroll report has titles and departments only from 2022 on, and gives the title on file when the report was made. So a title marked ‘Jan. list’ is from the salary list the Town Board adopted that January, and one marked ‘Res.’ from the resolution with that number: a promotion or new job later in the year, or someone the list leaves out, such as a lifeguard. A field marked ‘carried’ is from the person’s other years, where the record supports it. Where nothing settles a title, it is blank.")
                         .font(.caption)
                         .foregroundStyle(.muted)
 
@@ -627,6 +655,7 @@ private struct NativePayrollRecordDetailView: View {
                 LabeledContent("Year", value: String(row.y))
                 if let file = row.f, !file.isEmpty { LabeledContent("Payroll file #", value: file) }
                 if !row.t.isEmpty { LabeledContent("Title", value: row.markedTitle) }
+                if let onFile = row.x { LabeledContent("Title in the payroll report", value: onFile) }
                 if !row.d.isEmpty { LabeledContent("Department", value: row.markedDepartment) }
                 if !row.u.isEmpty { LabeledContent("Group", value: groupLabel) }
             }
@@ -655,9 +684,19 @@ private struct NativePayrollRecordDetailView: View {
 
             if row.titleSource != nil || row.departmentSource != nil {
                 Section("Where the title and department come from") {
-                    Text(verbatim: "What is marked above isn’t in the Town’s payroll report for \(row.y). ‘Jan. list’ is the salary list the Town Board adopted that January. ‘Res.’ is the number of the Board resolution that names the job. A field marked ‘carried’ is from the person’s other years, where the record supports it.")
+                    Text(verbatim: "What is marked above isn’t from the Town’s payroll report for \(row.y). ‘Jan. list’ is the salary list the Town Board adopted that January. ‘Res.’ is the number of the Board resolution that names the job. A field marked ‘carried’ is from the person’s other years, where the record supports it.\(row.x == nil ? "" : " The report gives another title: the one on file when the Town made it.")")
                         .font(.caption)
                         .foregroundStyle(.muted)
+                }
+            }
+
+            if let url = row.jobHistory {
+                Section {
+                    NavigationLink {
+                        WebContentView(url: url, title: "Titles and promotions")
+                    } label: {
+                        Label("Every job held since 2009", systemImage: "person.text.rectangle")
+                    }
                 }
             }
         }
@@ -885,8 +924,9 @@ private struct NativeSalaryRaisesView: View {
 
             if let document {
                 Section("Summary") {
-                    stat("Got a raise", "\(document.summary.raised) of \(document.summary.matched) matched")
+                    stat("Got a raise", "\(document.summary.raised) of \(document.summary.compared ?? document.summary.matched)")
                     stat("Promotions", "\(document.summary.promotions)")
+                    if let retitled = document.summary.retitled { stat("New titles", "\(retitled)") }
                     stat("Total of raises", money(document.summary.totalRaise))
                     stat("Average raise", money(document.summary.avgRaise))
                     if let median = document.summary.medianRaisePct {
@@ -914,17 +954,20 @@ private struct NativeSalaryRaisesView: View {
                         VStack(alignment: .leading, spacing: 4) {
                             HStack {
                                 Text(row.name).font(.subheadline.weight(.semibold))
-                                if row.promoted == true {
-                                    Text("PROMOTION")
+                                if let move = row.move {
+                                    Text(move)
                                         .font(.system(.caption2, weight: .bold))
                                         .foregroundStyle(RiverheadTheme.brandGold)
                                 }
                             }
-                            Text(row.promoted == true && row.title2025 != nil
-                                 ? "\(row.title2026) · was \(row.title2025!) · \(row.group)"
-                                 : "\(row.title2026) · \(row.group)")
+                            Text([row.title2026, row.move == nil ? nil : row.title2025.map { "was \($0)" }, row.group].compactMap { $0 }.joined(separator: " · "))
                                 .font(.caption)
                                 .foregroundStyle(.muted)
+                            if row.move != nil, let resolution = row.resolution {
+                                Text("Resolution \(resolution)\(row.changed.map { ", from \(longDate($0))" } ?? "")")
+                                    .font(.caption)
+                                    .foregroundStyle(.muted)
+                            }
 
                             HStack {
                                 if row.comparable, let prior = row.annual2025 {
@@ -953,7 +996,7 @@ private struct NativeSalaryRaisesView: View {
 
                 Section("Source") {
                     Text(document.note).font(.caption).foregroundStyle(.muted)
-                    Text("A raise here is the change in Board-authorized base salary. It excludes overtime and stipends. People without a comparable full-time 2025 salary show n/a rather than an invented percentage.")
+                    Text("A raise here is the change in Board-authorized base salary, with raises voted the same night as each January list. It excludes overtime and stipends. People without a comparable full-time 2025 salary show n/a rather than an invented percentage.")
                         .font(.caption)
                         .foregroundStyle(.muted)
                     if let url = URL(string: document.source.url) {
@@ -983,6 +1026,13 @@ private struct NativeSalaryRaisesView: View {
 
 private func money(_ value: Double) -> String {
     value.formatted(.currency(code: "USD").precision(.fractionLength(0)))
+}
+
+/// "January 5, 2026" from "2026-01-05".
+private func longDate(_ iso: String) -> String {
+    let months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+    let parts = iso.split(separator: "-").compactMap { Int($0) }
+    return parts.count == 3 && (1...12).contains(parts[1]) ? "\(months[parts[1] - 1]) \(parts[2]), \(parts[0])" : iso
 }
 
 private func signedMoney(_ value: Double) -> String {

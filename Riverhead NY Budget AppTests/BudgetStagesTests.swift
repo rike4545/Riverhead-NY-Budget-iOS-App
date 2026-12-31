@@ -178,7 +178,7 @@ struct PoliceContracts2027DetailTests {
 }
 
 /// The app's copy of the website's /pay-and-inflation/. The figures move with each new month of prices, so these work
-/// them out from the two bundled files rather than naming them.
+/// them out from the three bundled files rather than naming them.
 struct PayAndInflationTests {
     private func bundled() throws -> (PayAndInflation, [PayAndInflation.Line]) {
         let data = try #require(PayAndInflation.bundled)
@@ -187,7 +187,7 @@ struct PayAndInflationTests {
 
     @Test func bundledFilesLoadAndAddUp() throws {
         let (data, lines) = try bundled()
-        #expect(data.start == 2019 && data.now == 2026)
+        #expect(data.start == 2019 && data.now == 2026 && data.since == 2009)
         for tally in [data.jobs, data.people, data.moved, data.stayed] {
             #expect(tally.less + tally.even + tally.more == tally.count)
         }
@@ -196,7 +196,15 @@ struct PayAndInflationTests {
         #expect(data.personLines.count == data.listNow.salaries)
         #expect(data.all.jobs == data.jobs.count && data.all.jobs == data.byKind.values.reduce(0) { $0 + $1.jobs })
         #expect(data.bars.count == 14 && data.bars.map(\.change) == data.bars.map(\.change).sorted())
-        #expect(Set(data.levels.map(\.series)).count == 4 && data.levels.filter { $0.year == 2019 }.allSatisfy { abs($0.level - 100) < 0.001 })
+        // Five lines, each from nothing in 2009 to the table's figure now.
+        #expect(Set(data.rises.map(\.series)).count == 5 && data.rises.filter { $0.year == 2009 }.allSatisfy { abs($0.percent) < 1e-9 })
+        for point in data.rises where point.year == 2026 {
+            #expect(data.growth.contains { $0.label == point.series && abs($0.long * 100 - point.percent) < 1e-9 }, "\(point.series)")
+        }
+        #expect(data.growth.map(\.id) == ["prices", "private", "sergeant", "officer", "civilian", "council", "supervisor"])
+        // Everyone with an earlier salary is in one group, by when they were first on a list.
+        #expect(data.cohorts.reduce(0) { $0 + $1.count } == data.people.count && data.cohorts.reduce(0) { $0 + $1.more } == data.people.more)
+        #expect(data.cohorts.dropLast().reduce(0) { $0 + $1.count } == data.before)
         // A row with nothing to compare says why.
         #expect((lines + data.personLines + data.nextLines).allSatisfy { $0.change != nil || $0.note != nil })
     }
@@ -221,12 +229,39 @@ struct PayAndInflationTests {
         #expect(data.supervisor.office == 118_919)
     }
 
+    /// The Bureau's figure for a local area is the change over 12 months, so each quarter is followed by itself.
+    @Test func privateRaisesFollowEachQuarter() throws {
+        let url = try #require(Bundle.main.url(forResource: "private-pay", withExtension: "json"))
+        let file = try JSONDecoder().decode(PrivatePayDocument.self, from: Data(contentsOf: url))
+        let (data, lines) = try bundled()
+        let latest = try #require(file.years["2026"])
+        func since(_ year: Int) throws -> Double {
+            var total = 0.0
+            for q in latest.indices {
+                var grown = 1.0
+                for y in (year + 1)...2026 { grown *= 1 + (try #require(file.years[String(y)]))[q] / 100 }
+                total += grown
+            }
+            return total / Double(latest.count)
+        }
+        let row = try #require(data.growth.first { $0.id == "private" })
+        let recent = try since(2019), long = try since(2009)
+        #expect(abs(row.recent - (recent - 1)) < 1e-9 && abs(row.long - (long - 1)) < 1e-9)
+        #expect(data.privateThrough == "\(file.quarters[latest.count - 1]) 2026")
+        let officer = try #require(lines.first { $0.title == "Police Officer" && $0.step == "Top step" })
+        #expect(abs((officer.like ?? 0) - 124_727.29 * recent) < 0.01)
+    }
+
     @Test func aPersonsOwnPayRunsToTheirSalaryToday() throws {
         let (data, _) = try bundled()
         for person in data.personLines where person.then != nil {
             #expect(person.own.first?.pay == person.then && person.own.first?.year == person.year, "\(person.people[0])")
             #expect(person.own.last?.pay == person.pay && person.own.last?.year == 2026, "\(person.people[0])")
+            #expect(person.own.map(\.year) == person.own.map(\.year).sorted() && Set(person.own.map(\.year)).count == person.own.count, "\(person.people[0])")
         }
+        // Someone hired long before 2019 starts from their own first salary, on the January 2009 list.
+        let chief = try #require(data.personLines.first { $0.people == ["Frost, Edward"] })
+        #expect(chief.year == 2009 && chief.startedAs != nil)
     }
 
     @Test func breakEvenRatesComeFromTheContracts() throws {

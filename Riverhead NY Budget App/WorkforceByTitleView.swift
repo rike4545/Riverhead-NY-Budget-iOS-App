@@ -126,7 +126,7 @@ struct WorkforceByTitleView: View {
                         .font(.title3.weight(.bold))
                         .foregroundStyle(RiverheadTheme.textPrimary)
                         .accessibilityAddTraits(.isHeader)
-                    Text("How many people hold each job title, and how each title's headcount has changed. Titles are available 2022 onward; seasonal roles such as lifeguards and recreation aides run high because everyone paid during the season counts for that year.")
+                    Text("How many people hold each job title, and how each title's headcount has changed. The Town’s payroll reports give titles from 2022; seasonal roles such as lifeguards and recreation aides run high because everyone paid during the season counts for that year.")
                         .font(.footnote)
                         .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)

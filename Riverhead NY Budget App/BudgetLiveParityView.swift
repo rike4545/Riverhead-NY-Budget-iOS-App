@@ -208,9 +208,9 @@ enum BudgetLiveParityCatalog {
 
     private static let pay: [BudgetLiveSection] = [
         .init(title: "Pay", routes: [
-            .init(title: "Employee pay and overtime", path: "/payroll/", systemImage: "person.text.rectangle.fill", detail: "What employees were paid since 2018, the salaries the Board authorized, and the raises between them."),
+            .init(title: "Employee pay and overtime", path: "/payroll/", systemImage: "person.text.rectangle.fill", detail: "What employees were paid since 2018 and the job each held that year, the salaries the Board authorized, and the raises between them."),
             .init(title: "Top earners and overtime", path: "/top-earners/", systemImage: "chart.bar.xaxis", detail: "How many people the Town paid $100,000 and $200,000 or more, how Riverhead compares with Newsday’s 2025 count of Long Island’s towns and cities, and what makes up its police pay."),
-            .init(title: "Pay and inflation", path: "/pay-and-inflation/", systemImage: "cart.fill", detail: "Every salary beside what the same job paid in 2019, in today’s dollars, with the raises proposed for 2027, pay by the hour and every step."),
+            .init(title: "Pay and inflation", path: "/pay-and-inflation/", systemImage: "cart.fill", detail: "Whether raises for Town jobs have kept up with prices, and with raises at private companies, since 2019 and since 2009, with every salary to look up."),
             .init(title: "Management pay and benefits", path: "/management-compensation/", systemImage: "person.crop.rectangle.badge.plus", detail: "Four appointed positions moved to fully employer-paid health premiums, and the 2026 raises that followed for two of them."),
             .init(title: "Supervisor’s office pay compared", path: "/supervisor-office-pay/", systemImage: "person.2.fill", detail: "The 2026 salaries of the Supervisor’s office beside Southampton, Southold, Smithtown, Huntington and Brookhaven.")
         ]),
@@ -220,6 +220,7 @@ enum BudgetLiveParityCatalog {
             .init(title: "2026 retirement buyout", path: "/buyout/", systemImage: "person.badge.minus", detail: "The 2026 retirement incentive: who was eligible, how many took it, and what it saves.")
         ]),
         .init(title: "Jobs", routes: [
+            .init(title: "Titles and promotions", path: "/job-history/", systemImage: "person.crop.circle.badge.checkmark", detail: "Who has held which Town job since 2009, with the day each began and the vote behind it."),
             .init(title: "Town jobs and staffing", path: "/workforce-by-title/", systemImage: "person.3.sequence.fill", detail: "How many employees hold each job title and work in each department, 2022 to 2025."),
             .init(title: "Organization chart", path: "/workforce-by-title/#organization", systemImage: "chart.bar.doc.horizontal.fill", detail: "How the Town is organized, from the offices residents elect to every department."),
             .init(title: "Information and budget officers", path: "/information-and-budget-officers/", systemImage: "person.2.wave.2.fill", detail: "What the two jobs do for residents, how East Hampton and Brookhaven fill them, and why both are open here.")

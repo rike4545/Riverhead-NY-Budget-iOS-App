@@ -5,19 +5,21 @@
 //  Has Town pay kept up with prices? The data and the arithmetic behind
 //  PayAndInflationView, the app's copy of the website's /pay-and-inflation/.
 //
-//  Two bundled files, both the website's: pay-and-inflation.json (what every
-//  salary on the January 2026 list pays, what the same job paid in 2019 and each
-//  person's own pay since, all before inflation, with the draft 2027 lists, the
-//  hours in each person's week and the civilian contract's steps) and
-//  price-index.json (the New York-area Consumer Price Index by year). The
-//  arithmetic is the same as the website's lib/pay-and-inflation.ts: an earlier
-//  year's pay times the rise in prices since, and a yearly salary over the hours
-//  in a work year. Nothing worked out here is typed in.
+//  Three bundled files, all the website's: pay-and-inflation.json (what every
+//  salary on the January 2026 list pays, what the same job paid in 2019, each
+//  person's first salary since 2009 and a few jobs' pay every year since then,
+//  all before inflation, with the draft 2027 lists, the hours in each person's
+//  week and the civilian contract's steps), price-index.json (the New York-area
+//  Consumer Price Index by year) and private-pay.json (raises for the same jobs
+//  at private companies in the New York area). The arithmetic is the same as the
+//  website's lib/pay-and-inflation.ts: an earlier year's pay times the rise in
+//  prices, or in private pay, since; and a yearly salary over the hours in a work
+//  year. Nothing worked out here is typed in.
 //
 
 import Foundation
 
-// MARK: - The two files
+// MARK: - The three files
 
 struct PayAndInflationDocument: Decodable, Sendable {
     struct First: Decodable, Sendable {
@@ -25,6 +27,12 @@ struct PayAndInflationDocument: Decodable, Sendable {
         let pay: Double
         /// Still at the same step, rank or title as in that year.
         let same: Bool
+    }
+
+    struct Began: Decodable, Sendable {
+        let year: Int
+        let pay: Double
+        let title: String
     }
 
     struct Salary: Decodable, Sendable {
@@ -41,8 +49,10 @@ struct PayAndInflationDocument: Decodable, Sendable {
         let then: Double?
         let next: Double?
         let note: String?
+        /// The person's own first salary from 2019 on, and their first since 2009. Nil for someone new in 2026.
         let first: First?
-        /// The person's own salary on each January list, by year.
+        let began: Began?
+        /// The person's own salary on each January list from 2019 on, by year.
         let own: [String: Double]
     }
 
@@ -61,6 +71,12 @@ struct PayAndInflationDocument: Decodable, Sendable {
     struct Series: Decodable, Sendable {
         let id: String
         let pay: [String: Double]
+    }
+
+    /// A few jobs' pay on every January list since the first one on file.
+    struct Long: Decodable, Sendable {
+        let first: Int
+        let series: [Series]
     }
 
     struct ListYear: Decodable, Sendable {
@@ -136,7 +152,7 @@ struct PayAndInflationDocument: Decodable, Sendable {
     let now: Int
     let contracts: [Contract]
     let supervisor: Office
-    let series: [Series]
+    let long: Long
     let lists: [ListYear]
     /// Hours in a work year of 261 days, by the hours in the week.
     let hours: [String: Double]
@@ -153,6 +169,14 @@ struct PriceIndexDocument: Decodable, Sendable {
     }
 
     let years: [String: Year]
+}
+
+/// The Employment Cost Index for private companies in the New York area: how much pay for the same jobs rose over 12 months, in
+/// percent, four times a year.
+struct PrivatePayDocument: Decodable, Sendable {
+    /// "March", "June", "September", "December".
+    let quarters: [String]
+    let years: [String: [Double]]
 }
 
 // MARK: - What they say together
@@ -175,7 +199,7 @@ struct PayAndInflation: Sendable {
         case less, even, more
     }
 
-    /// One row: a job, or a person. `was` is the earlier pay in today's dollars.
+    /// One row: a job, or a person. `was` is the earlier pay in today's dollars, and `like` that pay with private companies' raises since.
     struct Line: Identifiable, Sendable {
         let id: String
         let title: String
@@ -188,9 +212,12 @@ struct PayAndInflation: Sendable {
         let then: Double?
         let year: Int?
         let was: Double?
+        let like: Double?
         /// How much more or less the pay buys, as a share: -0.05 is 5% less.
         let change: Double?
         let note: String?
+        /// The person's first job on a list, where it was another one.
+        let startedAs: String?
         let own: [YearPay]
     }
 
@@ -226,12 +253,33 @@ struct PayAndInflation: Sendable {
         var change: Double { now / then - 1 }
     }
 
+    /// How much something has gone up since `start` and since the first list, as shares.
+    struct Growth: Identifiable, Sendable {
+        let id: String
+        let label: String
+        /// Prices and private companies' raises, which the Town's jobs are set beside.
+        let yardstick: Bool
+        let recent: Double
+        let long: Double
+    }
+
+    /// One year of the chart: how much a job's pay, prices or private pay had gone up since the first list, in percent.
     struct LinePoint: Identifiable, Sendable {
         let series: String
         let year: Int
-        /// Buying power with 2019 as 100.
-        let level: Double
+        let percent: Double
         var id: String { "\(series) \(year)" }
+    }
+
+    /// People by the year they were first on a list with a yearly salary.
+    struct Cohort: Identifiable, Sendable {
+        let label: String
+        let count: Int
+        /// Can buy more now than with that salary, and got more than private companies' raises.
+        let more: Int
+        let beatPrivate: Int
+        let median: Double
+        var id: String { label }
     }
 
     /// The draft 2027 lists, set against the latest year's rise in prices.
@@ -294,10 +342,13 @@ struct PayAndInflation: Sendable {
 
     static let bundled = PayAndInflation(
         pay: Bundle.main.url(forResource: "pay-and-inflation", withExtension: "json"),
-        prices: Bundle.main.url(forResource: "price-index", withExtension: "json")
+        prices: Bundle.main.url(forResource: "price-index", withExtension: "json"),
+        companies: Bundle.main.url(forResource: "private-pay", withExtension: "json")
     )
 
+    /// The job-by-job comparison starts here, 2019, and the first list on file is from `since`, 2009.
     let start: Int
+    let since: Int
     let now: Int
     let contracts: [PayAndInflationDocument.Contract]
     let supervisor: PayAndInflationDocument.Office
@@ -312,17 +363,26 @@ struct PayAndInflation: Sendable {
     let civilianBreakEven: Double
     let jobs: Tally
     let people: Tally
+    /// How many of today's staff were on a list before `start`, and everyone by when they were first on one.
+    let before: Int
+    let cohorts: [Cohort]
     let moved: Tally
     let stayed: Tally
     let all: Together
+    /// What the same jobs would cost now over what they do, had their pay grown as private companies' did.
+    let privateCost: Double
     let byKind: [Kind: Together]
     let bars: [Bar]
-    let levels: [LinePoint]
+    /// The two yardsticks, then five Town jobs.
+    let growth: [Growth]
+    let rises: [LinePoint]
     /// The whole January list in 2019, in today's dollars, and now.
     let listThen: (salaries: Int, pay: Double)
     let listNow: (salaries: Int, pay: Double)
     /// "January to November" while the year isn't over, or "the whole year".
     let pricesCover: String
+    /// "September 2026", the latest quarter of private pay.
+    let privateThrough: String
     /// Hours in a work year, by the hours in the week.
     let hours: [Int: Double]
     /// How many of the 2026 salaries have an hourly rate, and the lowest and highest.
@@ -331,18 +391,20 @@ struct PayAndInflation: Sendable {
     private let index: [Int: Double]
 
     /// Nil when a file is missing, doesn't decode, or has no prices for a year the pay needs.
-    init?(pay: URL?, prices: URL?) {
-        guard let pay, let prices,
-              let payData = try? Data(contentsOf: pay), let priceData = try? Data(contentsOf: prices),
+    init?(pay: URL?, prices: URL?, companies: URL?) {
+        guard let pay, let prices, let companies,
+              let payData = try? Data(contentsOf: pay), let priceData = try? Data(contentsOf: prices), let privateData = try? Data(contentsOf: companies),
               let doc = try? JSONDecoder().decode(PayAndInflationDocument.self, from: payData),
-              let priceDoc = try? JSONDecoder().decode(PriceIndexDocument.self, from: priceData)
+              let priceDoc = try? JSONDecoder().decode(PriceIndexDocument.self, from: priceData),
+              let privateDoc = try? JSONDecoder().decode(PrivatePayDocument.self, from: privateData)
         else { return nil }
-        self.init(doc, priceDoc)
+        self.init(doc, priceDoc, privateDoc)
     }
 
-    init?(_ doc: PayAndInflationDocument, _ prices: PriceIndexDocument) {
+    init?(_ doc: PayAndInflationDocument, _ prices: PriceIndexDocument, _ companies: PrivatePayDocument) {
+        let years = doc.long.first...doc.now
         var index: [Int: Double] = [:]
-        for year in doc.start...doc.now {
+        for year in years {
             guard let y = prices.years[String(year)], y.index > 0 else { return nil }
             index[year] = y.index
         }
@@ -350,7 +412,23 @@ struct PayAndInflation: Sendable {
         func worth(_ year: Int) -> Double { latest / (index[year] ?? latest) }
         func change(_ pay: Double, _ was: Double, _ year: Int) -> Double { pay / (was * worth(year)) - 1 }
 
+        // The Bureau gives a local area's change over 12 months, four times a year, so each quarter is followed from year to year
+        // by itself, and the quarters published for the latest year are averaged.
+        guard let newest = companies.years[String(doc.now)], !newest.isEmpty, newest.count <= companies.quarters.count,
+              years.allSatisfy({ (companies.years[String($0)]?.count ?? 0) >= newest.count }) else { return nil }
+        var privateGrowth: [Int: Double] = [:]
+        for year in years {
+            let quarters = newest.indices.map { q in
+                stride(from: year + 1, through: doc.now, by: 1).reduce(1.0) { $0 * (1 + companies.years[String($1)]![q] / 100) }
+            }
+            privateGrowth[year] = quarters.reduce(0, +) / Double(quarters.count)
+        }
+        /// How many times over private companies' pay for the same jobs has grown since a year.
+        func like(_ year: Int) -> Double { privateGrowth[year] ?? 1 }
+        privateThrough = "\(companies.quarters[newest.count - 1]) \(doc.now)"
+
         start = doc.start
+        since = doc.long.first
         now = doc.now
         contracts = doc.contracts
         supervisor = doc.supervisor
@@ -375,19 +453,21 @@ struct PayAndInflation: Sendable {
                 order.append(key)
                 lines[key] = Line(id: key, title: s.title, step: s.step, kind: s.kind, people: [s.name], pay: s.pay, week: s.week,
                                   then: s.then, year: s.then == nil ? nil : doc.start, was: s.then.map { $0 * worth(doc.start) },
-                                  change: s.then.map { change(s.pay, $0, doc.start) }, note: s.note, own: [])
+                                  like: s.then.map { $0 * like(doc.start) },
+                                  change: s.then.map { change(s.pay, $0, doc.start) }, note: s.note, startedAs: nil, own: [])
             }
         }
         jobLines = order.compactMap { lines[$0] }
         personLines = doc.salaries.map { s in
-            let own: [YearPay] = s.first.map { first in
-                s.own.compactMap { year, pay in Int(year).map { ($0, pay) } }.sorted { $0.0 < $1.0 }
-                    .map { YearPay(year: $0.0, pay: $0.1, kept: first.pay * worth(first.year) / worth($0.0)) }
+            // Their first salary on file, then each list from 2019 on. The file leaves out the years between.
+            let own: [YearPay] = s.began.map { began in
+                ([(began.year, began.pay)] + s.own.compactMap { year, pay in Int(year).map { ($0, pay) } }.filter { $0.0 > began.year }.sorted { $0.0 < $1.0 })
+                    .map { YearPay(year: $0.0, pay: $0.1, kept: began.pay * worth(began.year) / worth($0.0)) }
             } ?? []
             return Line(id: "\(s.name)|\(s.title)", title: s.title, step: s.step, kind: s.kind, people: [s.name], pay: s.pay, week: s.week,
-                        then: s.first?.pay, year: s.first?.year, was: s.first.map { $0.pay * worth($0.year) },
-                        change: s.first.map { change(s.pay, $0.pay, $0.year) },
-                        note: s.first == nil ? "First on the list in \(doc.now)." : nil, own: own)
+                        then: s.began?.pay, year: s.began?.year, was: s.began.map { $0.pay * worth($0.year) }, like: s.began.map { $0.pay * like($0.year) },
+                        change: s.began.map { change(s.pay, $0.pay, $0.year) },
+                        note: s.began == nil ? "First on the list in \(doc.now)." : nil, startedAs: s.began.flatMap { $0.title == s.title ? nil : $0.title }, own: own)
         }
 
         func middle(_ values: [Double]) -> Double {
@@ -400,9 +480,17 @@ struct PayAndInflation: Sendable {
         }
         let compared = doc.salaries.filter { $0.then != nil }
         jobs = tally(compared.map { change($0.pay, $0.then!, doc.start) })
-        let known = doc.salaries.filter { $0.first != nil }
-        people = tally(known.map { change($0.pay, $0.first!.pay, $0.first!.year) })
-        let sinceStart = known.filter { $0.first!.year == doc.start }
+        let known = doc.salaries.filter { $0.began != nil }
+        people = tally(known.map { change($0.pay, $0.began!.pay, $0.began!.year) })
+        before = known.filter { $0.began!.year < doc.start }.count
+        let first = doc.long.first
+        cohorts = [(first, first, "\(first) or before"), (first + 1, first + 5, "\(first + 1) to \(first + 5)"), (first + 6, doc.start - 1, "\(first + 6) to \(doc.start - 1)"), (doc.start, doc.now - 1, "\(doc.start) to \(doc.now - 1)")].map { from, to, label in
+            let here = known.filter { (from...to).contains($0.began!.year) }
+            let changes = here.map { change($0.pay, $0.began!.pay, $0.began!.year) }
+            return Cohort(label: label, count: here.count, more: changes.filter { Self.side($0) == .more }.count,
+                          beatPrivate: here.filter { Self.side($0.pay / ($0.began!.pay * like($0.began!.year)) - 1) == .more }.count, median: middle(changes))
+        }
+        let sinceStart = doc.salaries.filter { $0.first?.year == doc.start }
         moved = tally(sinceStart.filter { !$0.first!.same }.map { change($0.pay, $0.first!.pay, doc.start) })
         stayed = tally(sinceStart.filter { $0.first!.same }.map { change($0.pay, $0.first!.pay, doc.start) })
 
@@ -410,6 +498,7 @@ struct PayAndInflation: Sendable {
             Together(jobs: rows.count, then: rows.reduce(0) { $0 + $1.then! } * worth(doc.start), now: rows.reduce(0) { $0 + $1.pay })
         }
         all = together(compared)
+        privateCost = compared.reduce(0) { $0 + $1.then! } * like(doc.start) - compared.reduce(0) { $0 + $1.pay }
         byKind = Dictionary(uniqueKeysWithValues: Kind.allCases.map { kind in (kind, together(compared.filter { $0.kind == kind })) })
 
         // The same bars as the website: each office and rank, the civilian scale as one, and the managers as one.
@@ -437,12 +526,26 @@ struct PayAndInflation: Sendable {
             Bar(label: "Managers", note: "\(manager.jobs) jobs together", change: manager.change)
         ] as [Bar?]).compactMap { $0 }.sorted { $0.change < $1.change }
 
-        let names = ["civilian": "Civilian staff", "officer": "Officer, top step", "sergeant": "Sergeant", "council": "Council member"]
-        levels = doc.series.flatMap { s -> [LinePoint] in
-            guard let base = s.pay[String(doc.start)] else { return [] }
-            return (doc.start...doc.now).compactMap { year in
-                s.pay[String(year)].map { LinePoint(series: names[s.id] ?? s.id, year: year, level: $0 * worth(year) / (base * worth(doc.start)) * 100) }
+        // How much each has gone up from one year to another: the two yardsticks, then the Town's jobs.
+        let pay = Dictionary(uniqueKeysWithValues: doc.long.series.map { ($0.id, $0.pay) })
+        func rose(_ id: String, _ from: Int, _ to: Int) -> Double {
+            switch id {
+            case "prices": return worth(from) / worth(to) - 1
+            case "private": return like(from) / like(to) - 1
+            default:
+                guard let was = pay[id]?[String(from)], let then = pay[id]?[String(to)], was > 0 else { return 0 }
+                return then / was - 1
             }
+        }
+        let names = [("prices", "Prices"), ("private", "Raises at private companies"), ("sergeant", "Police sergeant"), ("officer", "Police officer, top step"),
+                     ("civilian", "Civilian staff"), ("council", "Council member"), ("supervisor", "Town Supervisor")]
+        guard names.dropFirst(2).allSatisfy({ id, _ in years.allSatisfy { pay[id]?[String($0)] != nil } }) else { return nil }
+        growth = names.map { id, label in
+            Growth(id: id, label: label, yardstick: id == "prices" || id == "private", recent: rose(id, doc.start, doc.now), long: rose(id, first, doc.now))
+        }
+        // The sergeant's line would sit on the officer's, and the Supervisor's on the council's.
+        rises = names.filter { $0.0 != "sergeant" && $0.0 != "supervisor" }.flatMap { id, label in
+            years.map { LinePoint(series: label, year: $0, percent: rose(id, first, $0) * 100) }
         }
 
         func list(_ year: Int) -> (salaries: Int, pay: Double)? {
@@ -453,8 +556,8 @@ struct PayAndInflation: Sendable {
         let coming = doc.next.salaries
         nextLines = coming.map { s in
             Line(id: "\(s.name)|\(s.title)|\(doc.next.year)", title: s.title, step: s.step, kind: s.kind, people: [s.name], pay: s.pay, week: s.week,
-                 then: s.was, year: s.was == nil ? nil : doc.now, was: s.was, change: s.was.map { s.pay / $0 - 1 },
-                 note: s.raised.map { "Includes a separate raise of \(Self.dollars($0 - s.list))." } ?? (s.was == nil ? "Not on the \(doc.now) list." : nil), own: [])
+                 then: s.was, year: s.was == nil ? nil : doc.now, was: s.was, like: nil, change: s.was.map { s.pay / $0 - 1 },
+                 note: s.raised.map { "Includes a separate raise of \(Self.dollars($0 - s.list))." } ?? (s.was == nil ? "Not on the \(doc.now) list." : nil), startedAs: nil, own: [])
         }
         let raises = coming.compactMap { s in s.was.map { s.pay / $0 - 1 } }
         let whole = coming.reduce(0) { $0 + $1.pay }
@@ -507,12 +610,6 @@ struct PayAndInflation: Sendable {
     private static func longDate(_ iso: String) -> String {
         let parts = iso.split(separator: "-").compactMap { Int($0) }
         return parts.count == 3 && (1...12).contains(parts[1]) ? "\(months[parts[1] - 1]) \(parts[2]), \(parts[0])" : iso
-    }
-
-    /// How much higher prices were in `year` than the year before.
-    func priceRise(_ year: Int) -> Double? {
-        guard let now = index[year], let before = index[year - 1] else { return nil }
-        return now / before - 1
     }
 
     /// The lines that match a search, a kind of job and a side, biggest loss first.

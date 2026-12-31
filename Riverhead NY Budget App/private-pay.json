@@ -1,0 +1,42 @@
+{
+ "title": "Employment Cost Index, wages and salaries, private industry workers, New York-Newark, NY-NJ-CT-PA: change over 12 months, not seasonally adjusted",
+ "series": "CIU20200000000LIA",
+ "units": "percent",
+ "source": "U.S. Bureau of Labor Statistics",
+ "url": "https://www.bls.gov/regions/northeast/news-release/2026/employmentcostindex_newyork_20261106.htm",
+ "note": "The Bureau follows the pay of the same jobs, so a promotion or a change in who is working does not count as a raise. For a local area it publishes only the change over 12 months, four times a year. 2009 to 2024 are from the copy of the series at db.nomics.world, checked against the Bureau's releases for 2025 and 2026, which the later figures are from. Add a quarter when the Bureau publishes it, about five weeks after the quarter ends.",
+ "retrieved": "2026-12-31",
+ "quarters": [
+  "March",
+  "June",
+  "September",
+  "December"
+ ],
+ "releases": {
+  "2025-03": "https://www.bls.gov/regions/northeast/news-release/2025/employmentcostindex_newyork_20250506.htm",
+  "2025-12": "https://www.bls.gov/regions/northeast/news-release/2026/employmentcostindex_newyork_20260217.htm",
+  "2026-03": "https://www.bls.gov/regions/northeast/news-release/2026/employmentcostindex_newyork_20260505.htm",
+  "2026-06": "https://www.bls.gov/regions/northeast/news-release/2026/employmentcostindex_newyork_20260810.htm",
+  "2026-09": "https://www.bls.gov/regions/northeast/news-release/2026/employmentcostindex_newyork_20261106.htm"
+ },
+ "years": {
+  "2009": [1.8, 1.3, 1.2, 1.4],
+  "2010": [1.5, 1.5, 1.9, 2.2],
+  "2011": [1.9, 1.9, 1.7, 1.6],
+  "2012": [1.5, 1.7, 1.7, 1.4],
+  "2013": [1.7, 1.6, 1.5, 1.3],
+  "2014": [1.2, 1.3, 1.7, 2.6],
+  "2015": [2.5, 2.4, 1.7, 1.4],
+  "2016": [2.1, 2.1, 3.2, 3.3],
+  "2017": [3.2, 3.5, 3.2, 2.4],
+  "2018": [3.1, 2.8, 2.8, 3.6],
+  "2019": [3.5, 3.9, 4.0, 4.0],
+  "2020": [2.9, 2.6, 1.9, 1.8],
+  "2021": [3.1, 2.3, 4.3, 4.6],
+  "2022": [4.2, 5.3, 4.6, 5.0],
+  "2023": [4.3, 4.6, 4.8, 4.3],
+  "2024": [4.2, 4.0, 3.0, 3.0],
+  "2025": [3.2, 3.1, 3.9, 3.3],
+  "2026": [3.2, 3.1, 2.7]
+ }
+}

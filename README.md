@@ -132,6 +132,8 @@ website's menu on every pull request; [PARITY.md](PARITY.md) explains how.
   same job paid in 2019, in today's dollars, and says which jobs buy less now and whether
   the Town is saving money by it. The old screen measured from the January 2018 list,
   which still had police at 2015 pay, so it made police pay look level with prices.
+  It also has the raises proposed for 2027, each salary by the hour, to four decimals as
+  the Town prints a rate, and every step of the civilian and police pay scales.
 - **The $2,550 on top of police pay** is explained: it is the pay for wearing body cameras.
 - **Words you can read, and controls that speak.** Every colour used for words now
   has at least 4.5 to 1 contrast in light and dark mode. Each slider tells VoiceOver

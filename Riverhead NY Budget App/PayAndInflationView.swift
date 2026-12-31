@@ -4,8 +4,10 @@
 //
 //  Has Town pay kept up with prices? The website's /pay-and-inflation/ as a
 //  native screen: the answer, which jobs lost most and when, whether the Town is
-//  saving money by it, and every salary to look up, by the job or by the person.
-//  PayAndInflation.swift has the data and the arithmetic.
+//  saving money by it, the raises proposed for 2027, and every salary to look up,
+//  by the job, by the person or by the 2027 raise, with its hourly rate.
+//  PayAndInflation.swift has the data and the arithmetic, and PayScaleView.swift
+//  every step of the pay scales.
 //
 
 import Charts
@@ -13,7 +15,7 @@ import SwiftUI
 
 struct PayAndInflationView: View {
     enum Compare: String, CaseIterable, Identifiable {
-        case job = "The job", person = "The person"
+        case job = "The job", person = "The person", next = "2027 raises"
         var id: String { rawValue }
     }
 
@@ -46,7 +48,9 @@ struct PayAndInflationView: View {
                     whenSection(data)
                     savingSection(data)
                     peopleSection(data)
-                    nextSection
+                    comingSection(data)
+                    nextSection(data)
+                    stepsSection(data)
                 }
                 lookupSection(data)
                 if query.trimmingCharacters(in: .whitespaces).isEmpty {
@@ -190,26 +194,59 @@ struct PayAndInflationView: View {
 
     // MARK: The next contracts
 
-    // Set by the contracts alone, so it doesn't move with prices: PayAndInflationTests works out the break-even rates.
-    private var nextSection: some View {
+    private func nextSection(_ data: PayAndInflation) -> some View {
         Section {
-            paragraph("Civilian staff get 2.5% plus $1,000 in 2027, 3% plus $500 in 2028 and 3.5% in 2029. Police get 3.75% a year from 2027 to 2030, plus $500 in 2027. That keeps up only if prices rise less than about \(percent(Self.civilianBreakEven, 1)) a year for civilian staff and \(percent(Self.policeBreakEven, 1)) for police.")
-            if let data, let rise = data.priceRise(data.now) {
-                paragraph("Prices in \(plain(data.now)) were \(percent(rise, 1)) higher than in \(plain(data.now - 1)).")
-            }
+            paragraph("Civilian staff get 2.5% plus $1,000 in 2027, 3% plus $500 in 2028 and 3.5% in 2029. Police get 3.75% a year from 2027 to 2030, plus $500 in 2027. That keeps up only if prices rise less than about \(percent(data.civilianBreakEven, 1)) a year for civilian staff and \(percent(Self.policeBreakEven, 1)) for police.")
         } header: {
             Label("What is agreed next", systemImage: "signature")
         }
     }
 
-    /// The yearly rise in prices that would leave each side's agreed pay buying what it buys in 2026.
-    static let civilianBreakEven = pow(((67_624.90 * 1.025 + 1_000) * 1.03 + 500) * 1.035 / 67_624.90, 1.0 / 3) - 1
+    /// The yearly rise in prices that would leave a top-step officer's agreed pay buying what it buys in 2026.
     static let policeBreakEven = pow(177_716.80 / 152_900.66, 1.0 / 4) - 1
+
+    // MARK: The draft 2027 lists
+
+    // Worded to stay true after the vote: it says whose lists these are and points to the website for how the Board voted.
+    private func comingSection(_ data: PayAndInflation) -> some View {
+        let next = data.next
+        return Section {
+            paragraph("**Most jobs would get a little less than prices rose.** Prices in \(plain(data.now)) were \(percent(next.rise, 1)) higher than the year before. The draft lists raise civilian pay \(percent(next.terms.percent / 100, 1)) plus \(money(next.terms.flat)), police pay 3.75% plus $500 and most managers’ \(percent(next.managers, 1)). Elected offices get no raise.")
+            paragraph("**Most people would get more than their job does,** because they also move up a step. Of the \(next.both) people on both lists, \(next.keepUp) would get at least \(percent(next.rise, 1)), \(next.less) would get less and \(next.none) would get nothing.")
+            paragraph("**\(next.extraPeople) people would get a separate raise on top,** about \(four(next.extraCost)) a year in all. In all, \(next.salaries) salaries would come to \(millions(next.pay)), \(percent(next.change, 1)) more than in \(plain(data.now)).")
+            if let url = URL(string: "https://rike4545.github.io/Riverhead-NY-Budget-Web-App/pay-and-inflation/#next-year") {
+                Link(destination: url) {
+                    Label("See how the Board voted, on the website", systemImage: "safari").font(.subheadline.weight(.semibold))
+                }
+            }
+        } header: {
+            Label("The raises proposed for \(plain(next.year))", systemImage: "calendar.badge.clock")
+        } footer: {
+            Text("From the draft salary lists the Town published on December 30, 2026, for the Board’s \(next.meeting) meeting. A final list could differ.")
+        }
+    }
+
+    // MARK: Every step
+
+    private func stepsSection(_ data: PayAndInflation) -> some View {
+        Section {
+            NavigationLink {
+                PayScaleView(data: data)
+            } label: {
+                Label("See every step, by the year and by the hour", systemImage: "stairs").font(.subheadline.weight(.semibold))
+            }
+        } header: {
+            Label("The pay scales", systemImage: "list.number")
+        } footer: {
+            Text("Civilian staff are on one of four pay scales with 33 steps, and police have their own. Elected offices and managers have no steps.")
+        }
+    }
 
     // MARK: Every salary
 
     private func lookupSection(_ data: PayAndInflation) -> some View {
-        let rows = PayAndInflation.lines(compare == .job ? data.jobLines : data.personLines, matching: query, kind: kind, side: show.side)
+        let from = switch compare { case .job: data.jobLines; case .person: data.personLines; case .next: data.nextLines }
+        let rows = PayAndInflation.lines(from, matching: query, kind: kind, side: compare == .next ? nil : show.side)
         return Section {
             Picker("What to compare", selection: $compare) {
                 ForEach(Compare.allCases) { Text($0.rawValue).tag($0) }
@@ -219,15 +256,17 @@ struct PayAndInflationView: View {
                 Text("All of them").tag(PayAndInflation.Kind?.none)
                 ForEach(PayAndInflation.Kind.allCases, id: \.self) { Text($0.title).tag(PayAndInflation.Kind?.some($0)) }
             }
-            Picker("What the pay buys", selection: $show) {
-                ForEach(Show.allCases) { Text($0.rawValue).tag($0) }
+            if compare != .next {
+                Picker("What the pay buys", selection: $show) {
+                    ForEach(Show.allCases) { Text($0.rawValue).tag($0) }
+                }
             }
             if rows.isEmpty {
                 Text("Nothing matches.").font(.subheadline).foregroundStyle(.muted)
             }
             ForEach(rows) { line in
                 NavigationLink {
-                    PayAndInflationLineView(line: line, isPerson: compare == .person, data: data)
+                    PayAndInflationLineView(line: line, compare: compare, data: data)
                 } label: {
                     HStack {
                         VStack(alignment: .leading, spacing: 1) {
@@ -237,18 +276,20 @@ struct PayAndInflationView: View {
                         Spacer()
                         Text(line.change.map(signed) ?? "—")
                             .font(.subheadline.weight(.bold))
-                            .foregroundStyle(line.change.map(sideColor) ?? .muted)
+                            .foregroundStyle(line.change.map { compare == .next ? raiseColor($0, data.next.rise) : sideColor($0) } ?? .muted)
                             .monospacedDigit()
-                            .accessibilityLabel(line.change.map(spoken) ?? "Not compared")
+                            .accessibilityLabel(line.change.map { compare == .next ? raiseInWords($0, data.next.rise) : spoken($0) } ?? "Not compared")
                     }
                 }
             }
         } header: {
             Label("Look up a salary", systemImage: "magnifyingglass")
         } footer: {
-            Text(compare == .job
-                 ? "What the same step, rank, office or title paid in \(plain(data.start)), whoever held it. People paid the same for the same step share a line."
-                 : "What each person earned the first time they were on the list, from \(plain(data.start)) on. Moving up a step or being promoted counts here.")
+            switch compare {
+            case .job: Text("What the same step, rank, office or title paid in \(plain(data.start)), whoever held it. People paid the same for the same step share a line.")
+            case .person: Text("What each person earned the first time they were on the list, from \(plain(data.start)) on. Moving up a step or being promoted counts here.")
+            case .next: Text("What the draft lists for \(data.next.meeting) would pay each person, beside their \(plain(data.now)) pay. A step up, a promotion or a separate raise counts here. Green is at least the \(percent(data.next.rise, 1)) prices rose in \(plain(data.now)).")
+            }
         }
     }
 
@@ -259,15 +300,14 @@ struct PayAndInflationView: View {
     // MARK: The wage floor
 
     private func wageFloorSection(_ data: PayAndInflation) -> some View {
-        let hourly = PayAndInflation.minimumWage
-        let floor = hourly * 40 * 52
-        let lowest = data.personLines.sorted { $0.pay < $1.pay }.prefix(10)
-        let below = data.personLines.filter { $0.pay < floor }.count
+        let minimum = PayAndInflation.minimumWage
+        let paid = data.personLines.filter { $0.week != nil }.sorted { rate($0, data) < rate($1, data) }
+        let below = paid.filter { rate($0, data) < minimum }.count
         return Section {
-            Text("New York’s minimum wage on Long Island is \(cents(hourly)) an hour in 2026, and stays there on January 1, 2027. At 40 hours a week that is \(money(floor)) a year. \(below == 0 ? "No salary on the Town’s list is below it." : "\(below) of the Town’s salaries are below that.")")
+            Text("New York’s minimum wage on Long Island is \(cents(minimum)) an hour in 2026, and stays there on January 1, 2027. The lowest hourly rate behind a salary on the Town’s list is \(perHour(data.hourlyRange.lowerBound)). \(below == 0 ? "None is below the minimum." : "\(below) are below the minimum.")")
                 .font(.subheadline)
                 .fixedSize(horizontal: false, vertical: true)
-            ForEach(Array(lowest)) { line in
+            ForEach(Array(paid.prefix(10))) { line in
                 HStack {
                     VStack(alignment: .leading, spacing: 1) {
                         Text(line.people[0]).font(.subheadline.weight(.semibold))
@@ -275,8 +315,8 @@ struct PayAndInflationView: View {
                     }
                     Spacer()
                     VStack(alignment: .trailing, spacing: 1) {
-                        Text(money(line.pay)).font(.subheadline.weight(.bold)).monospacedDigit()
-                        Text("\(cents(line.pay / 2080))–\(cents(line.pay / 1820)) an hour").font(.caption).foregroundStyle(.muted).monospacedDigit()
+                        Text("\(perHour(rate(line, data))) an hour").font(.subheadline.weight(.bold)).monospacedDigit()
+                        Text("\(money(line.pay)) a year").font(.caption).foregroundStyle(.muted).monospacedDigit()
                     }
                 }
                 .accessibilityElement(children: .combine)
@@ -284,7 +324,7 @@ struct PayAndInflationView: View {
         } header: {
             Label("The wage floor", systemImage: "dollarsign.circle")
         } footer: {
-            Text("The ten lowest \(plain(data.now)) salaries, as hourly pay at 40 and 35 hours a week. Minimum wage: New York State Department of Labor, dol.ny.gov/minimum-wage-0.")
+            Text("The ten lowest hourly rates in \(plain(data.now)). Minimum wage: New York State Department of Labor, dol.ny.gov/minimum-wage-0.")
         }
     }
 
@@ -307,6 +347,8 @@ struct PayAndInflationView: View {
             paragraph("**Civilian staff.** Each salary was carried back through the yearly raises to what the same step paid in \(plain(data.start)).")
             paragraph("**Police.** The same step or rank on each list. The \(plain(data.now)) salaries include the $2,550 for wearing body cameras that is now part of an officer’s base pay ($2,620 for sergeants and lieutenants).")
             paragraph("**Elected offices and managers.** The same office or title. A manager’s title is compared only if one person held it in \(plain(data.start)).")
+            paragraph("**Pay by the hour.** A year’s base pay over the hours in a work year: 1,827 on a 35-hour week and 2,088 on a 40-hour one, to four decimals, as the Town prints a rate. Town payroll says which week each person is on. \(data.hourlyCount) salaries have an hourly rate. Elected offices, the police chief and captain, and three managers have no set hours on record. An officer’s contract schedules fewer days than a 40-hour week would, so an hour on duty pays more.")
+            paragraph("**Steps.** Every civilian salary on the \(plain(data.now)) list is a step printed in the contract approved on December 16, 2025 (Resolution 2025-1001), to within 5 cents.")
             paragraph("**Prices.** The U.S. Bureau of Labor Statistics’ Consumer Price Index for the New York area. The figure for \(plain(data.now)) covers \(data.pricesCover).")
             DisclosureGroup("The contracts behind the raises") {
                 ForEach(data.contracts) { contract in
@@ -334,32 +376,46 @@ struct PayAndInflationView: View {
 
 struct PayAndInflationLineView: View {
     let line: PayAndInflation.Line
-    let isPerson: Bool
+    let compare: PayAndInflationView.Compare
     let data: PayAndInflation
+
+    private var under: String? {
+        compare == .job ? line.step : [line.title, line.step].compactMap { $0 }.joined(separator: " · ")
+    }
 
     var body: some View {
         List {
             Section {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(isPerson ? line.people[0] : line.title).font(.title3.weight(.bold))
-                    if let under = isPerson ? line.title : line.step {
+                    Text(compare == .job ? line.title : line.people[0]).font(.title3.weight(.bold))
+                    if let under {
                         Text(under).font(.subheadline).foregroundStyle(.muted)
                     }
                 }
                 .padding(.vertical, 2)
-                if let then = line.then, let was = line.was, let year = line.year, let change = line.change {
-                    row(isPerson ? "First salary on file, \(plain(year))" : "Paid in \(plain(year))", money(then))
+                if compare == .next {
+                    if let was = line.was { row("Paid in \(plain(data.now))", money(was)) }
+                    row("Proposed for \(plain(data.next.year))", money(line.pay))
+                    byTheHour
+                    if let change = line.change, let was = line.was {
+                        row("Raise", raiseInWords(change, data.next.rise), strong: true)
+                        row("A year", money(line.pay - was))
+                    }
+                } else if let then = line.then, let was = line.was, let year = line.year, let change = line.change {
+                    row(compare == .person ? "First salary on file, \(plain(year))" : "Paid in \(plain(year))", money(then))
                     row("In \(plain(data.now)) dollars", four(was))
                     row("Pays in \(plain(data.now))", money(line.pay))
+                    byTheHour
                     row("What it buys", spoken(change), strong: true)
                 } else {
                     row("Pays in \(plain(data.now))", money(line.pay))
+                    byTheHour
                 }
             } footer: {
                 if let note = line.note { Text(note) }
             }
 
-            if isPerson, line.own.count > 1 {
+            if compare == .person, line.own.count > 1 {
                 Section("This salary against prices") {
                     Chart {
                         ForEach(line.own) { point in
@@ -384,7 +440,7 @@ struct PayAndInflationLineView: View {
                 }
             }
 
-            if !isPerson, line.people.count > 1 {
+            if compare == .job, line.people.count > 1 {
                 Section("\(line.people.count) people on this line") {
                     ForEach(line.people, id: \.self) { Text($0).font(.subheadline) }
                 }
@@ -393,6 +449,13 @@ struct PayAndInflationLineView: View {
         .listStyle(.insetGrouped)
         .navigationTitle("Pay and Inflation")
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    /// The hourly rate behind the salary, for a job with set hours.
+    @ViewBuilder private var byTheHour: some View {
+        if let week = line.week, let rate = data.hourly(line.pay, week) {
+            row("By the hour, on a \(week)-hour week", perHour(rate))
+        }
     }
 }
 
@@ -418,6 +481,11 @@ private func cents(_ v: Double) -> String {
     v.formatted(.currency(code: "USD").precision(.fractionLength(2)))
 }
 
+/// An hourly rate, to four decimals: "$31.0611", as the Town prints one. PayScaleView uses it too.
+func perHour(_ v: Double) -> String {
+    v.formatted(.currency(code: "USD").precision(.fractionLength(4)))
+}
+
 /// An amount in today's dollars, to four figures: the price index has no more to give.
 private func four(_ v: Double) -> String {
     v.formatted(.currency(code: "USD").precision(.significantDigits(4)))
@@ -438,6 +506,20 @@ private func signed(_ share: Double) -> String {
 private func spoken(_ share: Double) -> String {
     let amount = "\(percent(share, 1)) \(share < 0 ? "less" : "more")"
     return PayAndInflation.side(share) == .even ? "About even, \(amount)" : amount
+}
+
+/// A salary's hourly rate, for putting salaries with set hours in order.
+private func rate(_ line: PayAndInflation.Line, _ data: PayAndInflation) -> Double {
+    data.hourly(line.pay, line.week) ?? 0
+}
+
+/// A 2027 raise beside the rise in prices: "5.4%, more than prices rose".
+private func raiseInWords(_ share: Double, _ rise: Double) -> String {
+    abs(share) < 0.0005 ? "None" : "\(percent(share, 1)), \(share >= rise ? "more" : "less") than prices rose"
+}
+
+private func raiseColor(_ share: Double, _ rise: Double) -> Color {
+    share >= rise ? .inkGreen : RiverheadTheme.brandCoral
 }
 
 /// Not called `tint`: inside a view that name is SwiftUI's own modifier.

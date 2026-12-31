@@ -62,7 +62,7 @@ route.
 
 - `/tax-bill/` → `NativeTaxBillParityView` — My Taxes
 - `/payroll/` → `NativePayrollParityView` — Payroll
-- `/pay-and-inflation/` → `PayAndInflationView` — Pay and Inflation (from two bundled files, `pay-and-inflation.json` and `price-index.json`)
+- `/pay-and-inflation/` → `PayAndInflationView` — Pay and Inflation, with every step in `PayScaleView` (from two bundled files, `pay-and-inflation.json` and `price-index.json`, and the police rates in `PoliceContracts2027.swift`)
 - `/road-spending/` → `NativeRoadSpendingParityView` — Road Spending
 - `/town-history/` → `NativeTownHistoryParityView` — Supervisors & Council History
 - `/officials/` → `NativeOfficialsParityView` — Officials & Pensions

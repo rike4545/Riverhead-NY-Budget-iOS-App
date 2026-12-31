@@ -198,7 +198,7 @@ struct PayAndInflationTests {
         #expect(data.bars.count == 14 && data.bars.map(\.change) == data.bars.map(\.change).sorted())
         #expect(Set(data.levels.map(\.series)).count == 4 && data.levels.filter { $0.year == 2019 }.allSatisfy { abs($0.level - 100) < 0.001 })
         // A row with nothing to compare says why.
-        #expect((lines + data.personLines).allSatisfy { $0.change != nil || $0.note != nil })
+        #expect((lines + data.personLines + data.nextLines).allSatisfy { $0.change != nil || $0.note != nil })
     }
 
     @Test func payComesFromTheTownsLists() throws {
@@ -230,12 +230,59 @@ struct PayAndInflationTests {
     }
 
     @Test func breakEvenRatesComeFromTheContracts() throws {
-        let (_, lines) = try bundled()
+        let (data, lines) = try bundled()
         let civilian = lines.filter { $0.kind == .civilian && $0.then != nil }.flatMap { line in line.people.map { _ in line.pay } }.sorted()
-        #expect(civilian[civilian.count / 2] == 67_624.90)
+        let middle = civilian[civilian.count / 2]
+        #expect(data.middleCivilian == middle)
         // 2.5% plus $1,000, 3% plus $500, then 3.5%; and the top step's rate for 2030 in the approved schedule.
-        #expect(abs(PayAndInflationView.civilianBreakEven - 0.0373) < 0.0001)
+        let agreed = ((middle * 1.025 + 1_000) * 1.03 + 500) * 1.035
+        #expect(abs(pow(1 + data.civilianBreakEven, 3) - agreed / middle) < 1e-9)
         #expect(abs(PayAndInflationView.policeBreakEven - 0.0383) < 0.0001)
+    }
+
+    @Test func the2027ListsAreTheDraftOnes() throws {
+        let (data, _) = try bundled()
+        #expect(data.next.year == 2027 && data.next.meeting == "January 5, 2027")
+        #expect(data.nextLines.count == data.next.salaries && data.next.both == data.next.keepUp + data.next.less + data.next.none)
+        // Agenda items X.8 and X.11: no raise for an elected office, and a top-step officer at the approved 2027 rate.
+        let elected = data.nextLines.filter { $0.kind == .elected && $0.then != nil }
+        #expect(!elected.isEmpty && elected.allSatisfy { $0.change == 0 })
+        let officer = try #require(data.nextLines.first { $0.title == "Police Officer" && $0.step == "Top step" && $0.then == 152_900.66 })
+        #expect(officer.pay == PoliceContracts2027.pbaOfficers[6].rates[1])
+        // Nothing on this list is adjusted for inflation.
+        #expect(data.nextLines.allSatisfy { $0.was == $0.then })
+        #expect(PayAndInflation.lines(data.nextLines, matching: officer.people[0], kind: .police, side: nil).contains { $0.id == officer.id })
+    }
+
+    @Test func hourlyRatesHaveFourDecimalsAndMatchTheTowns() throws {
+        let (data, _) = try bundled()
+        #expect(data.hours == [35: 1_827, 40: 2_088])
+        // The Water District's January 2026 list prints the rates itself: two for 40-hour weeks and one for 35.
+        let printed: [(name: String, rate: String)] = [("Albee, Keith", "32.9786"), ("Keller, Daniel", "44.2317"), ("Coome, Melissa", "37.0205")]
+        for (name, rate) in printed {
+            let line = try #require(data.personLines.first { $0.people == [name] })
+            let hourly = try #require(data.hourly(line.pay, line.week))
+            #expect(String(format: "%.4f", hourly) == rate && perHour(hourly).hasSuffix(rate), "\(name)")
+        }
+        // No hourly rate where there are no set hours.
+        #expect(data.personLines.filter { $0.kind == .elected }.allSatisfy { data.hourly($0.pay, $0.week) == nil })
+        #expect(data.hourlyCount == data.personLines.filter { $0.week != nil }.count && data.hourlyRange.lowerBound > PayAndInflation.minimumWage)
+    }
+
+    @Test func everySalaryOnAPayScaleIsOnOneStep() throws {
+        let (data, _) = try bundled()
+        #expect(data.scales.map(\.id) == ["clerical", "administrative", "operational", "dispatch"])
+        #expect(data.scales.allSatisfy { $0.ladders.allSatisfy { $0.rungs.count == 33 && $0.rungs.allSatisfy { $0.pay.count == 4 } } })
+        let onScales = data.scales.flatMap(\.ladders).flatMap(\.rungs).reduce(0) { $0 + $1.people }
+        #expect(onScales == data.personLines.filter { $0.kind == .civilian }.count)
+        // The contract's own table: clerical group 11 starts at $55,261 in 2026, and each half step is the same size.
+        let ladder = try #require(data.scales[0].ladders.first { $0.id == "11" })
+        #expect(ladder.rungs[0].step == "Start" && ladder.rungs[0].pay[0].rounded() == 55_261)
+        let half = ladder.rungs[1].pay[0] - ladder.rungs[0].pay[0]
+        #expect(zip(ladder.rungs, ladder.rungs.dropFirst()).allSatisfy { abs($1.pay[0] - $0.pay[0] - half) < 0.02 })
+        // Everyone in the two police unions is on the approved schedule.
+        let police = data.policeScale.ladders.flatMap(\.rungs).reduce(0) { $0 + $1.people }
+        #expect(police == data.personLines.filter { $0.kind == .police && $0.title != "Chief of Police" && $0.title != "Police Captain" }.count)
     }
 
     @Test func searchFindsAJobOrAName() throws {

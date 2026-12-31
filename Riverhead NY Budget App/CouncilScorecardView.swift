@@ -3243,7 +3243,7 @@ struct CouncilScorecardView: View {
                 .housing:        "Downtown and workforce-housing posture TBD. Key early signal: whether IDA or CP applications include any income-restricted units.",
                 .responsiveness: "Campaign emphasized responsiveness. Monitor whether constituent emails receive dated written replies and whether public-comment periods are upheld.",
                 .ethics:         "No Petrocelli or Scott's Pointe contributions in State filings as of December 23, 2026. Watch disclosures when a donor's business comes before the Board.",
-                .capital:        "Town Hall BAN ($22M exposure), highway garage authorization ($1.88M), and fleet requests all need sequenced capital decision-making in 2026."
+                .capital:        "The Town Hall note ($18.5M, due February 19, 2027), the highway barn bonds ($1.88M, approved April 7, 2026) and fleet requests all need sequenced capital decision-making."
             ]
         } else if member.name.contains("Rothwell") {
             return [
@@ -3396,7 +3396,7 @@ struct CouncilScorecardView: View {
             return [
                 "Will the 2028 budget distinguish recurring revenues from one-time fund balance draws, and will that distinction be published in the budget document?",
                 "Which senior administration roles (CFO, Town Attorney, Planning Director) have been filled, and what are their qualifications?",
-                "What is the plan for the $19.25M Town Hall note, which State law gives the Town until February 2028 to turn into long-term bonds?",
+                "What is the plan for the $18.5M Town Hall note, which comes due on February 19, 2027, and which State law gives the Town until February 2028 to turn into long-term bonds?",
                 "Will you commit to publishing Town Board meeting agendas at least 72 hours before each session with supporting documents?",
                 "What is the administration's policy on using fund balance to offset the tax levy — under what conditions and with what replenishment timeline?"
             ]

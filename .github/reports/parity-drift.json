@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-31T21:26:31.693Z",
+  "generatedAt": "2027-01-01T21:43:47.260Z",
   "dataRoot": "https://rike4545.github.io/Riverhead-NY-Budget-Web-App/data",
   "endpointsInContract": 15,
   "endpointsChecked": 15,
-  "swiftTypesRead": 975,
+  "swiftTypesRead": 962,
   "counts": {
     "break": 0,
     "drift": 8,
@@ -23,7 +23,7 @@
       "occurrences": 361,
       "swiftType": "AuthorizedSalaryRecord",
       "declaredIn": "PayrollParityView.swift",
-      "declaredAt": 167
+      "declaredAt": 228
     },
     {
       "kind": "nav-route-missing",
@@ -57,9 +57,9 @@
       "route": "/payroll/",
       "swift": "PayrollParityView.swift",
       "schemaPath": "records[].j",
-      "examplePath": "records[2249].j",
+      "examplePath": "records[2236].j",
       "detail": "the web app publishes this but `PayrollParityRecord` has no property for it, so the view ignores it",
-      "occurrences": 145,
+      "occurrences": 154,
       "swiftType": "PayrollParityRecord",
       "declaredIn": "PayrollParityView.swift",
       "declaredAt": 80
@@ -76,7 +76,7 @@
       "occurrences": 47,
       "swiftType": "SalaryRaiseRecord",
       "declaredIn": "PayrollParityView.swift",
-      "declaredAt": 225
+      "declaredAt": 286
     },
     {
       "kind": "unknown-key",
@@ -90,7 +90,7 @@
       "occurrences": 3,
       "swiftType": "SalaryRaiseRecord",
       "declaredIn": "PayrollParityView.swift",
-      "declaredAt": 225
+      "declaredAt": 286
     },
     {
       "kind": "unknown-key",
@@ -104,7 +104,7 @@
       "occurrences": 6,
       "swiftType": "SalaryComparisonDocument.TopRaise",
       "declaredIn": "PayrollParityView.swift",
-      "declaredAt": 213
+      "declaredAt": 274
     },
     {
       "kind": "unknown-key",

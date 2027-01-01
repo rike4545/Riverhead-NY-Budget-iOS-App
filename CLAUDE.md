@@ -77,12 +77,13 @@ there: push to a draft PR and read the checks. `make drift` and
 
 ## Ads
 
-- Banners only: one fixed 320x50 banner (`AdSizeBanner`) pinned to the bottom of each
+- Banners: one fixed 320x50 banner (`AdSizeBanner`) pinned to the bottom of each
   tab's root screen with `.pinnedBanner(screen:)` (`Ads/AdBannerView.swift`).
   Never on the TabView, so pushed detail screens and web pages carry no ad.
   Keep the size fixed, not adaptive: an adaptive banner can draw wider and
   taller than the strip it's given, which overflowed the screen.
-  No native, interstitial, rewarded or app-open ads.
+- One native card on Home (`Ads/NativeAds.swift`), marked "Ad", shown only once it
+  has loaded. No interstitial, rewarded or app-open ads.
 - `AdsManager` runs Google's UMP consent flow, then the ATT prompt, then
   starts the SDK; no ad is requested before UMP allows it. Debug builds use
   Google's test banner unit. App ID and unit IDs are pinned by
@@ -122,7 +123,8 @@ there: push to a draft PR and read the checks. `make drift` and
 Read `CONTEXT.md` before starting: current focus, locked decisions, verify commands, open questions.
 
 Standing rules:
-- Ads: one fixed 320x50 banner only. Do not add native, interstitial, app-open, rewarded or adaptive/large banner ads.
+- Ads: fixed 320x50 banners and one native ad card on Home only. Do not add interstitial, app-open, rewarded or adaptive/large banner ads.
+- Label paid content in plain sight: "Advertisement" above banners, the "Ad" badge on native ads, "Paid link" beside every link that can earn money, "From the developer" on own promotions.
 - Never describe the app as free (app copy, README, store text, PR descriptions, code comments).
 - Do not request or trigger Codex reviews (e.g. "@codex review") on pull requests.
 - Prefer complete, compiling file replacements over fragments; no placeholder or "coming soon" screens.

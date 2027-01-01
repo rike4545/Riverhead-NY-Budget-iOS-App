@@ -8,7 +8,8 @@ Keep it under ~40 lines. Update it at the end of every working session. This rep
 - Merged December 23, 2026 (PR #94): the website's look, its nine-topic menu and terms of office. GitHub built it in Xcode and all 160 unit tests passed. It is not in an App Store release yet.
 
 ## Decisions locked
-- Pinned banner ads, fixed 320x50 (PRs #66, #73).
+- Native ads are back alongside the 320x50 banner (owner decision, December 30, 2026). They load right after consent, a card shows only once its ad is ready, and an unused ad is replaced after 55 minutes (`NativeAds.swift`).
+- Pinned banners, fixed 320x50 (PRs #66, #73).
 - Never described as free (PR #71).
 - No made-up entries: calculators start from published figures, and a list with nothing on record starts empty. An example $1.2 million project once showed as "Official" on the projects map, and every tax estimate started at an assessed value of $450,000, nearly ten times a typical home's (`OnRecordTests`).
 - Canonical data comes from the web repo; don't hand-edit synced data.

@@ -171,7 +171,7 @@ website's menu on every pull request; [PARITY.md](PARITY.md) explains how.
   again.
 - **Easier to read and use.** More text grows with your iPhone's text size, and
   animations stop when Reduce Motion is on.
-- **Ads and analytics.** The app now shows one Google banner and uses Google
+- **Ads and analytics.** The app now shows Google ads and uses Google
   Analytics for Firebase. See [below](#ads-analytics-and-your-data).
 
 ### November 2026
@@ -201,9 +201,10 @@ The app links to it in Settings, under Accessibility, and on More.
 
 ## Ads, analytics and your data
 
-- **One ad.** A Google banner, 320 by 50 points, sits at the bottom of each tab's
+- **Two kinds of ad.** A Google banner, 320 by 50 points, sits at the bottom of each tab's
   first screen. The screens you open from there, and web pages, carry none. There
-  are no full-screen ads and none inside lists or text.
+  are no full-screen ads. Home also has one ad card, marked "Ad", between its
+  sections.
 - **Consent first.** Before asking for an ad, the app runs Google's consent form
   where the law requires one, then iOS's tracking prompt.
 - **Analytics.** Google Analytics for Firebase counts which screens are used, with

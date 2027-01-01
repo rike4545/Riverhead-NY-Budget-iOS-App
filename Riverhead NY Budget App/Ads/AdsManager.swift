@@ -2,7 +2,7 @@
 //  AdsManager.swift
 //  Riverhead NY Budget App
 //
-//  Google Mobile Ads, banners only. Gathers consent through Google's User
+//  Google Mobile Ads: banners, and the native card in NativeAds.swift. Gathers consent through Google's User
 //  Messaging Platform (the privacy messages set up in AdMob), asks for App
 //  Tracking Transparency, then starts the SDK. No ad is requested until UMP
 //  says ads may be requested.
@@ -24,12 +24,12 @@ final class AdsManager {
     enum AdUnit {
         /// Google's sample banner unit. Debug builds always
         /// use it, so development never requests a live ad.
-        static let testBanner = "ca-app-pub-3940256099942544/2435281174"
+        static let testBanner = "ca-app-pub-3940256099942544/2934735716"
 
         /// The app's AdMob banner unit ("Riverhead Budget" banner).
         static let liveBanner = "ca-app-pub-9917450718827221/8780369417"
 
-        /// Fixed 320x50 banner, the app's only ad format. Pinned to the
+        /// Fixed 320x50 banner, pinned to the
         /// bottom of each tab's main screen; see `pinnedBanner(screen:)`.
         static var banner: String {
             #if DEBUG
@@ -41,7 +41,11 @@ final class AdsManager {
     }
 
     /// True once the consent flow allows ads and the SDK has started.
-    private(set) var canRequestAds = false
+    private(set) var canRequestAds = false {
+        didSet {
+            if canRequestAds { NativeAdStore.shared.preload() }
+        }
+    }
 
     /// True when UMP says a privacy-options entry point is required, such as in
     /// the EEA and UK. The More tab shows its "Privacy choices" row only then.

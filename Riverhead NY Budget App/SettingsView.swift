@@ -202,13 +202,13 @@ struct SettingsView: View {
     private var dataSection: some View {
         Section {
             // Google Analytics for Firebase counts app usage; Google Mobile Ads
-            // shows the banners after Google's consent flow. Neither uses the
+            // shows the ads after Google's consent flow. Neither uses the
             // advertising identifier without App Tracking Transparency
             // permission.
             Label {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Usage analytics and ads")
-                    Text("This app uses Google Analytics for Firebase to count which screens are used, and shows Google banner ads. Neither uses your device's ad identifier unless you allow tracking. You can change that in iOS Settings > Privacy & Security > Tracking.")
+                    Text("This app uses Google Analytics for Firebase to count which screens are used, and shows Google ads. Neither uses your device's ad identifier unless you allow tracking. You can change that in iOS Settings > Privacy & Security > Tracking.")
                         .font(.caption)
                         .foregroundStyle(.muted)
                         .fixedSize(horizontal: false, vertical: true)
@@ -217,7 +217,7 @@ struct SettingsView: View {
                 Image(systemName: "hand.raised.slash")
             }
             .accessibilityElement(children: .combine)
-            .accessibilityLabel("Usage analytics and ads. This app uses Google Analytics for Firebase to count which screens are used, and shows Google banner ads. Neither uses your device's ad identifier unless you allow tracking.")
+            .accessibilityLabel("Usage analytics and ads. This app uses Google Analytics for Firebase to count which screens are used, and shows Google ads. Neither uses your device's ad identifier unless you allow tracking.")
 
             // Campaign filings cache
             Button {
@@ -271,7 +271,7 @@ struct SettingsView: View {
         } header: {
             Text("Data & Privacy")
         } footer: {
-            Text("Your property values, scorecard ratings, and cached filings stay on this device. Google Analytics for Firebase records which screens are used, with no account or name attached. Google's ad SDK serves the banner ads under Google's privacy policy, after asking for consent where the law requires it. Campaign-finance data is fetched directly from NY Open Data (data.ny.gov).")
+            Text("Your property values, scorecard ratings, and cached filings stay on this device. Google Analytics for Firebase records which screens are used, with no account or name attached. Google's ad SDK serves the ads under Google's privacy policy, after asking for consent where the law requires it. Campaign-finance data is fetched directly from NY Open Data (data.ny.gov).")
         }
     }
 

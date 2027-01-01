@@ -5,18 +5,18 @@
   "title": "Town of Riverhead Town Board Agenda Packet, 2026-09-15 (Fiscal Impact Statements)",
   "url": "https://www.townofriverheadny.gov/129/Agendas-Minutes"
  },
- "method": "Each resolution's Town 'Fiscal Impact Statement' answer (Yes/No and absorbed vs. detailed) is transcribed as-published from the agenda packet, alongside a plain-English realistic read keyed on the resolution's category. The amount comes from section G of the statement, where the preparer wrote one. Where the budget table the Board adopted puts a different figure on a fund's Appropriated Fund Balance account, the table's figure is used, because the vote is the appropriation, and section G's is shown beside it. Separately, every dollar figure the resolution's own text states is listed and quoted, each labelled by its wording (a cost, a pay rate, a fee paid to the Town, a grant, a fund-balance transfer, a budget-adjustment line or background); insurance limits an applicant must carry are left out. The stated cost is the largest figure that reads as the Town paying out, taking what the Board resolves over the recitals. Where section G names less than the resolution's own budget table moves, both figures are shown.",
+ "method": "Each resolution's Town 'Fiscal Impact Statement' answer (Yes/No and absorbed vs. detailed) is transcribed as-published from the agenda packet, alongside a plain-English read. The Town's account codes and the resolution's own words come first; where neither settles it, the read goes by the kind of vote and says 'likely'. The amount comes from section G of the statement, where the preparer wrote one. Where the budget table the Board adopted puts a different figure on a fund's Appropriated Fund Balance account, the table's figure is used, because the vote is the appropriation, and section G's is shown beside it. Separately, every dollar figure the resolution's own text states is listed and quoted, each labelled by its wording (a cost, a pay rate, a fee paid to the Town, a grant, a fund-balance transfer, a budget-adjustment line or background); insurance limits an applicant must carry are left out. The stated cost is the largest figure that reads as the Town paying out, taking what the Board resolves over the recitals. Where section G names less than the resolution's own budget table moves, both figures are shown.",
  "summary": {
   "total": 37,
   "markedNo": 22,
   "markedYes": 15,
-  "understated": 17,
-  "understatedMarkedNo": 7,
+  "understated": 5,
+  "understatedMarkedNo": 1,
   "identifiedDollarsAtStake": 1038285.0,
   "pricedResolutions": 5,
   "largestUnderstatedMarkedNo": null,
   "withAccounts": 10,
-  "accountEvidence": 6,
+  "accountEvidence": 10,
   "fundBalanceDraws": 4,
   "fundBalanceDrawTotal": 760000.0,
   "statedCostResolutions": 3,
@@ -571,9 +571,9 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Real, recurring cost",
-    "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
-    "flag": "reserve-draw",
+    "verdict": "Real effect on the budget \u2014 the Town says so",
+    "reason": "The Town answered \u201cYes\u201d, and this read agrees. The statement names no account, so it doesn\u2019t show whether this year\u2019s budget, savings or borrowing pays.",
+    "flag": "agrees",
     "evidence": "category"
    },
    "signoff": {
@@ -592,7 +592,7 @@
    "numberSource": "printed",
    "seq": 6,
    "title": "Extends Internship for Town Board Councilman Robert Kern",
-   "category": "appointment-volunteer",
+   "category": "procedural",
    "townFiscalImpact": "No",
    "townTreatment": "described",
    "amount": null,
@@ -620,7 +620,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "Appointment to an unpaid advisory board, committee, or task force \u2014 no salary attached.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -704,8 +704,8 @@
     "quote": "RESOLVED, that the Town Board accepts the Highway Superintendent\u2019s Personnel Report and Request Town Board Resolution to Effectuate Personnel Request, to wit: the appointment of Peter Guido Jr. effective September 30, 2026 to the position of Automotive Equipment Operator and sets his salary at Group 6, Step 4A of the CSEA Operational and Technical Salary Schedule which is $57,912.70 per annum; and be it further, RESO"
    },
    "realistic": {
-    "verdict": "Real, recurring cost \u2014 funded by the levy",
-    "reason": "Section G charges this to an appropriation account (Highway - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
+    "verdict": "Real, recurring cost \u2014 paid from the yearly budget",
+    "reason": "Section G charges this to an appropriation account (Highway - F/T) and names no fund-balance account. It is ongoing money in the yearly budget, paid for by taxes and the fund's other income, not a draw on savings.",
     "flag": "recurring",
     "evidence": "account-code"
    },
@@ -758,9 +758,9 @@
     "quote": "RESOLVED, that effective September 15, 2026 through and including December 31, 2026, this Town Board hereby changes the status of the attached list of current Seasonal Personnel to Call-In Personnel in the Recreation Department; and be it further, "
    },
    "realistic": {
-    "verdict": "Real, recurring cost",
-    "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
-    "flag": "reserve-draw",
+    "verdict": "Real cost \u2014 the Town says so",
+    "reason": "The Town answered \u201cYes\u201d, and this read agrees. The statement names no account, so it doesn\u2019t show whether this year\u2019s budget, savings or borrowing pays.",
+    "flag": "agrees",
     "evidence": "category"
    },
    "signoff": {
@@ -1099,9 +1099,9 @@
    "statedCost": 78856.0,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Real, recurring cost",
-    "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
-    "flag": "reserve-draw",
+    "verdict": "Real cost \u2014 the Town says so",
+    "reason": "The Town answered \u201cYes\u201d, and this read agrees. The statement names no account, so it doesn\u2019t show whether this year\u2019s budget, savings or borrowing pays.",
+    "flag": "agrees",
     "evidence": "category"
    },
    "signoff": {
@@ -1147,10 +1147,10 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
-    "flag": "understated",
-    "evidence": "category"
+    "verdict": "No cost to the Town \u2014 the resolution says so",
+    "reason": "The resolution\u2019s own words are \u201cno cost to the District\u201d. The Town\u2019s \u2018no fiscal impact\u2019 is fair.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": false,
@@ -1195,9 +1195,9 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Real, recurring cost",
-    "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
-    "flag": "reserve-draw",
+    "verdict": "Real cost \u2014 the Town says so",
+    "reason": "The Town answered \u201cYes\u201d, and this read agrees. The statement names no account, so it doesn\u2019t show whether this year\u2019s budget, savings or borrowing pays.",
+    "flag": "agrees",
     "evidence": "category"
    },
    "signoff": {
@@ -1243,7 +1243,7 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
+    "verdict": "Likely understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
     "flag": "understated",
     "evidence": "category"
@@ -1358,9 +1358,9 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Real, recurring cost",
-    "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
-    "flag": "reserve-draw",
+    "verdict": "Real cost \u2014 the Town says so",
+    "reason": "The Town answered \u201cYes\u201d, and this read agrees. The statement names no account, so it doesn\u2019t show whether this year\u2019s budget, savings or borrowing pays.",
+    "flag": "agrees",
     "evidence": "category"
    },
    "signoff": {
@@ -1462,7 +1462,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -1564,10 +1564,10 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
-    "flag": "understated",
-    "evidence": "category"
+    "verdict": "No cost yet \u2014 it asks for bids or proposals",
+    "reason": "This vote publishes a notice and commits no money. If the Town goes ahead, a later vote does.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": true,
@@ -1612,10 +1612,10 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
-    "flag": "understated",
-    "evidence": "category"
+    "verdict": "No cost yet \u2014 it asks for bids or proposals",
+    "reason": "This vote publishes a notice and commits no money. If the Town goes ahead, a later vote does.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": true,
@@ -1660,10 +1660,10 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
-    "flag": "understated",
-    "evidence": "category"
+    "verdict": "No cost yet \u2014 it asks for bids or proposals",
+    "reason": "This vote publishes a notice and commits no money. If the Town goes ahead, a later vote does.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": true,
@@ -1708,10 +1708,10 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
-    "flag": "understated",
-    "evidence": "category"
+    "verdict": "No cost yet \u2014 it asks for bids or proposals",
+    "reason": "This vote publishes a notice and commits no money. If the Town goes ahead, a later vote does.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": true,
@@ -1756,10 +1756,10 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
-    "flag": "understated",
-    "evidence": "category"
+    "verdict": "No cost yet \u2014 it asks for bids or proposals",
+    "reason": "This vote publishes a notice and commits no money. If the Town goes ahead, a later vote does.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": true,
@@ -1777,7 +1777,7 @@
    "numberSource": "printed",
    "seq": 28,
    "title": "Extends Bid 2024-27 Nunc Pro Tunc for Highway Department Grinding of Yard Waste On-Site at South Side Young's Avenue Yard Waste Facility",
-   "category": "procedural",
+   "category": "contract",
    "townFiscalImpact": "Yes",
    "townTreatment": "absorbed",
    "amount": null,
@@ -1818,10 +1818,10 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Administrative / offsetting",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
-    "flag": "fair",
-    "evidence": "category"
+    "verdict": "Real cost \u2014 charged to a budget line",
+    "reason": "Section G charges this to an appropriation account and names no fund-balance account, so the Town's own form shows no draw on savings.",
+    "flag": "agrees",
+    "evidence": "account-code"
    },
    "signoff": {
     "preparerDated": true,
@@ -1880,10 +1880,10 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Understated \u2014 'absorbed by existing budget'",
-    "reason": "It commits capital or debt-service dollars, typically drawn from reserves, fund balance, or borrowing \u2014 not truly cost-free even if 'absorbed'.",
-    "flag": "reserve-draw",
-    "evidence": "category"
+    "verdict": "Real cost \u2014 charged to a budget line",
+    "reason": "Section G charges this to an appropriation account and names no fund-balance account, so the Town's own form shows no draw on savings.",
+    "flag": "agrees",
+    "evidence": "account-code"
    },
    "signoff": {
     "preparerDated": true,
@@ -1901,7 +1901,7 @@
    "numberSource": "printed",
    "seq": 30,
    "title": "Extends Bid 2024-22 for Well and Pump Testing for Riverhead Water District",
-   "category": "procedural",
+   "category": "contract",
    "townFiscalImpact": "Yes",
    "townTreatment": "absorbed",
    "amount": null,
@@ -1942,10 +1942,10 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Administrative / offsetting",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
-    "flag": "fair",
-    "evidence": "category"
+    "verdict": "Real cost \u2014 charged to a budget line",
+    "reason": "Section G charges this to an appropriation account and names no fund-balance account, so the Town's own form shows no draw on savings.",
+    "flag": "agrees",
+    "evidence": "account-code"
    },
    "signoff": {
     "preparerDated": true,
@@ -1963,7 +1963,7 @@
    "numberSource": "printed",
    "seq": 31,
    "title": "Extends Bid 2025-24 Nunc Pro Tunc for Fertilizer and Lawn Chemicals",
-   "category": "procedural",
+   "category": "contract",
    "townFiscalImpact": "Yes",
    "townTreatment": "absorbed",
    "amount": null,
@@ -2004,10 +2004,10 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Administrative / offsetting",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
-    "flag": "fair",
-    "evidence": "category"
+    "verdict": "Real cost \u2014 charged to a budget line",
+    "reason": "Section G charges this to an appropriation account and names no fund-balance account, so the Town's own form shows no draw on savings.",
+    "flag": "agrees",
+    "evidence": "account-code"
    },
    "signoff": {
     "preparerDated": true,
@@ -2060,7 +2060,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -2108,7 +2108,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -2156,7 +2156,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -2204,7 +2204,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },

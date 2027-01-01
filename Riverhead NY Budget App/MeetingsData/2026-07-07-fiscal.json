@@ -10,16 +10,16 @@
   "total": 53,
   "markedNo": 31,
   "markedYes": 22,
-  "understated": 26,
-  "understatedMarkedNo": 10,
-  "identifiedDollarsAtStake": 7843796.14,
+  "understated": 11,
+  "understatedMarkedNo": 6,
+  "identifiedDollarsAtStake": 7822306.14,
   "largestUnderstatedMarkedNo": [
    113497.14,
    "2026-655",
    "Appoints Maintenance Mechanic II's to the Engineering Department"
   ],
   "withAccounts": 17,
-  "accountEvidence": 0,
+  "accountEvidence": 11,
   "fundBalanceDraws": 5,
   "fundBalanceDrawTotal": 7624309.0,
   "statedCostResolutions": 3,
@@ -42,9 +42,10 @@
    "amount": 14368,
    "note": "Water District capital project #82301 budget adjustment.",
    "realistic": {
-    "verdict": "Understated \u2014 'absorbed by existing budget'",
-    "reason": "Understated \u2014 but it commits capital dollars (~$14,368), typically drawn from reserves, fund balance, or borrowing.",
-    "flag": "reserve-draw"
+    "verdict": "Draws fund balance \u2014 stated on the Town's own form",
+    "reason": "Section G charges $14,368 to Appropriated Fund Balance in the Water District. This is not an inference from the title: it is the account the Town wrote down, and every dollar of it is surplus that is no longer available for anything else.",
+    "flag": "reserve-draw",
+    "evidence": "account-code"
    },
    "vote": {
     "adopted": true,
@@ -284,9 +285,10 @@
    "amount": 13990,
    "note": "National Grid hydrant relocation, Mill Rd.",
    "realistic": {
-    "verdict": "Understated \u2014 'absorbed by existing budget'",
-    "reason": "Understated \u2014 but it commits capital dollars (~$13,990), typically drawn from reserves, fund balance, or borrowing.",
-    "flag": "reserve-draw"
+    "verdict": "Capital fund \u2014 no draw on an operating balance",
+    "reason": "Every account named in section G sits in the Water District \u2014 developer fees. The money moves through a capital or developer-paid fund, so it does not reduce the General Fund surplus the Town would need for anything else.",
+    "flag": "neutral",
+    "evidence": "account-code"
    },
    "vote": {
     "adopted": true,
@@ -388,9 +390,10 @@
    "amount": 7500,
    "note": "Peconic River Hotel water capital project (developer-driven).",
    "realistic": {
-    "verdict": "Understated \u2014 'absorbed by existing budget'",
-    "reason": "Understated \u2014 but it commits capital dollars (~$7,500), typically drawn from reserves, fund balance, or borrowing.",
-    "flag": "reserve-draw"
+    "verdict": "Capital fund \u2014 no draw on an operating balance",
+    "reason": "Every account named in section G sits in the Water District \u2014 developer fees. The money moves through a capital or developer-paid fund, so it does not reduce the General Fund surplus the Town would need for anything else.",
+    "flag": "neutral",
+    "evidence": "account-code"
    },
    "vote": {
     "adopted": true,
@@ -604,9 +607,10 @@
    "amount": 257000,
    "note": "New bucket truck for the Street Lighting Division (funded over 2 years).",
    "realistic": {
-    "verdict": "Understated \u2014 'absorbed by existing budget'",
-    "reason": "Understated \u2014 but it commits capital dollars (~$257,000), typically drawn from reserves, fund balance, or borrowing.",
-    "flag": "reserve-draw"
+    "verdict": "Draws fund balance \u2014 stated on the Town's own form",
+    "reason": "Section G charges $257,000 to Appropriated Fund Balance in the Street Lighting District. This is not an inference from the title: it is the account the Town wrote down, and every dollar of it is surplus that is no longer available for anything else.",
+    "flag": "reserve-draw",
+    "evidence": "account-code"
    },
    "vote": {
     "adopted": true,
@@ -727,9 +731,10 @@
    "amount": 60000,
    "note": "East Creek boat-launch repairs.",
    "realistic": {
-    "verdict": "Understated \u2014 'absorbed by existing budget'",
-    "reason": "Understated \u2014 but it commits capital dollars (~$60,000), typically drawn from reserves, fund balance, or borrowing.",
-    "flag": "reserve-draw"
+    "verdict": "Draws fund balance \u2014 stated on the Town's own form",
+    "reason": "Section G charges $60,000 to Appropriated Fund Balance in the East Creek Docking Facility. This is not an inference from the title: it is the account the Town wrote down, and every dollar of it is surplus that is no longer available for anything else.",
+    "flag": "reserve-draw",
+    "evidence": "account-code"
    },
    "vote": {
     "adopted": true,
@@ -1048,9 +1053,10 @@
    "amount": 7212941.0,
    "note": "Pays down the 2018 Series B refunding bonds with $7,212,941 of Community Preservation Fund balance and $92,059 from the sale of the Vail-Leavitt Music Hall.",
    "realistic": {
-    "verdict": "Understated \u2014 'absorbed by existing budget'",
-    "reason": "Understated \u2014 but it spends fund balance to retire debt \u2014 a real use of reserves.",
-    "flag": "reserve-draw"
+    "verdict": "Draws fund balance \u2014 stated on the Town's own form",
+    "reason": "Section G charges $7,212,941 to Appropriated Fund Balance in the Community Preservation Fund. This is not an inference from the title: it is the account the Town wrote down, and every dollar of it is surplus that is no longer available for anything else.",
+    "flag": "reserve-draw",
+    "evidence": "account-code"
    },
    "vote": {
     "adopted": true,
@@ -1442,9 +1448,10 @@
    "amount": 80000,
    "note": "Meals-on-Wheels truck for the Seniors Department.",
    "realistic": {
-    "verdict": "Understated \u2014 'absorbed by existing budget'",
-    "reason": "Understated \u2014 but it commits capital dollars (~$80,000), typically drawn from reserves, fund balance, or borrowing.",
-    "flag": "reserve-draw"
+    "verdict": "Draws fund balance \u2014 stated on the Town's own form",
+    "reason": "Section G charges $80,000 to Appropriated Fund Balance in the General Fund. This is not an inference from the title: it is the account the Town wrote down, and every dollar of it is surplus that is no longer available for anything else.",
+    "flag": "reserve-draw",
+    "evidence": "account-code"
    },
    "vote": {
     "adopted": true,
@@ -1620,9 +1627,10 @@
    "amount": null,
    "note": "Sets Showmobile usage fees \u2014 a revenue change, marked 'no fiscal impact.'",
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "Understated \u2014 but changing fees changes Town revenue \u2014 a fiscal effect either way.",
-    "flag": "understated"
+    "verdict": "Likely understated \u2014 the form says 'no fiscal impact'",
+    "reason": "Changing a fee changes what the Town takes in, so it has a fiscal effect either way.",
+    "flag": "understated",
+    "evidence": "category"
    },
    "vote": {
     "adopted": true,
@@ -1693,9 +1701,10 @@
    "amount": null,
    "note": "Amends scavenger-waste fees \u2014 a revenue change, marked 'no fiscal impact.'",
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "Understated \u2014 but changing fees changes Town revenue \u2014 a fiscal effect either way.",
-    "flag": "understated"
+    "verdict": "Likely understated \u2014 the form says 'no fiscal impact'",
+    "reason": "Changing a fee changes what the Town takes in, so it has a fiscal effect either way.",
+    "flag": "understated",
+    "evidence": "category"
    },
    "vote": {
     "adopted": true,
@@ -1754,9 +1763,10 @@
    "amount": 4000,
    "note": "Student Intern II wage (Engineering).",
    "realistic": {
-    "verdict": "Understated \u2014 'absorbed by existing budget'",
-    "reason": "Understated \u2014 but it adds recurring or seasonal payroll (~$4,000/yr) that continues in future budgets.",
-    "flag": "reserve-draw"
+    "verdict": "Real cost \u2014 the Town says so",
+    "reason": "The Town answered \u201cYes\u201d, and this read agrees. The statement names no account, so it doesn\u2019t show whether this year\u2019s budget, savings or borrowing pays.",
+    "flag": "agrees",
+    "evidence": "category"
    },
    "vote": {
     "adopted": true,
@@ -1828,9 +1838,10 @@
    "amount": 4000,
    "note": "Student Intern II wage (Engineering).",
    "realistic": {
-    "verdict": "Understated \u2014 'absorbed by existing budget'",
-    "reason": "Understated \u2014 but it adds recurring or seasonal payroll (~$4,000/yr) that continues in future budgets.",
-    "flag": "reserve-draw"
+    "verdict": "Real cost \u2014 the Town says so",
+    "reason": "The Town answered \u201cYes\u201d, and this read agrees. The statement names no account, so it doesn\u2019t show whether this year\u2019s budget, savings or borrowing pays.",
+    "flag": "agrees",
+    "evidence": "category"
    },
    "vote": {
     "adopted": true,
@@ -1902,9 +1913,10 @@
    "amount": null,
    "note": null,
    "realistic": {
-    "verdict": "Understated \u2014 'absorbed by existing budget'",
-    "reason": "Understated \u2014 but it adds recurring or seasonal payroll that continues in future budgets.",
-    "flag": "reserve-draw"
+    "verdict": "Real cost \u2014 the Town says so",
+    "reason": "The Town answered \u201cYes\u201d, and this read agrees. The statement names no account, so it doesn\u2019t show whether this year\u2019s budget, savings or borrowing pays.",
+    "flag": "agrees",
+    "evidence": "category"
    },
    "vote": {
     "adopted": true,
@@ -1946,7 +1958,7 @@
     "through": null,
     "pay": null,
     "partTime": true,
-    "people": 1,
+    "people": null,
     "quote": "RESOLVED, that effective July 7, 2026 through and including September 15, 2026, this Town Board hereby appoints the attached list of Seasonal Personnel; and be it further, "
    }
   },
@@ -1960,9 +1972,10 @@
    "amount": null,
    "note": null,
    "realistic": {
-    "verdict": "Understated \u2014 'absorbed by existing budget'",
-    "reason": "Understated \u2014 but it adds recurring or seasonal payroll that continues in future budgets.",
-    "flag": "reserve-draw"
+    "verdict": "Real, recurring cost \u2014 paid from the yearly budget",
+    "reason": "Section G charges this to an appropriation account and names no fund-balance account. It is ongoing money in the yearly budget, paid for by taxes and the fund's other income, not a draw on savings.",
+    "flag": "recurring",
+    "evidence": "account-code"
    },
    "vote": {
     "adopted": true,
@@ -1989,7 +2002,7 @@
       "role": "unspecified",
       "kind": "appropriation",
       "fund": "A01",
-      "name": "Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun",
+      "name": null,
       "amount": null,
       "createdHere": false
      }
@@ -2020,7 +2033,7 @@
     "through": null,
     "pay": null,
     "partTime": true,
-    "people": 1,
+    "people": 3,
     "quote": "RESOLVED, effective July 8, 2026, Christopher Berardino, Brittany McGown and Ryan Seebeck are hereby appointed to the position of Part-time Court Officer; and BE IT FURTHER, RESOLVED, that this appointment is contingent upon successfully passing drug and alcohol testing administered by the Town of Riverhead; and BE IT FURTHER, RESOLVED, that the "
    }
   },
@@ -2034,9 +2047,10 @@
    "amount": null,
    "note": null,
    "realistic": {
-    "verdict": "Understated \u2014 'absorbed by existing budget'",
-    "reason": "Understated \u2014 but it adds recurring or seasonal payroll that continues in future budgets.",
-    "flag": "reserve-draw"
+    "verdict": "Real, recurring cost \u2014 paid from the yearly budget",
+    "reason": "Section G charges this to an appropriation account (Code Enforcement - P/T) and names no fund-balance account. It is ongoing money in the yearly budget, paid for by taxes and the fund's other income, not a draw on savings.",
+    "flag": "recurring",
+    "evidence": "account-code"
    },
    "vote": {
     "adopted": true,
@@ -2116,9 +2130,10 @@
    "amount": null,
    "note": null,
    "realistic": {
-    "verdict": "Understated \u2014 'absorbed by existing budget'",
-    "reason": "Understated \u2014 but it adds recurring or seasonal payroll that continues in future budgets.",
-    "flag": "reserve-draw"
+    "verdict": "Real cost \u2014 charged to a budget line",
+    "reason": "Section G charges this to an appropriation account (Building Safety Inspection - P/T) and names no fund-balance account, so the Town's own form shows no draw on savings.",
+    "flag": "agrees",
+    "evidence": "account-code"
    },
    "vote": {
     "adopted": true,
@@ -2198,9 +2213,10 @@
    "amount": null,
    "note": "Appoints a full-time Senior Justice Court Clerk \u2014 a recurring salary, marked 'no fiscal impact.'",
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "Understated \u2014 but it adds recurring or seasonal payroll that continues in future budgets.",
-    "flag": "understated"
+    "verdict": "No new cost \u2014 same job, same pay",
+    "reason": "The vote settles the status of someone already in the job. The resolution\u2019s own words are \u201cno change to her current salary\u201d.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "vote": {
     "adopted": true,
@@ -2236,7 +2252,7 @@
     "accountingDated": true
    },
    "personnel": {
-    "kind": "appointment",
+    "kind": "status-change",
     "position": "Senior Justice Court Clerk",
     "effective": "2026-07-07",
     "through": null,
@@ -2259,9 +2275,10 @@
    "amount": 113497.14,
    "note": "Appoints two Maintenance Mechanic IIs at $56,748.57 each: recurring salaries, marked 'no fiscal impact.'",
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "Understated \u2014 but it adds recurring payroll (~$113,497/yr: two Maintenance Mechanic IIs at $56,748.57 each) that continues in future budgets.",
-    "flag": "understated"
+    "verdict": "Understated \u2014 the resolution states a cost",
+    "reason": "The resolution sets a salary of $56,748.57 a year for each of two Maintenance Mechanic IIs, $113,497 in all.",
+    "flag": "understated",
+    "evidence": "resolution-text"
    },
    "vote": {
     "adopted": true,
@@ -2344,9 +2361,10 @@
    "amount": null,
    "note": null,
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "Understated \u2014 but it adds recurring or seasonal payroll that continues in future budgets.",
-    "flag": "understated"
+    "verdict": "No new cost \u2014 it changes a date",
+    "reason": "The resolution\u2019s own words are \u201camended to reflect an effective date\u201d. An earlier vote made the commitment.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "vote": {
     "adopted": true,
@@ -2395,15 +2413,16 @@
    "number": "2026-657",
    "seq": 25,
    "title": "Appoints Amy Eliss to the Emerging Technology Committee",
-   "category": "appointment-volunteer",
+   "category": "board-seat",
    "townFiscalImpact": "No",
    "townTreatment": "described",
    "amount": null,
    "note": null,
    "realistic": {
-    "verdict": "No direct cost",
-    "reason": "Appointment to an unpaid advisory board, committee, or task force \u2014 no salary attached.",
-    "flag": "fair"
+    "verdict": "No new cost \u2014 a seat on a board or committee",
+    "reason": "The resolution states no pay for the seat, and the January salary resolutions list none for this board.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "vote": {
     "adopted": true,
@@ -2454,15 +2473,16 @@
    "number": "2026-658",
    "seq": 26,
    "title": "Appoints Salim Massoud as Chairperson of the Anti-Bias Task Force",
-   "category": "appointment-volunteer",
+   "category": "board-seat",
    "townFiscalImpact": "No",
    "townTreatment": "described",
    "amount": null,
    "note": null,
    "realistic": {
-    "verdict": "No direct cost",
-    "reason": "Appointment to an unpaid advisory board, committee, or task force \u2014 no salary attached.",
-    "flag": "fair"
+    "verdict": "No new cost \u2014 a seat on a board or committee",
+    "reason": "The resolution states no pay for the seat, and the January salary resolutions list none for this board.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "vote": {
     "adopted": true,
@@ -2513,15 +2533,16 @@
    "number": "2026-659",
    "seq": 27,
    "title": "Reappoints Thomas Najdzion to the Veterans Advisory Committee",
-   "category": "appointment-volunteer",
+   "category": "board-seat",
    "townFiscalImpact": "No",
    "townTreatment": "described",
    "amount": null,
    "note": null,
    "realistic": {
-    "verdict": "No direct cost",
-    "reason": "Appointment to an unpaid advisory board, committee, or task force \u2014 no salary attached.",
-    "flag": "fair"
+    "verdict": "No new cost \u2014 a seat on a board or committee",
+    "reason": "The resolution states no pay for the seat, and the January salary resolutions list none for this board.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "vote": {
     "adopted": true,
@@ -2572,15 +2593,16 @@
    "number": "2026-660",
    "seq": 28,
    "title": "Reappoints Kimberly Judd to the Veterans Advisory Committee",
-   "category": "appointment-volunteer",
+   "category": "board-seat",
    "townFiscalImpact": "No",
    "townTreatment": "described",
    "amount": null,
    "note": null,
    "realistic": {
-    "verdict": "No direct cost",
-    "reason": "Appointment to an unpaid advisory board, committee, or task force \u2014 no salary attached.",
-    "flag": "fair"
+    "verdict": "No new cost \u2014 a seat on a board or committee",
+    "reason": "The resolution states no pay for the seat, and the January salary resolutions list none for this board.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "vote": {
     "adopted": true,
@@ -3051,9 +3073,10 @@
    "amount": null,
    "note": null,
    "realistic": {
-    "verdict": "Understated \u2014 'absorbed by existing budget'",
-    "reason": "Understated \u2014 but signing an agreement or license has a fiscal dimension \u2014 a cost or a revenue \u2014 that 'no impact' glosses over.",
-    "flag": "reserve-draw"
+    "verdict": "Real cost \u2014 charged to a budget line",
+    "reason": "Section G charges this to A06-7-7310-443-000-00000 and names no fund-balance account, so the Town's own form shows no draw on savings.",
+    "flag": "agrees",
+    "evidence": "account-code"
    },
    "vote": {
     "adopted": true,
@@ -3428,9 +3451,10 @@
    "amount": null,
    "note": null,
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "Understated \u2014 but signing an agreement or license has a fiscal dimension \u2014 a cost or a revenue \u2014 that 'no impact' glosses over.",
-    "flag": "understated"
+    "verdict": "No cost stated",
+    "reason": "A company keeps a clothing-recycling bin at the Town\u2019s yard waste facility. The resolution states no cost or payment.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "vote": {
     "adopted": true,
@@ -3476,9 +3500,10 @@
    "amount": 76500,
    "note": "Addendum to the LVF landscape-architecture agreement \u2014 professional-services cost.",
    "realistic": {
-    "verdict": "Understated \u2014 'absorbed by existing budget'",
-    "reason": "Understated \u2014 but it obligates professional-services dollars (~$76,500).",
-    "flag": "reserve-draw"
+    "verdict": "Real cost \u2014 the Town says so",
+    "reason": "The Town answered \u201cYes\u201d, and this read agrees. The statement names no account, so it doesn\u2019t show whether this year\u2019s budget, savings or borrowing pays.",
+    "flag": "agrees",
+    "evidence": "category"
    },
    "vote": {
     "adopted": true,
@@ -3531,9 +3556,10 @@
    "amount": null,
    "note": "CSEA stipulation \u2014 a labor settlement with real cost, yet marked 'no fiscal impact.'",
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "Understated \u2014 but a union stipulation carries real, often recurring, labor cost, which the resolution does not state.",
-    "flag": "understated"
+    "verdict": "Likely understated \u2014 the form says 'no fiscal impact'",
+    "reason": "A union agreement carries real labor cost, often every year. The resolution doesn\u2019t state it.",
+    "flag": "understated",
+    "evidence": "category"
    },
    "vote": {
     "adopted": true,
@@ -3579,9 +3605,10 @@
    "amount": null,
    "note": null,
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "Understated \u2014 but a union stipulation carries real, often recurring, labor cost.",
-    "flag": "understated"
+    "verdict": "Likely understated \u2014 the form says 'no fiscal impact'",
+    "reason": "A union agreement carries real labor cost, often every year.",
+    "flag": "understated",
+    "evidence": "category"
    },
    "vote": {
     "adopted": true,
@@ -3627,9 +3654,10 @@
    "amount": null,
    "note": null,
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "Understated \u2014 but a union stipulation carries real, often recurring, labor cost.",
-    "flag": "understated"
+    "verdict": "Likely understated \u2014 the form says 'no fiscal impact'",
+    "reason": "A union agreement carries real labor cost, often every year.",
+    "flag": "understated",
+    "evidence": "category"
    },
    "vote": {
     "adopted": true,
@@ -3863,9 +3891,10 @@
    "amount": null,
    "note": null,
    "realistic": {
-    "verdict": "Understated \u2014 'absorbed by existing budget'",
-    "reason": "Understated \u2014 but signing an agreement or license has a fiscal dimension \u2014 a cost or a revenue \u2014 that 'no impact' glosses over.",
-    "flag": "reserve-draw"
+    "verdict": "Real cost \u2014 the Town says so",
+    "reason": "The Town answered \u201cYes\u201d, and this read agrees. The statement names no account, so it doesn\u2019t show whether this year\u2019s budget, savings or borrowing pays.",
+    "flag": "agrees",
+    "evidence": "category"
    },
    "vote": {
     "adopted": true,
@@ -3913,9 +3942,10 @@
    "amount": null,
    "note": null,
    "realistic": {
-    "verdict": "This IS the spending",
-    "reason": "'Pays Bills' authorizes the meeting's actual disbursement warrant \u2014 the single largest money item, marked 'no fiscal impact.'",
-    "flag": "understated"
+    "verdict": "Authorizes payment \u2014 the money leaves here",
+    "reason": "A warrant is the Board signing off on actual disbursement: checks written and funds transferred. The obligations were incurred earlier, so this is not new spending \u2014 but it is the moment the cash goes out, and the resolution that releases it is the one place the total is put in front of the Board.",
+    "flag": "disbursement",
+    "evidence": "category"
    },
    "vote": {
     "adopted": true,

@@ -5,18 +5,18 @@
   "title": "Town of Riverhead Town Board Agenda Packet, 2026-10-06 (Fiscal Impact Statements)",
   "url": "https://www.townofriverheadny.gov/129/Agendas-Minutes"
  },
- "method": "Each resolution's Town 'Fiscal Impact Statement' answer (Yes/No and absorbed vs. detailed) is transcribed as-published from the agenda packet, alongside a plain-English realistic read keyed on the resolution's category. The amount comes from section G of the statement, where the preparer wrote one. Where the budget table the Board adopted puts a different figure on a fund's Appropriated Fund Balance account, the table's figure is used, because the vote is the appropriation, and section G's is shown beside it. Separately, every dollar figure the resolution's own text states is listed and quoted, each labelled by its wording (a cost, a pay rate, a fee paid to the Town, a grant, a fund-balance transfer, a budget-adjustment line or background); insurance limits an applicant must carry are left out. The stated cost is the largest figure that reads as the Town paying out, taking what the Board resolves over the recitals. Where section G names less than the resolution's own budget table moves, both figures are shown.",
+ "method": "Each resolution's Town 'Fiscal Impact Statement' answer (Yes/No and absorbed vs. detailed) is transcribed as-published from the agenda packet, alongside a plain-English read. The Town's account codes and the resolution's own words come first; where neither settles it, the read goes by the kind of vote and says 'likely'. The amount comes from section G of the statement, where the preparer wrote one. Where the budget table the Board adopted puts a different figure on a fund's Appropriated Fund Balance account, the table's figure is used, because the vote is the appropriation, and section G's is shown beside it. Separately, every dollar figure the resolution's own text states is listed and quoted, each labelled by its wording (a cost, a pay rate, a fee paid to the Town, a grant, a fund-balance transfer, a budget-adjustment line or background); insurance limits an applicant must carry are left out. The stated cost is the largest figure that reads as the Town paying out, taking what the Board resolves over the recitals. Where section G names less than the resolution's own budget table moves, both figures are shown.",
  "summary": {
   "total": 52,
   "markedNo": 20,
   "markedYes": 32,
-  "understated": 11,
-  "understatedMarkedNo": 5,
+  "understated": 3,
+  "understatedMarkedNo": 2,
   "identifiedDollarsAtStake": 137375.0,
   "pricedResolutions": 5,
   "largestUnderstatedMarkedNo": null,
   "withAccounts": 26,
-  "accountEvidence": 17,
+  "accountEvidence": 26,
   "fundBalanceDraws": 1,
   "fundBalanceDrawTotal": 100000.0,
   "statedCostResolutions": 3,
@@ -118,10 +118,10 @@
     }
    ],
    "realistic": {
-    "verdict": "Understated \u2014 'absorbed by existing budget'",
-    "reason": "It commits capital or debt-service dollars, typically drawn from reserves, fund balance, or borrowing \u2014 not truly cost-free even if 'absorbed'.",
-    "flag": "reserve-draw",
-    "evidence": "category"
+    "verdict": "Real cost \u2014 charged to a budget line",
+    "reason": "Section G charges this to an appropriation account (Parks Improvements - Two Bears Park) and names no fund-balance account, so the Town's own form shows no draw on savings.",
+    "flag": "agrees",
+    "evidence": "account-code"
    },
    "signoff": {
     "preparerDated": true,
@@ -318,7 +318,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -732,7 +732,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -852,7 +852,7 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
+    "verdict": "Likely understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
     "flag": "understated",
     "evidence": "category"
@@ -900,7 +900,7 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
+    "verdict": "Likely understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
     "flag": "understated",
     "evidence": "category"
@@ -1001,7 +1001,7 @@
       "role": "unspecified",
       "kind": "appropriation",
       "fund": "A01",
-      "name": "Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun",
+      "name": null,
       "amount": null,
       "createdHere": false
      }
@@ -1035,8 +1035,8 @@
     "quote": "RESOLVED, that this Town Board hereby authorizes the promotion of Raymond LaPorte to the position of Detective Grade III, effective October 7, 2026, at an annual salary as is provided in the current labor contract that exists between the Riverhead Police Benevolent Association and the Town of Riverhead; and BE IT FURTHER RESOLVED, the "
    },
    "realistic": {
-    "verdict": "Real, recurring cost \u2014 funded by the levy",
-    "reason": "Section G charges this to an appropriation account (Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
+    "verdict": "Real, recurring cost \u2014 paid from the yearly budget",
+    "reason": "Section G charges this to an appropriation account and names no fund-balance account. It is ongoing money in the yearly budget, paid for by taxes and the fund's other income, not a draw on savings.",
     "flag": "recurring",
     "evidence": "account-code"
    },
@@ -1079,7 +1079,7 @@
       "role": "unspecified",
       "kind": "appropriation",
       "fund": "A01",
-      "name": "Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun",
+      "name": null,
       "amount": null,
       "createdHere": false
      }
@@ -1110,8 +1110,8 @@
     "quote": "RESOLVED, that Timothy Murphy is hereby promoted to the rank of Police Sergeant in the Riverhead Police Department effective October 7, 2026. BE IT FURTHER RESOLVED, that the "
    },
    "realistic": {
-    "verdict": "Real, recurring cost \u2014 funded by the levy",
-    "reason": "Section G charges this to an appropriation account (Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
+    "verdict": "Real, recurring cost \u2014 paid from the yearly budget",
+    "reason": "Section G charges this to an appropriation account and names no fund-balance account. It is ongoing money in the yearly budget, paid for by taxes and the fund's other income, not a draw on savings.",
     "flag": "recurring",
     "evidence": "account-code"
    },
@@ -1195,8 +1195,8 @@
     "quote": "RESOLVED, that pending the results of a successfully completed background investigation, this Town Board hereby appoints Isabel Barkley to the position of Accountant effective October 13, 2026 and sets her salary at a rate of pay as found on Group 7, Step P of the CSEA Administrative Salary Schedule which is $78,734.86 per annum. RESOLVED, a copy of this resolution be forwarded to payroll, and "
    },
    "realistic": {
-    "verdict": "Real, recurring cost \u2014 funded by the levy",
-    "reason": "Section G charges this to an appropriation account (Accounting - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
+    "verdict": "Real, recurring cost \u2014 paid from the yearly budget",
+    "reason": "Section G charges this to an appropriation account (Accounting - F/T) and names no fund-balance account. It is ongoing money in the yearly budget, paid for by taxes and the fund's other income, not a draw on savings.",
     "flag": "recurring",
     "evidence": "account-code"
    },
@@ -1280,8 +1280,8 @@
     "quote": "RESOLVED, that the Town Board accepts the Highway Superintendent\u2019s Personnel Report and Request Town Board Resolution to Effectuate Personnel Request, to wit: the appointment of Anthony Zarcone, effective October 19, 2026 to the position of Automotive Equipment Operator and sets his salary at Group 6, Step 4A of the CSEA Operational and Technical Salary Schedule which is $57,912.70 per annum; and be it further, RESOL"
    },
    "realistic": {
-    "verdict": "Real, recurring cost \u2014 funded by the levy",
-    "reason": "Section G charges this to an appropriation account (Highway - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
+    "verdict": "Real, recurring cost \u2014 paid from the yearly budget",
+    "reason": "Section G charges this to an appropriation account (Highway - F/T) and names no fund-balance account. It is ongoing money in the yearly budget, paid for by taxes and the fund's other income, not a draw on savings.",
     "flag": "recurring",
     "evidence": "account-code"
    },
@@ -1365,8 +1365,8 @@
     "quote": "RESOLVED that this Town Board hereby appoints William Burns to the position of Fire Marshal I, effective October 20, 2026, and sets his salary at a rate of pay as found on Group 6, Step P of the CSEA Administrative Salary Schedule, which is $73,432.62 per annum prorated in the 2026 year; and be it further, RESOLVED, a copy of this resolution be forwarded to payroll, and "
    },
    "realistic": {
-    "verdict": "Real, recurring cost \u2014 funded by the levy",
-    "reason": "Section G charges this to an appropriation account (Fire Protection - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
+    "verdict": "Real, recurring cost \u2014 paid from the yearly budget",
+    "reason": "Section G charges this to an appropriation account (Fire Protection - F/T) and names no fund-balance account. It is ongoing money in the yearly budget, paid for by taxes and the fund's other income, not a draw on savings.",
     "flag": "recurring",
     "evidence": "account-code"
    },
@@ -1409,7 +1409,7 @@
       "role": "unspecified",
       "kind": "appropriation",
       "fund": "A01",
-      "name": "Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun",
+      "name": null,
       "amount": null,
       "createdHere": false
      }
@@ -1449,8 +1449,8 @@
     "quote": "RESOLVED, that effective 10/7/2026, and pursuant to a successfully completed background investigation administered by the Suffolk County Applicant Investigation Unit and drug and alcohol testing administered by the Town, this Town Board hereby appoints Deontae Sykes to the position of Detention Attendant at an hourly rate of $28.00; and BE IT FURTHER RESOLVED, that the "
    },
    "realistic": {
-    "verdict": "Real, recurring cost \u2014 funded by the levy",
-    "reason": "Section G charges this to an appropriation account (Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
+    "verdict": "Real, recurring cost \u2014 paid from the yearly budget",
+    "reason": "Section G charges this to an appropriation account and names no fund-balance account. It is ongoing money in the yearly budget, paid for by taxes and the fund's other income, not a draw on savings.",
     "flag": "recurring",
     "evidence": "account-code"
    },
@@ -1534,8 +1534,8 @@
     "quote": "RESOLVED that pending the results of a successfully completed background investigation, this Town Board hereby appoints Christopher Ramos to the position of Maintenance Mechanic II effective September 28, 2026 and sets each salary at a rate of pay as found on Group 7, Step P of the CSEA Operational and Technical Salary Schedule which is $56,748.57 per annum. "
    },
    "realistic": {
-    "verdict": "Real, recurring cost \u2014 funded by the levy",
-    "reason": "Section G charges this to an appropriation account (Building & Grounds - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
+    "verdict": "Real, recurring cost \u2014 paid from the yearly budget",
+    "reason": "Section G charges this to an appropriation account (Building & Grounds - F/T) and names no fund-balance account. It is ongoing money in the yearly budget, paid for by taxes and the fund's other income, not a draw on savings.",
     "flag": "recurring",
     "evidence": "account-code"
    },
@@ -1602,9 +1602,9 @@
     "quote": "RESOLVED, that effective October 6, 2026, this Town Board hereby appoints Angel Martinez to the position of Recreation Aide, Level 1, to be paid the rate of $17.00 per hour; and RESOLVED, a copy of this resolution be sent to the payroll and personnel offices, and "
    },
    "realistic": {
-    "verdict": "Real, recurring cost",
-    "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
-    "flag": "reserve-draw",
+    "verdict": "Real cost \u2014 the Town says so",
+    "reason": "The Town answered \u201cYes\u201d, and this read agrees. The statement names no account, so it doesn\u2019t show whether this year\u2019s budget, savings or borrowing pays.",
+    "flag": "agrees",
     "evidence": "category"
    },
    "signoff": {
@@ -1684,9 +1684,9 @@
     "quote": "RESOLVED, that effective October 6, 2026, this Town Board hereby appoints Kevin Johnson to the position of Park Attendant II, Level 1, to be paid the rate of $17.50 per hour; and RESOLVED, a copy of this resolution be sent to the payroll and personnel offices, and "
    },
    "realistic": {
-    "verdict": "Real, recurring cost \u2014 funded by the levy",
-    "reason": "Section G charges this to an appropriation account and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
-    "flag": "recurring",
+    "verdict": "Real cost \u2014 charged to a budget line",
+    "reason": "Section G charges this to an appropriation account and names no fund-balance account, so the Town's own form shows no draw on savings.",
+    "flag": "agrees",
     "evidence": "account-code"
    },
    "signoff": {
@@ -1766,8 +1766,8 @@
     "quote": "RESOLVED, that effective October 14, 2026 this Town Board hereby appoints Scott Borrero to the position of part-time Code Enforcement Officer, to be paid the rate of $26.16 per hour. "
    },
    "realistic": {
-    "verdict": "Real, recurring cost \u2014 funded by the levy",
-    "reason": "Section G charges this to an appropriation account (Code - Personal Services PT) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
+    "verdict": "Real, recurring cost \u2014 paid from the yearly budget",
+    "reason": "Section G charges this to an appropriation account (Code - Personal Services PT) and names no fund-balance account. It is ongoing money in the yearly budget, paid for by taxes and the fund's other income, not a draw on savings.",
     "flag": "recurring",
     "evidence": "account-code"
    },
@@ -1848,8 +1848,8 @@
     "quote": "RESOLVED, that effective September 21, 2026 this Town Board hereby extends the temporary appointment of Bailey Miller for part-time use of the Building Division of the Department of Economic Development and Planning through tax time in December 2026 at an hourly rate of $17.25 per hour; and be it further, "
    },
    "realistic": {
-    "verdict": "Real, recurring cost \u2014 funded by the levy",
-    "reason": "Section G charges this to an appropriation account (Building Safety Inspection - P/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
+    "verdict": "Real, recurring cost \u2014 paid from the yearly budget",
+    "reason": "Section G charges this to an appropriation account (Building Safety Inspection - P/T) and names no fund-balance account. It is ongoing money in the yearly budget, paid for by taxes and the fund's other income, not a draw on savings.",
     "flag": "recurring",
     "evidence": "account-code"
    },
@@ -1923,10 +1923,10 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Administrative / offsetting",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
-    "flag": "fair",
-    "evidence": "category"
+    "verdict": "Real cost \u2014 charged to a budget line",
+    "reason": "Section G charges this to an appropriation account (Recreation Administration - F/T) and names no fund-balance account, so the Town's own form shows no draw on savings.",
+    "flag": "agrees",
+    "evidence": "account-code"
    },
    "signoff": {
     "preparerDated": true,
@@ -1967,7 +1967,7 @@
       "role": "unspecified",
       "kind": "appropriation",
       "fund": "A01",
-      "name": "Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun",
+      "name": null,
       "amount": null,
       "createdHere": false
      }
@@ -1991,17 +1991,14 @@
     "position": "Part-time Police Officer",
     "effective": "2026-09-19",
     "through": null,
-    "pay": {
-     "basis": "unpaid",
-     "amount": 0
-    },
+    "pay": null,
     "partTime": true,
     "people": 2,
     "quote": "RESOLVED, effective September 19, 2026, the Town Board hereby ratifies the appointment of James Ricketts and Cullen Santa Maria to the position of Part-time Police Officer; and BE IT FURTHER, RESOLVED, that this appointment is contingent upon the candidates successfully passing the required pre-employment drug and alcohol testing administered by the Town of Riverhead; and BE IT FURTHER, RESOLVED, that the above-named"
    },
    "realistic": {
-    "verdict": "Real, recurring cost \u2014 funded by the levy",
-    "reason": "Section G charges this to an appropriation account (Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
+    "verdict": "Real, recurring cost \u2014 paid from the yearly budget",
+    "reason": "Section G charges this to an appropriation account and names no fund-balance account. It is ongoing money in the yearly budget, paid for by taxes and the fund's other income, not a draw on savings.",
     "flag": "recurring",
     "evidence": "account-code"
    },
@@ -2077,7 +2074,7 @@
    "numberSource": "printed",
    "seq": 26,
    "title": "Establishes Standard Work Day for Elected and Appointed Officials",
-   "category": "personnel",
+   "category": "procedural",
    "townFiscalImpact": "No",
    "townTreatment": "described",
    "amount": null,
@@ -2104,9 +2101,9 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
-    "flag": "understated",
+    "verdict": "No direct cost",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
+    "flag": "fair",
     "evidence": "category"
    },
    "signoff": {
@@ -2275,7 +2272,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -2295,7 +2292,7 @@
    "numberSource": "printed",
    "seq": 30,
    "title": "Authorization For An Appraisal of 1458 Middle Road, Calverton New York",
-   "category": "procedural",
+   "category": "contract",
    "townFiscalImpact": "Yes",
    "townTreatment": "absorbed",
    "amount": null,
@@ -2349,10 +2346,10 @@
    "statedCost": 4500.0,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Administrative / offsetting",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
-    "flag": "fair",
-    "evidence": "category"
+    "verdict": "Real cost \u2014 charged to a budget line",
+    "reason": "Section G charges this to an appropriation account and names no fund-balance account, so the Town's own form shows no draw on savings.",
+    "flag": "agrees",
+    "evidence": "account-code"
    },
    "signoff": {
     "preparerDated": false,
@@ -2397,9 +2394,9 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Real, recurring cost",
-    "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
-    "flag": "reserve-draw",
+    "verdict": "Real cost \u2014 the Town says so",
+    "reason": "The Town answered \u201cYes\u201d, and this read agrees. The statement names no account, so it doesn\u2019t show whether this year\u2019s budget, savings or borrowing pays.",
+    "flag": "agrees",
     "evidence": "category"
    },
    "signoff": {
@@ -2445,9 +2442,9 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Real, recurring cost",
-    "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
-    "flag": "reserve-draw",
+    "verdict": "Real cost \u2014 the Town says so",
+    "reason": "The Town answered \u201cYes\u201d, and this read agrees. The statement names no account, so it doesn\u2019t show whether this year\u2019s budget, savings or borrowing pays.",
+    "flag": "agrees",
     "evidence": "category"
    },
    "signoff": {
@@ -2494,7 +2491,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -2564,9 +2561,9 @@
    "statedCost": 28000.0,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Real, recurring cost \u2014 funded by the levy",
-    "reason": "Section G charges this to an appropriation account (Prof Svcs - Eng - Upper Town Square) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
-    "flag": "recurring",
+    "verdict": "Real cost \u2014 charged to a budget line",
+    "reason": "Section G charges this to an appropriation account (Prof Svcs - Eng - Upper Town Square) and names no fund-balance account, so the Town's own form shows no draw on savings.",
+    "flag": "agrees",
     "evidence": "account-code"
    },
    "signoff": {
@@ -2585,7 +2582,7 @@
    "numberSource": "printed",
    "seq": 35,
    "title": "Amends Town Board Resolution 2026-277 - LVF Landscape Architects",
-   "category": "appointment-volunteer",
+   "category": "procedural",
    "townFiscalImpact": "Yes",
    "townTreatment": "absorbed",
    "amount": null,
@@ -2643,9 +2640,9 @@
    "statedCost": 48300.0,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "No direct cost",
-    "reason": "Appointment to an unpaid advisory board, committee, or task force \u2014 no salary attached.",
-    "flag": "fair",
+    "verdict": "Real effect on the budget \u2014 the Town says so",
+    "reason": "The Town answered \u201cYes\u201d, and this read agrees. The statement names no account, so it doesn\u2019t show whether this year\u2019s budget, savings or borrowing pays.",
+    "flag": "agrees",
     "evidence": "category"
    },
    "signoff": {
@@ -2691,10 +2688,10 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
-    "flag": "understated",
-    "evidence": "category"
+    "verdict": "No cost \u2014 the post is unpaid",
+    "reason": "The resolution\u2019s own words are \u201cshall be unpaid\u201d.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": false,
@@ -2753,9 +2750,9 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Real, recurring cost \u2014 funded by the levy",
-    "reason": "Section G charges this to an appropriation account and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
-    "flag": "recurring",
+    "verdict": "Real cost \u2014 charged to a budget line",
+    "reason": "Section G charges this to an appropriation account and names no fund-balance account, so the Town's own form shows no draw on savings.",
+    "flag": "agrees",
     "evidence": "account-code"
    },
    "signoff": {
@@ -2815,10 +2812,10 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Understated \u2014 'absorbed by existing budget'",
-    "reason": "It commits capital or debt-service dollars, typically drawn from reserves, fund balance, or borrowing \u2014 not truly cost-free even if 'absorbed'.",
-    "flag": "reserve-draw",
-    "evidence": "category"
+    "verdict": "Real cost \u2014 charged to a budget line",
+    "reason": "Section G charges this to an appropriation account and names no fund-balance account, so the Town's own form shows no draw on savings.",
+    "flag": "agrees",
+    "evidence": "account-code"
    },
    "signoff": {
     "preparerDated": true,
@@ -2836,7 +2833,7 @@
    "numberSource": "printed",
    "seq": 39,
    "title": "Extends Bid 2025-08 Nunc Pro Tunc for Street Light and Traffic Signal Maintenance Repair Parts",
-   "category": "procedural",
+   "category": "contract",
    "townFiscalImpact": "Yes",
    "townTreatment": "absorbed",
    "amount": null,
@@ -2877,10 +2874,10 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Administrative / offsetting",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
-    "flag": "fair",
-    "evidence": "category"
+    "verdict": "Real cost \u2014 charged to a budget line",
+    "reason": "Section G charges this to an appropriation account and names no fund-balance account, so the Town's own form shows no draw on savings.",
+    "flag": "agrees",
+    "evidence": "account-code"
    },
    "signoff": {
     "preparerDated": true,
@@ -2898,7 +2895,7 @@
    "numberSource": "printed",
    "seq": 40,
    "title": "Extends Bid 2025-28 Replacement of Large Meters for Riverhead Water District",
-   "category": "procedural",
+   "category": "contract",
    "townFiscalImpact": "Yes",
    "townTreatment": "absorbed",
    "amount": null,
@@ -2939,10 +2936,10 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Administrative / offsetting",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
-    "flag": "fair",
-    "evidence": "category"
+    "verdict": "Real cost \u2014 charged to a budget line",
+    "reason": "Section G charges this to an appropriation account and names no fund-balance account, so the Town's own form shows no draw on savings.",
+    "flag": "agrees",
+    "evidence": "account-code"
    },
    "signoff": {
     "preparerDated": true,
@@ -2960,7 +2957,7 @@
    "numberSource": "printed",
    "seq": 41,
    "title": "Extends Bid 2025-31 for Dowflake Extra 83-87% Calcium Chloride or Equal",
-   "category": "procedural",
+   "category": "contract",
    "townFiscalImpact": "Yes",
    "townTreatment": "absorbed",
    "amount": null,
@@ -3012,10 +3009,10 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Administrative / offsetting",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
-    "flag": "fair",
-    "evidence": "category"
+    "verdict": "Real cost \u2014 charged to a budget line",
+    "reason": "Section G charges this to an appropriation account (;) and names no fund-balance account, so the Town's own form shows no draw on savings.",
+    "flag": "agrees",
+    "evidence": "account-code"
    },
    "signoff": {
     "preparerDated": true,
@@ -3033,7 +3030,7 @@
    "numberSource": "printed",
    "seq": 42,
    "title": "Extends Bid 2025-34 for Removal of Household Hazardous Waste",
-   "category": "procedural",
+   "category": "contract",
    "townFiscalImpact": "Yes",
    "townTreatment": "absorbed",
    "amount": null,
@@ -3074,10 +3071,10 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Administrative / offsetting",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
-    "flag": "fair",
-    "evidence": "category"
+    "verdict": "Real cost \u2014 charged to a budget line",
+    "reason": "Section G charges this to an appropriation account and names no fund-balance account, so the Town's own form shows no draw on savings.",
+    "flag": "agrees",
+    "evidence": "account-code"
    },
    "signoff": {
     "preparerDated": true,
@@ -3095,7 +3092,7 @@
    "numberSource": "printed",
    "seq": 43,
    "title": "Extends Bid 2025-39 for General Hardware Items",
-   "category": "procedural",
+   "category": "contract",
    "townFiscalImpact": "Yes",
    "townTreatment": "absorbed",
    "amount": null,
@@ -3147,10 +3144,10 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Administrative / offsetting",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
-    "flag": "fair",
-    "evidence": "category"
+    "verdict": "Real cost \u2014 charged to a budget line",
+    "reason": "Section G charges this to an appropriation account (;) and names no fund-balance account, so the Town's own form shows no draw on savings.",
+    "flag": "agrees",
+    "evidence": "account-code"
    },
    "signoff": {
     "preparerDated": true,
@@ -3196,7 +3193,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -3244,7 +3241,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -3292,7 +3289,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -3358,10 +3355,10 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A capital or debt item marked 'no fiscal impact' still moves money the Town must fund.",
-    "flag": "understated",
-    "evidence": "category"
+    "verdict": "No cost yet \u2014 it calls a public hearing",
+    "reason": "This vote sets a hearing and commits no money. If the Town goes ahead, a later vote does.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": false,
@@ -3407,7 +3404,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -3455,7 +3452,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -3503,7 +3500,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -3571,7 +3568,7 @@
    "numberSource": "printed",
    "seq": 52,
    "title": "Determines, as Host Community, that Upon Consideration and Application of the Monroe Balancing Test, the Suffolk County Water Authority Project Known and Referred to as \u201cThe North Fork Transmission Line (nftl) Draft Environmental Impact Statement Described \u201cPreferred Alternative\u201d Route Via Main Road Shall not be Immune from Riverhead Town Zoning and Land Use Laws, Codes and/or Regulations",
-   "category": "personnel-out",
+   "category": "legislative",
    "townFiscalImpact": "No",
    "townTreatment": "described",
    "amount": null,
@@ -3598,9 +3595,9 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Actually a saving",
-    "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
-    "flag": "saving",
+    "verdict": "No direct cost",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
+    "flag": "fair",
     "evidence": "category"
    },
    "signoff": {

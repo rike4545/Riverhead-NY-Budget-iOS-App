@@ -3,12 +3,12 @@
  "meetings": 24,
  "counts": {
   "events": 313,
-  "hires": 128,
-  "departures": 51,
+  "hires": 129,
+  "departures": 50,
   "boardSeats": 130,
   "byKind": {
    "amendment": 4,
-   "appointment": 88,
+   "appointment": 84,
    "board-appointment": 31,
    "board-reappointment": 99,
    "promotion": 7,
@@ -18,21 +18,32 @@
    "retirement": 17,
    "salary-adjustment": 4,
    "salary-schedule": 14,
-   "status-change": 2,
-   "termination": 9
+   "status-change": 7,
+   "termination": 8
   },
   "notAdopted": 3
  },
  "headcount": {
   "year": 2026,
-  "source": "Town Board January 2026 salary resolutions (web/public/data/salary/authorized-2026.json), salaried titles only",
+  "source": "Town Board January 2026 salary resolutions (etl/data/salary/january-lists.csv), salaried jobs only",
   "january": 327,
-  "hired": 46,
-  "left": 42,
-  "leftTitleNotStated": 4,
-  "leftNotOnSalariedList": 3,
-  "now": 331,
+  "hired": 44,
+  "hiredOnLeave": 4,
+  "left": 38,
+  "leftTitleNotStated": 2,
+  "leftNotOnSalariedList": 8,
+  "now": 333,
   "titles": [
+   {
+    "title": "Police Officer",
+    "january": 77,
+    "hired": 7,
+    "left": 4,
+    "movedIn": 0,
+    "movedOut": 5,
+    "now": 75,
+    "onJanuaryList": true
+   },
    {
     "title": "Automotive Equipment Operator",
     "january": 20,
@@ -54,16 +65,6 @@
     "onJanuaryList": true
    },
    {
-    "title": "Police Officer",
-    "january": 77,
-    "hired": 1,
-    "left": 4,
-    "movedIn": 0,
-    "movedOut": 4,
-    "now": 70,
-    "onJanuaryList": true
-   },
-   {
     "title": "Public Safety Dispatcher I",
     "january": 12,
     "hired": 4,
@@ -74,27 +75,27 @@
     "onJanuaryList": true
    },
    {
-    "title": "Account Clerk",
-    "january": 13,
+    "title": "Police Sergeant",
+    "january": 8,
+    "hired": 0,
+    "left": 1,
+    "movedIn": 4,
+    "movedOut": 0,
+    "now": 11,
+    "onJanuaryList": true
+   },
+   {
+    "title": "Water Treatment Plant Operator Trainee",
+    "january": 2,
     "hired": 2,
-    "left": 2,
+    "left": 1,
     "movedIn": 0,
-    "movedOut": 1,
-    "now": 12,
+    "movedOut": 2,
+    "now": 1,
     "onJanuaryList": true
    },
    {
-    "title": "Maintenance Mechanic III",
-    "january": 7,
-    "hired": 1,
-    "left": 2,
-    "movedIn": 1,
-    "movedOut": 1,
-    "now": 6,
-    "onJanuaryList": true
-   },
-   {
-    "title": "Detective Grade I",
+    "title": "Detective",
     "january": 9,
     "hired": 0,
     "left": 3,
@@ -104,53 +105,83 @@
     "onJanuaryList": true
    },
    {
-    "title": "Sergeant",
-    "january": 8,
-    "hired": 0,
-    "left": 1,
-    "movedIn": 3,
-    "movedOut": 0,
-    "now": 10,
-    "onJanuaryList": true
-   },
-   {
     "title": "Fire Marshal I",
     "january": 2,
     "hired": 2,
     "left": 1,
     "movedIn": 0,
+    "movedOut": 1,
+    "now": 2,
+    "onJanuaryList": true
+   },
+   {
+    "title": "Account Clerk",
+    "january": 13,
+    "hired": 0,
+    "left": 2,
+    "movedIn": 0,
+    "movedOut": 1,
+    "now": 10,
+    "onJanuaryList": true
+   },
+   {
+    "title": "Accountant",
+    "january": 1,
+    "hired": 1,
+    "left": 0,
+    "movedIn": 1,
+    "movedOut": 1,
+    "now": 2,
+    "onJanuaryList": true
+   },
+   {
+    "title": "Maintenance Mechanic III",
+    "january": 6,
+    "hired": 1,
+    "left": 1,
+    "movedIn": 1,
     "movedOut": 0,
-    "now": 3,
+    "now": 7,
     "onJanuaryList": true
    },
    {
     "title": "Senior Accountant",
     "january": 0,
-    "hired": 2,
+    "hired": 1,
     "left": 1,
-    "movedIn": 0,
+    "movedIn": 1,
     "movedOut": 0,
     "now": 1,
     "onJanuaryList": false
    },
    {
-    "title": "Water Treatment Plant Operator Trainee",
-    "january": 2,
-    "hired": 2,
-    "left": 1,
-    "movedIn": 0,
-    "movedOut": 0,
-    "now": 3,
-    "onJanuaryList": true
-   },
-   {
-    "title": "Administrative Assistant (HWY)",
+    "title": "Administrative Assistant",
     "january": 2,
     "hired": 1,
     "left": 1,
     "movedIn": 0,
     "movedOut": 0,
     "now": 2,
+    "onJanuaryList": true
+   },
+   {
+    "title": "Assistant Chief Fire Marshal",
+    "january": 0,
+    "hired": 0,
+    "left": 1,
+    "movedIn": 1,
+    "movedOut": 0,
+    "now": 0,
+    "onJanuaryList": false
+   },
+   {
+    "title": "Assistant Superintendent of Recreation I",
+    "january": 1,
+    "hired": 0,
+    "left": 0,
+    "movedIn": 1,
+    "movedOut": 1,
+    "now": 1,
     "onJanuaryList": true
    },
    {
@@ -165,12 +196,12 @@
    },
    {
     "title": "Heavy Equipment Operator",
-    "january": 5,
+    "january": 4,
     "hired": 0,
     "left": 1,
     "movedIn": 1,
     "movedOut": 0,
-    "now": 5,
+    "now": 4,
     "onJanuaryList": true
    },
    {
@@ -215,22 +246,32 @@
    },
    {
     "title": "Water Treatment Plant Operator IIB",
-    "january": 2,
-    "hired": 2,
+    "january": 6,
+    "hired": 0,
     "left": 0,
-    "movedIn": 0,
+    "movedIn": 2,
     "movedOut": 0,
-    "now": 4,
+    "now": 8,
     "onJanuaryList": true
    },
    {
-    "title": "Accountant",
+    "title": "Youth Counselor",
     "january": 1,
     "hired": 1,
-    "left": 0,
+    "left": 1,
     "movedIn": 0,
     "movedOut": 0,
-    "now": 2,
+    "now": 1,
+    "onJanuaryList": true
+   },
+   {
+    "title": "Acting Network and Systems Administrator",
+    "january": 1,
+    "hired": 0,
+    "left": 0,
+    "movedIn": 0,
+    "movedOut": 1,
+    "now": 0,
     "onJanuaryList": true
    },
    {
@@ -242,16 +283,6 @@
     "movedOut": 0,
     "now": 2,
     "onJanuaryList": true
-   },
-   {
-    "title": "Assistant Chief Fire Marshal",
-    "january": 0,
-    "hired": 1,
-    "left": 0,
-    "movedIn": 0,
-    "movedOut": 0,
-    "now": 1,
-    "onJanuaryList": false
    },
    {
     "title": "Assistant Town Engineer",
@@ -270,6 +301,16 @@
     "left": 1,
     "movedIn": 0,
     "movedOut": 0,
+    "now": 0,
+    "onJanuaryList": true
+   },
+   {
+    "title": "Budget Assistant",
+    "january": 1,
+    "hired": 0,
+    "left": 0,
+    "movedIn": 0,
+    "movedOut": 1,
     "now": 0,
     "onJanuaryList": true
    },
@@ -304,21 +345,11 @@
     "onJanuaryList": true
    },
    {
-    "title": "Maintenance Mechanic IV HWY",
-    "january": 3,
+    "title": "Network and Systems Administrator",
+    "january": 0,
     "hired": 0,
     "left": 0,
     "movedIn": 1,
-    "movedOut": 0,
-    "now": 4,
-    "onJanuaryList": true
-   },
-   {
-    "title": "Network & Systems Administrator",
-    "january": 0,
-    "hired": 1,
-    "left": 0,
-    "movedIn": 0,
     "movedOut": 0,
     "now": 1,
     "onJanuaryList": false
@@ -344,14 +375,14 @@
     "onJanuaryList": true
    },
    {
-    "title": "Riverhead Parks and Recreation Superintendent",
-    "january": 0,
-    "hired": 1,
+    "title": "Recreation Supervisor",
+    "january": 1,
+    "hired": 0,
     "left": 0,
     "movedIn": 0,
-    "movedOut": 0,
-    "now": 1,
-    "onJanuaryList": false
+    "movedOut": 1,
+    "now": 0,
+    "onJanuaryList": true
    },
    {
     "title": "Senior Justice Court Clerk",
@@ -374,6 +405,16 @@
     "onJanuaryList": true
    },
    {
+    "title": "Superintendent of Recreation",
+    "january": 0,
+    "hired": 0,
+    "left": 0,
+    "movedIn": 1,
+    "movedOut": 0,
+    "now": 1,
+    "onJanuaryList": false
+   },
+   {
     "title": "Town Budget Officer",
     "january": 1,
     "hired": 0,
@@ -384,37 +425,17 @@
     "onJanuaryList": true
    },
    {
-    "title": "Wastewater Treatment Plant Operator 2A",
-    "january": 0,
-    "hired": 1,
-    "left": 0,
-    "movedIn": 0,
-    "movedOut": 0,
-    "now": 1,
-    "onJanuaryList": false
-   },
-   {
     "title": "Wastewater Treatment Plant Operator Trainee",
-    "january": 3,
+    "january": 4,
     "hired": 0,
     "left": 1,
     "movedIn": 0,
     "movedOut": 0,
-    "now": 2,
+    "now": 3,
     "onJanuaryList": true
    },
    {
     "title": "Water District Maintenance Crew Leader",
-    "january": 1,
-    "hired": 0,
-    "left": 1,
-    "movedIn": 0,
-    "movedOut": 0,
-    "now": 0,
-    "onJanuaryList": true
-   },
-   {
-    "title": "Youth Counselor",
     "january": 1,
     "hired": 0,
     "left": 1,
@@ -1720,21 +1741,6 @@
  "events": [
   {
    "meeting": "2026-12-15",
-   "number": "2026-1075",
-   "title": "Appoints Official Print Newspaper for The Town of Riverhead 2027",
-   "kind": "appointment",
-   "group": "hire",
-   "position": null,
-   "effective": "2027-01-01",
-   "through": null,
-   "pay": null,
-   "partTime": false,
-   "people": 1,
-   "quote": "RESOLVED, pursuant to New York State Town Law §64 (11), the Town Board of the Town of Riverhead hereby designates the News-Review as the Official Newspaper for the publication of a notice, local law, resolution, or other matters pertaining to the affairs of the Town of Riverhead effective January 1, 2027; and be it further, RESOLVED, pursuant to New York State Town Law §64 (11), the Town Board of the Town of Riverhea",
-   "account": null
-  },
-  {
-   "meeting": "2026-12-15",
    "number": "2026-1076",
    "title": "Ratifies the Appointment of a Justice Court Clerk",
    "kind": "appointment",
@@ -1756,7 +1762,9 @@
     "code": "A01-1-1110-101-NON-00000",
     "name": "Justice Court - F/T",
     "fund": "A01"
-   }
+   },
+   "newStaff": 1,
+   "job": "Justice Court Clerk"
   },
   {
    "meeting": "2026-12-15",
@@ -1986,12 +1994,13 @@
    "title": "Accepts the Resignation of a Part-Time Code Enforcement Officer",
    "kind": "resignation",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-12-12",
    "position": "Code Enforcement Officer",
    "partTime": true,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Chloe Ferguson from her position. ",
-   "account": null
+   "account": null,
+   "salaried": false
   },
   {
    "meeting": "2026-12-15",
@@ -1999,12 +2008,14 @@
    "title": "Accepts the Retirement of an Auto Mechanic IV",
    "kind": "retirement",
    "group": "departure",
-   "effective": null,
+   "effective": "2027-01-09",
    "position": "Auto Mechanic IV",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the retirement of employee Michael Curtis from his position. ",
    "account": null,
+   "salaried": true,
+   "job": "Auto Mechanic IV",
    "estimatedSalary": {
     "amount": 87163.32,
     "basis": "median January 2026 salary for the title",
@@ -2017,30 +2028,19 @@
    "title": "Accepts the Retirement of an Account Clerk",
    "kind": "retirement",
    "group": "departure",
-   "effective": null,
+   "effective": "2027-01-06",
    "position": "Account Clerk",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the retirement of Cheryl Behr; and be it further RESOLVED, that the ",
    "account": null,
+   "salaried": true,
+   "job": "Account Clerk",
    "estimatedSalary": {
     "amount": 66969.48,
     "basis": "median January 2026 salary for the title",
     "holders": 13
    }
-  },
-  {
-   "meeting": "2026-12-15",
-   "number": "2026-1104",
-   "title": "Terminates Agreement Authorized by Resolution # 2026-795 and Ratifies Authorization for the Supervisor to Sign Replacement License Agreement with Suffolk County Emergency Medical Service Division for Use of the Riverhead Town Hall Basement for EMT Course Instruction",
-   "kind": "termination",
-   "group": "departure",
-   "effective": null,
-   "position": null,
-   "partTime": false,
-   "people": 1,
-   "quote": null,
-   "account": null
   },
   {
    "meeting": "2026-12-15",
@@ -2058,7 +2058,9 @@
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED that, pending the results of a successfully completed background investigation, this Town Board hereby accepts the appointment of Thomas Houghton to the position of Assistant Town Engineer effective December 28, 2026, and sets his salary at a rate of pay of $150,000.00 per annum with all other benefits and terms and conditions to be determined in an individualized agreement at a later date. ",
-   "account": null
+   "account": null,
+   "newStaff": 1,
+   "job": "Assistant Town Engineer"
   },
   {
    "meeting": "2026-12-01",
@@ -2088,18 +2090,18 @@
    "position": "Probationary Police Officer",
    "effective": "2026-12-02",
    "through": null,
-   "pay": {
-    "basis": "unpaid",
-    "amount": 0
-   },
+   "pay": null,
    "partTime": false,
-   "people": 1,
+   "people": 6,
+   "onLeave": 4,
    "quote": "RESOLVED, effective December 2, 2026 Tyler Widercrantz is hereby appointed to the position of Probationary Police Officer for the Town of Riverhead Police Department; and BE IT FURTHER RESOLVED, Justine Kuhnle is currently employed by another agency and is enrolled in the Suffolk County Police Academy. Justine Kuhnle has expressed her desire to accept the position of Probationary Police Officer with the Town of River",
    "account": {
     "code": "A01-3-3120-101-UNI-00000",
-    "name": "Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun",
+    "name": null,
     "fund": "A01"
-   }
+   },
+   "newStaff": 6,
+   "job": "Probationary Police Officer"
   },
   {
    "meeting": "2026-12-01",
@@ -2121,7 +2123,9 @@
     "code": "A01-1-1330-102-NON-00000",
     "name": "Tax Receiver - P/T",
     "fund": "A01"
-   }
+   },
+   "newStaff": 1,
+   "job": "Temporary Office Assistant"
   },
   {
    "meeting": "2026-12-01",
@@ -2141,9 +2145,11 @@
    "quote": "RESOLVED, that the Town Board hereby appoints Derek Paulsen to the position of Part- time Harbormaster at an hourly rate of $28.00, effective December 2, 2026; and BE IT FURTHER RESOLVED, That this appointment is contingent upon the candidate successfully passing a drug and alcohol test administered by the Town of Riverhead; and BE IT FURTHER RESOLVED, that the ",
    "account": {
     "code": "A01-3-3122-102-000-00000",
-    "name": "Bay Con-Pers Svcs - PT Grant or other Revenue Source: Appropriation Transfer (li",
+    "name": "Bay Con-Pers Svcs - PT",
     "fund": "A01"
-   }
+   },
+   "newStaff": 1,
+   "job": "Part-Time Harbormaster"
   },
   {
    "meeting": "2026-12-01",
@@ -2168,7 +2174,9 @@
     "code": "A01-6-6772-101-NON-00000",
     "name": "Prog For The Aging - Nutrition F/T",
     "fund": "A01"
-   }
+   },
+   "newStaff": 1,
+   "job": "Mini-Bus Driver"
   },
   {
    "meeting": "2026-12-01",
@@ -2285,7 +2293,10 @@
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that the Town of Riverhead hereby ratifies the appointment of Colleen Eastwood to the position of Assistant Recreation Superintendent I effective November 1, 2026 and sets the terms and conditions for employment and authorizes the Town Supervisor to enter into an agreement setting forth terms and conditions of employment with Eastwood in a form substantially similar to the agreement attached hereto; and be ",
-   "account": null
+   "account": null,
+   "newStaff": 0,
+   "job": "Assistant Superintendent of Recreation I",
+   "fromPosition": "Recreation Supervisor"
   },
   {
    "meeting": "2026-12-01",
@@ -2293,12 +2304,14 @@
    "title": "Ratifies the Resignation of a Deputy Town Attorney",
    "kind": "resignation",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-11-27",
    "position": "Deputy Town Attorney",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Danielle Hurley from her position; and be it further, ",
    "account": null,
+   "salaried": true,
+   "job": "Deputy Town Attorney",
    "estimatedSalary": {
     "amount": 141082.7,
     "basis": "median January 2026 salary for the title",
@@ -2311,12 +2324,14 @@
    "title": "Accepts the Resignation of a Town Budget Officer",
    "kind": "resignation",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-11-20",
    "position": "Town Budget Officer",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Debi Burkowsky from her position; and be it further, ",
    "account": null,
+   "salaried": true,
+   "job": "Town Budget Officer",
    "estimatedSalary": {
     "amount": 80567.22,
     "basis": "median January 2026 salary for the title",
@@ -2346,7 +2361,9 @@
     "code": "DA1-5-5110-101-NON-00000",
     "name": "Highway - F/T",
     "fund": "DA1"
-   }
+   },
+   "newStaff": 1,
+   "job": "Automotive Equipment Operator"
   },
   {
    "meeting": "2026-11-17",
@@ -2371,7 +2388,9 @@
     "code": "DA1-5-5110-101-NON-00000",
     "name": "Highway - F/T",
     "fund": "DA1"
-   }
+   },
+   "newStaff": 1,
+   "job": "Automotive Equipment Operator"
   },
   {
    "meeting": "2026-11-17",
@@ -2393,7 +2412,9 @@
     "code": "A01-6-6772-105-000-00000",
     "name": "Aging - Pers Svc Call-In",
     "fund": "A01"
-   }
+   },
+   "newStaff": 1,
+   "job": "Call-In Mini-Bus Driver"
   },
   {
    "meeting": "2026-11-17",
@@ -2418,7 +2439,10 @@
     "code": "EW1-8-8310-101-NON-00000",
     "name": "Water - F/T",
     "fund": "EW1"
-   }
+   },
+   "newStaff": 0,
+   "job": "Water Treatment Plant Operator IIB",
+   "fromPosition": "Water Treatment Plant Operator Trainee"
   },
   {
    "meeting": "2026-11-05",
@@ -2435,7 +2459,7 @@
    "quote": "RESOLVED, effective November 1, 2026 this Town Board hereby adjusts the hourly rate for all current and future Part-Time Police Officers to $28.00; and be it further, ",
    "account": {
     "code": "A01-3-3120-102-000-00000",
-    "name": "Police Dept - Part Time rant or other Revenue Source",
+    "name": "Police Dept - Part Time",
     "fund": "A01"
    }
   },
@@ -2456,7 +2480,9 @@
     "code": "A01-6-6772-102-000-0000",
     "name": "Prog For The Aging P/T",
     "fund": "A01"
-   }
+   },
+   "newStaff": 1,
+   "job": "Part-Time Mini-Bus Driver"
   },
   {
    "meeting": "2026-11-05",
@@ -2478,7 +2504,9 @@
     "code": "A01-1-1345-101-NON-00000",
     "name": "Central Purchasing - F/T",
     "fund": "A01"
-   }
+   },
+   "newStaff": 1,
+   "job": "Temporary Part-Time Office Assistant"
   },
   {
    "meeting": "2026-11-05",
@@ -2503,7 +2531,9 @@
     "code": "A01-1-1625-101-NON-00000",
     "name": "Building & Grounds - F/T",
     "fund": "A01"
-   }
+   },
+   "newStaff": 1,
+   "job": "Custodial Worker I"
   },
   {
    "meeting": "2026-11-05",
@@ -2528,7 +2558,9 @@
     "code": "DA1-5-5110-101-NON-00000",
     "name": "Highway - F/T",
     "fund": "DA1"
-   }
+   },
+   "newStaff": 1,
+   "job": "Automotive Equipment Operator"
   },
   {
    "meeting": "2026-11-05",
@@ -2536,12 +2568,14 @@
    "title": "Accepts the Resignation of Assistant Chief Fire Marshal",
    "kind": "resignation",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-11-06",
    "position": "Assistant Chief Fire Marshal",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Liam Keating from his position and expresses its gratitude for Keating's professionalism and years of dedicated service to the Town; and be it further, ",
-   "account": null
+   "account": null,
+   "salaried": true,
+   "job": "Assistant Chief Fire Marshal"
   },
   {
    "meeting": "2026-10-20",
@@ -2566,7 +2600,9 @@
     "code": "A01-3-3120-101-NON-00000",
     "name": "Police Dept - Non Union",
     "fund": "A01"
-   }
+   },
+   "newStaff": 1,
+   "job": "Public Safety Dispatcher I"
   },
   {
    "meeting": "2026-10-20",
@@ -2694,12 +2730,14 @@
    "title": "Ratifies the Resignation of a Maintenance Mechanic II",
    "kind": "resignation",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-10-02",
    "position": "Maintenance Mechanic II",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Najee Okomba from his position; and be it further, ",
    "account": null,
+   "salaried": true,
+   "job": "Maintenance Mechanic II",
    "estimatedSalary": {
     "amount": 58923.83,
     "basis": "median January 2026 salary for the title",
@@ -2719,9 +2757,9 @@
    "quote": null,
    "account": null,
    "estimatedSalary": {
-    "amount": 73231.25,
+    "amount": 77286.21,
     "basis": "median January 2026 salary for the title",
-    "holders": 7
+    "holders": 6
    }
   },
   {
@@ -2747,7 +2785,9 @@
     "code": "A01-1-1355-101-NON-00000",
     "name": "Assessor - F/T",
     "fund": "A01"
-   }
+   },
+   "newStaff": 1,
+   "job": "Assessment Clerk"
   },
   {
    "meeting": "2026-10-06",
@@ -2756,7 +2796,6 @@
    "kind": "promotion",
    "group": "hire",
    "position": "Detective Grade III",
-   "fromPosition": "Police Officer",
    "effective": "2026-10-07",
    "through": null,
    "pay": {
@@ -2768,9 +2807,12 @@
    "quote": "RESOLVED, that this Town Board hereby authorizes the promotion of Raymond LaPorte to the position of Detective Grade III, effective October 7, 2026, at an annual salary as is provided in the current labor contract that exists between the Riverhead Police Benevolent Association and the Town of Riverhead; and BE IT FURTHER RESOLVED, the ",
    "account": {
     "code": "A01-3-3120-101-UNI-00000",
-    "name": "Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun",
+    "name": null,
     "fund": "A01"
-   }
+   },
+   "newStaff": 0,
+   "job": "Detective Grade III",
+   "fromPosition": "Police Officer"
   },
   {
    "meeting": "2026-10-06",
@@ -2779,7 +2821,6 @@
    "kind": "promotion",
    "group": "hire",
    "position": "Sergeant",
-   "fromPosition": "Police Officer",
    "effective": "2026-10-07",
    "through": null,
    "pay": null,
@@ -2788,9 +2829,12 @@
    "quote": "RESOLVED, that Timothy Murphy is hereby promoted to the rank of Police Sergeant in the Riverhead Police Department effective October 7, 2026. BE IT FURTHER RESOLVED, that the ",
    "account": {
     "code": "A01-3-3120-101-UNI-00000",
-    "name": "Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun",
+    "name": null,
     "fund": "A01"
-   }
+   },
+   "newStaff": 0,
+   "job": "Police Sergeant",
+   "fromPosition": "Police Officer"
   },
   {
    "meeting": "2026-10-06",
@@ -2815,7 +2859,9 @@
     "code": "A01-1-1310-101-NON-00000",
     "name": "Accounting - F/T",
     "fund": "A01"
-   }
+   },
+   "newStaff": 1,
+   "job": "Accountant"
   },
   {
    "meeting": "2026-10-06",
@@ -2840,7 +2886,9 @@
     "code": "DA1-5-5110-101-NON-00000",
     "name": "Highway - F/T",
     "fund": "DA1"
-   }
+   },
+   "newStaff": 1,
+   "job": "Automotive Equipment Operator"
   },
   {
    "meeting": "2026-10-06",
@@ -2865,7 +2913,9 @@
     "code": "A01-3-3410-101-NON-00000",
     "name": "Fire Protection - F/T",
     "fund": "A01"
-   }
+   },
+   "newStaff": 1,
+   "job": "Fire Marshal I"
   },
   {
    "meeting": "2026-10-06",
@@ -2885,9 +2935,11 @@
    "quote": "RESOLVED, that effective 10/7/2026, and pursuant to a successfully completed background investigation administered by the Suffolk County Applicant Investigation Unit and drug and alcohol testing administered by the Town, this Town Board hereby appoints Deontae Sykes to the position of Detention Attendant at an hourly rate of $28.00; and BE IT FURTHER RESOLVED, that the ",
    "account": {
     "code": "A01-3-3120-101-UNI-00000",
-    "name": "Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun",
+    "name": null,
     "fund": "A01"
-   }
+   },
+   "newStaff": 1,
+   "job": "Detention Attendant"
   },
   {
    "meeting": "2026-10-06",
@@ -2912,7 +2964,9 @@
     "code": "A01-1-1625-101-NON-00000",
     "name": "Building & Grounds - F/T",
     "fund": "A01"
-   }
+   },
+   "newStaff": 1,
+   "job": "Maintenance Mechanic II"
   },
   {
    "meeting": "2026-10-06",
@@ -2974,7 +3028,9 @@
     "code": "A01-3-3625-102-000-00000",
     "name": "Code - Personal Services PT",
     "fund": "A01"
-   }
+   },
+   "newStaff": 1,
+   "job": "Part-Time Code Enforcement Officer"
   },
   {
    "meeting": "2026-10-06",
@@ -2990,13 +3046,15 @@
     "amount": 17.25
    },
    "partTime": true,
-   "people": 3,
+   "people": 1,
    "quote": "RESOLVED, that effective September 21, 2026 this Town Board hereby extends the temporary appointment of Bailey Miller for part-time use of the Building Division of the Department of Economic Development and Planning through tax time in December 2026 at an hourly rate of $17.25 per hour; and be it further, ",
    "account": {
     "code": "A01-3-3620-102-000-00000",
     "name": "Building Safety Inspection - P/T",
     "fund": "A01"
-   }
+   },
+   "newStaff": 1,
+   "job": "Temporary Office Assistant"
   },
   {
    "meeting": "2026-10-06",
@@ -3007,18 +3065,17 @@
    "position": "Part-time Police Officer",
    "effective": "2026-09-19",
    "through": null,
-   "pay": {
-    "basis": "unpaid",
-    "amount": 0
-   },
+   "pay": null,
    "partTime": true,
    "people": 2,
    "quote": "RESOLVED, effective September 19, 2026, the Town Board hereby ratifies the appointment of James Ricketts and Cullen Santa Maria to the position of Part-time Police Officer; and BE IT FURTHER, RESOLVED, that this appointment is contingent upon the candidates successfully passing the required pre-employment drug and alcohol testing administered by the Town of Riverhead; and BE IT FURTHER, RESOLVED, that the above-named",
    "account": {
     "code": "A01-3-3120-102-000-00000",
-    "name": "Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun",
+    "name": null,
     "fund": "A01"
-   }
+   },
+   "newStaff": 2,
+   "job": "Part-Time Police Officer"
   },
   {
    "meeting": "2026-10-06",
@@ -3026,12 +3083,14 @@
    "title": "Ratifies the Resignation of an Automotive Equipment Operator",
    "kind": "resignation",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-10-02",
    "position": "Automotive Equipment Operator",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Jose Bonilla from his position; and be it further, ",
    "account": null,
+   "salaried": true,
+   "job": "Automotive Equipment Operator",
    "estimatedSalary": {
     "amount": 59343.94,
     "basis": "median January 2026 salary for the title",
@@ -3061,7 +3120,9 @@
     "code": "DA1-5-5110-101-NON-00000",
     "name": "Highway - F/T",
     "fund": "DA1"
-   }
+   },
+   "newStaff": 1,
+   "job": "Automotive Equipment Operator"
   },
   {
    "meeting": "2026-09-15",
@@ -3080,12 +3141,14 @@
    "title": "Accepts the Retirement of a Police Officer Brogan",
    "kind": "retirement",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-09-30",
    "position": "Police Officer",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the retirement of Police Officer Raymond Brogan and expresses gratitude for his years of dedicated service to the Town of Riverhead and Riverhead Police Department; and be it further, ",
    "account": null,
+   "salaried": true,
+   "job": "Police Officer",
    "estimatedSalary": {
     "amount": 136733.86,
     "basis": "median January 2026 salary for the title",
@@ -3098,12 +3161,14 @@
    "title": "Accepts the Retirement of a Police Officer_Lipinsky",
    "kind": "retirement",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-09-30",
    "position": "Police Officer",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the retirement of Police Officer Eric Lipinsky and expresses gratitude for his years of dedicated service to the Town of Riverhead and Riverhead Police Department; and be it further,. ",
    "account": null,
+   "salaried": true,
+   "job": "Police Officer",
    "estimatedSalary": {
     "amount": 136733.86,
     "basis": "median January 2026 salary for the title",
@@ -3116,12 +3181,14 @@
    "title": "Accepts the Retirement of a Police Detective_Schmidt",
    "kind": "retirement",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-09-29",
    "position": "Police Detective",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the retirement of Detective Michael Schmidt and expresses gratitude for his years of dedicated service to the Town of Riverhead and Riverhead Police Department; and be it further, ",
    "account": null,
+   "salaried": true,
+   "job": "Detective Grade I",
    "estimatedSalary": {
     "amount": 175080.43,
     "basis": "median January 2026 salary for the title",
@@ -3134,12 +3201,14 @@
    "title": "Accepts the Retirement of An Account Clerk",
    "kind": "retirement",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-10-01",
    "position": "Account Clerk",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the retirement of Account Clerk, Lisa Wulffraat and expresses gratitude for her years of dedicated service to the Town of Riverhead; and be it further, ",
    "account": null,
+   "salaried": true,
+   "job": "Account Clerk",
    "estimatedSalary": {
     "amount": 66969.48,
     "basis": "median January 2026 salary for the title",
@@ -3152,12 +3221,14 @@
    "title": "Ratifies the Resignation of a Fire Marshal I",
    "kind": "resignation",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-08-25",
    "position": "Fire Marshal I",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts and ratifies the resignation of employee Kieren McCabe from his position, effective at the close of business, August 25, 2026; and be it further, ",
    "account": null,
+   "salaried": true,
+   "job": "Fire Marshal I",
    "estimatedSalary": {
     "amount": 79622.93,
     "basis": "median January 2026 salary for the title",
@@ -3170,12 +3241,14 @@
    "title": "Accepts the Retirement of a Police Detective Anderson",
    "kind": "retirement",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-09-25",
    "position": "Police Detective",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the retirement of Detective Richard Anderson Jr. from his position and expresses gratitude for his years of service to the Town and Police Department; and be it further, ",
    "account": null,
+   "salaried": true,
+   "job": "Detective Grade I",
    "estimatedSalary": {
     "amount": 175080.43,
     "basis": "median January 2026 salary for the title",
@@ -3188,12 +3261,14 @@
    "title": "Accepts the Retirement of a Police Officer Troyan",
    "kind": "retirement",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-09-30",
    "position": "Police Officer",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the retirement of Police Officer Peter Troyan from his position and expresses gratitude for his years of service to the Town and Police Department; and be it further, ",
    "account": null,
+   "salaried": true,
+   "job": "Police Officer",
    "estimatedSalary": {
     "amount": 136733.86,
     "basis": "median January 2026 salary for the title",
@@ -3206,12 +3281,14 @@
    "title": "Accepts the Retirement of a Senior Justice Court Clerk",
    "kind": "retirement",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-09-30",
    "position": "Senior Justice Court Clerk",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the retirement of Senior Justice Court Clerk, Maribeth Vail, from her position and expresses gratitude for her years of dedicated service to the Town; and be it further, ",
    "account": null,
+   "salaried": true,
+   "job": "Senior Justice Court Clerk",
    "estimatedSalary": {
     "amount": 67987.46,
     "basis": "median January 2026 salary for the title",
@@ -3224,16 +3301,18 @@
    "title": "Ratifies the Resignation of a Wastewater Treatment Plant Operator Trainee",
    "kind": "resignation",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-08-09",
    "position": "Wastewater Treatment Plant Operator Trainee",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Daniel Sloan from his position. ",
    "account": null,
+   "salaried": true,
+   "job": "Wastewater Treatment Plant Operator Trainee",
    "estimatedSalary": {
-    "amount": 60246.55,
+    "amount": 60624.65,
     "basis": "median January 2026 salary for the title",
-    "holders": 3
+    "holders": 4
    }
   },
   {
@@ -3281,7 +3360,10 @@
     "code": "A01-1-1310-101-NON-00000",
     "name": "Accounting - F/T",
     "fund": "A01"
-   }
+   },
+   "newStaff": 0,
+   "job": "Senior Accountant",
+   "fromPosition": "Accountant"
   },
   {
    "meeting": "2026-08-18",
@@ -3320,12 +3402,14 @@
    "title": "Accepts the Resignation of a Public Safety Dispatcher",
    "kind": "resignation",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-08-31",
    "position": "Public Safety Dispatcher",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that the Town Board hereby accepts the letter of resignation submitted by Tara Sinclair; and BE IT FURTHER RESOLVED, that the ",
    "account": null,
+   "salaried": true,
+   "job": "Public Safety Dispatcher I",
    "estimatedSalary": {
     "amount": 62560.07,
     "basis": "median January 2026 salary for the title",
@@ -3338,12 +3422,14 @@
    "title": "Accepts the Retirement of a Network & Systems Specialist II",
    "kind": "retirement",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-09-11",
    "position": "Network & Systems Specialist II",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the retirement of Network & Systems Specialist II Theresa DeFilippis, from her position and expresses gratitude for her years of service to the Town of Riverhead; and be it further, ",
    "account": null,
+   "salaried": true,
+   "job": "Network and Systems Specialist II",
    "estimatedSalary": {
     "amount": 92566.32,
     "basis": "median January 2026 salary for the title",
@@ -3519,7 +3605,8 @@
    "pay": null,
    "position": null,
    "quote": "RESOLVED, that the Town Board hereby ratifies the amendment of Resolution #2026-483 adopted on Mary 5, 2026, and extends the appointment of Jacqueline DuBon as a Temporary Part-Time Account Clerk to the Water District for the period of August 1, 2026 through August 28, 2026 and, be it further, RESOLVED, that a copy of this resolution shall be forwarded to the Personnel Office, Payroll Department, Water District and t",
-   "account": null
+   "account": null,
+   "appliedTo": "2026-483"
   },
   {
    "meeting": "2026-08-04",
@@ -3539,9 +3626,12 @@
    "quote": "RESOLVED, that the Town Board hereby authorizes the promotion of Michael Carrieri to the position of Detective Grade II, effective August 14, 2026, at an annual salary set forth in the current labor contract that exists between the Riverhead Police Benevolent Association and the Town of Riverhead; and BE IT FURTHER RESOLVED, that the ",
    "account": {
     "code": "A01-3-3120-101-UNI-00000",
-    "name": "Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun",
+    "name": null,
     "fund": "A01"
-   }
+   },
+   "newStaff": 0,
+   "job": "Detective Grade II",
+   "fromPosition": "Detective Grade III"
   },
   {
    "meeting": "2026-08-04",
@@ -3562,12 +3652,14 @@
    "title": "Ratifies the Resignation of a Maintenance Mechanic II",
    "kind": "resignation",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-07-14",
    "position": "Maintenance Mechanic II",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the verbal resignation of employee Michael Burger from his position. ",
    "account": null,
+   "salaried": true,
+   "job": "Maintenance Mechanic II",
    "estimatedSalary": {
     "amount": 58923.83,
     "basis": "median January 2026 salary for the title",
@@ -3580,12 +3672,13 @@
    "title": "Ratifies and Accepts the Resignation of a Part-time Court Officer",
    "kind": "resignation",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-07-15",
    "position": "Court Officer",
    "partTime": true,
    "people": 1,
    "quote": "RESOLVED, that the Town Board hereby ratifies and accepts the letter of resignation submitted by Ryan Seebeck; and BE IT FURTHER, RESOLVED, that the ",
-   "account": null
+   "account": null,
+   "salaried": false
   },
   {
    "meeting": "2026-08-04",
@@ -3593,12 +3686,13 @@
    "title": "Ratifies and Accepts the Resignation of a Part-time Court Officer",
    "kind": "resignation",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-07-20",
    "position": "Court Officer",
    "partTime": true,
    "people": 1,
    "quote": "RESOLVED, that the Town Board hereby ratifies and accepts the letter of resignation submitted by Brittany McGown; and BE IT FURTHER, RESOLVED, that the ",
-   "account": null
+   "account": null,
+   "salaried": false
   },
   {
    "meeting": "2026-08-04",
@@ -3624,12 +3718,14 @@
    "title": "Accepts the Retirement of a Police Detective - Henry",
    "kind": "retirement",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-08-20",
    "position": "Police Detective",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the retirement of Detective Michael Henry from his position; and be it further, ",
    "account": null,
+   "salaried": true,
+   "job": "Detective Grade I",
    "estimatedSalary": {
     "amount": 175080.43,
     "basis": "median January 2026 salary for the title",
@@ -3655,7 +3751,10 @@
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby approves the promotion of Brittany Miller to Accountant effective August 9, 2026, placing her salary at Group 7 Step 3A of the CSEA Administrative Salary Schedule which is $79,949.66 per annum with no other changes to her terms and conditions of employment; and be it further, ",
-   "account": null
+   "account": null,
+   "newStaff": 0,
+   "job": "Accountant",
+   "fromPosition": "Budget Assistant"
   },
   {
    "meeting": "2026-07-21",
@@ -3677,7 +3776,9 @@
     "code": "A01-3-3122-102-000-00000",
     "name": null,
     "fund": "A01"
-   }
+   },
+   "newStaff": 1,
+   "job": "Seasonal Pump-Out Boat Operator"
   },
   {
    "meeting": "2026-07-21",
@@ -3702,7 +3803,9 @@
     "code": "A01-1-1625-101-NON-00000",
     "name": "Building & Grounds - F/T",
     "fund": "A01"
-   }
+   },
+   "newStaff": 1,
+   "job": "Maintenance Mechanic III"
   },
   {
    "meeting": "2026-07-21",
@@ -3724,7 +3827,9 @@
     "code": "EW1-8-8310-101-NON-00000",
     "name": "Water - F/T",
     "fund": "EW1"
-   }
+   },
+   "newStaff": 1,
+   "job": "Water Treatment Plant Operator Trainee"
   },
   {
    "meeting": "2026-07-21",
@@ -3739,7 +3844,10 @@
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that the Town of Riverhead hereby ratifies the appointment of Ashley Schandel to the position of Riverhead Parks and Recreation Superintendent effective July 14, 2026 and authorizes the Town Supervisor to enter into an agreement setting forth terms and conditions of employment with Schandel in a form substantially similar to the agreement attached hereto; and be it further, RESOLVED, that the ",
-   "account": null
+   "account": null,
+   "newStaff": 0,
+   "job": "Superintendent of Recreation",
+   "fromPosition": "Assistant Superintendent of Recreation I"
   },
   {
    "meeting": "2026-07-21",
@@ -3747,12 +3855,13 @@
    "title": "Ratifies the Resignation of a Part-time Code Enforcement Officer",
    "kind": "resignation",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-07-02",
    "position": "Code Enforcement Officer",
    "partTime": true,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Michael Elco from his position. ",
-   "account": null
+   "account": null,
+   "salaried": false
   },
   {
    "meeting": "2026-07-21",
@@ -3760,12 +3869,14 @@
    "title": "Accepts the Retirement of a Police Officer Michael Mowdy",
    "kind": "retirement",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-07-30",
    "position": "Police Officer",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the retirement of Police Officer Michael Mowdy from his position; and ",
    "account": null,
+   "salaried": true,
+   "job": "Police Officer",
    "estimatedSalary": {
     "amount": 136733.86,
     "basis": "median January 2026 salary for the title",
@@ -3819,7 +3930,7 @@
    "through": null,
    "pay": null,
    "partTime": true,
-   "people": 1,
+   "people": null,
    "quote": "RESOLVED, that effective July 7, 2026 through and including September 15, 2026, this Town Board hereby appoints the attached list of Seasonal Personnel; and be it further, ",
    "account": null
   },
@@ -3834,13 +3945,15 @@
    "through": null,
    "pay": null,
    "partTime": true,
-   "people": 1,
+   "people": 3,
    "quote": "RESOLVED, effective July 8, 2026, Christopher Berardino, Brittany McGown and Ryan Seebeck are hereby appointed to the position of Part-time Court Officer; and BE IT FURTHER, RESOLVED, that this appointment is contingent upon successfully passing drug and alcohol testing administered by the Town of Riverhead; and BE IT FURTHER, RESOLVED, that the ",
    "account": {
     "code": "A01-3-3120-102-000-00000",
-    "name": "Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun",
+    "name": null,
     "fund": "A01"
-   }
+   },
+   "newStaff": 3,
+   "job": "Part-Time Court Officer"
   },
   {
    "meeting": "2026-07-07",
@@ -3862,7 +3975,9 @@
     "code": "A01-3-3625-102-000-00000",
     "name": "Code Enforcement - P/T",
     "fund": "A01"
-   }
+   },
+   "newStaff": 1,
+   "job": "Part-Time Office Assistant"
   },
   {
    "meeting": "2026-07-07",
@@ -3878,19 +3993,21 @@
     "amount": 17.25
    },
    "partTime": true,
-   "people": 2,
+   "people": 1,
    "quote": "RESOLVED, that effective June 22, 2026 this Town Board hereby extends the temporary appointment of Bailey Miller for placement within the building division of the Department of Economic Development and Planning through August 28, 2026 at no change to her current hourly rate of $17.25 per hour; and be it further, ",
    "account": {
     "code": "A01-3-3620-102-000-00000",
     "name": "Building Safety Inspection - P/T",
     "fund": "A01"
-   }
+   },
+   "newStaff": 1,
+   "job": "Temporary Office Assistant"
   },
   {
    "meeting": "2026-07-07",
    "number": "2026-654",
    "title": "Appoints a Senior Justice Court Clerk",
-   "kind": "appointment",
+   "kind": "status-change",
    "group": "hire",
    "position": "Senior Justice Court Clerk",
    "effective": "2026-07-07",
@@ -3927,7 +4044,9 @@
     "code": "A01-1-1625-101-NON-00000",
     "name": "Building & Grounds - F/T",
     "fund": "A01"
-   }
+   },
+   "newStaff": 2,
+   "job": "Maintenance Mechanic II"
   },
   {
    "meeting": "2026-07-07",
@@ -4018,7 +4137,7 @@
    "title": "Ratifies the Resignation of a Minibus Driver",
    "kind": "resignation",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-06-22",
    "position": "Minibus Driver",
    "partTime": false,
    "people": 1,
@@ -4028,6 +4147,8 @@
     "name": "Prog For The Aging - Nutrition F/T",
     "fund": "A01"
    },
+   "salaried": true,
+   "job": "Mini-Bus Driver",
    "estimatedSalary": {
     "amount": 49917.88,
     "basis": "median January 2026 salary for the title",
@@ -4040,12 +4161,14 @@
    "title": "Ratifies the Resignation of an Automotive Equipment Operator",
    "kind": "resignation",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-06-26",
    "position": "Automotive Equipment Operator",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Michael Muir from his position; and be it further, ",
    "account": null,
+   "salaried": true,
+   "job": "Automotive Equipment Operator",
    "estimatedSalary": {
     "amount": 59343.94,
     "basis": "median January 2026 salary for the title",
@@ -4059,18 +4182,20 @@
    "kind": "promotion",
    "group": "hire",
    "position": "Sergeant",
-   "fromPosition": "Police Officer",
    "effective": "2026-06-17",
    "through": null,
    "pay": null,
    "partTime": false,
-   "people": 1,
+   "people": 2,
    "quote": "RESOLVED, that Cole Montefusco and Travis Wooten are hereby promoted to the rank of Police Sergeant in the Riverhead Police Department effective June 17, 2026. BE IT FURTHER RESOLVED, that the ",
    "account": {
     "code": "A01-3-3120-101-UNI-00000",
-    "name": "Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun",
+    "name": null,
     "fund": "A01"
-   }
+   },
+   "newStaff": 0,
+   "job": "Police Sergeant",
+   "fromPosition": "Police Officer"
   },
   {
    "meeting": "2026-06-16",
@@ -4083,7 +4208,7 @@
    "through": null,
    "pay": null,
    "partTime": true,
-   "people": 1,
+   "people": null,
    "quote": "RESOLVED, that effective June 16, 2026 through and including September 15, 2026, this Town Board hereby appoints the attached list of Seasonal Personnel; and be it further, ",
    "account": null
   },
@@ -4131,7 +4256,9 @@
    },
    "amendedBy": [
     "2026-656"
-   ]
+   ],
+   "newStaff": 1,
+   "job": "Automotive Equipment Operator"
   },
   {
    "meeting": "2026-06-16",
@@ -4156,7 +4283,9 @@
     "code": "EW1-8-8310-101-NON-00000",
     "name": "Water - F/T",
     "fund": "EW1"
-   }
+   },
+   "newStaff": 1,
+   "job": "Maintenance Mechanic II"
   },
   {
    "meeting": "2026-06-16",
@@ -4200,7 +4329,10 @@
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, the Town Board hereby ratifies the appointment of Christopher Calderon to the position of Water Treatment Plant Operator IIB, effective on May 18, 2026, and changes his salary from Group 13, Step 6A of the Operational and Technical Salary Schedule, which is $68,360.99 per annum to Group 16, Step 6A of the same schedule which is $71,575.69 per annum; and be it further, RESOLVED, that the ",
-   "account": null
+   "account": null,
+   "newStaff": 0,
+   "job": "Water Treatment Plant Operator IIB",
+   "fromPosition": "Water Treatment Plant Operator Trainee"
   },
   {
    "meeting": "2026-06-16",
@@ -4225,7 +4357,9 @@
     "code": "DA1-5-5110-101-NON-00000",
     "name": "Highway - F/T",
     "fund": "DA1"
-   }
+   },
+   "newStaff": 1,
+   "job": "Automotive Equipment Operator"
   },
   {
    "meeting": "2026-06-02",
@@ -4238,7 +4372,7 @@
    "through": null,
    "pay": null,
    "partTime": true,
-   "people": 1,
+   "people": null,
    "quote": "RESOLVED, that effective June 2, 2026 through and including September 15, 2026, this Town Board hereby appoints the attached list of Seasonal Personnel; and be it further, ",
    "account": null
   },
@@ -4262,7 +4396,9 @@
     "code": "A01-1-1410-102-000-00000",
     "name": "Town Clerk - PT",
     "fund": "A01"
-   }
+   },
+   "newStaff": 1,
+   "job": "Part-Time Office Assistant"
   },
   {
    "meeting": "2026-06-02",
@@ -4295,7 +4431,10 @@
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, the Town Board amends the portion of the terms and conditions of Mr. West to reflect the new title of Network & Systems Administrator and to appoint him to the title of same effective June 2, 2026 with all other compensation and benefits to remain unchanged; and ",
-   "account": null
+   "account": null,
+   "newStaff": 0,
+   "job": "Network and Systems Administrator",
+   "fromPosition": "Acting Network and Systems Administrator"
   },
   {
    "meeting": "2026-06-02",
@@ -4303,12 +4442,13 @@
    "title": "Ratifies and Accepts the Resignation of a Traffic Control Specialist",
    "kind": "resignation",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-05-16",
    "position": "Traffic Control Specialist",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that the Town Board hereby ratifies and accepts the letter of resignation submitted by Christian Ortiz. BE IT FURTHER RESOLVED, that the ",
-   "account": null
+   "account": null,
+   "salaried": false
   },
   {
    "meeting": "2026-06-02",
@@ -4423,7 +4563,7 @@
    "through": null,
    "pay": null,
    "partTime": true,
-   "people": 1,
+   "people": null,
    "quote": "RESOLVED, that effective May 20, 2026 through and including September 15, 2026, this Town Board hereby appoints the attached list of Seasonal Personnel; and be it further, ",
    "account": null
   },
@@ -4447,7 +4587,9 @@
     "code": "A01-3-3122-102-000-00000",
     "name": "Pump Boat Operator",
     "fund": "A01"
-   }
+   },
+   "newStaff": 1,
+   "job": "Seasonal Pump-Out Boat Operator"
   },
   {
    "meeting": "2026-05-20",
@@ -4466,6 +4608,33 @@
    "people": 1,
    "quote": "RESOLVED, that effective May 17, 2026, this Town Board hereby appoints Keith Davis to the position of Call In Bus Driver, level 8, to be paid the rate of $24.10 per hour; and be it further, ",
    "account": null
+  },
+  {
+   "meeting": "2026-05-20",
+   "number": "2026-483",
+   "title": "Approves a Temporary Part-time Account Clerk",
+   "kind": "appointment",
+   "group": "hire",
+   "position": "Account Clerk",
+   "effective": "2026-08-01",
+   "through": "2026-08-28",
+   "pay": {
+    "basis": "hourly",
+    "amount": 22.0
+   },
+   "partTime": true,
+   "people": 1,
+   "quote": "RESOLVED, that Jacqueline DuBon will start as Part-Time Temporary Account Clerk on June 1, 2026 at a rate of pay of $22.00 per hour through July 31, 2026. ",
+   "account": {
+    "code": "EW1-8-8310-101-NON-00000",
+    "name": "Water - F/T",
+    "fund": "EW1"
+   },
+   "amendedBy": [
+    "2026-723"
+   ],
+   "newStaff": 1,
+   "job": "Temporary Part-Time Account Clerk"
   },
   {
    "meeting": "2026-05-20",
@@ -4490,7 +4659,9 @@
     "code": "A01-3-3120-101-NON-00000",
     "name": "Police Dept - Non Union",
     "fund": "A01"
-   }
+   },
+   "newStaff": 3,
+   "job": "Public Safety Dispatcher I"
   },
   {
    "meeting": "2026-05-20",
@@ -4515,7 +4686,9 @@
     "code": "EW1-8-8310-101-NON-00000",
     "name": "Water - F/T",
     "fund": "EW1"
-   }
+   },
+   "newStaff": 1,
+   "job": "Maintenance Mechanic II"
   },
   {
    "meeting": "2026-05-20",
@@ -4541,6 +4714,34 @@
   },
   {
    "meeting": "2026-05-20",
+   "number": "2026-487",
+   "title": "Provisionally Appoints a Youth Counselor",
+   "kind": "appointment",
+   "group": "hire",
+   "position": "Youth Counselor",
+   "effective": "2026-05-22",
+   "through": null,
+   "pay": {
+    "basis": "annual",
+    "amount": 62880.48,
+    "group": "4",
+    "step": "P",
+    "schedule": "CSEA Administrative Salary Schedule"
+   },
+   "partTime": false,
+   "people": 1,
+   "quote": "RESOLVED, that pending the results of a successfully completed background investigation, this Town Board hereby provisionally appoints Erin Adams to the position of Youth Counselor effective May 22, 2026 and immediately places her on an unpaid leave until June 8, 2026 and upon her return on June 8, 2026 her salary will be set at a rate of pay as found on Group 4, Step P of the CSEA Administrative Salary Schedule whic",
+   "account": {
+    "code": "A01-3-3125-101-NON-00000",
+    "name": "Juvenile Aid Bureau - F/T",
+    "fund": "A01"
+   },
+   "paidFrom": "2026-06-08",
+   "newStaff": 1,
+   "job": "Youth Counselor"
+  },
+  {
+   "meeting": "2026-05-20",
    "number": "2026-488",
    "title": "Ratifies the Termination of an Employee",
    "kind": "termination",
@@ -4558,12 +4759,14 @@
    "title": "Accepts the Resignation of a Maintenance Mechanic II",
    "kind": "resignation",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-04-29",
    "position": "Maintenance Mechanic II",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Javier Falci from his position; and be it further, ",
    "account": null,
+   "salaried": true,
+   "job": "Maintenance Mechanic II",
    "estimatedSalary": {
     "amount": 58923.83,
     "basis": "median January 2026 salary for the title",
@@ -4576,12 +4779,14 @@
    "title": "Ratifies and Accepts the Retirement of a Youth Counselor",
    "kind": "retirement",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-04-30",
    "position": "Youth Counselor",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby ratifies and accepts the retirement of Beth Maccagli; and be it further, RESOLVED, that the ",
    "account": null,
+   "salaried": true,
+   "job": "Youth Counselor",
    "estimatedSalary": {
     "amount": 85899.36,
     "basis": "median January 2026 salary for the title",
@@ -4758,7 +4963,7 @@
    "through": null,
    "pay": null,
    "partTime": true,
-   "people": 1,
+   "people": null,
    "quote": "RESOLVED, that effective May 15, 2026 through and including September 15, 2026, this Town Board hereby appoints the attached list of Seasonal Personnel; and be it further, ",
    "account": null
   },
@@ -4777,9 +4982,11 @@
    "quote": "RESOLVED, effective May 6, 2026, Daniel Concannon is hereby appointed to the position of Probationary Police Officer for the Town of Riverhead Police Department; and BE IT FURTHER RESOLVED, that this appointment is contingent upon the candidate successfully passing drug and alcohol testing administered by the Town of Riverhead; and BE IT FURTHER RESOLVED, that the ",
    "account": {
     "code": "A01-3-3120-101-UNI-00000",
-    "name": "Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun",
+    "name": null,
     "fund": "A01"
-   }
+   },
+   "newStaff": 1,
+   "job": "Probationary Police Officer"
   },
   {
    "meeting": "2026-05-05",
@@ -4804,7 +5011,9 @@
     "code": "A01-3-3410-101-NON-00000",
     "name": "Fire Protection - F/T",
     "fund": "A01"
-   }
+   },
+   "newStaff": 1,
+   "job": "Fire Marshal I"
   },
   {
    "meeting": "2026-05-05",
@@ -4813,7 +5022,6 @@
    "kind": "reclassification",
    "group": "hire",
    "position": "Maintenance Mechanic III",
-   "fromPosition": "Maintenance Mechanic II",
    "effective": "2026-04-19",
    "through": null,
    "pay": {
@@ -4830,7 +5038,10 @@
     "code": "EW1-8-8310-101-NON-00000",
     "name": "Water - F/T",
     "fund": "EW1"
-   }
+   },
+   "newStaff": 0,
+   "job": "Maintenance Mechanic III",
+   "fromPosition": "Maintenance Mechanic II"
   },
   {
    "meeting": "2026-05-05",
@@ -4838,12 +5049,14 @@
    "title": "Accepts the Resignation of a Maintenance Mechanic II",
    "kind": "resignation",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-04-20",
    "position": "Maintenance Mechanic II",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Dennis Horl from his position; and be it further, ",
    "account": null,
+   "salaried": true,
+   "job": "Maintenance Mechanic II",
    "estimatedSalary": {
     "amount": 58923.83,
     "basis": "median January 2026 salary for the title",
@@ -4856,12 +5069,13 @@
    "title": "Ratifies and Accepts the Resignation of a Traffic Control Specialist",
    "kind": "resignation",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-04-22",
    "position": "Traffic Control Specialist",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that the Town Board hereby ratifies and accepts the letter of resignation submitted by Ryan Ott; and BE IT FURTHER, RESOLVED, that the ",
-   "account": null
+   "account": null,
+   "salaried": false
   },
   {
    "meeting": "2026-05-05",
@@ -5073,7 +5287,9 @@
     "code": "A01-5-5010-101-NON-00000",
     "name": "Highway Administration - F/T",
     "fund": "A01"
-   }
+   },
+   "newStaff": 1,
+   "job": "Administrative Assistant"
   },
   {
    "meeting": "2026-04-21",
@@ -5091,7 +5307,9 @@
    "partTime": true,
    "people": 2,
    "quote": "RESOLVED, that effective April 22, 2026, and pursuant to successfully completed background investigations, and drug and alcohol testing administered by the Town, the Town Board hereby appoints Landon Davis and Cullen Santa Maria to the position of Part-time Traffic Control Specialist at an hourly rate of $21.00; and be it further, BE IT FURTHER RESOLVED, that the ",
-   "account": null
+   "account": null,
+   "newStaff": 2,
+   "job": "Part-Time Traffic Control Specialist"
   },
   {
    "meeting": "2026-04-21",
@@ -5135,7 +5353,9 @@
     "code": "A01-3-3120-102-UNI-00000",
     "name": null,
     "fund": "A01"
-   }
+   },
+   "newStaff": 2,
+   "job": "Detention Attendant"
   },
   {
    "meeting": "2026-04-21",
@@ -5157,7 +5377,9 @@
     "code": "A01-1-1330-102-000-00000",
     "name": "Tax Receiver - P/T",
     "fund": "A01"
-   }
+   },
+   "newStaff": 1,
+   "job": "Temporary Office Assistant"
   },
   {
    "meeting": "2026-04-21",
@@ -5193,7 +5415,7 @@
    "quote": "RESOLVED, that effective for the period of May 15, 2026, through September 15, 2026, this Town Board hereby changes the status of the following part- time Police Officers to Seasonal Police Officers at no change to their hourly rate of pay; Daniel Concannon, Tyler Widercrantz, Lorecy Franco, Tyler Criscuolo, Gavin McIntyre and Ryan Ott; and BE IT FURTHER, RESOLVED, that the ",
    "account": {
     "code": "A01-3-3120-102-000-00000",
-    "name": "Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun",
+    "name": null,
     "fund": "A01"
    }
   },
@@ -5433,7 +5655,6 @@
    "kind": "reclassification",
    "group": "hire",
    "position": "Heavy Equipment Operator",
-   "fromPosition": "Automotive Equipment Operator",
    "effective": "2026-03-08",
    "through": null,
    "pay": {
@@ -5450,7 +5671,10 @@
     "code": "DA1-5-5110-101-NON-00000",
     "name": "Highway - F/T",
     "fund": "DA1"
-   }
+   },
+   "newStaff": 0,
+   "job": "Heavy Equipment Operator",
+   "fromPosition": "Automotive Equipment Operator"
   },
   {
    "meeting": "2026-04-07",
@@ -5874,12 +6098,14 @@
    "title": "Ratifies the Resignation of an Automotive Equipment Operator",
    "kind": "resignation",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-03-27",
    "position": "Automotive Equipment Operator",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Frank Urbinati from his position; and be it further, ",
    "account": null,
+   "salaried": true,
+   "job": "Automotive Equipment Operator",
    "estimatedSalary": {
     "amount": 59343.94,
     "basis": "median January 2026 salary for the title",
@@ -5892,12 +6118,13 @@
    "title": "Ratifies the Resignation of a Part-time Bilingual Office Assistant",
    "kind": "resignation",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-03-20",
    "position": "Bilingual Office Assistant",
    "partTime": true,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Karina Rios from her position; and be it further, ",
-   "account": null
+   "account": null,
+   "salaried": false
   },
   {
    "meeting": "2026-04-07",
@@ -5905,12 +6132,14 @@
    "title": "Ratifies the Resignation of a Water District Maintenance Crew Leader",
    "kind": "resignation",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-03-20",
    "position": "Water District Maintenance Crew Leader",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Benjamin Godzieba from his position; and be it further, ",
    "account": null,
+   "salaried": true,
+   "job": "Water District Maintenance Crew Leader",
    "estimatedSalary": {
     "amount": 85008.16,
     "basis": "median January 2026 salary for the title",
@@ -5940,15 +6169,15 @@
    "effective": "2026-04-03",
    "through": null,
    "pay": {
-    "basis": "unpaid",
-    "amount": 0
+    "basis": "hourly",
+    "amount": 27.0
    },
    "partTime": true,
    "people": 3,
    "quote": "RESOLVED, that this unpaid leave of absence is terminated and the Town Board hereby ratifies the reappointment of Tyler Criscuolo, Gavin McIntyre and Ryan Ott effective April 3, 2026, and places them on Part-time active duty status at an hourly rate of pay of $27.00; and BE IT FURTHER RESOLVED, the ",
    "account": {
     "code": "A01-3-3120-101-UNI-00000",
-    "name": "Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun",
+    "name": null,
     "fund": "A01"
    }
   },
@@ -6044,7 +6273,7 @@
    "meeting": "2026-03-17",
    "number": "2026-232",
    "title": "Appoints an Account Clerk to the Finance Department",
-   "kind": "appointment",
+   "kind": "status-change",
    "group": "hire",
    "position": "Account Clerk",
    "effective": "2026-03-03",
@@ -6078,7 +6307,9 @@
     "code": "A01-3-3625-101-NON-00000",
     "name": "Code Enforcement - F/T",
     "fund": "A01"
-   }
+   },
+   "newStaff": 1,
+   "job": "Ordinance Inspector"
   },
   {
    "meeting": "2026-03-17",
@@ -6220,7 +6451,7 @@
    "meeting": "2026-03-03",
    "number": "2026-200",
    "title": "Appoints an Account Clerk to the Recreation Department",
-   "kind": "appointment",
+   "kind": "status-change",
    "group": "hire",
    "position": "Account Clerk",
    "effective": "2026-03-03",
@@ -6254,7 +6485,9 @@
     "code": "A01-3-3620-101-NON-00000",
     "name": "Building Safety Inspection - F/T",
     "fund": "A01"
-   }
+   },
+   "newStaff": 1,
+   "job": "Building Plans Examiner"
   },
   {
    "meeting": "2026-03-03",
@@ -6263,7 +6496,6 @@
    "kind": "reclassification",
    "group": "hire",
    "position": "Senior Office Assistant",
-   "fromPosition": "Office Assistant",
    "effective": "2026-03-08",
    "through": null,
    "pay": {
@@ -6280,7 +6512,10 @@
     "code": "A01-3-3620-101-NON-00000",
     "name": "Building Safety Inspection - F/T",
     "fund": "A01"
-   }
+   },
+   "newStaff": 0,
+   "job": "Senior Office Assistant",
+   "fromPosition": "Office Assistant"
   },
   {
    "meeting": "2026-03-03",
@@ -6289,7 +6524,6 @@
    "kind": "reclassification",
    "group": "hire",
    "position": "Senior Account Clerk",
-   "fromPosition": "Account Clerk",
    "effective": "2026-02-22",
    "through": null,
    "pay": {
@@ -6306,7 +6540,10 @@
     "code": "EW1-8-8310-101-NON-00000",
     "name": "Water - F/T",
     "fund": "EW1"
-   }
+   },
+   "newStaff": 0,
+   "job": "Senior Account Clerk",
+   "fromPosition": "Account Clerk"
   },
   {
    "meeting": "2026-03-03",
@@ -6314,12 +6551,14 @@
    "title": "Ratifies the Resignation of a Building Plans Examiner",
    "kind": "resignation",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-01-16",
    "position": "Building Plans Examiner",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Jeremy Jones from his position; and, be it further, ",
    "account": null,
+   "salaried": true,
+   "job": "Building Plans Examiner",
    "estimatedSalary": {
     "amount": 68161.2,
     "basis": "median January 2026 salary for the title",
@@ -6417,7 +6656,9 @@
     "code": "DA1-5-5110-101-NON-00000",
     "name": "Highway - F/T",
     "fund": "DA1"
-   }
+   },
+   "newStaff": 2,
+   "job": "Automotive Equipment Operator"
   },
   {
    "meeting": "2026-02-18",
@@ -6426,7 +6667,6 @@
    "kind": "reclassification",
    "group": "hire",
    "position": "Principal Account Clerk",
-   "fromPosition": "Senior Account Clerk",
    "effective": "2026-01-26",
    "through": null,
    "pay": {
@@ -6443,7 +6683,10 @@
     "code": "EW1-8-8310-101-NON-00000",
     "name": "Water - F/T",
     "fund": "EW1"
-   }
+   },
+   "newStaff": 0,
+   "job": "Principal Account Clerk",
+   "fromPosition": "Senior Account Clerk"
   },
   {
    "meeting": "2026-02-18",
@@ -6619,7 +6862,9 @@
     "code": "EW1-8-8310-101-NON-00000",
     "name": "Water - F/T",
     "fund": "EW1"
-   }
+   },
+   "newStaff": 1,
+   "job": "Maintenance Mechanic II"
   },
   {
    "meeting": "2026-02-03",
@@ -6644,7 +6889,10 @@
     "code": "A01-3-3410-101-NON-00000",
     "name": "Fire Protection - F/T",
     "fund": "A01"
-   }
+   },
+   "newStaff": 0,
+   "job": "Assistant Chief Fire Marshal",
+   "fromPosition": "Fire Marshal I"
   },
   {
    "meeting": "2026-02-03",
@@ -6669,7 +6917,9 @@
     "code": "A01-1-1310-101-NON-00000",
     "name": "Accounting - F/T",
     "fund": "A01"
-   }
+   },
+   "newStaff": 1,
+   "job": "Senior Accountant"
   },
   {
    "meeting": "2026-02-03",
@@ -6953,7 +7203,6 @@
    "kind": "promotion",
    "group": "hire",
    "position": "Sergeant",
-   "fromPosition": "Police Officer",
    "effective": "2026-02-04",
    "through": null,
    "pay": null,
@@ -6962,15 +7211,18 @@
    "quote": "RESOLVED, that Matthew Suprina is hereby promoted to the rank of Police Sergeant in the Riverhead Police Department effective February 4, 2026. BE IT FURTHER RESOLVED, that the ",
    "account": {
     "code": "A01-3-3120-101-UNI-00000",
-    "name": "Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun",
+    "name": null,
     "fund": "A01"
-   }
+   },
+   "newStaff": 0,
+   "job": "Police Sergeant",
+   "fromPosition": "Police Officer"
   },
   {
    "meeting": "2026-01-21",
    "number": "2026-72",
    "title": "Appoints an Electrical Inspector",
-   "kind": "appointment",
+   "kind": "status-change",
    "group": "hire",
    "position": "Electrical Inspector",
    "effective": "2026-01-21",
@@ -7000,7 +7252,9 @@
    "partTime": true,
    "people": 1,
    "quote": "RESOLVED, that effective January 20, 2026 this Town Board hereby appoints James Toolan to the position of part-time Code Enforcement Officer, to be paid the rate of $26.16 per hour. ",
-   "account": null
+   "account": null,
+   "newStaff": 1,
+   "job": "Part-Time Code Enforcement Officer"
   },
   {
    "meeting": "2026-01-21",
@@ -7042,7 +7296,9 @@
     "code": "A01-1-1680-101-NON-00000",
     "name": "Information Technology - F/T",
     "fund": "A01"
-   }
+   },
+   "newStaff": 1,
+   "job": "Network and Systems Specialist II"
   },
   {
    "meeting": "2026-01-21",
@@ -7050,12 +7306,14 @@
    "title": "Approves the Retirement of an Administrative Assistant",
    "kind": "retirement",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-01-25",
    "position": "Administrative Assistant",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the retirement of employee Joan Mottern from her position. ",
    "account": null,
+   "salaried": true,
+   "job": "Administrative Assistant",
    "estimatedSalary": {
     "amount": 76008.07,
     "basis": "median January 2026 salary for the title",
@@ -7178,13 +7436,15 @@
     "code": "EW1-8-8310-101-NON-00000",
     "name": "Water - F/T",
     "fund": "EW1"
-   }
+   },
+   "newStaff": 1,
+   "job": "Water Treatment Plant Operator Trainee"
   },
   {
    "meeting": "2026-01-06",
    "number": "2026-13",
    "title": "Appoints a Wastewater Treatment Plant Operator 4A, Internally designated as Deputy Sewer District Superintendent",
-   "kind": "appointment",
+   "kind": "status-change",
    "group": "hire",
    "position": "Wastewater Treatment Plant Operator 4A",
    "effective": "2026-01-06",
@@ -7221,7 +7481,9 @@
     "code": "ES1-8-8110-101-NON-00000",
     "name": "Sewer - F/T",
     "fund": "ES1"
-   }
+   },
+   "newStaff": 0,
+   "job": "Wastewater Treatment Plant Operator IIA"
   },
   {
    "meeting": "2026-01-06",
@@ -7247,7 +7509,6 @@
    "kind": "reclassification",
    "group": "hire",
    "position": "Maintenance Mechanic IV",
-   "fromPosition": "Maintenance Mechanic III",
    "effective": "2026-01-01",
    "through": null,
    "pay": {
@@ -7264,7 +7525,9 @@
     "code": "ES1-8-8110-101-NON-00000",
     "name": "Sewer - F/T",
     "fund": "ES1"
-   }
+   },
+   "newStaff": 0,
+   "job": "Maintenance Mechanic IV"
   },
   {
    "meeting": "2026-01-06",
@@ -7406,16 +7669,18 @@
    "title": "Approves the Retirement of a Heavy Equipment Operator",
    "kind": "retirement",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-01-24",
    "position": "Heavy Equipment Operator",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the retirement of employee James Pipczynski from his position; and be it further, ",
    "account": null,
+   "salaried": true,
+   "job": "Heavy Equipment Operator",
    "estimatedSalary": {
-    "amount": 67624.9,
+    "amount": 66899.81,
     "basis": "median January 2026 salary for the title",
-    "holders": 5
+    "holders": 4
    }
   },
   {
@@ -7424,12 +7689,14 @@
    "title": "Accepts the Retirement of a Police Sergeant",
    "kind": "retirement",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-01-24",
    "position": "Police Sergeant",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the retirement of John Vail. BE IT FURTHER RESOLVED, that the ",
    "account": null,
+   "salaried": true,
+   "job": "Police Sergeant",
    "estimatedSalary": {
     "amount": 187647.21,
     "basis": "median January 2026 salary for the title",
@@ -7442,12 +7709,14 @@
    "title": "Accepts the Retirement of a Public Safety Dispatcher",
    "kind": "retirement",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-01-13",
    "position": "Public Safety Dispatcher",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the retirement of Deborah Buyukdeniz. BE IT FURTHER RESOLVED, that the ",
    "account": null,
+   "salaried": true,
+   "job": "Public Safety Dispatcher I",
    "estimatedSalary": {
     "amount": 62560.07,
     "basis": "median January 2026 salary for the title",
@@ -7460,16 +7729,17 @@
    "title": "Ratifies the Resignation of a Maintenance Mechanic III",
    "kind": "resignation",
    "group": "departure",
-   "effective": null,
+   "effective": "2025-12-29",
    "position": "Maintenance Mechanic III",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Jesse Balzarano from his position. ",
    "account": null,
+   "salaried": false,
    "estimatedSalary": {
-    "amount": 73231.25,
+    "amount": 77286.21,
     "basis": "median January 2026 salary for the title",
-    "holders": 7
+    "holders": 6
    }
   },
   {
@@ -7478,12 +7748,14 @@
    "title": "Ratifies the Resignation of an Automotive Equipment Operator",
    "kind": "resignation",
    "group": "departure",
-   "effective": null,
+   "effective": "2026-01-02",
    "position": "Automotive Equipment Operator",
    "partTime": false,
    "people": 1,
    "quote": "RESOLVED, that this Town Board hereby accepts the resignation of employee Charles Liles from his position. ",
    "account": null,
+   "salaried": true,
+   "job": "Automotive Equipment Operator",
    "estimatedSalary": {
     "amount": 59343.94,
     "basis": "median January 2026 salary for the title",
@@ -7510,7 +7782,9 @@
     "code": "A01-3-3625-102-NON-00000",
     "name": "Code Enforcement - P/T",
     "fund": "A01"
-   }
+   },
+   "newStaff": 1,
+   "job": "Part-Time Code Enforcement Officer"
   },
   {
    "meeting": "2026-01-06",
@@ -7542,7 +7816,9 @@
     "code": "A01-1-1220-101-NON-00000",
     "name": "Supervisors - F/T",
     "fund": "A01"
-   }
+   },
+   "newStaff": 0,
+   "job": "Legislative Aide"
   },
   {
    "meeting": "2026-01-06",
@@ -7561,7 +7837,9 @@
     "code": "A01-1-1220-101-NON-00000",
     "name": "Supervisors - F/T",
     "fund": "A01"
-   }
+   },
+   "newStaff": 0,
+   "job": "Chief of Staff"
   },
   {
    "meeting": "2026-01-06",

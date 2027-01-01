@@ -5,27 +5,27 @@
   "title": "Town of Riverhead Town Board Agenda Packet, 2026-04-07 (Fiscal Impact Statements)",
   "url": "https://www.townofriverheadny.gov/129/Agendas-Minutes"
  },
- "method": "Each resolution's Town 'Fiscal Impact Statement' answer (Yes/No and absorbed vs. detailed) is transcribed as-published from the agenda packet, alongside a plain-English realistic read keyed on the resolution's category. The amount comes from section G of the statement, where the preparer wrote one. Where the budget table the Board adopted puts a different figure on a fund's Appropriated Fund Balance account, the table's figure is used, because the vote is the appropriation, and section G's is shown beside it. Separately, every dollar figure the resolution's own text states is listed and quoted, each labelled by its wording (a cost, a pay rate, a fee paid to the Town, a grant, a fund-balance transfer, a budget-adjustment line or background); insurance limits an applicant must carry are left out. The stated cost is the largest figure that reads as the Town paying out, taking what the Board resolves over the recitals. Where section G names less than the resolution's own budget table moves, both figures are shown.",
+ "method": "Each resolution's Town 'Fiscal Impact Statement' answer (Yes/No and absorbed vs. detailed) is transcribed as-published from the agenda packet, alongside a plain-English read. The Town's account codes and the resolution's own words come first; where neither settles it, the read goes by the kind of vote and says 'likely'. The amount comes from section G of the statement, where the preparer wrote one. Where the budget table the Board adopted puts a different figure on a fund's Appropriated Fund Balance account, the table's figure is used, because the vote is the appropriation, and section G's is shown beside it. Separately, every dollar figure the resolution's own text states is listed and quoted, each labelled by its wording (a cost, a pay rate, a fee paid to the Town, a grant, a fund-balance transfer, a budget-adjustment line or background); insurance limits an applicant must carry are left out. The stated cost is the largest figure that reads as the Town paying out, taking what the Board resolves over the recitals. Where section G names less than the resolution's own budget table moves, both figures are shown.",
  "summary": {
-  "total": 96,
+  "total": 94,
   "markedNo": 64,
-  "markedYes": 32,
-  "understated": 47,
-  "understatedMarkedNo": 29,
+  "markedYes": 30,
+  "understated": 12,
+  "understatedMarkedNo": 8,
   "identifiedDollarsAtStake": 1200348.84,
   "pricedResolutions": 13,
   "largestUnderstatedMarkedNo": null,
   "withAccounts": 23,
-  "accountEvidence": 14,
+  "accountEvidence": 17,
   "fundBalanceDraws": 4,
   "fundBalanceDrawTotal": 934290.0,
   "statedCostResolutions": 8,
   "statementBelowTable": 0,
   "statedCostMarkedNo": 0,
   "largestStatedCostMarkedNo": null,
-  "signoffRead": 96,
-  "preparerDated": 66,
-  "accountingDated": 61
+  "signoffRead": 94,
+  "preparerDated": 64,
+  "accountingDated": 60
  },
  "resolutions": [
   {
@@ -569,7 +569,7 @@
    "realistic": {
     "verdict": "Grant with a local share \u2014 not cost-free",
     "reason": "The statement says this award requires a local match. The grant covers most of the cost, but the Town's share is its own money, and it comes from the levy or from fund balance like any other spending.",
-    "flag": "reserve-draw",
+    "flag": "agrees",
     "evidence": "statement-text"
    },
    "signoff": {
@@ -965,9 +965,9 @@
    "statedCost": 10723.01,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Understated \u2014 'absorbed by existing budget'",
-    "reason": "It commits capital or debt-service dollars, typically drawn from reserves, fund balance, or borrowing \u2014 not truly cost-free even if 'absorbed'.",
-    "flag": "reserve-draw",
+    "verdict": "Real cost \u2014 the Town says so",
+    "reason": "The Town answered \u201cYes\u201d, and this read agrees. The statement names no account, so it doesn\u2019t show whether this year\u2019s budget, savings or borrowing pays.",
+    "flag": "agrees",
     "evidence": "category"
    },
    "signoff": {
@@ -1020,9 +1020,9 @@
    "statedCost": 13380.37,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Understated \u2014 'absorbed by existing budget'",
-    "reason": "It commits capital or debt-service dollars, typically drawn from reserves, fund balance, or borrowing \u2014 not truly cost-free even if 'absorbed'.",
-    "flag": "reserve-draw",
+    "verdict": "Real cost \u2014 the Town says so",
+    "reason": "The Town answered \u201cYes\u201d, and this read agrees. The statement names no account, so it doesn\u2019t show whether this year\u2019s budget, savings or borrowing pays.",
+    "flag": "agrees",
     "evidence": "category"
    },
    "signoff": {
@@ -1336,7 +1336,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -1397,7 +1397,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -1444,9 +1444,9 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Real, recurring cost",
-    "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
-    "flag": "reserve-draw",
+    "verdict": "Real effect on the budget \u2014 the Town says so",
+    "reason": "The Town answered \u201cYes\u201d, and this read agrees. The statement names no account, so it doesn\u2019t show whether this year\u2019s budget, savings or borrowing pays.",
+    "flag": "agrees",
     "evidence": "category"
    },
    "signoff": {
@@ -1552,7 +1552,7 @@
    ],
    "realistic": {
     "verdict": "Draws fund balance \u2014 on the budget table the Board adopted",
-    "reason": "The budget table the Board adopted moves $399,625 out of Appropriated Fund Balance in the Highway Fund and into spending lines (\u201cDA1-9999-000-00000-0 - Appropriated Fund Balance $ 399,625.00\u201d). Section G of the statement names no fund-balance account, but the vote is the appropriation: every dollar of it is surplus that is no longer available for anything else.",
+    "reason": "The budget table the Board adopted moves $399,625 out of fund balance in the Highway Fund and into spending lines (\u201cDA1-9999-000-00000-0 - Appropriated Fund Balance $ 399,625.00\u201d). Section G of the statement names no fund-balance account, but the vote is the appropriation: every dollar of it is surplus that is no longer available for anything else.",
     "flag": "reserve-draw",
     "evidence": "adopted-table"
    },
@@ -1659,7 +1659,7 @@
    ],
    "realistic": {
     "verdict": "Draws fund balance \u2014 on the budget table the Board adopted",
-    "reason": "The budget table the Board adopted moves $256,395 out of Appropriated Fund Balance in the Highway Fund and into spending lines (\u201cDA1-9999-000-00000-0 - Appropriated Fund Balance $ 256,395.00\u201d). Section G of the statement names no fund-balance account, but the vote is the appropriation: every dollar of it is surplus that is no longer available for anything else.",
+    "reason": "The budget table the Board adopted moves $256,395 out of fund balance in the Highway Fund and into spending lines (\u201cDA1-9999-000-00000-0 - Appropriated Fund Balance $ 256,395.00\u201d). Section G of the statement names no fund-balance account, but the vote is the appropriation: every dollar of it is surplus that is no longer available for anything else.",
     "flag": "reserve-draw",
     "evidence": "adopted-table"
    },
@@ -1766,7 +1766,7 @@
    ],
    "realistic": {
     "verdict": "Draws fund balance \u2014 on the budget table the Board adopted",
-    "reason": "The budget table the Board adopted moves $248,270 out of Appropriated Fund Balance in the Highway Fund and into spending lines (\u201cDA1-9999-000-00000-0 - Appropriated Fund Balance $ 248,270.00\u201d). Section G of the statement names no fund-balance account, but the vote is the appropriation: every dollar of it is surplus that is no longer available for anything else.",
+    "reason": "The budget table the Board adopted moves $248,270 out of fund balance in the Highway Fund and into spending lines (\u201cDA1-9999-000-00000-0 - Appropriated Fund Balance $ 248,270.00\u201d). Section G of the statement names no fund-balance account, but the vote is the appropriation: every dollar of it is surplus that is no longer available for anything else.",
     "flag": "reserve-draw",
     "evidence": "adopted-table"
    },
@@ -1820,10 +1820,10 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "Attending a training, seminar or conference carries a registration fee and mileage or travel reimbursement. Both are charged to a budget line. On other, near-identical attendance resolutions the Town answered \u201cYes\u201d.",
+    "verdict": "Understated \u2014 the resolution states a cost",
+    "reason": "The resolution allows up to $1,806 in expenses.",
     "flag": "understated",
-    "evidence": "category"
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": false,
@@ -1911,8 +1911,8 @@
     "quote": "RESOLVED, this Town Board hereby approves a salary adjustment for Senior Assessment Clerk Rebecca Hazzard effective April 5, 2026, and sets her salary from a Group 9 step 9 which is $60,300.28 to a Group 9 step 11 of the CSEA Clerical and Supervisory salary schedule which is $62,967.96 per annum; and be it further, "
    },
    "realistic": {
-    "verdict": "Real, recurring cost \u2014 funded by the levy",
-    "reason": "Section G charges this to an appropriation account (Assessor - F/T) and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
+    "verdict": "Real, recurring cost \u2014 paid from the yearly budget",
+    "reason": "Section G charges this to an appropriation account (Assessor - F/T) and names no fund-balance account. It is ongoing money in the yearly budget, paid for by taxes and the fund's other income, not a draw on savings.",
     "flag": "recurring",
     "evidence": "account-code"
    },
@@ -1997,10 +1997,10 @@
     "quote": "RESOLVED, that this Town Board hereby approves the reclassification of Louis Kaiser\u2019s position and appoints him to the title of Heavy Equipment Operator effective March 8, 2026, placing his salary at Group 7 Step 8 of the CSEA Operational and Technical Salary Schedule which is $63,999.46 per annum; and be it further, "
    },
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
+    "verdict": "Understated \u2014 the resolution states a cost",
+    "reason": "The resolution sets a salary of $63,999.46 a year.",
     "flag": "understated",
-    "evidence": "category"
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": true,
@@ -2079,9 +2079,9 @@
     "quote": "RESOLVED, that effective April 7, 2026 this Town Board hereby appoints Dylan Colon to the position of Park Attendant II, Level 1, to be paid the rate of $17.50 per hour; and be it further, "
    },
    "realistic": {
-    "verdict": "Real, recurring cost \u2014 funded by the levy",
-    "reason": "Section G charges this to an appropriation account and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
-    "flag": "recurring",
+    "verdict": "Real cost \u2014 charged to a budget line",
+    "reason": "Section G charges this to an appropriation account and names no fund-balance account, so the Town's own form shows no draw on savings.",
+    "flag": "agrees",
     "evidence": "account-code"
    },
    "signoff": {
@@ -2161,9 +2161,9 @@
     "quote": "RESOLVED, that effective April 7, 2026 this Town Board hereby appoints Je'vuan White to the position of Park Attendant I, Level 1, to be paid the rate of $17.00 per hour; and be it further, "
    },
    "realistic": {
-    "verdict": "Real, recurring cost \u2014 funded by the levy",
-    "reason": "Section G charges this to an appropriation account and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
-    "flag": "recurring",
+    "verdict": "Real cost \u2014 charged to a budget line",
+    "reason": "Section G charges this to an appropriation account and names no fund-balance account, so the Town's own form shows no draw on savings.",
+    "flag": "agrees",
     "evidence": "account-code"
    },
    "signoff": {
@@ -2243,9 +2243,9 @@
     "quote": "RESOLVED, that effective April 7, 2026 this Town Board hereby appoints Christopher Harris to the position of Assistant Recreation Leader, Level 4, to be paid the rate of $19.20 per hour; and be it further, "
    },
    "realistic": {
-    "verdict": "Real, recurring cost \u2014 funded by the levy",
-    "reason": "Section G charges this to an appropriation account and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
-    "flag": "recurring",
+    "verdict": "Real cost \u2014 charged to a budget line",
+    "reason": "Section G charges this to an appropriation account and names no fund-balance account, so the Town's own form shows no draw on savings.",
+    "flag": "agrees",
     "evidence": "account-code"
    },
    "signoff": {
@@ -2325,9 +2325,9 @@
     "quote": "RESOLVED, that effective April 7, 2026 this Town Board hereby appoints Joshua Carey to the position of Recreation Leader, Level 3, to be paid the rate of $20.55 per hour; and be it further, "
    },
    "realistic": {
-    "verdict": "Real, recurring cost \u2014 funded by the levy",
-    "reason": "Section G charges this to an appropriation account and names no fund-balance account. It is ongoing operating money the tax levy carries, not a draw on accumulated surplus \u2014 a distinction the form itself does not draw.",
-    "flag": "recurring",
+    "verdict": "Real cost \u2014 charged to a budget line",
+    "reason": "Section G charges this to an appropriation account and names no fund-balance account, so the Town's own form shows no draw on savings.",
+    "flag": "agrees",
     "evidence": "account-code"
    },
    "signoff": {
@@ -2346,7 +2346,7 @@
    "numberSource": "printed",
    "seq": 27,
    "title": "Appoints Charles Thomas to the Suffolk County Working Waterfront Committee",
-   "category": "personnel",
+   "category": "board-seat",
    "townFiscalImpact": "No",
    "townTreatment": "described",
    "amount": null,
@@ -2384,10 +2384,10 @@
     "quote": "RESOLVED, that the Town Board hereby appoints Charles Thomas to the Suffolk County Working Waterfront Committee as the Town of Riverhead appointee; and be it further; RESOLVED, that the Town Clerk be and is hereby authorized to forward a copy of this resolution to Charles Thomas at cdthomas63@aol.com, and the Office of the Town Supervisor; and be it further; "
    },
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
-    "flag": "understated",
-    "evidence": "category"
+    "verdict": "No new cost \u2014 a seat on a board or committee",
+    "reason": "The resolution states no pay for the seat, and the January salary resolutions list none for this board.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": false,
@@ -2405,7 +2405,7 @@
    "numberSource": "printed",
    "seq": 28,
    "title": "Reappoints Marjorie Acevedo to the Anti-Bias Task Force",
-   "category": "personnel",
+   "category": "board-seat",
    "townFiscalImpact": "No",
    "townTreatment": "described",
    "amount": null,
@@ -2446,10 +2446,10 @@
     "quote": "RESOLVED, that the Town Board hereby reappoints Marjorie Acevedo to the Town of Riverhead Anti-Bias Task Force to a one (1) year term, without compensation, to commence on April 1, 2026, and expires on April 1, 2027, and be it further, RESOLVED, that the "
    },
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
-    "flag": "understated",
-    "evidence": "category"
+    "verdict": "No new cost \u2014 a seat on a board or committee",
+    "reason": "The resolution says the seat is unpaid.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": true,
@@ -2467,7 +2467,7 @@
    "numberSource": "printed",
    "seq": 29,
    "title": "Reappoints Roberto Ramos to the Anti-Bias Task Force",
-   "category": "personnel",
+   "category": "board-seat",
    "townFiscalImpact": "No",
    "townTreatment": "described",
    "amount": null,
@@ -2508,10 +2508,10 @@
     "quote": "RESOLVED, that the Town Board hereby reappoints Roberto Ramos to the Town of Riverhead Anti-Bias Task Force to a one (1) year term, without compensation, to commence on April 1, 2026, and expires on April 1, 2027, and be it further RESOLVED, that the "
    },
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
-    "flag": "understated",
-    "evidence": "category"
+    "verdict": "No new cost \u2014 a seat on a board or committee",
+    "reason": "The resolution says the seat is unpaid.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": true,
@@ -2529,7 +2529,7 @@
    "numberSource": "printed",
    "seq": 30,
    "title": "Reappoints Patrice Stokely to the Anti-Bias Task Force",
-   "category": "personnel",
+   "category": "board-seat",
    "townFiscalImpact": "No",
    "townTreatment": "described",
    "amount": null,
@@ -2570,10 +2570,10 @@
     "quote": "RESOLVED, that the Town Board hereby reappoints Patrice Stokely to the Town of Riverhead Anti-Bias Task Force to a two (2) year term, without compensation, to commence on April 1, 2026, and expires on April 1, 2028, and be it further RESOLVED, that the "
    },
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
-    "flag": "understated",
-    "evidence": "category"
+    "verdict": "No new cost \u2014 a seat on a board or committee",
+    "reason": "The resolution says the seat is unpaid.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": true,
@@ -2591,7 +2591,7 @@
    "numberSource": "printed",
    "seq": 31,
    "title": "Reappoints Harley Abrams to the Anti-Bias Task Force",
-   "category": "personnel",
+   "category": "board-seat",
    "townFiscalImpact": "No",
    "townTreatment": "described",
    "amount": null,
@@ -2632,10 +2632,10 @@
     "quote": "RESOLVED, that the Town Board hereby reappoints Harley Abrams to the Town of Riverhead Anti-Bias Task Force to a two (2) year term, without compensation, to commence on April 1, 2026, and expires on April 1, 2028, and be it further RESOLVED, that the "
    },
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
-    "flag": "understated",
-    "evidence": "category"
+    "verdict": "No new cost \u2014 a seat on a board or committee",
+    "reason": "The resolution says the seat is unpaid.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": true,
@@ -2653,7 +2653,7 @@
    "numberSource": "printed",
    "seq": 32,
    "title": "Reappoints Salim Massoud to the Anti-Bias Task Force",
-   "category": "personnel",
+   "category": "board-seat",
    "townFiscalImpact": "No",
    "townTreatment": "described",
    "amount": null,
@@ -2694,10 +2694,10 @@
     "quote": "RESOLVED, that the Town Board hereby reappoints Salim Massoud to the Town of Riverhead Anti-Bias Task Force to a two (2) year term, without compensation, to commence on April 1, 2026, and expires on April 1, 2028, and be it further RESOLVED, that the "
    },
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
-    "flag": "understated",
-    "evidence": "category"
+    "verdict": "No new cost \u2014 a seat on a board or committee",
+    "reason": "The resolution says the seat is unpaid.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": true,
@@ -2715,7 +2715,7 @@
    "numberSource": "printed",
    "seq": 33,
    "title": "Reappoints Tom Najdzion to the Anti-Bias Task Force",
-   "category": "personnel",
+   "category": "board-seat",
    "townFiscalImpact": "No",
    "townTreatment": "described",
    "amount": null,
@@ -2756,10 +2756,10 @@
     "quote": "RESOLVED, that the Town Board hereby reappoints Tom Najdzion to the Town of Riverhead Anti-Bias Task Force to a one (1) year term, without compensation, to commence on April 1, 2026, and expires on April 1, 2027, and be it further RESOLVED, that the "
    },
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
-    "flag": "understated",
-    "evidence": "category"
+    "verdict": "No new cost \u2014 a seat on a board or committee",
+    "reason": "The resolution says the seat is unpaid.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": true,
@@ -2777,7 +2777,7 @@
    "numberSource": "printed",
    "seq": 34,
    "title": "Reappoints Connie Lassandro to the Anti-Bias Task Force",
-   "category": "personnel",
+   "category": "board-seat",
    "townFiscalImpact": "No",
    "townTreatment": "described",
    "amount": null,
@@ -2818,10 +2818,10 @@
     "quote": "RESOLVED, that the Town Board hereby reappoints Connie Lassandro to the Town of Riverhead Anti-Bias Task Force to a two (2) year term, without compensation, to commence on April 1, 2026, and expires on April 1, 2028, and be it further RESOLVED, that the "
    },
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
-    "flag": "understated",
-    "evidence": "category"
+    "verdict": "No new cost \u2014 a seat on a board or committee",
+    "reason": "The resolution says the seat is unpaid.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": true,
@@ -2839,7 +2839,7 @@
    "numberSource": "printed",
    "seq": 35,
    "title": "Appoints William Zalakar to the Business Advisory Committee",
-   "category": "personnel",
+   "category": "board-seat",
    "townFiscalImpact": "No",
    "townTreatment": "described",
    "amount": null,
@@ -2877,10 +2877,10 @@
     "quote": "RESOLVED that the Town Board hereby appoints William Zalakar as a member of the Town of Riverhead Small Business Advisory Committee, for a one (1) year term, effective as of April 1, 2026, and expires on March 31, 2027; and be it further RESOLVED, that the "
    },
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
-    "flag": "understated",
-    "evidence": "category"
+    "verdict": "No new cost \u2014 a seat on a board or committee",
+    "reason": "The resolution states no pay for the seat, and the January salary resolutions list none for this board.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": true,
@@ -2898,7 +2898,7 @@
    "numberSource": "printed",
    "seq": 36,
    "title": "Reappoints Martin Sendlewski to the Parking District Advisory Committee",
-   "category": "personnel",
+   "category": "board-seat",
    "townFiscalImpact": "No",
    "townTreatment": "described",
    "amount": null,
@@ -2936,10 +2936,10 @@
     "quote": "RESOLVED, that the Town Board hereby reappoints Martin Sendlewski to the Parking District Advisory Committee for a one (1) year term commencing April 1, 2026, and expires on March 31, 2027; and be it further RESOLVED that the "
    },
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
-    "flag": "understated",
-    "evidence": "category"
+    "verdict": "No new cost \u2014 a seat on a board or committee",
+    "reason": "The resolution states no pay for the seat, and the January salary resolutions list none for this board.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": true,
@@ -2985,7 +2985,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "Appointment to an unpaid advisory board, committee, or task force \u2014 no salary attached.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -3005,7 +3005,7 @@
    "numberSource": "printed",
    "seq": 38,
    "title": "Appoints Joe Oliver to the Parking District Advisory Committee",
-   "category": "personnel",
+   "category": "board-seat",
    "townFiscalImpact": "No",
    "townTreatment": "described",
    "amount": null,
@@ -3043,10 +3043,10 @@
     "quote": "RESOLVED, that the Town Board hereby reappoints Georgia Malone to the Parking District Advisory Committee for a one (1) year term, commencing April 1, 2026, and expires on March 31, 2027; and be it further RESOLVED, that the "
    },
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
-    "flag": "understated",
-    "evidence": "category"
+    "verdict": "No new cost \u2014 a seat on a board or committee",
+    "reason": "The resolution states no pay for the seat, and the January salary resolutions list none for this board.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": true,
@@ -3064,7 +3064,7 @@
    "numberSource": "printed",
    "seq": 39,
    "title": "Reappoints Ike Israel to the Parking District Advisory Commitee",
-   "category": "personnel",
+   "category": "board-seat",
    "townFiscalImpact": "No",
    "townTreatment": "described",
    "amount": null,
@@ -3102,10 +3102,10 @@
     "quote": "RESOLVED, that the Town Board hereby reappoints Ike Israel to the Parking District Advisory Committee for a one (1) year term commencing April 1, 2026, and expires on March 31, 2027; and be it further RESOLVED, that the "
    },
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
-    "flag": "understated",
-    "evidence": "category"
+    "verdict": "No new cost \u2014 a seat on a board or committee",
+    "reason": "The resolution states no pay for the seat, and the January salary resolutions list none for this board.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": true,
@@ -3123,7 +3123,7 @@
    "numberSource": "printed",
    "seq": 40,
    "title": "Appointes Georgia Malone to the Parking District Advisory Committee",
-   "category": "personnel",
+   "category": "board-seat",
    "townFiscalImpact": "No",
    "townTreatment": "described",
    "amount": null,
@@ -3162,10 +3162,10 @@
     "quote": "RESOLVED, that the Town Board hereby reappoints Georgia Malone to the Parking District Advisory Committee for a one (1) year term, commencing April 1, 2026, and expires on March 31, 20127; and be it further RESOLVED, that the "
    },
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
-    "flag": "understated",
-    "evidence": "category"
+    "verdict": "No new cost \u2014 a seat on a board or committee",
+    "reason": "The resolution states no pay for the seat, and the January salary resolutions list none for this board.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": true,
@@ -3183,7 +3183,7 @@
    "numberSource": "printed",
    "seq": 41,
    "title": "Appoints Peggy Kneski to the Parking District Advisory Committee",
-   "category": "personnel",
+   "category": "board-seat",
    "townFiscalImpact": "No",
    "townTreatment": "described",
    "amount": null,
@@ -3221,10 +3221,10 @@
     "quote": "RESOLVED, that the Town Board hereby appoints Peggy Kneski to the Parking District Advisory Committee for a two (2) year term, commencing April 1, 2026, and expires on March 31, 2028; and be it further RESOLVED, that the "
    },
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
-    "flag": "understated",
-    "evidence": "category"
+    "verdict": "No new cost \u2014 a seat on a board or committee",
+    "reason": "The resolution states no pay for the seat, and the January salary resolutions list none for this board.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": true,
@@ -3242,7 +3242,7 @@
    "numberSource": "printed",
    "seq": 42,
    "title": "Appoints Steve Armaral to the Parking District Advisory Committee",
-   "category": "personnel",
+   "category": "board-seat",
    "townFiscalImpact": "No",
    "townTreatment": "described",
    "amount": null,
@@ -3280,10 +3280,10 @@
     "quote": "RESOLVED, that the Town Board hereby reappoints Steve Armaral to the Parking District Advisory Committee for a two (2) year term, commencing April 1, 2026, and expires on March 31, 2028; and be it further RESOLVED, that the "
    },
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
-    "flag": "understated",
-    "evidence": "category"
+    "verdict": "No new cost \u2014 a seat on a board or committee",
+    "reason": "The resolution states no pay for the seat, and the January salary resolutions list none for this board.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": true,
@@ -3301,7 +3301,7 @@
    "numberSource": "printed",
    "seq": 43,
    "title": "Appoints Sean Kenna to the Parking District Advisory Committee",
-   "category": "personnel",
+   "category": "board-seat",
    "townFiscalImpact": "No",
    "townTreatment": "described",
    "amount": null,
@@ -3339,10 +3339,10 @@
     "quote": "RESOLVED, that the Town Board hereby appoints Sean Kenna to the Parking District Advisory Committee for a two (2) year term, commencing April 1, 2026, and expires on March 31, 2028; and be it further RESOLVED, that the "
    },
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
-    "flag": "understated",
-    "evidence": "category"
+    "verdict": "No new cost \u2014 a seat on a board or committee",
+    "reason": "The resolution states no pay for the seat, and the January salary resolutions list none for this board.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": true,
@@ -3360,7 +3360,7 @@
    "numberSource": "printed",
    "seq": 44,
    "title": "Appoints Connie Lassandro to the Parking District Advisory Committee",
-   "category": "personnel",
+   "category": "board-seat",
    "townFiscalImpact": "No",
    "townTreatment": "described",
    "amount": null,
@@ -3398,10 +3398,10 @@
     "quote": "RESOLVED, that the Town Board hereby appoints Connie Lassandro to the Parking District Advisory Committee for a one (1) year term, commencing April 1, 2026, and expires on March 31, 2027; and be it further RESOLVED, that the "
    },
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
-    "flag": "understated",
-    "evidence": "category"
+    "verdict": "No new cost \u2014 a seat on a board or committee",
+    "reason": "The resolution states no pay for the seat, and the January salary resolutions list none for this board.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": true,
@@ -3419,7 +3419,7 @@
    "numberSource": "printed",
    "seq": 45,
    "title": "Appoints Steve Siliato to the Parking District Advisory Committee",
-   "category": "personnel",
+   "category": "board-seat",
    "townFiscalImpact": "No",
    "townTreatment": "described",
    "amount": null,
@@ -3457,10 +3457,10 @@
     "quote": "RESOLVED, that the Town Board hereby appoints Steve Siliato to the Parking District Advisory Committee for a two (2) year term, commencing April 1, 2026, and expires on March 31, 2028; and be it further RESOLVED, that the "
    },
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
-    "flag": "understated",
-    "evidence": "category"
+    "verdict": "No new cost \u2014 a seat on a board or committee",
+    "reason": "The resolution states no pay for the seat, and the January salary resolutions list none for this board.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": true,
@@ -3729,7 +3729,7 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
+    "verdict": "Likely understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
     "flag": "understated",
     "evidence": "category"
@@ -3750,7 +3750,7 @@
    "numberSource": "printed",
    "seq": 51,
    "title": "Terminates LOA and Ratifies the Reappointment of Part-Time Police Officers",
-   "category": "personnel-out",
+   "category": "personnel",
    "townFiscalImpact": "Yes",
    "townTreatment": "absorbed",
    "amount": null,
@@ -3773,7 +3773,7 @@
       "role": "unspecified",
       "kind": "appropriation",
       "fund": "A01",
-      "name": "Grant or other Revenue Source: Appropriation Transfer (list account(s) and amoun",
+      "name": null,
       "amount": null,
       "createdHere": false
      }
@@ -3805,18 +3805,18 @@
     "effective": "2026-04-03",
     "through": null,
     "pay": {
-     "basis": "unpaid",
-     "amount": 0
+     "basis": "hourly",
+     "amount": 27.0
     },
     "partTime": true,
     "people": 3,
     "quote": "RESOLVED, that this unpaid leave of absence is terminated and the Town Board hereby ratifies the reappointment of Tyler Criscuolo, Gavin McIntyre and Ryan Ott effective April 3, 2026, and places them on Part-time active duty status at an hourly rate of pay of $27.00; and BE IT FURTHER RESOLVED, the "
    },
    "realistic": {
-    "verdict": "Actually a saving",
-    "reason": "A departure reduces payroll \u2014 the opposite of a cost.",
-    "flag": "saving",
-    "evidence": "category"
+    "verdict": "Real, recurring cost \u2014 paid from the yearly budget",
+    "reason": "Section G charges this to an appropriation account and names no fund-balance account. It is ongoing money in the yearly budget, paid for by taxes and the fund's other income, not a draw on savings.",
+    "flag": "recurring",
+    "evidence": "account-code"
    },
    "signoff": {
     "preparerDated": true,
@@ -3874,10 +3874,10 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A capital or debt item marked 'no fiscal impact' still moves money the Town must fund.",
-    "flag": "understated",
-    "evidence": "category"
+    "verdict": "An application \u2014 no money moves yet",
+    "reason": "The Town is applying for someone else\u2019s money. An award, and any share the Town has to pay, would take a later vote.",
+    "flag": "neutral",
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": true,
@@ -4069,7 +4069,7 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
+    "verdict": "Likely understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
     "flag": "understated",
     "evidence": "category"
@@ -4117,7 +4117,7 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
+    "verdict": "Likely understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
     "flag": "understated",
     "evidence": "category"
@@ -4212,10 +4212,10 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Understated \u2014 'absorbed by existing budget'",
-    "reason": "It commits capital or debt-service dollars, typically drawn from reserves, fund balance, or borrowing \u2014 not truly cost-free even if 'absorbed'.",
-    "flag": "reserve-draw",
-    "evidence": "category"
+    "verdict": "Real cost \u2014 charged to a budget line",
+    "reason": "Section G charges this to an appropriation account (;) and names no fund-balance account, so the Town's own form shows no draw on savings.",
+    "flag": "agrees",
+    "evidence": "account-code"
    },
    "signoff": {
     "preparerDated": true,
@@ -4261,7 +4261,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -4309,7 +4309,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -4357,7 +4357,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -4417,10 +4417,10 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
-    "flag": "fair",
-    "evidence": "category"
+    "verdict": "Understated \u2014 the resolution states a cost",
+    "reason": "The resolution approves borrowing up to $1,880,000, which later budgets would repay.",
+    "flag": "understated",
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": false,
@@ -4485,7 +4485,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -4551,10 +4551,10 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A capital or debt item marked 'no fiscal impact' still moves money the Town must fund.",
-    "flag": "understated",
-    "evidence": "category"
+    "verdict": "No cost yet \u2014 it calls a public hearing",
+    "reason": "This vote sets a hearing and commits no money. If the Town goes ahead, a later vote does.",
+    "flag": "fair",
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": true,
@@ -4600,7 +4600,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -4648,7 +4648,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -4696,7 +4696,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -4744,7 +4744,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -4792,7 +4792,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -4840,7 +4840,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -4909,7 +4909,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -4956,9 +4956,9 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Real, recurring cost",
-    "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
-    "flag": "reserve-draw",
+    "verdict": "Real cost \u2014 the Town says so",
+    "reason": "The Town answered \u201cYes\u201d, and this read agrees. The statement names no account, so it doesn\u2019t show whether this year\u2019s budget, savings or borrowing pays.",
+    "flag": "agrees",
     "evidence": "category"
    },
    "signoff": {
@@ -4977,7 +4977,7 @@
    "numberSource": "printed",
    "seq": 72,
    "title": "Authorize Supervisor to Execute Early Voting Polling Place Agreement with Suffolk County Board of Elections for Riverhead Town Hall",
-   "category": "appointment-volunteer",
+   "category": "procedural",
    "townFiscalImpact": "No",
    "townTreatment": "described",
    "amount": null,
@@ -5005,7 +5005,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "Appointment to an unpaid advisory board, committee, or task force \u2014 no salary attached.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -5077,10 +5077,10 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Real, recurring cost",
-    "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
-    "flag": "reserve-draw",
-    "evidence": "category"
+    "verdict": "Real cost \u2014 charged to a budget line",
+    "reason": "Section G charges this to an appropriation account (Prof Svcs - Engineering) and names no fund-balance account, so the Town's own form shows no draw on savings.",
+    "flag": "agrees",
+    "evidence": "account-code"
    },
    "signoff": {
     "preparerDated": false,
@@ -5132,10 +5132,10 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
-    "flag": "understated",
-    "evidence": "category"
+    "verdict": "Money coming in",
+    "reason": "The resolution has the Town accept money from someone else, and states no share for the Town to pay.",
+    "flag": "neutral",
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": false,
@@ -5180,7 +5180,7 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
+    "verdict": "Likely understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
     "flag": "understated",
     "evidence": "category"
@@ -5228,7 +5228,7 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
+    "verdict": "Likely understated \u2014 the form says 'no fiscal impact'",
     "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
     "flag": "understated",
     "evidence": "category"
@@ -5276,9 +5276,9 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Real, recurring cost",
-    "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
-    "flag": "reserve-draw",
+    "verdict": "Real cost \u2014 the Town says so",
+    "reason": "The Town answered \u201cYes\u201d, and this read agrees. The statement names no account, so it doesn\u2019t show whether this year\u2019s budget, savings or borrowing pays.",
+    "flag": "agrees",
     "evidence": "category"
    },
    "signoff": {
@@ -5343,9 +5343,9 @@
    "statedCost": 5000.0,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Real, recurring cost",
-    "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
-    "flag": "reserve-draw",
+    "verdict": "Real cost \u2014 the Town says so",
+    "reason": "The Town answered \u201cYes\u201d, and this read agrees. The statement names no account, so it doesn\u2019t show whether this year\u2019s budget, savings or borrowing pays.",
+    "flag": "agrees",
     "evidence": "category"
    },
    "signoff": {
@@ -5398,10 +5398,10 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Understated \u2014 the form says 'no fiscal impact'",
-    "reason": "A salary, contract, or fee item marked 'no fiscal impact' typically still moves money.",
-    "flag": "understated",
-    "evidence": "category"
+    "verdict": "Money coming in",
+    "reason": "The resolution has the Town accept money from someone else, and states no share for the Town to pay.",
+    "flag": "neutral",
+    "evidence": "resolution-text"
    },
    "signoff": {
     "preparerDated": false,
@@ -5454,7 +5454,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -5515,7 +5515,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -5576,7 +5576,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -5637,7 +5637,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -5692,7 +5692,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -5753,7 +5753,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -5814,7 +5814,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -5875,7 +5875,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -5930,7 +5930,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },
@@ -6032,9 +6032,9 @@
    "statedCost": null,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Understated \u2014 'absorbed by existing budget'",
-    "reason": "It commits capital or debt-service dollars, typically drawn from reserves, fund balance, or borrowing \u2014 not truly cost-free even if 'absorbed'.",
-    "flag": "reserve-draw",
+    "verdict": "Real cost \u2014 the Town says so",
+    "reason": "The Town answered \u201cYes\u201d, and this read agrees. The statement names no account, so it doesn\u2019t show whether this year\u2019s budget, savings or borrowing pays.",
+    "flag": "agrees",
     "evidence": "category"
    },
    "signoff": {
@@ -6135,9 +6135,9 @@
    "statedCost": 7500.0,
    "statementBelowTable": null,
    "realistic": {
-    "verdict": "Real, recurring cost",
-    "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
-    "flag": "reserve-draw",
+    "verdict": "Real cost \u2014 the Town says so",
+    "reason": "The Town answered \u201cYes\u201d, and this read agrees. The statement names no account, so it doesn\u2019t show whether this year\u2019s budget, savings or borrowing pays.",
+    "flag": "agrees",
     "evidence": "category"
    },
    "signoff": {
@@ -6189,105 +6189,9 @@
     "quote": "RESOLVED, that this Town Board rehires and sets salaries for various Call-In Recreation employees for the year 2026, effective as of March 17, 2026; and be it further, RESOLVED, that the salaries of the following list of Recreation employees of the Town of Riverhead for the year 2026 are hereby set as reflected in the "
    },
    "realistic": {
-    "verdict": "Real, recurring cost",
-    "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
-    "flag": "reserve-draw",
-    "evidence": "category"
-   },
-   "signoff": {
-    "preparerDated": true,
-    "accountingDated": false
-   },
-   "vote": {
-    "adopted": true,
-    "tag": "unanimous",
-    "ayes": null,
-    "nays": 0
-   }
-  },
-  {
-   "number": "2026-227",
-   "numberSource": "title",
-   "seq": 94,
-   "title": "Rehires and Sets Salaries for Various Call-In Recreation Personnel for 2026",
-   "category": "personnel",
-   "townFiscalImpact": "Yes",
-   "townTreatment": "absorbed",
-   "amount": null,
-   "funding": {
-    "source": null,
-    "sources": [],
-    "sourceText": ": : Various : :",
-    "fundCodes": [],
-    "funds": [],
-    "amount": null,
-    "accounts": [],
-    "fundBalanceAccounts": [],
-    "fundBalanceFunds": [],
-    "fundBalanceDraw": null,
-    "fundBalanceClasses": [],
-    "drawsFundBalance": false,
-    "matchRequired": null,
-    "matchPercent": null,
-    "reimbursementBasis": false,
-    "splitAcross": 0,
-    "createsAccounts": []
-   },
-   "statedAmounts": [],
-   "statedCost": null,
-   "statementBelowTable": null,
-   "realistic": {
-    "verdict": "Real, recurring cost",
-    "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
-    "flag": "reserve-draw",
-    "evidence": "category"
-   },
-   "signoff": {
-    "preparerDated": true,
-    "accountingDated": true
-   },
-   "vote": {
-    "adopted": true,
-    "tag": "unanimous",
-    "ayes": null,
-    "nays": 0
-   }
-  },
-  {
-   "number": "2026-227",
-   "numberSource": "title",
-   "seq": 95,
-   "title": "Rehires and Sets Salaries for Various Call-In Recreation Personnel for 2026",
-   "category": "personnel",
-   "townFiscalImpact": "Yes",
-   "townTreatment": "absorbed",
-   "amount": null,
-   "funding": {
-    "source": null,
-    "sources": [],
-    "sourceText": ": : Various : :",
-    "fundCodes": [],
-    "funds": [],
-    "amount": null,
-    "accounts": [],
-    "fundBalanceAccounts": [],
-    "fundBalanceFunds": [],
-    "fundBalanceDraw": null,
-    "fundBalanceClasses": [],
-    "drawsFundBalance": false,
-    "matchRequired": null,
-    "matchPercent": null,
-    "reimbursementBasis": false,
-    "splitAcross": 0,
-    "createsAccounts": []
-   },
-   "statedAmounts": [],
-   "statedCost": null,
-   "statementBelowTable": null,
-   "realistic": {
-    "verdict": "Real, recurring cost",
-    "reason": "A salary, raise, contract, or fee change that commits ongoing money.",
-    "flag": "reserve-draw",
+    "verdict": "Real cost \u2014 the Town says so",
+    "reason": "The Town answered \u201cYes\u201d, and this read agrees. The statement names no account, so it doesn\u2019t show whether this year\u2019s budget, savings or borrowing pays.",
+    "flag": "agrees",
     "evidence": "category"
    },
    "signoff": {
@@ -6304,7 +6208,7 @@
   {
    "number": "2026-254",
    "numberSource": "printed",
-   "seq": 96,
+   "seq": 94,
    "title": "Authorizes the Supervisor to Execute a Non-Binding, Project Scope Letter to PSEGLI for the redevelopment of 1129 West Main Street, Riverhead, New York, known as the \u201cPerkins Building\u201d",
    "category": "procedural",
    "townFiscalImpact": "No",
@@ -6334,7 +6238,7 @@
    "statementBelowTable": null,
    "realistic": {
     "verdict": "No direct cost",
-    "reason": "A procedural, permit, or administrative action with no direct levy cost identified.",
+    "reason": "The title names a procedural, permit or administrative step, and the resolution states no cost.",
     "flag": "fair",
     "evidence": "category"
    },

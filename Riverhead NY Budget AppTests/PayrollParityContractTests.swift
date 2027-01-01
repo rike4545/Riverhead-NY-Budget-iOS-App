@@ -34,16 +34,17 @@ struct PayrollParityContractTests {
 
     @Test func actualPayrollContractDecodesCompactWebSchema() throws {
         let json = #"""
-        {"count":1,"records":[{"y":2025,"n":"Example Employee","d":"Police","t":"Police Officer","c":"PBA","u":"PBA","r":100000,"o":25000,"g":130000,"f":"00123","k":[1000,2000,0,0,2000],"i":""}]}
+        {"count":1,"records":[{"y":2025,"n":"Example Employee","d":"Police","t":"Police Officer","c":"PBA","u":"PBA","r":100000,"o":25000,"g":130000,"w":"Example-Later Employee","k":[1000,2000,0,0,2000],"i":""}]}
         """#
         struct File: Decodable { let count: Int; let records: [Row] }
         struct Row: Decodable {
             let y: Int; let n: String; let d: String; let t: String; let c: String; let u: String
-            let r: Double; let o: Double; let g: Double; let f: String?; let k: [Double]?; let i: String?
+            let r: Double; let o: Double; let g: Double; let w: String?; let k: [Double]?; let i: String?
         }
         let decoded = try JSONDecoder().decode(File.self, from: Data(json.utf8))
         #expect(decoded.count == 1)
         #expect(decoded.records[0].g == 130_000)
+        #expect(decoded.records[0].w == "Example-Later Employee")
         #expect(decoded.records[0].g - decoded.records[0].r - decoded.records[0].o == 5_000)
     }
 

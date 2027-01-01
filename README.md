@@ -79,8 +79,8 @@ viewed tools.
 - **Officials & Accountability:** Town Board Scorecard, Campaign Donation Ethics,
   Candidate Watch, the candidates' proposals weighed for cost and benefit, how
   the Board was elected, Town Board votes, Procurement Watch, Employee Pay Lookup
-  (Newsday's data for 2019 to 2021; pay through 2025 is in Payroll) and Workforce
-  by Title.
+  (the same list as Payroll's: each person's yearly totals, and their jobs and kinds
+  of pay on request) and Workforce by Title.
 - **Budget Watching:** Program Budget, Budget Explainers, Budget Policy Insights,
   Contract Cost Increases, Contract Cost Estimator, Department Spending Forecast
   and Snow Removal Overtime.
@@ -128,6 +128,16 @@ website's menu on every pull request; [PARITY.md](PARITY.md) explains how.
 ## What's new
 
 ### December 2026
+- **Employee pay starts with yearly totals.** Each list has a name and what the Town paid
+  that person each year. "See details" opens their jobs, their full Town service and what
+  the pay was made of. Payroll file numbers are gone, and so are two older lookups of 2018
+  to 2023 pay, which showed them. The same list, now through 2025, opens in their place.
+- **Workforce Analytics** is worked out from the payroll records, through 2025. It had said
+  the Town paid $58.4 million in 2018 and $67.7 million in 2023, twice what the reports add
+  up to, and counted 802 people in 2023, when the Town paid 566.
+- **People who never left** no longer count as leaving. The reports write some names two
+  ways, such as with a new surname. Separation Pay looks at 235 departures, not 260, and no
+  longer says police overtime falls at the end of a career: three officers are too few to tell.
 - **Pay and Inflation** replaces Purchasing Power. It sets every salary beside what the
   same job paid in 2019, in today's dollars, and says which jobs buy less now and whether
   the Town is saving money by it. The old screen measured from the January 2018 list,
@@ -237,7 +247,6 @@ direct contact with the responsible government office —
   website reads them.
 - **New York State Board of Elections** campaign-finance filings, read live from
   data.ny.gov.
-- **Newsday's** gross-earnings data for 2019 to 2021, labelled as Newsday's.
 
 The website's pipeline builds the shared files once, and a daily job copies them
 here (`.github/workflows/sync-web-data.yml`). The website is the source of truth:
@@ -289,7 +298,7 @@ Riverhead NY Budget AppUITests/   UI tests
 PARITY.md                         How the app keeps up with the website's pages
 CLAUDE.md                         Working rules for Claude Code in this repository
 CONTEXT.md                        Where the work stands, for whoever picks it up next
-docs/                             Notes on adopting iOS 27
+docs/                             Notes on adopting iOS 27, and source files kept out of the app
 web/                              An early sketch of the website, not used
 output/, tmp/, *.csv, *.md        Working files from earlier analysis, not in the app
 ```

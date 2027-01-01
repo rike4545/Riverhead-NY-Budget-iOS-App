@@ -1378,7 +1378,7 @@
     "step": null,
     "kind": "manager",
     "scale": null,
-    "week": null,
+    "week": 35,
     "was": 59829.12,
     "list": 62867.55,
     "raised": null,
@@ -2873,7 +2873,7 @@
     "raise": null
    },
    {
-    "name": "LaPorte, Raymond",
+    "name": "Laporte, Raymond",
     "title": "Detective, grade III",
     "step": null,
     "kind": "police",
@@ -3233,7 +3233,7 @@
     "raise": "X.69"
    },
    {
-    "name": "Mcdermott, Patrick",
+    "name": "McDermott, Patrick",
     "title": "Detective Sergeant",
     "step": null,
     "kind": "police",
@@ -3245,7 +3245,7 @@
     "raise": null
    },
    {
-    "name": "Mcguire, Lauren",
+    "name": "McGuire, Lauren",
     "title": "Police Officer",
     "step": "Top step",
     "kind": "police",
@@ -5806,13 +5806,13 @@
    "step": null,
    "kind": "manager",
    "scale": null,
-   "week": null,
+   "week": 35,
    "pay": 59829.12,
    "then": 39487.5,
    "next": 62867.55,
    "note": null,
    "first": null,
-   "hired": null,
+   "hired": "2025",
    "began": null,
    "own": {
     "2026": 59829.12
@@ -6438,7 +6438,7 @@
     "pay": 115000.0,
     "same": true
    },
-   "hired": "2023",
+   "hired": "2023-11-13",
    "began": {
     "year": 2024,
     "pay": 115000.0,
@@ -10630,6 +10630,40 @@
    }
   },
   {
+   "name": "McDermott, Patrick",
+   "person": "mcdermott-patrick",
+   "title": "Detective Sergeant",
+   "step": null,
+   "kind": "police",
+   "scale": null,
+   "week": 40,
+   "pay": 192311.78,
+   "then": 150708.2,
+   "next": 200023.47,
+   "note": null,
+   "first": {
+    "year": 2019,
+    "pay": 124727.29,
+    "same": false
+   },
+   "hired": "2006-07-19",
+   "began": {
+    "year": 2009,
+    "pay": 74471.0,
+    "title": "Police Officer"
+   },
+   "own": {
+    "2019": 124727.29,
+    "2020": 135826.88,
+    "2021": 138543.42,
+    "2022": 143474.01,
+    "2023": 159148.76,
+    "2024": 172071.64,
+    "2025": 178954.51,
+    "2026": 192311.78
+   }
+  },
+  {
    "name": "McGarrity, Brian",
    "person": "mcgarrity-brian",
    "title": "Automotive Equipment Operator",
@@ -10646,6 +10680,37 @@
    "began": null,
    "own": {
     "2026": 58628.32
+   }
+  },
+  {
+   "name": "McGuire, Lauren",
+   "person": "mcguire-lauren",
+   "title": "Police Officer",
+   "step": "5th year",
+   "kind": "police",
+   "scale": null,
+   "week": 40,
+   "pay": 136733.86,
+   "then": 111315.7,
+   "next": 142361.38,
+   "note": null,
+   "first": {
+    "year": 2022,
+    "pay": 60899.19,
+    "same": false
+   },
+   "hired": "2021-04-12",
+   "began": {
+    "year": 2022,
+    "pay": 60899.19,
+    "title": "Police Officer"
+   },
+   "own": {
+    "2022": 60899.19,
+    "2023": 79565.61,
+    "2024": 96942.55,
+    "2025": 115138.6,
+    "2026": 136733.86
    }
   },
   {
@@ -10742,71 +10807,6 @@
    "own": {
     "2025": 56008.16,
     "2026": 59343.94
-   }
-  },
-  {
-   "name": "Mcdermott, Patrick",
-   "person": "mcdermott-patrick",
-   "title": "Detective Sergeant",
-   "step": null,
-   "kind": "police",
-   "scale": null,
-   "week": 40,
-   "pay": 192311.78,
-   "then": 150708.2,
-   "next": 200023.47,
-   "note": null,
-   "first": {
-    "year": 2019,
-    "pay": 124727.29,
-    "same": false
-   },
-   "hired": "2006-07-19",
-   "began": {
-    "year": 2009,
-    "pay": 74471.0,
-    "title": "Police Officer"
-   },
-   "own": {
-    "2019": 124727.29,
-    "2020": 135826.88,
-    "2021": 138543.42,
-    "2022": 143474.01,
-    "2023": 159148.76,
-    "2024": 172071.64,
-    "2025": 178954.51,
-    "2026": 192311.78
-   }
-  },
-  {
-   "name": "Mcguire, Lauren",
-   "person": "mcguire-lauren",
-   "title": "Police Officer",
-   "step": "5th year",
-   "kind": "police",
-   "scale": null,
-   "week": 40,
-   "pay": 136733.86,
-   "then": 111315.7,
-   "next": 142361.38,
-   "note": null,
-   "first": {
-    "year": 2022,
-    "pay": 60899.19,
-    "same": false
-   },
-   "hired": "2021-04-12",
-   "began": {
-    "year": 2022,
-    "pay": 60899.19,
-    "title": "Police Officer"
-   },
-   "own": {
-    "2022": 60899.19,
-    "2023": 79565.61,
-    "2024": 96942.55,
-    "2025": 115138.6,
-    "2026": 136733.86
    }
   },
   {
@@ -11642,7 +11642,7 @@
     "pay": 67000.0,
     "same": false
    },
-   "hired": "2012",
+   "hired": "2012-02-13",
    "began": {
     "year": 2021,
     "pay": 67000.0,
@@ -11760,7 +11760,7 @@
     "pay": 64692.32,
     "same": false
    },
-   "hired": "2000",
+   "hired": "2000-07-24",
    "began": {
     "year": 2009,
     "pay": 49394.73,
@@ -12107,7 +12107,7 @@
     "pay": 53103.2,
     "same": false
    },
-   "hired": "2023",
+   "hired": "2023-10-30",
    "began": {
     "year": 2024,
     "pay": 53103.2,
@@ -13043,7 +13043,7 @@
     "pay": 46623.78,
     "same": false
    },
-   "hired": "2022",
+   "hired": "2022-08-01",
    "began": {
     "year": 2023,
     "pay": 46623.78,
@@ -13133,7 +13133,7 @@
     "pay": 57669.36,
     "same": false
    },
-   "hired": "2017",
+   "hired": "2017-10-23",
    "began": {
     "year": 2018,
     "pay": 41088.76,
@@ -13673,7 +13673,7 @@
     "pay": 66166.97,
     "same": false
    },
-   "hired": "2016",
+   "hired": "2016-06-27",
    "began": {
     "year": 2024,
     "pay": 66166.97,
@@ -14143,7 +14143,7 @@
     "pay": 43181.34,
     "same": false
    },
-   "hired": "2018",
+   "hired": "2018-06-04",
    "began": {
     "year": 2019,
     "pay": 43181.34,

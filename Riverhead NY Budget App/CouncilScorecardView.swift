@@ -4674,9 +4674,9 @@ struct CouncilScorecardView: View {
                 )
             }
 
-            var employeeByDonorKey: [String: Employee] = [:]
-            for employee in EmployeeStore.shared.employees {
-                guard let key = payrollNameKey(employee.name) else { continue }
+            var employeeByDonorKey: [String: PayrollRow] = [:]
+            for employee in PayrollData.latestByPerson {
+                guard let key = payrollNameKey(employee.person) else { continue }
                 employeeByDonorKey[key] = employee
             }
             var newEmployeeDonorMatches: [EmployeeDonorMatch] = []
@@ -4697,9 +4697,9 @@ struct CouncilScorecardView: View {
                         if selfKeys.contains(key) { continue }
                         guard let amount = parseAmount(row.org_amt) else { continue }
                         let match = EmployeeDonorMatch(
-                            employeeName: employee.name,
-                            department: employee.department.isEmpty ? nil : employee.department,
-                            title: employee.jobTitle.isEmpty ? nil : employee.jobTitle,
+                            employeeName: employee.person,
+                            department: employee.d.flatMap { $0.isEmpty ? nil : $0 },
+                            title: employee.job.isEmpty ? nil : employee.job,
                             officialName: member.name,
                             committeeName: committeeNameByFilerID[fid] ?? fid,
                             electionYear: row.election_year ?? "",

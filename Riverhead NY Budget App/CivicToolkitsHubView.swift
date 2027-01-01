@@ -168,10 +168,10 @@ struct CivicToolkitsHubView: View {
 
                 toolRow(
                     title: "Employee Pay Lookup",
-                    subtitle: "Search Newsday's gross earnings data for Town employees (2019–2021). For current pay through 2025, see Payroll.",
+                    subtitle: "What the Town paid each person, by year, 2018 to 2025, with their jobs and kinds of pay on request.",
                     symbol: "person.text.rectangle",
                     tint: RiverheadTheme.brandNavy
-                ) { GrossEarningsNewsdayView() }
+                ) { NativePayrollExplorerView() }
 
                 toolRow(
                     title: "Workforce by Title",

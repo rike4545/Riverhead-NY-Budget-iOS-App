@@ -596,7 +596,7 @@ struct NativeUnifiedSearchView: View {
                 .foregroundStyle(RiverheadTheme.textPrimary)
                 .multilineTextAlignment(.leading)
 
-            Text(searchSnippet(entry.x, terms: RiverheadSearchScorer.findTerms(query)))
+            Text(searchSnippet(SearchResultLine.text(entry.x, kind: entry.t.rawValue, terms: RiverheadSearchScorer.findTerms(query)), terms: RiverheadSearchScorer.findTerms(query)))
                 .font(.caption)
                 .foregroundStyle(.muted)
                 .lineLimit(4)
@@ -729,7 +729,7 @@ struct NativeUnifiedSearchView: View {
                 Text(entry.n)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(RiverheadTheme.textPrimary)
-                Text(entry.x)
+                Text(SearchResultLine.text(entry.x, kind: entry.t.rawValue, terms: RiverheadSearchScorer.retrievalTerms(query)))
                     .font(.caption)
                     .foregroundStyle(.muted)
                     .lineLimit(3)
@@ -856,6 +856,25 @@ private extension View {
     func searchParityCard() -> some View {
         // Delegates to the shared card so every screen in the app matches.
         riverheadCard()
+    }
+}
+
+/// What a result says under a name. An employee's pay starts with the year's total. Their job, overtime or raise is there only
+/// when the search asked about it, as on the pay list itself. Every other record says all it has. The website's `resultLine`.
+enum SearchResultLine {
+    static func text(_ context: String, kind: String, terms: [String]) -> String {
+        guard kind == "payroll" || kind == "salary" else { return context }
+        let parts = context.components(separatedBy: " · ")
+        guard let total = parts.firstIndex(where: { $0.range(of: #"^20\d\d (gross pay|authorized salary)$"#, options: .regularExpression) != nil }) else { return context }
+        let job = asked(Array(parts[..<total]), terms)
+        let rest = asked(Array(parts[(total + 1)...]), terms)
+        return (job + [parts[total]] + rest).joined(separator: " · ")
+    }
+
+    /// The words of one side of the total, if a search word starts one of them.
+    private static func asked(_ side: [String], _ terms: [String]) -> [String] {
+        let words = side.joined(separator: " ").lowercased().split { !$0.isLetter && !$0.isNumber }
+        return terms.contains { term in words.contains { $0.hasPrefix(term) } } ? side : []
     }
 }
 

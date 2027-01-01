@@ -80,6 +80,8 @@ private struct PayrollPayComponent: Identifiable, Sendable {
 private struct PayrollParityRecord: Decodable, Identifiable, Sendable {
     let y: Int
     let n: String
+    /// The person's later name, on a year whose report writes it another way: an earlier surname, or no middle initial.
+    let w: String?
     let d: String
     let t: String
     let c: String
@@ -87,21 +89,16 @@ private struct PayrollParityRecord: Decodable, Identifiable, Sendable {
     let r: Double
     let o: Double
     let g: Double
-    let f: String?
     let k: [Double]?
     let i: String?
     let q: String?
     /// The payroll report's own title, where it is another job: the report gives the one on file when the Town made it.
     let x: String?
-    /// 1 for someone on a January salary list since 2009, whose jobs are all on the website's /job-history/.
+    /// 1 for someone whose jobs since 2009 are all on the website's /job-history/.
     let l: Int?
 
-    var id: String { "\(y)|\(f ?? n)|\(n)" }
-    var jobHistory: URL? {
-        var link = URLComponents(string: "https://rike4545.github.io/Riverhead-NY-Budget-Web-App/job-history/")
-        link?.queryItems = [URLQueryItem(name: "q", value: n)]
-        return l == 1 ? link?.url : nil
-    }
+    var id: String { "\(y)|\(n)" }
+    var person: String { w ?? n }
     var other: Double { rounded(g - r - o) }
     var titleSource: String? { PayrollFieldSource.title(flags: i, resolution: q) }
     var departmentSource: String? { PayrollFieldSource.department(flags: i) }
@@ -143,6 +140,70 @@ private struct PayrollParityRecord: Decodable, Identifiable, Sendable {
 
     private func rounded(_ value: Double) -> Double {
         (value * 100).rounded() / 100
+    }
+}
+
+/// One employee, with every year the Town paid them, newest first. The Town's reports write some names two ways, such as with
+/// a new surname, and those years are one person's.
+private struct PayrollPerson: Identifiable, Sendable {
+    let name: String
+    let years: [PayrollParityRecord]
+
+    var id: String { name }
+    /// The other ways the reports write the name.
+    var otherNames: [String] { Array(Set(years.map(\.n)).subtracting([name])).sorted() }
+    var hasTownService: Bool { years.contains { $0.l == 1 } }
+
+    func paid(in year: Int) -> PayrollParityRecord? { years.first { $0.y == year } }
+
+    static func all(in records: [PayrollParityRecord]) -> [PayrollPerson] {
+        Dictionary(grouping: records, by: \.person).map { name, rows in
+            PayrollPerson(name: name, years: rows.sorted { $0.y > $1.y })
+        }
+    }
+}
+
+/// Every job someone has held since 2009, with its dates and votes, on the website.
+private func townServiceURL(_ name: String) -> URL? {
+    var link = URLComponents(string: "https://rike4545.github.io/Riverhead-NY-Budget-Web-App/job-history/")
+    link?.queryItems = [URLQueryItem(name: "q", value: name)]
+    return link?.url
+}
+
+private struct TownServiceLink: View {
+    let name: String
+    var title = "Full Town service since 2009"
+
+    var body: some View {
+        if let url = townServiceURL(name) {
+            NavigationLink {
+                WebContentView(url: url, title: "Town service")
+            } label: {
+                Label(title, systemImage: "person.text.rectangle")
+            }
+        }
+    }
+}
+
+/// The figures that come first in a list of people, with everything else about the person behind "See details". New York law
+/// makes a public employee's name, title and pay public; leaving the rest until it is asked for is a courtesy to them.
+private struct DetailsOnRequest<Figures: View, Details: View>: View {
+    @ViewBuilder let figures: Figures
+    @ViewBuilder let details: Details
+    @State private var isOpen = false
+
+    var body: some View {
+        DisclosureGroup(isExpanded: $isOpen) {
+            details
+        } label: {
+            VStack(alignment: .leading, spacing: 4) {
+                figures
+                Text(isOpen ? "Hide details" : "See details")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(RiverheadTheme.accent)
+            }
+            .padding(.vertical, 2)
+        }
     }
 }
 
@@ -242,6 +303,16 @@ private struct SalaryRaiseRecord: Decodable, Identifiable, Sendable {
     var id: String { "\(name)|\(title2026)|\(group)" }
     /// "Promotion", "New title" or "Transfer", for a change of job.
     var move: String? { promoted == true ? "Promotion" : how == "reclassified" ? "New title" : how == "transferred" ? "Transfer" : nil }
+    /// ", +4.2%", or nothing where there is no percentage.
+    var percentWords: String {
+        raisePct.map { ", \($0 > 0 ? "+" : "")\($0.formatted(.number.precision(.fractionLength(1))))%" } ?? ""
+    }
+    /// "Promoted January 5, 2026, by Resolution 2026-1", from the vote behind a change of job.
+    var changeWords: String? {
+        guard let how, let changed, let resolution else { return nil }
+        let did = how == "reclassified" ? "Job reclassified" : how.capitalized
+        return "\(did) \(longDate(changed)), by Resolution \(resolution)"
+    }
 }
 
 // MARK: - Hub
@@ -251,6 +322,7 @@ struct NativePayrollParityView: View {
     private let seeThroughNYSearch = URL(string: "https://www.seethroughny.net/payrolls/towns")!
     private let seeThroughNYNotes = URL(string: "https://www.seethroughny.net/data-notes/municipal/")!
     private let titlesAndPromotions = URL(string: "https://rike4545.github.io/Riverhead-NY-Budget-Web-App/job-history/")!
+    private let privacyRules = URL(string: "https://rike4545.github.io/Riverhead-NY-Budget-Web-App/payroll/#privacy")!
 
     var body: some View {
         List {
@@ -270,7 +342,7 @@ struct NativePayrollParityView: View {
                 NavigationLink {
                     NativePayrollExplorerView()
                 } label: {
-                    payrollRow("Employees & Pay", "Actual earnings · 2018–2025", "person.text.rectangle.fill")
+                    payrollRow("Employees & Pay", "What the Town paid each person, by year · 2018–2025", "person.text.rectangle.fill")
                 }
 
                 NavigationLink {
@@ -318,6 +390,19 @@ struct NativePayrollParityView: View {
                 }
             }
 
+            // The website's /payroll/#privacy, in short.
+            Section("What’s public, and what we leave out") {
+                Text("New York’s Freedom of Information Law makes a public employee’s name, title and pay public. It also protects personal details. So each list starts with what the Town paid, and the rest opens when you choose “See details.” Home addresses, phone numbers, payroll file numbers and anything medical are left out.")
+                    .font(.caption)
+                    .foregroundStyle(.muted)
+                    .padding(.vertical, 2)
+                NavigationLink {
+                    WebContentView(url: privacyRules, title: "What’s public")
+                } label: {
+                    Label("What the law says, and how to ask for a correction", systemImage: "hand.raised.fill")
+                }
+            }
+
             // The same note as the website's /payroll/#seethroughny. Link only: no figure of SeeThroughNY's is copied.
             Section("Another place to look up public pay") {
                 VStack(alignment: .leading, spacing: 6) {
@@ -361,224 +446,92 @@ struct NativePayrollParityView: View {
 // MARK: - Actual earnings
 
 private enum PayrollActualSort: String, CaseIterable, Identifiable {
-    case gross = "Gross pay"
+    case total = "Total pay"
     case overtime = "Overtime"
-    case regular = "Regular pay"
     case name = "Name"
     var id: String { rawValue }
 }
 
+/// A union or group code in words, as the website has it. The published labels cover the unions; the rest aren't unions.
+private func groupName(_ code: String, _ unionLabels: [String: String]) -> String {
+    if let label = unionLabels[code], !label.isEmpty { return label }
+    return ["NON": "Not in a union", "APT": "Appointed", "CON": "Individual contract", "": "Not in the report"][code] ?? code
+}
+
+/// What the Town paid each person, by year, in two steps. The list has only the totals. "See details" opens the person's Town
+/// service and what each year's pay was made of. The website's Employees & Pay works the same way.
 @MainActor
-private struct NativePayrollExplorerView: View {
-    @State private var records: [PayrollParityRecord] = []
+struct NativePayrollExplorerView: View {
+    @State private var people: [PayrollPerson] = []
+    /// Newest first.
+    @State private var years: [Int] = []
     @State private var unionLabels: [String: String] = [:]
     @State private var exportNote: String?
     @State private var exportSource: PayrollRecordsDocument.Citation?
     @State private var otherPayLegend: String?
     @State private var isLoading = true
     @State private var errorMessage: String?
-    @State private var selectedYear: Int? = 2025
+    @State private var selectedYear: Int?
     @State private var selectedUnion = "All"
     @State private var selectedDepartment = "All"
-    @State private var sort: PayrollActualSort = .gross
+    @State private var sort: PayrollActualSort = .total
     @State private var searchText = ""
 
-    private var years: [Int] { Array(Set(records.map(\.y))).sorted() }
-    private var latestYear: Int? { years.last }
+    private var query: String { searchText.trimmingCharacters(in: .whitespacesAndNewlines) }
+    /// The year the summary is for, and the one "Total pay" and "Overtime" sort by.
+    private var shownYear: Int { selectedYear ?? years.first ?? 2025 }
+    private var isEveryone: Bool { selectedUnion == "All" && selectedDepartment == "All" && query.isEmpty }
 
-    private var yearScopedRows: [PayrollParityRecord] {
-        records.filter { row in
-            selectedYear.map { row.y == $0 } ?? true
-        }
+    private func matches(_ row: PayrollParityRecord, of person: PayrollPerson, query: String) -> Bool {
+        if let selectedYear, row.y != selectedYear { return false }
+        if selectedUnion != "All" && row.u != selectedUnion { return false }
+        if selectedDepartment != "All" && row.d != selectedDepartment { return false }
+        return query.isEmpty || "\(person.name) \(row.n) \(row.t) \(row.d)".localizedCaseInsensitiveContains(query)
     }
 
-    private var unions: [String] {
-        Array(Set(yearScopedRows.map(\.u).filter { !$0.isEmpty })).sorted()
-    }
-
-    private var departments: [String] {
-        Array(Set(yearScopedRows.map(\.d).filter { !$0.isEmpty })).sorted()
-    }
-
-    private var filtered: [PayrollParityRecord] {
-        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        let queryDigits = query.filter(\.isNumber)
-
-        var rows = yearScopedRows.filter { row in
-            if selectedUnion != "All" && row.u != selectedUnion { return false }
-            if selectedDepartment != "All" && row.d != selectedDepartment { return false }
-            guard !query.isEmpty else { return true }
-
-            let haystack = "\(row.n) \(row.t) \(row.d)".lowercased()
-            if haystack.contains(query) { return true }
-
-            guard !queryDigits.isEmpty,
-                  let fileNumber = row.f?.filter(\.isNumber),
-                  !fileNumber.isEmpty else { return false }
-            let left = trimLeadingZeros(fileNumber)
-            let right = trimLeadingZeros(queryDigits)
-            return fileNumber == queryDigits
-                || fileNumber == String(repeating: "0", count: max(0, fileNumber.count - queryDigits.count)) + queryDigits
-                || left == right
+    /// A search or a filter picks people by any year they match, or by the year chosen. Every total in view then shows.
+    private var found: [PayrollPerson] {
+        let words = query
+        let list = people.filter { person in person.years.contains { matches($0, of: person, query: words) } }
+        guard sort != .name else { return list }
+        let year = shownYear, byOvertime = sort == .overtime
+        // Someone the Town didn't pay that year goes last.
+        func figure(_ person: PayrollPerson) -> Double {
+            guard let row = person.paid(in: year) else { return -Double.infinity }
+            return byOvertime ? row.o : row.g
         }
-
-        rows.sort {
-            switch sort {
-            case .gross: return $0.g > $1.g
-            case .overtime: return $0.o > $1.o
-            case .regular: return $0.r > $1.r
-            case .name: return $0.n.localizedCaseInsensitiveCompare($1.n) == .orderedAscending
-            }
+        let ranked: [(person: PayrollPerson, figure: Double)] = list.map { ($0, figure($0)) }
+        let sorted = ranked.sorted { first, second in
+            if first.figure == second.figure { return first.person.name < second.person.name }
+            return first.figure > second.figure
         }
-        return rows
-    }
-
-    /// Totals over the filtered rows, computed once per render. `filtered`
-    /// filters and sorts up to every payroll record, so reading it once per
-    /// figure (as the summary used to, about ten times) made typing in search lag.
-    private struct Stats {
-        let totalGross: Double
-        let totalOvertime: Double
-        let averageGross: Double
-        let medianGross: Double
-        let currentHeadcount: Int
-        let formerHeadcount: Int
-
-        init(rows: [PayrollParityRecord], latestYear: Int?) {
-            totalGross = rows.reduce(0) { $0 + $1.g }
-            totalOvertime = rows.reduce(0) { $0 + $1.o }
-            averageGross = rows.isEmpty ? 0 : totalGross / Double(rows.count)
-            let values = rows.map(\.g).sorted()
-            if values.isEmpty {
-                medianGross = 0
-            } else {
-                let middle = values.count / 2
-                medianGross = values.count.isMultiple(of: 2) ? (values[middle - 1] + values[middle]) / 2 : values[middle]
-            }
-            let current = latestYear.map { year in Set(rows.filter { $0.y == year }.map(\.n)).count } ?? 0
-            currentHeadcount = current
-            formerHeadcount = max(0, Set(rows.map(\.n)).count - current)
-        }
+        return sorted.map { $0.person }
     }
 
     var body: some View {
-        let rows = filtered
-        let stats = Stats(rows: rows, latestYear: latestYear)
+        let list = found
         List {
             if isLoading {
-                Section { ProgressView("Loading canonical payroll records…") }
+                Section { ProgressView("Loading the payroll records…") }
             }
             if let errorMessage {
                 Section { Text(errorMessage).foregroundStyle(.inkRed).font(.footnote) }
             }
-
-            if !records.isEmpty {
-                Section("Summary") {
-                    if selectedYear == nil {
-                        stat("Current employees (\(latestYear.map(String.init) ?? "latest"))", "\(stats.currentHeadcount)")
-                        stat("Former employees", "\(stats.formerHeadcount)")
-                        stat("Employee-year records", "\(rows.count)")
-                    } else {
-                        stat("Employees actually paid", "\(rows.count)")
-                        stat("Average gross pay", money(stats.averageGross))
-                        stat("Median gross pay", money(stats.medianGross))
-                    }
-                    stat("Total gross pay", money(stats.totalGross))
-                    stat("Total overtime", money(stats.totalOvertime))
+            if !people.isEmpty {
+                Section {
+                    Text("This is what the Town paid each person, by year: base pay, overtime and everything else, before taxes. Choose “See details” for their jobs, their dates and what the pay was made of.")
+                        .font(.subheadline)
                 }
-
-                Section("Filters") {
-                    Picker("Year", selection: $selectedYear) {
-                        Text("All years").tag(nil as Int?)
-                        ForEach(years.reversed(), id: \.self) { year in
-                            Text(String(year)).tag(year as Int?)
-                        }
-                    }
-                    Picker("Union / group", selection: $selectedUnion) {
-                        Text("All").tag("All")
-                        ForEach(unions, id: \.self) { Text(verbatim: unionDisplay($0)).tag($0) }
-                    }
-                    Picker("Department", selection: $selectedDepartment) {
-                        Text("All").tag("All")
-                        ForEach(departments, id: \.self) { Text($0).tag($0) }
-                    }
-                    Picker("Sort", selection: $sort) {
-                        ForEach(PayrollActualSort.allCases) { Text($0.rawValue).tag($0) }
-                    }
-                }
-
-                Section("Employees") {
-                    ForEach(rows) { row in
-                        NavigationLink {
-                            NativePayrollRecordDetailView(row: row, groupLabel: unionDisplay(row.u))
-                        } label: {
-                            VStack(alignment: .leading, spacing: 4) {
-                                HStack(alignment: .firstTextBaseline) {
-                                    Text(row.n).font(.subheadline.weight(.semibold))
-                                    Spacer(minLength: 8)
-                                    if selectedYear == nil {
-                                        Text(String(row.y)).font(.caption2).foregroundStyle(.muted)
-                                    }
-                                }
-                                if !row.t.isEmpty {
-                                    Text(verbatim: row.markedTitle)
-                                        .font(.caption).foregroundStyle(.muted)
-                                }
-                                HStack {
-                                    Text("Gross \(money(row.g))")
-                                    Spacer()
-                                    if row.o != 0 { Text("OT \(money(row.o))") }
-                                }
-                                .font(.caption2.monospacedDigit())
-                                .foregroundStyle(.muted)
-                            }
-                            .padding(.vertical, 2)
-                        }
-                    }
-                }
-
-                if exportNote != nil || exportSource != nil {
-                    Section("What this export contains") {
-                        if let exportNote {
-                            Text(verbatim: exportNote)
-                                .font(.caption)
-                                .foregroundStyle(.muted)
-                        }
-                        if let exportSource {
-                            if let url = URL(string: exportSource.url) {
-                                Link(destination: url) {
-                                    Text(verbatim: exportSource.title)
-                                        .font(.caption)
-                                }
-                            } else {
-                                Text(verbatim: exportSource.title)
-                                    .font(.caption)
-                                    .foregroundStyle(.muted)
-                            }
-                        }
-                    }
-                }
-
-                Section("Record notes") {
-                    Text("Regular is base salary or wages. Overtime is premium pay for extra hours. Other pay is gross minus regular minus overtime and can include longevity, holiday or shift differential, stipends, retroactive pay, and leave or termination buy-outs. A title is the job held that year, and someone who changed jobs during it has both. The Town’s payroll report has titles and departments only from 2022 on, and gives the title on file when the report was made. So a title marked ‘Jan. list’ is from the salary list the Town Board adopted that January, and one marked ‘Res.’ from the resolution with that number: a promotion or new job later in the year, or someone the list leaves out, such as a lifeguard. A field marked ‘carried’ is from the person’s other years, where the record supports it. Where nothing settles a title, it is blank.")
-                        .font(.caption)
-                        .foregroundStyle(.muted)
-
-                    if let otherPayLegend {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Other pay, as the published export defines it")
-                                .font(.caption2.weight(.semibold))
-                            Text(verbatim: otherPayLegend)
-                                .font(.caption2)
-                                .foregroundStyle(.muted)
-                        }
-                    }
-                }
+                summary(of: list)
+                filters
+                employees(list)
+                exportNotes
+                recordNotes
             }
         }
         .listStyle(.insetGrouped)
         .navigationTitle("Employees & Pay")
-        .searchable(text: $searchText, prompt: "Name, title, department, or file #")
+        .searchable(text: $searchText, prompt: "Name, title or department")
         .task { await load() }
         .onChange(of: selectedYear) { _, _ in
             selectedUnion = "All"
@@ -586,44 +539,135 @@ private struct NativePayrollExplorerView: View {
         }
     }
 
+    @ViewBuilder
+    private func summary(of list: [PayrollPerson]) -> some View {
+        let year = shownYear
+        let words = query
+        let paid = list.compactMap { person in person.years.first { $0.y == year && matches($0, of: person, query: words) } }
+        Section("In \(String(year))") {
+            stat("People paid", paid.count.formatted())
+            stat("Total pay", money(paid.reduce(0) { $0 + $1.g }))
+            stat("Total overtime", money(paid.reduce(0) { $0 + $1.o }))
+            if isEveryone && !paid.isEmpty {
+                stat("Average pay", money(paid.reduce(0) { $0 + $1.g } / Double(paid.count)))
+                stat("Median pay", money(median(paid.map(\.g))))
+            }
+        }
+    }
+
+    private var filters: some View {
+        let rows = people.flatMap(\.years).filter { row in selectedYear.map { $0 == row.y } ?? true }
+        let unions = Set(rows.map(\.u)).filter { !$0.isEmpty }.sorted()
+        let departments = Set(rows.map(\.d)).filter { !$0.isEmpty }.sorted()
+        return Section("Filters") {
+            Picker("Year", selection: $selectedYear) {
+                Text("All years").tag(nil as Int?)
+                ForEach(years, id: \.self) { Text(String($0)).tag($0 as Int?) }
+            }
+            Picker("Union or group", selection: $selectedUnion) {
+                Text("All").tag("All")
+                ForEach(unions, id: \.self) { Text(verbatim: groupName($0, unionLabels)).tag($0) }
+            }
+            Picker("Department", selection: $selectedDepartment) {
+                Text("All").tag("All")
+                ForEach(departments, id: \.self) { Text(verbatim: $0).tag($0) }
+            }
+            Picker("Sort", selection: $sort) {
+                ForEach(PayrollActualSort.allCases) { Text($0.rawValue).tag($0) }
+            }
+        }
+    }
+
+    private func employees(_ list: [PayrollPerson]) -> some View {
+        let columns = selectedYear.map { [$0] } ?? years
+        return Section(list.count == 1 ? "1 person" : "\(list.count.formatted()) people") {
+            if list.isEmpty {
+                Text("No one matches.").foregroundStyle(.muted)
+            }
+            ForEach(list) { person in
+                NavigationLink {
+                    NativePayrollPersonView(person: person, openYear: selectedYear, unionLabels: unionLabels)
+                } label: {
+                    PayrollPersonRow(person: person, years: columns, overtimeYear: sort == .overtime ? shownYear : nil)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var exportNotes: some View {
+        if exportNote != nil || exportSource != nil {
+            Section("What this export contains") {
+                if let exportNote {
+                    Text(verbatim: exportNote)
+                        .font(.caption)
+                        .foregroundStyle(.muted)
+                }
+                if let exportSource {
+                    if let url = URL(string: exportSource.url) {
+                        Link(destination: url) {
+                            Text(verbatim: exportSource.title)
+                                .font(.caption)
+                        }
+                    } else {
+                        Text(verbatim: exportSource.title)
+                            .font(.caption)
+                            .foregroundStyle(.muted)
+                    }
+                }
+            }
+        }
+    }
+
+    private var recordNotes: some View {
+        Section("Record notes") {
+            Text("Regular is base salary or wages. Overtime is premium pay for extra hours. Other pay is gross minus regular minus overtime and can include longevity, holiday or shift differential, stipends, retroactive pay, and leave or termination buy-outs. A title is the job held that year, and someone who changed jobs during it has both. The Town’s payroll report has titles and departments only from 2022 on, and gives the title on file when the report was made. So a title marked ‘Jan. list’ is from the salary list the Town Board adopted that January, and one marked ‘Res.’ from the resolution with that number: a promotion or new job later in the year, or someone the list leaves out, such as a lifeguard. A field marked ‘carried’ is from the person’s other years, where the record supports it. Where nothing settles a title, it is blank.")
+                .font(.caption)
+                .foregroundStyle(.muted)
+            Text("Someone whose name the reports write two ways, such as with a new surname, has one row.")
+                .font(.caption)
+                .foregroundStyle(.muted)
+
+            if let otherPayLegend {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Other pay, as the published export defines it")
+                        .font(.caption2.weight(.semibold))
+                    Text(verbatim: otherPayLegend)
+                        .font(.caption2)
+                        .foregroundStyle(.muted)
+                }
+            }
+        }
+    }
+
     private func load() async {
-        guard records.isEmpty else { return }
+        guard people.isEmpty else { return }
         do {
             let document: PayrollRecordsDocument = try await PayrollParityDataClient.load("payroll/records.json")
-            records = document.records
             adopt(document)
-            selectedYear = years.last
-            isLoading = false
         } catch {
             if let bundled = await Task.detached(priority: .userInitiated, operation: { Self.loadBundledPayroll() }).value {
-                records = bundled.records
                 adopt(bundled)
-                selectedYear = years.last
                 errorMessage = "Using the bundled payroll snapshot because the current web record could not be reached."
             } else {
                 errorMessage = "Could not load the canonical payroll records. \(error.localizedDescription)"
             }
-            isLoading = false
         }
+        isLoading = false
     }
 
-    /// All three are optional in the payload: an older bundled snapshot can
+    /// The labels, note and source are optional in the payload: an older bundled snapshot can
     /// predate them, and a required field the snapshot lacks would throw in
     /// loadBundledPayroll's `try?` and take the whole offline path down
     /// silently. Absent simply means the screen shows codes and no caveat.
     private func adopt(_ document: PayrollRecordsDocument) {
+        people = PayrollPerson.all(in: document.records)
+            .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+        years = Set(document.records.map(\.y)).sorted(by: >)
         unionLabels = document.unionLabels ?? [:]
         exportNote = document.note
         exportSource = document.source
         otherPayLegend = document.fields?["k"]
-    }
-
-    /// "PBA" means nothing to a resident; the web page shows "Police
-    /// Benevolent Association". Falls back to the raw code, which is what the
-    /// web page does for a code its map does not cover.
-    private func unionDisplay(_ code: String) -> String {
-        guard let label = unionLabels[code], !label.isEmpty else { return code }
-        return "\(code) — \(label)"
     }
 
     /// Decodes the ~840 KB bundled snapshot; called off the main thread.
@@ -633,9 +677,10 @@ private struct NativePayrollExplorerView: View {
         return try? JSONDecoder().decode(PayrollRecordsDocument.self, from: data)
     }
 
-    private func trimLeadingZeros(_ value: String) -> String {
-        let trimmed = value.drop(while: { $0 == "0" })
-        return trimmed.isEmpty ? "0" : String(trimmed)
+    private func median(_ values: [Double]) -> Double {
+        let sorted = values.sorted(), middle = sorted.count / 2
+        guard !sorted.isEmpty else { return 0 }
+        return sorted.count.isMultiple(of: 2) ? (sorted[middle - 1] + sorted[middle]) / 2 : sorted[middle]
     }
 
     private func stat(_ label: String, _ value: String) -> some View {
@@ -643,65 +688,129 @@ private struct NativePayrollExplorerView: View {
     }
 }
 
-private struct NativePayrollRecordDetailView: View {
-    let row: PayrollParityRecord
-    /// Already resolved by the list, which holds the published label map.
-    let groupLabel: String
+/// Someone's name and what the Town paid them each year, newest first.
+private struct PayrollPersonRow: View {
+    let person: PayrollPerson
+    let years: [Int]
+    /// Set when the list is sorted by overtime, which is part of that year's total.
+    let overtimeYear: Int?
+    @ScaledMetric(relativeTo: .caption) private var cell: CGFloat = 72
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(verbatim: person.name).font(.subheadline.weight(.semibold))
+                Spacer(minLength: 8)
+                Text("See details")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(RiverheadTheme.accent)
+            }
+            if let overtimeYear {
+                Text("Overtime in \(String(overtimeYear)): \(money(person.paid(in: overtimeYear)?.o ?? 0))")
+                    .font(.caption.monospacedDigit().weight(.semibold))
+            }
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: cell), spacing: 8, alignment: .leading)], alignment: .leading, spacing: 4) {
+                ForEach(years, id: \.self) { year in
+                    let paid = person.paid(in: year)
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(String(year))
+                            .font(.caption2)
+                            .foregroundStyle(.muted)
+                        Text(paid.map { money($0.g) } ?? "—")
+                            .font(.caption.monospacedDigit())
+                            .accessibilityLabel(paid.map { money($0.g) } ?? "not paid")
+                    }
+                }
+            }
+        }
+        .padding(.vertical, 2)
+    }
+}
+
+/// "See details": someone's Town service, then what each year's pay was made of.
+@MainActor
+private struct NativePayrollPersonView: View {
+    let person: PayrollPerson
+    let unionLabels: [String: String]
+    @State private var openYears: Set<Int>
+
+    init(person: PayrollPerson, openYear: Int?, unionLabels: [String: String]) {
+        self.person = person
+        self.unionLabels = unionLabels
+        _openYears = State(initialValue: Set([openYear ?? person.years.first?.y].compactMap { $0 }))
+    }
+
+    private var hasMarks: Bool { person.years.contains { $0.titleSource != nil || $0.departmentSource != nil } }
 
     var body: some View {
         List {
-            Section("Employee") {
-                LabeledContent("Name", value: row.n)
-                LabeledContent("Year", value: String(row.y))
-                if let file = row.f, !file.isEmpty { LabeledContent("Payroll file #", value: file) }
-                if !row.t.isEmpty { LabeledContent("Title", value: row.markedTitle) }
-                if let onFile = row.x { LabeledContent("Title in the payroll report", value: onFile) }
-                if !row.d.isEmpty { LabeledContent("Department", value: row.markedDepartment) }
-                if !row.u.isEmpty { LabeledContent("Group", value: groupLabel) }
-            }
-
-            Section("Actual pay") {
-                LabeledContent("Regular", value: money(row.r))
-                LabeledContent("Overtime", value: money(row.o))
-                LabeledContent("Other pay", value: money(row.other))
-                LabeledContent("Gross pay", value: money(row.g))
-            }
-
-            if !row.otherComponents.isEmpty {
-                // SwiftUI has no Section(_ titleKey:, content:, footer:) — a string
-                // title and a footer are mutually exclusive in the shorthand, so
-                // the title has to move into an explicit header closure.
-                Section {
-                    ForEach(row.otherComponents) { component in
-                        LabeledContent(component.label, value: money(component.amount))
-                    }
-                } header: {
-                    Text("Other pay breakdown")
-                } footer: {
-                    Text("The named components plus any residual ‘Other pay & adjustments’ reconcile to gross minus regular minus overtime.")
+            Section("Town service") {
+                if person.hasTownService {
+                    TownServiceLink(name: person.name, title: "Every job since 2009, with its dates and votes")
+                } else {
+                    Text("The Town Board’s staff lists and votes since 2009 give no job history for this person, as for most summer, recreation and appointed-board members. The job payroll had them in is under each year below.")
+                        .font(.caption)
+                        .foregroundStyle(.muted)
                 }
-            }
-
-            if row.titleSource != nil || row.departmentSource != nil {
-                Section("Where the title and department come from") {
-                    Text(verbatim: "What is marked above isn’t from the Town’s payroll report for \(row.y). ‘Jan. list’ is the salary list the Town Board adopted that January. ‘Res.’ is the number of the Board resolution that names the job. A field marked ‘carried’ is from the person’s other years, where the record supports it.\(row.x == nil ? "" : " The report gives another title: the one on file when the Town made it.")")
+                if !person.otherNames.isEmpty {
+                    Text("Also in the records as \(person.otherNames.joined(separator: "; ")).")
                         .font(.caption)
                         .foregroundStyle(.muted)
                 }
             }
 
-            if let url = row.jobHistory {
-                Section {
-                    NavigationLink {
-                        WebContentView(url: url, title: "Titles and promotions")
+            Section("What each year’s pay was made of") {
+                ForEach(person.years) { row in
+                    DisclosureGroup(isExpanded: isOpen(row.y)) {
+                        parts(of: row)
                     } label: {
-                        Label("Every job held since 2009", systemImage: "person.text.rectangle")
+                        HStack(alignment: .firstTextBaseline) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(String(row.y)).font(.subheadline.weight(.semibold))
+                                Text(verbatim: row.t.isEmpty ? "Job not on record" : row.t)
+                                    .font(.caption)
+                                    .foregroundStyle(.muted)
+                            }
+                            Spacer(minLength: 8)
+                            Text(money(row.g)).font(.subheadline.monospacedDigit().weight(.semibold))
+                        }
                     }
                 }
             }
+
+            if hasMarks {
+                Section("Where the titles and departments come from") {
+                    Text("What is marked isn’t from the Town’s payroll report for that year. ‘Jan. list’ is the salary list the Town Board adopted that January. ‘Res.’ is the number of the Board resolution that names the job. A field marked ‘carried’ is from the person’s other years, where the record supports it. Where the report gives another title, it is the one on file when the Town made it.")
+                        .font(.caption)
+                        .foregroundStyle(.muted)
+                }
+            }
         }
-        .navigationTitle(row.n)
+        .navigationTitle(person.name)
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    @ViewBuilder
+    private func parts(of row: PayrollParityRecord) -> some View {
+        LabeledContent("Job", value: row.t.isEmpty ? "Not on record" : row.markedTitle)
+        if let onFile = row.x { LabeledContent("Title in the payroll report", value: onFile) }
+        LabeledContent("Department", value: row.d.isEmpty ? "Not on record" : row.markedDepartment)
+        LabeledContent("Group", value: groupName(row.u, unionLabels))
+        LabeledContent("Regular pay", value: money(row.r))
+        LabeledContent("Overtime", value: money(row.o))
+        ForEach(row.otherComponents) { component in
+            LabeledContent(component.label, value: money(component.amount))
+        }
+        LabeledContent("Total pay", value: money(row.g)).fontWeight(.semibold)
+    }
+
+    private func isOpen(_ year: Int) -> Binding<Bool> {
+        Binding(
+            get: { openYears.contains(year) },
+            set: { opens in
+                if opens { openYears.insert(year) } else { openYears.remove(year) }
+            }
+        )
     }
 }
 
@@ -798,31 +907,32 @@ private struct NativeAuthorizedSalaryView: View {
 
                 Section("Positions") {
                     ForEach(filtered) { row in
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(row.name).font(.subheadline.weight(.semibold))
-                            Text("\(row.title)\(row.isStipend ? " (stipend)" : "") · \(row.group)")
-                                .font(.caption).foregroundStyle(.muted)
+                        DetailsOnRequest {
+                            Text("\(row.name)\(row.isStipend ? " (stipend)" : "")").font(.subheadline.weight(.semibold))
                             HStack {
                                 Text("Authorized \(money(row.annual))")
                                 Spacer()
-                                if let actual = row.actualGross { Text("Actual \(money(actual))") }
-                            }
-                            .font(.caption2.monospacedDigit())
-                            .foregroundStyle(.muted)
-
-                            if let actual = row.actualGross {
-                                let gap = actual - row.annual
-                                HStack(spacing: 8) {
-                                    Text("Actual − authorized \(signedMoney(gap))")
-                                    if let overtime = row.actualOvertime, overtime != 0 {
-                                        Text("incl. \(money(overtime)) OT")
-                                    }
+                                if let actual = row.actualGross {
+                                    Text("Paid\(row.actualYear.map { " in \($0)" } ?? "") \(money(actual))")
+                                } else {
+                                    Text("No pay record matched")
                                 }
-                                .font(.caption2.monospacedDigit().weight(.semibold))
-                                .foregroundStyle(gap >= 0 ? RiverheadTheme.brandCoral : RiverheadTheme.brandTeal)
                             }
+                            .font(.caption.monospacedDigit())
+                            if let actual = row.actualGross {
+                                Text("Difference \(signedMoney(actual - row.annual))")
+                                    .font(.caption.monospacedDigit().weight(.semibold))
+                                    .foregroundStyle(actual >= row.annual ? RiverheadTheme.brandCoral : RiverheadTheme.brandTeal)
+                            }
+                        } details: {
+                            LabeledContent("Job", value: row.title)
+                            LabeledContent("Group", value: row.group)
+                            if !row.grade.isEmpty { LabeledContent("Pay group and step", value: row.grade) }
+                            if let overtime = row.actualOvertime, overtime != 0 {
+                                LabeledContent("Overtime\(row.actualYear.map { " in \($0)" } ?? "")", value: money(overtime))
+                            }
+                            TownServiceLink(name: row.name)
                         }
-                        .padding(.vertical, 2)
                     }
                 }
 
@@ -951,7 +1061,7 @@ private struct NativeSalaryRaisesView: View {
 
                 Section("2025 → 2026 positions") {
                     ForEach(filtered) { row in
-                        VStack(alignment: .leading, spacing: 4) {
+                        DetailsOnRequest {
                             HStack {
                                 Text(row.name).font(.subheadline.weight(.semibold))
                                 if let move = row.move {
@@ -960,15 +1070,6 @@ private struct NativeSalaryRaisesView: View {
                                         .foregroundStyle(RiverheadTheme.brandGold)
                                 }
                             }
-                            Text([row.title2026, row.move == nil ? nil : row.title2025.map { "was \($0)" }, row.group].compactMap { $0 }.joined(separator: " · "))
-                                .font(.caption)
-                                .foregroundStyle(.muted)
-                            if row.move != nil, let resolution = row.resolution {
-                                Text("Resolution \(resolution)\(row.changed.map { ", from \(longDate($0))" } ?? "")")
-                                    .font(.caption)
-                                    .foregroundStyle(.muted)
-                            }
-
                             HStack {
                                 if row.comparable, let prior = row.annual2025 {
                                     Text("2025 \(money(prior))")
@@ -978,19 +1079,20 @@ private struct NativeSalaryRaisesView: View {
                                 Text("2026 \(money(row.annual2026))")
                                 Spacer()
                                 if row.comparable, let raise = row.raise {
-                                    Text(signedMoney(raise))
+                                    Text("\(signedMoney(raise))\(row.percentWords)")
                                         .foregroundStyle(raise > 0 ? RiverheadTheme.brandCoral : raise < 0 ? RiverheadTheme.brandTeal : .muted)
                                 }
                             }
-                            .font(.caption2.monospacedDigit())
-
-                            if row.comparable, let percent = row.raisePct {
-                                Text("\(percent > 0 ? "+" : "")\(percent, specifier: "%.1f")%")
-                                    .font(.caption2.monospacedDigit().weight(.semibold))
-                                    .foregroundStyle(.muted)
+                            .font(.caption.monospacedDigit())
+                        } details: {
+                            LabeledContent("Job in 2026", value: row.title2026)
+                            if let before = row.title2025, before != row.title2026 {
+                                LabeledContent("Job in 2025", value: before)
                             }
+                            if !row.group.isEmpty { LabeledContent("Group", value: row.group) }
+                            if let change = row.changeWords { LabeledContent("What changed", value: change) }
+                            TownServiceLink(name: row.name)
                         }
-                        .padding(.vertical, 2)
                     }
                 }
 
